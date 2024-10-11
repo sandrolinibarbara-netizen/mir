@@ -13,7 +13,14 @@ export default defineNuxtConfig({
         rel: 'icon',
         type: 'image/x-icon',
         href: `${process.env.NUXT_APP_BASE_URL}/favicon.ico`,
-      }],
+      }
+      ],
+      script: [
+        {
+          src: 'https://npmcdn.com/parse/dist/parse.min.js',
+          type: 'text/javascript',
+        },
+      ],
     },
   },
 
@@ -114,6 +121,7 @@ export default defineNuxtConfig({
     },
 
     plugins: [
+      '@/plugins/parse.ts',
       svgLoader(),
       vuetify({
         styles: {

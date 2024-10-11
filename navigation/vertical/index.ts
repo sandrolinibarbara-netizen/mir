@@ -5,8 +5,8 @@ export default [
     icon: { icon: 'tabler-smart-home' },
   },
   {
-    title: 'Second page',
-    to: { name: 'second-page' },
+    title: 'Constructors',
+    to: { name: 'constructors' },
     icon: { icon: 'tabler-file' },
   },
 ]

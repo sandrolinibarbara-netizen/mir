@@ -7,6 +7,14 @@ export const themes: Record<string, ThemeDefinition> = {
   light: {
     dark: false,
     colors: {
+      'visitor': '#FF993B',
+      'inactive': '#A5A5A5',
+      'chocolate': '#24110A',
+      'h-orange': '#D4712F',
+      'menu': '#EFEFEF',
+      'braun': '#61524C',
+      'grei': '#3F4254',
+      'web-back' : '#F2F8EF',
       'primary': staticPrimaryColor,
       'on-primary': '#fff',
       'primary-darken-1': '#675DD8',
@@ -81,6 +89,14 @@ export const themes: Record<string, ThemeDefinition> = {
   dark: {
     dark: true,
     colors: {
+      'visitor': '#FF993B',
+      'inactive': '#A5A5A5',
+      'chocolate': '#24110A',
+      'menu': '#EFEFEF',
+      'h-orange': '#D4712F',
+      'braun': '#61524C',
+      'grei': '#3F4254',
+      'web-back' : '#F2F8EF',
       'primary': staticPrimaryColor,
       'on-primary': '#fff',
       'primary-darken-1': '#675DD8',

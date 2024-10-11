@@ -1,0 +1,36 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+    content: [
+        "./components/**/*.{js,vue,ts}",
+        "./layouts/**/*.vue",
+        "./pages/**/*.vue",
+        "./plugins/**/*.{js,ts}",
+        "./app.vue",
+        "./error.vue",
+    ],
+    theme: {
+        extend: {
+            colors: {
+                'visitor': '#FF993B',
+                'inactive': '#A5A5A5',
+                'chocolate': '#24110A',
+                'h-orange': '#D4712F',
+                'menu': '#EFEFEF',
+                'braun': '#61524C',
+                'grei': '#3F4254',
+                'web-back' : '#F2F8EF',
+            }
+        },
+            fontFamily: {
+                regular: ["DM Sans"],
+                italic: ["NewsReader"]
+            },
+            fontSize: {
+                '0.5xl': ['24px', '28px'],
+                '1.5xl': ['1.5rem', '30px'],
+                '2.5xl': ['1.75rem', '32px'],
+                '9xlb': ['5.25rem', '3rem'],
+            }
+    },
+    plugins: [],
+}

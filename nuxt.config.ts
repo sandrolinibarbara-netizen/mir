@@ -121,7 +121,6 @@ export default defineNuxtConfig({
     },
 
     plugins: [
-      '@/plugins/parse.ts',
       svgLoader(),
       vuetify({
         styles: {
@@ -150,4 +149,9 @@ export default defineNuxtConfig({
     viewer: true,
   },
   modules: ['@vueuse/nuxt', '@nuxtjs/i18n', '@nuxtjs/device', '@pinia/nuxt', '@nuxtjs/tailwindcss'],
+  runtimeConfig: {
+    appId: process.env.APP_ID,
+    jsKey: process.env.JS_KEY
+  },
+  ssr: true
 })

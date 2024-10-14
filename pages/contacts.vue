@@ -12,7 +12,7 @@
   <section>
     <div class="w-[80vw] h-[70vh] m-auto flex flex-col align-center justify-start">
       <div class="w-[50%]">
-        <h2 class="pt-8 pb-12"><em class="font-italic text-9xlb text-braun">General</em><span class="ml-4 font-regular text-9xlb text-braun">Contacts</span></h2>
+        <H2 title-italic="General" title-reg="Contacts" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
         <p class="font-regular pl-4">Cremona workshop via Ceresole 16 <br/>
           phone +39 0372 801706 <br/>
           email Violins@ericblot.com <br/>

@@ -18,7 +18,7 @@ module.exports = {
                 'menu': '#EFEFEF',
                 'braun': '#61524C',
                 'grei': '#3F4254',
-                'web-back' : '#F2F8EF',
+                'web-back' : '#F8F2EF',
             }
         },
             fontFamily: {
@@ -26,6 +26,7 @@ module.exports = {
                 italic: ["NewsReader"]
             },
             fontSize: {
+                '0.5lg': ['22px', '24px'],
                 '0.5xl': ['24px', '28px'],
                 '1.5xl': ['1.5rem', '30px'],
                 '2.5xl': ['1.75rem', '32px'],

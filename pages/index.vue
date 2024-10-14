@@ -27,10 +27,7 @@
 
   <section class="bg-web-back py-16 text-center">
     <div class="h-[80vh] w-[90vw] m-auto flex flex-col align-center justify-center">
-      <h2>
-        <span class="font-italic text-h-orange text-9xlb font-extralight mr-4"><em>Top</em></span>
-        <span class="font-regular text-h-orange text-9xlb">Instruments</span>
-      </h2>
+      <H2 title-italic="Top" title-reg="Instruments" class="pt-8 pb-12" color-italic="h-orange" color-reg="h-orange" :thin='true'/>
       <div>
         <ul class="flex gap-4 mt-16">
           <SliderItem instrument="Spruce Violin" author="Anthony Edwards"/>
@@ -45,7 +42,7 @@
   <section class="bg-chocolate py-8">
     <div class="w-[90vw] m-auto">
       <HomeNav section="Archive" subSection="Instrument Makers"/>
-      <HomeNav section="Archive" subSection="Collectionists"/>
+      <HomeNav section="Archive" subSection="Collectors"/>
       <HomeNav section="Guide &" subSection="Rules"/>
     </div>
   </section>
@@ -58,15 +55,12 @@
 
   <section class="bg-web-back pb-16 pt-20">
     <div class="w-[80vw] m-auto align-center justify-center">
-      <h2 class="mb-10">
-        <span class="font-italic text-braun text-9xlb mr-4"><em>Subscription</em></span>
-        <span class="font-regular text-braun text-9xlb">Plans</span>
-      </h2>
+      <H2 title-italic="Subscription" title-reg="Plans" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
       <p class="text-slate-950 w-full text-0.5xl font-light">Puoi caricare foto dettagliate, fornire descrizioni e impostare prezzi. Gli acquirenti possono cercare strumenti per tipo, marca e prezzo, e ci sono funzionalità come recensioni, consigli sulla manutenzione e una community musicale.</p>
       <div class="flex w-full gap-4 pt-16">
         <SubPlan name="Visitor" :price=199 :checked=4 />
         <SubPlan name="Instrument Maker" :price=299 :checked=8 />
-        <SubPlan name="Collectionist" :price=399 :checked=10 />
+        <SubPlan name="Collectors" :price=399 :checked=10 />
       </div>
     </div>
   </section>

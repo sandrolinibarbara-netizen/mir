@@ -62,7 +62,7 @@
 <template>
   <img class="object-cover object-center h-[85%] w-[300px] rounded" src="@/assets/images/2a62f135df95431cd1d9bd9198447e1a.png" alt="subscribe-violin"/>
   <div class="max-w-[640px]">
-    <h3 class="font-regular text-5xl pb-4 pt-2">VIOLIN 1980</h3>
+    <h3 class="font-regular text-5xl pb-4 pt-2 text-slate-950">VIOLIN 1980</h3>
     <div class="flex gap-6 text-xs border-slate-950 py-2" style="border-bottom-width: 1px">
       <p>Descrizione</p>
       <p class="text-justify">

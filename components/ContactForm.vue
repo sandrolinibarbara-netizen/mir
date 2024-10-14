@@ -10,7 +10,7 @@
 
 <template>
   <div :class="`w-[50%] text-${props.titleAlign}`">
-    <h2 class="pt-8 pb-12"><em class="font-italic text-9xlb text-braun">{{titleItalic}}</em><span v-if="titleReg" class="ml-4 font-regular text-9xlb text-braun">{{titleReg}}</span></h2>
+    <H2 :title-italic="`${titleItalic}`" :title-reg="`${titleReg ?? ''}`" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
   </div>
   <form class="w-[50%]">
     <div class="flex flex-col gap-4">

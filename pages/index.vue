@@ -60,7 +60,7 @@
       <div class="flex w-full gap-4 pt-16">
         <SubPlan name="Visitor" :price=199 :checked=4 />
         <SubPlan name="Instrument Maker" :price=299 :checked=8 />
-        <SubPlan name="Collectors" :price=399 :checked=10 />
+        <SubPlan name="Collector" :price=399 :checked=10 />
       </div>
     </div>
   </section>

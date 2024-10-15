@@ -4,3 +4,66 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+input[type="range"] {
+    /* removing default appearance */
+    -webkit-appearance: none;
+    appearance: none;
+    /* creating a custom design */
+    width: 100%;
+    overflow: hidden;
+    cursor: pointer;
+    outline: none;
+
+    border-radius: 16px;
+}
+
+/* Track: webkit browsers */
+input[type="range"]::-webkit-slider-runnable-track {
+    position: relative;
+    height: 12px;
+    background: #94a3b8;
+    border-radius: 16px;
+}
+
+/* Track: Mozilla Firefox */
+input[type="range"]::-moz-range-track {
+    position: relative;
+    height: 12px;
+    background: #94a3b8;
+    border: #61524C solid 1px;
+    border-radius: 16px;
+}
+
+/* Thumb: webkit */
+input[type="range"]::-webkit-slider-thumb {
+    /* removing default appearance */
+    -webkit-appearance: none;
+    appearance: none;
+    /* creating a custom design */
+    height: 16px;
+    width: 16px;
+    position: relative;
+    top: 50%;
+    translate: 0 -50%;
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: -407px 0 0 400px #D4712F;
+}
+
+
+/* Thumb: Firefox */
+input[type="range"]::-moz-range-thumb {
+    /* removing default appearance */
+    -webkit-appearance: none;
+    appearance: none;
+    /* creating a custom design */
+    height: 16px;
+    width: 16px;
+    position: relative;
+    background-color: #fff;
+    border-radius: 16px;
+    border: #61524C solid 1px;
+    /*  slider progress trick  */
+    box-shadow: -407px 0 0 400px #D4712F;
+}

@@ -2,11 +2,11 @@
 import H2 from "@/components/H2.vue";
 import ListPage from "@/components/ListPage.vue";
 
-const {data} = useFetch('/api/collectors');
+const {data} = useFetch('/api/constructors/company');
 </script>
 
 <template>
-  <ListPage title="Collectors" :data="data" color="braun"/>
+  <ListPage title="Constructors" :data="data" color="h-orange" type-user="company"/>
 </template>
 
 <style scoped lang="scss">

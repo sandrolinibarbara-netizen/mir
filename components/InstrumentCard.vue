@@ -1,5 +1,9 @@
 <script setup lang="ts">
   const props = defineProps({
+    owner: {
+      default: 'Mario Rossi',
+      type: String
+    },
     description: {
       default: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam efficitur eros ante, vitae rutrum erat tristique nec.Sed efficitur elementum vehicula. Praesent a tortor ac sem gravida maximus ut nec dolor. nteger eu sem accumsan augue rutrum semper. Curabitur tellus metus, laoreet eget consequat ac, tempor non nisl.",
       type: String
@@ -62,7 +66,13 @@
 <template>
   <img class="object-cover object-center h-[85%] w-[300px] rounded" src="@/assets/images/2a62f135df95431cd1d9bd9198447e1a.png" alt="subscribe-violin"/>
   <div class="max-w-[640px]">
-    <h3 class="font-regular text-5xl pb-4 pt-2 text-slate-950">VIOLIN 1980</h3>
+    <H3 :title-italic="`${name}`" :title-reg="`${year}`" class="pt-2 pb-4" color-italic="braun" color-reg="braun"/>
+    <div class="flex gap-6 text-xs border-slate-950 py-2" style="border-bottom-width: 1px">
+      <p>Collezionista</p>
+      <p class="text-justify">
+        {{owner}}
+      </p>
+    </div>
     <div class="flex gap-6 text-xs border-slate-950 py-2" style="border-bottom-width: 1px">
       <p>Descrizione</p>
       <p class="text-justify">

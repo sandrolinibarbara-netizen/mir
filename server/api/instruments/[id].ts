@@ -5,7 +5,8 @@ export default defineEventHandler(async (event) => {
     const id = getRouterParam(event, 'id')
     const Instrument = Parse.Object.extend('Instrument');
     const query = new Parse.Query(Instrument);
-    query.equalTo("id", id);
+    query.include("owner");
+    query.equalTo("objectId", id);
     try {
         return await query.find();
     } catch(error: any) {

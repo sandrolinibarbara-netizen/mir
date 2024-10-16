@@ -7,7 +7,10 @@ export default defineEventHandler(async (event) => {
     const query = new Parse.Query(User);
     query.equalTo("objectId", id);
     try {
-        return await query.find();
+        const data = await query.find();
+        let role = data[0].relation('role');
+        const userRole = await role.query().find()
+        return await Promise.all([data, userRole])
     } catch(error: any) {
         return error.message
     }

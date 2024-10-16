@@ -9,14 +9,14 @@
     <NuxtLink to="/who" class="pb-1">Who we are</NuxtLink>
     <div class="pb-1 relative show-menu">Constructors
       <div class="absolute text-sm w-[100px] menu">
-        <NuxtLink to="/constructors-persona" class="p-2 hover rounded-t" style="border-bottom: #F8F2EF solid 1px">Persona</NuxtLink>
-        <NuxtLink to="/constructors-company" class="p-2 hover rounded-b">Company</NuxtLink>
+        <NuxtLink to="/constructors/persona" class="p-2 hover rounded-t" style="border-bottom: #F8F2EF solid 1px">Persona</NuxtLink>
+        <NuxtLink to="/constructors/company" class="p-2 hover rounded-b">Company</NuxtLink>
       </div>
     </div>
     <div class="pb-1 relative show-menu">Collectors
       <div class="absolute text-sm w-[100px] menu">
-        <NuxtLink to="/collectors-persona" class="p-2 hover rounded-t" style="border-bottom: #F8F2EF solid 1px">Persona</NuxtLink>
-        <NuxtLink to="/collectors-company" class="p-2 hover rounded-b">Company</NuxtLink>
+        <NuxtLink to="/collectors/persona" class="p-2 hover rounded-t" style="border-bottom: #F8F2EF solid 1px">Persona</NuxtLink>
+        <NuxtLink to="/collectors/company" class="p-2 hover rounded-b">Company</NuxtLink>
       </div>
     </div>
     <NuxtLink to="/pricing" class="pb-1">Pricing</NuxtLink>
@@ -34,8 +34,8 @@
     <NuxtLink to="/" class="pt-12"><Logo class="h-16"/></NuxtLink>
     <div class="flex flex-col font-regular font-light pt-12">
       <NuxtLink to="/who" class="pb-3 pt-1">Who we are</NuxtLink>
-      <NuxtLink to="/constructors-persona" class="pb-3">Constructors</NuxtLink>
-      <NuxtLink to="/collectors-persona" class="pb-3">Collectors</NuxtLink>
+      <NuxtLink to="/constructors/persona" class="pb-3">Constructors</NuxtLink>
+      <NuxtLink to="/collectors/persona" class="pb-3">Collectors</NuxtLink>
       <NuxtLink to="/pricing" class="pb-3">Pricing</NuxtLink>
       <NuxtLink to="/guide" class="pb-3">Guide & Rules</NuxtLink>
       <NuxtLink to="/contacts" class="pb-3">Contacts</NuxtLink>

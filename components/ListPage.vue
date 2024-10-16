@@ -28,7 +28,7 @@
           <div v-else class="w-4/5 py-3">
             <span :class="`w-2/4 inline-block text-${color}`">{{collector.company.toUpperCase()}}</span>
           </div>
-          <div> &rarr;</div>
+          <NuxtLink :to="`/${title.toLowerCase()}/${typeUser}/${collector.objectId}`"> &rarr;</NuxtLink>
         </li>
       </ul>
     </div>

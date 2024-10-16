@@ -17,20 +17,20 @@
       <div class="flex gap-4 w-full">
         <div class="flex flex-col w-2/4">
           <label for="name-surname" class="text-slate-950 font-light pl-1">Nome e Cognome</label>
-          <input type="text" id="name-surname" class="p-2 rounded bg-white" style="border: #D4712F solid 1px" placeholder="es.: Mario Rossi"/>
+          <input type="text" id="name-surname" class="p-2 rounded bg-white" placeholder="es.: Mario Rossi"/>
         </div>
         <div class="flex flex-col w-2/4">
           <label for="email" class="text-slate-950 font-light pl-1">Email</label>
-          <input type="text" id="email" class="p-2 rounded bg-white" style="border: #D4712F solid 1px" placeholder="es.: test@gmail.com"/>
+          <input type="text" id="email" class="p-2 rounded bg-white" placeholder="es.: test@gmail.com"/>
         </div>
       </div>
       <div class="flex flex-col">
         <label for="message" class="text-slate-950 font-light pl-1">Messaggio</label>
-        <textarea type="text" id="message" class="p-2 rounded bg-white" style="border: #D4712F solid 1px" placeholder="es.: Il tuo messaggio"/>
+        <textarea type="text" id="message" class="p-2 rounded bg-white" placeholder="es.: Il tuo messaggio"/>
       </div>
       <div class="flex flex-col mt-4 px-2">
-        <label class="text-sm"><input type="checkbox"/> Accetto e dichiaro di aver letto e compreso le politiche del sito.</label>
-        <label class="text-sm"><input type="checkbox"/> Iscrivendoti, accetti i nostri Termini di Utilizzo e la nostra Informativa sulla Privacy.</label>
+        <label class="text-sm flex align-center gap-2"><input type="checkbox"/> Accetto e dichiaro di aver letto e compreso le politiche del sito.</label>
+        <label class="text-sm flex align-center gap-2"><input type="checkbox"/> Iscrivendoti, accetti i nostri Termini di Utilizzo e la nostra Informativa sulla Privacy.</label>
       </div>
     </div>
     <div class="py-8 w-full text-end">

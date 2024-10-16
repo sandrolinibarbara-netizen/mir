@@ -1,6 +1,7 @@
 <script setup lang="ts">
   const props = defineProps({
     question: String,
+    width: String
   })
 
   const toggled = ref(false)
@@ -12,7 +13,7 @@
 </script>
 
 <template>
-  <div class="w-[49%] font-regular pt-4">
+  <div :class="`${width} font-regular pt-4`">
     <div class="flex p-4 py-2 align-center justify-between font-medium" style="border-bottom: #61524C solid 1px">
       {{question}}
       <button @click="toggle" class="text-lg">+</button>

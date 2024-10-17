@@ -12,7 +12,7 @@ const {data: instrument, status} = useFetch(`/api/instruments/${id}`)
       <div class="flex align-center justify-center gap-12 h-[70vh]">
       <InstrumentCard
                     :name="`${instrument[0][0].name}`"
-                    :owner="`${instrument[0][0].owner.name} ${instrument[0][0].owner.lastname}`"
+                    :owner="`${instrument[0][0].owner.name? instrument[0][0].owner.name + ' ' + instrument[0][0].owner.lastname : instrument[0][0].owner.company}`"
                     :description="`${instrument[0][0].description}`"
                     :year=instrument[0][0].yearOfConstruction
                     :varnish="`${instrument[0][0].varnish}`"

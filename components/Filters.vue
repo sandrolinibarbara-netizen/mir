@@ -1,6 +1,9 @@
 <script setup lang="ts">
-  const {data : types, pending : typesPending} = useFetch('/api/instrumentTypes')
-  const {data : years, pending : yearsPending} = useFetch('/api/rangeDates')
+  const {data : types, status : typesPending} = useFetch('/api/instrumentTypes')
+  const props = defineProps({
+    min: Number,
+    max: Number
+  })
   const range = ref()
 </script>
 
@@ -14,7 +17,7 @@
     </div>
 
     <h4 class="text-slate-950 mr-20 pb-2 mt-8" style="border-bottom: #0a0a0a solid 1px">Instrument type</h4>
-    <div v-if="typesPending" class="flex flex-wrap gap-1 w-2/4 pt-4 text-slate-400">is Loading...</div>
+    <div v-if="typesPending === 'pending'" class="flex flex-wrap gap-1 w-2/4 pt-4 text-slate-400">Loading...</div>
     <div v-else class="flex flex-wrap gap-1 w-2/4 pt-4 text-slate-400">
      <p v-for="(type, index) in types" :key="index" class="pt-2 rounded px-2 py-1 bg-white">
        {{type.name}}
@@ -22,14 +25,13 @@
     </div>
 
     <h4 class="text-slate-950 mr-20 pb-2 mt-8" style="border-bottom: #0a0a0a solid 1px">Instrument date</h4>
-    <div v-if="yearsPending" class="flex flex-wrap gap-1 w-2/4 pt-4 text-slate-400">is Loading...</div>
-    <div v-else class="flex flex-wrap gap-1 w-2/4 pt-4 text-slate-400">
-      <input class="w-[200px]" type="range" id="years" name="years" :min="`${years[0].min}`" :max="`${years[0].max}`" v-model="range"/>
+    <div class="flex flex-wrap gap-1 w-2/4 pt-4 text-slate-400">
+      <input class="w-[200px]" type="range" id="years" name="years" :min="`${min}`" :max="`${max}`" v-model="range"/>
 
       <div class="flex justify-between align-center w-[200px] text-slate-400">
-        <p>{{years[0].min}}</p>
+        <p>{{min}}</p>
         <p class="text-sm">{{range}}</p>
-        <p>{{years[0].max}}</p>
+        <p>{{max}}</p>
       </div>
     </div>
   </div>

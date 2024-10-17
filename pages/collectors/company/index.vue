@@ -1,9 +1,10 @@
 <script setup lang="ts">
-const {data} = useFetch('/api/collectors/company');
+const {data, status} = useFetch('/api/collectors/company');
 </script>
 
 <template>
-  <ListPage title="Collectors" :data="data" color="braun" type-user="company"/>
+  <div v-if="status === 'pending'">Loading...</div>
+  <ListPage v-else title="Collectors" :data="data" color="braun" type-user="company"/>
 </template>
 
 <style scoped lang="scss">

@@ -60,13 +60,17 @@
       default: '##@#@## x ###@#@# x @#@#@#@#@',
       type: String
     },
+    color: {
+      default: 'braun',
+      type: String
+    }
   })
 </script>
 
 <template>
   <img class="object-cover object-center h-[85%] w-[300px] rounded" src="@/assets/images/2a62f135df95431cd1d9bd9198447e1a.png" alt="subscribe-violin"/>
   <div class="max-w-[640px]">
-    <H3 :title-italic="`${name}`" :title-reg="`${year}`" class="pt-2 pb-4" color-italic="braun" color-reg="braun"/>
+    <H3 :title-italic="`${name}`" :title-reg="`${year}`" class="pt-2 pb-4" :color-italic="`${color}`" :color-reg="`${color}`"/>
     <div class="flex gap-6 text-xs border-slate-950 py-2" style="border-bottom-width: 1px">
       <p>Collezionista</p>
       <p class="text-justify">

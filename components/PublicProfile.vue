@@ -1,6 +1,6 @@
 <script setup lang="ts">
   type Response = {
-    userLoading: boolean,
+    userLoading: 'idle' | 'pending' | 'success' | 'error',
     user: unknown,
     instruments: unknown,
     role: 'constructor' | 'collector',
@@ -27,7 +27,7 @@
 </script>
 
 <template>
-  <div v-if="userLoading">Loading...</div>
+  <div v-if="userLoading === 'pending'">Loading...</div>
   <div v-else class="w-[90vw] m-auto pb-16 flex flex-col gap-8">
     <div class="w-full h-[90vh] pt-32 mb-20 flex gap-12">
       <div class="w-1/3">

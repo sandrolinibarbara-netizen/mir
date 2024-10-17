@@ -49,7 +49,17 @@
 
   <section class="bg-chocolate py-16">
     <div class="w-[90vw] h-[70vh] m-auto align-center justify-center">
-      <Slide />
+      <Slide>
+        <p class="w-2/4 font-regular text-menu text-1.5xl">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          Suspendisse est purus, eleifend nec porttitor in, consequat ut nisl.
+          Nullam augue dolor, efficitur vel mi in, elementum commodo nisi.
+          In urna eros, ornare sed rutrum ut, lobortis sit amet quam.
+          Integer a risus quis tellus pulvinar efficitur. Nam tincidunt ligula nisl, nec auctor ipsum efficitur at.
+          Vestibulum ultricies dui vel ipsum sollicitudin, at dapibus ex porta. Vestibulum id aliquam magna, nec commodo lorem.
+          Vestibulum vitae risus tellus. Etiam fermentum lectus ultricies lorem dictum, at rhoncus metus consequat.
+        </p>
+      </Slide>
     </div>
   </section>
 

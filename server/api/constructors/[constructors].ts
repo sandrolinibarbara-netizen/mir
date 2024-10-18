@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
     try {
         const roles = await query.find();
         let constructors = roles[0].relation('users');
-        const data = await constructors.query().find();
+        const data = await constructors.query().select(['name', 'lastname', 'company']).find();
         const instruments = [];
         if(typeConstructor === 'persona') {
             const constructors = data.filter(el => el.has("name"));

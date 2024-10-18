@@ -8,8 +8,6 @@
   const props = defineProps<List>()
 
   const mainName = computed(() => props.typeUser === 'persona' ? 'Surname' : 'Company name')
-  const min = computed(() => Math.min(...props.data[2]))
-  const max = computed(() => Math.max(...props.data[2]))
 
 </script>
 
@@ -20,7 +18,7 @@
       <SearchBar />
     </div>
     <div class="flex w-[90vw] m-auto pt-12 pb-24">
-      <Filters :min=min :max=max />
+      <slot/>
       <ul class="flex flex-col font-regular text-slate-950 w-2/3 font-medium text-0.5lg">
         <li class="w-full font-italic mb-4"><span class="w-1/3 inline-block">{{mainName}}</span><span v-if="typeUser === 'persona'">Name</span></li>
         <li class="w-full flex justify-between align-center pr-2 pl-1" v-for="(collector, index) in data[0]" :key="index" style="border-bottom: #61524C solid 1px">

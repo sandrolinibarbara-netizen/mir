@@ -42,6 +42,57 @@ export const useConstructorsStore = defineStore('constructorsStore', {
             this.constructors = data;
             this.displayed = data;
             this.isLoading = false
+        },
+        startsWith(letter:string, type:'persona'|'company') {
+            this.displayed = [[]];
+            for(let i= 0; i < this.constructors[0].length; i++) {
+                if(type === 'persona') {
+                    if(this.constructors[0][i].lastname.slice(0, 1) === letter) {
+                        this.displayed[0].push(this.constructors[0][i])
+                    }
+                } else {
+                    if(this.constructors[0][i].company.slice(0, 1) === letter) {
+                        this.displayed[0].push(this.constructors[0][i])
+                    }
+                }
+            }
+        },
+        contains(search:string, type:'persona'|'company') {
+            this.displayed = [[]];
+            for(let i= 0; i < this.constructors[0].length; i++) {
+                if(type === 'persona') {
+                    if(this.constructors[0][i].lastname.toLowerCase().includes(search)) {
+                        this.displayed[0].push(this.constructors[0][i])
+                    }
+                } else {
+                    if(this.constructors[0][i].company.contains(search)) {
+                        this.displayed[0].push(this.constructors[0][i])
+                    }
+                }
+            }
+        },
+        findType(e:any) {
+            this.displayed = [[]];
+            const instrumentType = e.target.value;
+            for(let i= 0; i < this.constructors[0].length; i++) {
+                for(let j= 0; j < this.constructors[0][i].instruments.length; j++) {
+                    if(this.constructors[0][i].instruments[j].instrumentType.name === instrumentType) {
+                        this.displayed[0].push(this.constructors[0][i]);
+                        break;
+                    }
+                }
+            }
+        },
+        maxRange(year:number) {
+            this.displayed = [[]]
+            for(let i= 0; i < this.constructors[0].length; i++) {
+                for(let j= 0; j < this.constructors[0][i].instruments.length; j++) {
+                    if(this.constructors[0][i].instruments[j].yearOfConstruction <= year) {
+                        this.displayed[0].push(this.constructors[0][i]);
+                        break;
+                    }
+                }
+            }
         }
     }
 })

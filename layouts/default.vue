@@ -22,7 +22,7 @@
     <NuxtLink to="/pricing" class="pb-1">Pricing</NuxtLink>
     <NuxtLink to="/guide" class="pb-1">Guide & Rules</NuxtLink>
     <NuxtLink to="/contacts" class="pb-1">Contacts</NuxtLink>
-    <SearchBar/>
+<!--    <SearchBar type="persona"/>-->
     <ButtonWeb content="Login" color="grei"/>
     <ButtonWeb content="Sign in" color="grei"/>
   </nav>

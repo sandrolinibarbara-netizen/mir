@@ -3,7 +3,8 @@
     data: any,
     title: string,
     color: string,
-    typeUser: 'persona' | 'company'
+    typeUser: 'persona' | 'company',
+    user: 'collectors' | 'constructors'
   }
   const props = defineProps<List>()
 
@@ -15,7 +16,7 @@
   <section>
     <div class="pt-24 w-[90vw] m-auto">
       <H2 :title-italic="`${title}`" title-reg="list" class="pt-8 pb-12" :color-italic="`${color}`" :color-reg="`${color}`"/>
-      <SearchBar />
+      <SearchBar :user="`${props.user}`" :type="`${props.typeUser}`"/>
     </div>
     <div class="flex w-[90vw] m-auto pt-12 pb-24">
       <slot/>

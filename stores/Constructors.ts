@@ -42,9 +42,10 @@ export const useConstructorsStore = defineStore('constructorsStore', {
             this.constructors = data;
             this.displayed = data;
             this.isLoading = false
+
         },
         startsWith(letter:string, type:'persona'|'company') {
-            this.displayed = [[]];
+            this.displayed = [[]]
             for(let i= 0; i < this.constructors[0].length; i++) {
                 if(type === 'persona') {
                     if(this.constructors[0][i].lastname.slice(0, 1) === letter) {
@@ -83,6 +84,7 @@ export const useConstructorsStore = defineStore('constructorsStore', {
                 }
             }
         },
+
         maxRange(year:number) {
             this.displayed = [[]]
             for(let i= 0; i < this.constructors[0].length; i++) {

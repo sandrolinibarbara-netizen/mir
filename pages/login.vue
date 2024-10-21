@@ -10,7 +10,6 @@
     await Parse.User.logIn(username, password);
     const user = Parse.User.current();
     userStore.login(user.id)
-    console.log(user)
   }
 </script>
 

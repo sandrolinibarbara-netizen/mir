@@ -1,12 +1,13 @@
 <script setup lang="ts">
   const props = defineProps({
     content: String,
-    color: String
+    color: String,
+    path: String
   })
 </script>
 
 <template>
-  <button :class="`bg-${props.color} rounded text-slate-50 px-3 py-1 mb-1`">{{content}}</button>
+  <NuxtLink :to="`${props.path}`" :class="`bg-${props.color} rounded text-slate-50 px-3 py-1 mb-1`">{{content}}</NuxtLink>
 </template>
 
 <style scoped lang="scss">

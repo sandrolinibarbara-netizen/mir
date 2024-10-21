@@ -23,8 +23,10 @@
     <NuxtLink to="/guide" class="pb-1">Guide & Rules</NuxtLink>
     <NuxtLink to="/contacts" class="pb-1">Contacts</NuxtLink>
 <!--    <SearchBar type="persona"/>-->
-    <ButtonWeb content="Login" color="grei"/>
-    <ButtonWeb content="Sign in" color="grei"/>
+    <div class="flex align-center gap-2">
+      <ButtonWeb content="Login" color="grei" to="/login"/>
+      <ButtonWeb content="Sign in" color="grei" to="/"/>
+    </div>
   </nav>
 </header>
   <main class="bg-web-back">

@@ -6,9 +6,9 @@
 
   const link = computed(() => {
     if(props.subSection === 'Instrument Makers') {
-      return '/constructors'
+      return '/constructors/persona'
     } else if(props.subSection === 'Collectors') {
-      return '/collectors'
+      return '/collectors/persona'
     } else {
       return '/guide'
     }

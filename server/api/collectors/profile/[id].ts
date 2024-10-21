@@ -1,4 +1,4 @@
-import Parse from "~/parse";
+import Parse from "~/parseServer";
 
 export default defineEventHandler(async (event) => {
 

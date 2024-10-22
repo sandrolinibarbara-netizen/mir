@@ -1,5 +1,5 @@
 import Parse from "~/parseServer";
-
+// IF YOU REALLY WANT TO DO SERVER-SIDE LOGIN AND AUTH
 export default defineEventHandler(async (event) => {
 
     try {

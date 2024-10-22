@@ -42,7 +42,7 @@ export const useConstructorsStore = defineStore('constructorsStore', {
             this.constructors = data;
             this.displayed = data;
             this.isLoading = false
-
+            console.log(this.constructors)
         },
         startsWith(letter:string, type:'persona'|'company') {
             this.displayed = [[]]

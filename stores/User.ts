@@ -33,9 +33,21 @@ export const useUserStore = defineStore('userStore', {
         clearError() {
             this.errorMessage = "";
         },
-        checkToken() {
+        restoreSession() {
+            Parse.enableEncryptedUser();
+            Parse.secret = 'QUASO';
             const user = Parse.User.current();
-            console.log(user.getSessionToken());
+            if(user) {
+                const token = user.getSessionToken();
+                this.currentUser.id = user.id;
+                this.currentUser.token = token;
+                return {
+                    name: user.get('name'),
+                    surname: user.get('lastname')
+                }
+            } else {
+                return false
+            }
         },
         getUser() {
             const user = Parse.User.current();

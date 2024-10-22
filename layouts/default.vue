@@ -2,9 +2,16 @@
 import {useUserStore} from "@/stores/User";
 
 const userStore = useUserStore();
-const {currentUser} = storeToRefs(userStore);
 const name = ref('');
 const surname = ref('');
+
+const restoredSession = userStore.restoreSession()
+if(restoredSession) {
+  name.value = restoredSession.name;
+  surname.value = restoredSession.surname;
+}
+
+const {currentUser} = storeToRefs(userStore);
 const route = useRoute();
 
 watch(currentUser, async (currentUser) => {
@@ -48,7 +55,7 @@ watch(currentUser, async (currentUser) => {
       <LinkWeb content="Sign up" color="grei" to="/"/>
     </div>
     <div v-else class="flex align-center gap-2">
-      <LinkWeb :content="`${name} ${surname}`" color="grei" to="/">
+      <LinkWeb :content="`${name} ${surname}`" color="grei" to="/personal-area/users">
         <User width="20px" height="20px"/>
       </LinkWeb>
       <ButtonWeb content="Logout" color="grei" :click=userStore.logout />

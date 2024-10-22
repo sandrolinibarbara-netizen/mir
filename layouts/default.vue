@@ -1,4 +1,24 @@
 <script lang="ts" setup>
+import {useUserStore} from "@/stores/User";
+
+const userStore = useUserStore();
+const {currentUser} = storeToRefs(userStore);
+const name = ref('');
+const surname = ref('');
+const route = useRoute();
+
+watch(currentUser, async (currentUser) => {
+  if(currentUser.id){
+    const data = userStore.getUser();
+    name.value = data.name;
+    surname.value = data.surname;
+  } else {
+    // MIDDLEWARE STUFF
+    if(route.path === '/login/success') {
+      await navigateTo('/');
+    }
+  }
+}, {deep:true})
 
 </script>
 
@@ -23,9 +43,15 @@
     <NuxtLink to="/guide" class="pb-1">Guide & Rules</NuxtLink>
     <NuxtLink to="/contacts" class="pb-1">Contacts</NuxtLink>
 <!--    <SearchBar type="persona"/>-->
-    <div class="flex align-center gap-2">
-      <ButtonWeb content="Login" color="grei" to="/login"/>
-      <ButtonWeb content="Sign in" color="grei" to="/"/>
+    <div v-if="!currentUser.id" class="flex align-center gap-2">
+      <LinkWeb content="Login" color="grei" to="/login"/>
+      <LinkWeb content="Sign up" color="grei" to="/"/>
+    </div>
+    <div v-else class="flex align-center gap-2">
+      <LinkWeb :content="`${name} ${surname}`" color="grei" to="/">
+        <User width="20px" height="20px"/>
+      </LinkWeb>
+      <ButtonWeb content="Logout" color="grei" :click=userStore.logout />
     </div>
   </nav>
 </header>

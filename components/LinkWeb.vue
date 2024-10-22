@@ -1,0 +1,18 @@
+<script setup lang="ts">
+  const props = defineProps({
+    content: String,
+    color: String,
+    path: String
+  })
+</script>
+
+<template>
+  <NuxtLink :to="`${props.path}`" :class="`bg-${props.color} rounded text-slate-50 px-3 py-1 mb-1 flex gap-2 align-center`">
+    <slot/>
+    {{content}}
+  </NuxtLink>
+</template>
+
+<style scoped lang="scss">
+
+</style>

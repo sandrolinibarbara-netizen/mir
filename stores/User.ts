@@ -3,7 +3,9 @@ import Parse from "~/parseClient"
 export const useUserStore = defineStore('userStore', {
     state: () => ({
         currentUser: {},
-        errorMessage: ''
+        errorMessage: '',
+        fullName: '',
+        isLogged: false
     }),
 
     actions: {
@@ -17,6 +19,7 @@ export const useUserStore = defineStore('userStore', {
                 const token = user.getSessionToken();
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
+                this.isLogged = true;
                 await navigateTo('/login/success')
             } catch(error) {
                 this.errorMessage = error.message;
@@ -41,20 +44,13 @@ export const useUserStore = defineStore('userStore', {
                 const token = user.getSessionToken();
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
-                return {
-                    name: user.get('name'),
-                    surname: user.get('lastname')
-                }
-            } else {
-                return false
+                this.fullName = user.get('name') + " " + user.get('lastname');
+                this.isLogged = true;
             }
         },
         getUser() {
             const user = Parse.User.current();
-            return {
-                name: user.get('name'),
-                surname: user.get('lastname')
-            }
+            this.fullName = user.get('name') + " " + user.get('lastname')
         }
     }
 })

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const {data} = useFetch('/api/instrumentTypes');
 
 type Type = {
   type: 'persona' | 'company'

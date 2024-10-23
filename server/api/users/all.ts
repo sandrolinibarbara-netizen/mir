@@ -9,8 +9,13 @@ export default defineEventHandler(async () => {
         const roles = await query.find();
         const allUsers = [];
         for(let i = 0; i < roles.length; i++) {
+            const roleName = roles[i].get('name')
             const users = roles[i].relation('users');
-            allUsers.push(await users.query().select(['name', 'lastname', 'company']).find());
+            const queryUsers = await users.query().select(['name', 'lastname', 'company']).find();
+            for(let j=0; j < queryUsers.length; j++) {
+                queryUsers[j].add('role', roleName)
+            }
+            allUsers.push(...queryUsers)
         }
         return allUsers;
 

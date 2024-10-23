@@ -2,13 +2,38 @@
 definePageMeta({
     layout: 'backoffice'
 })
-  const {data, status} = await useFetch('/api/users/all')
-  console.log(data)
+
+const isLoading = ref(true);
+const data = ref();
+const total = ref(0)
+const headers = [
+  {title: 'Name', key: 'fullName', value: (data:any) => `${data.company ?? data.name + " " + data.lastname}`},
+  {title: 'Subscription', value: 'role.objects[0]'},
+  {title: 'Created', value: 'createdAt'}
+]
+async function loadUsers() {
+    try {
+      isLoading.value = true;
+      const {data: users} = await useFetch('/api/users/all');
+        console.log(users.value)
+        data.value = users.value;
+        total.value = users.value.length;
+        isLoading.value = false;
+    } catch(error) {
+      console.log(error)
+    }
+  }
 </script>
 
 <template>
-  <div v-if="status === 'pending'">Loading...</div>
-  <v-data-table v-else :items="data"></v-data-table>
+
+  <v-data-table-server
+      @update:options="loadUsers"
+      :loading="isLoading"
+      :items-per-page="10"
+      :items-length="total"
+      :headers="headers"
+      :items="data"></v-data-table-server>
 </template>
 
 <style scoped lang="scss">

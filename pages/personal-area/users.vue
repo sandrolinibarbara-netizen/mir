@@ -7,9 +7,34 @@ const isLoading = ref(true);
 const data = ref();
 const total = ref(0)
 const headers = [
-  {title: 'Name', key: 'fullName', value: (data:any) => `${data.company ?? data.name + " " + data.lastname}`},
-  {title: 'Subscription', value: 'role.objects[0]'},
-  {title: 'Created', value: 'createdAt'}
+  {title: 'Name', key: 'fullName', value: (data:any) => {
+    if(data.company) {
+      return `${data.company}`
+    } else {
+      return `${data.name + " " + data.lastname}`
+    }
+    }},
+  {title: 'Subscription', value: 'role'},
+  {title: 'Subscription status', key: "subStatus", value: (data:any) => {
+      for(let i=0; i < data.subActive.length; i++) {
+        if(data.subActive[i].isActive) {
+          return "V";
+        }
+      }
+      return "X"
+    }
+  },
+  {title: 'Created', value: 'createdAt'},
+  {title: 'Instruments status', key: 'status', value: (data:any) => {
+      for(let i=0; i < data.instruments.length; i++) {
+        if(data.instruments[i].status.name !== 'Approved' && data.instruments[i].status.name !== 'Published') {
+          return data.instruments[i].status.name;
+        }
+      }
+      return "-"
+    }
+  }
+
 ]
 async function loadUsers() {
     try {

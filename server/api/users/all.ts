@@ -11,9 +11,21 @@ export default defineEventHandler(async () => {
         for(let i = 0; i < roles.length; i++) {
             const roleName = roles[i].get('name')
             const users = roles[i].relation('users');
-            const queryUsers = await users.query().select(['name', 'lastname', 'company']).find();
+            const queryUsers = await users.query().select(['name', 'lastname', 'company']).find({json:true});
             for(let j=0; j < queryUsers.length; j++) {
-                queryUsers[j].add('role', roleName)
+                const id = queryUsers[j].objectId;
+
+                const Sub = Parse.Object.extend('Subscription');
+                const querySub = new Parse.Query(Sub)
+                querySub.equalTo("user", {className: "_User", objectId: id, __type: "Pointer"});
+                queryUsers[j].subActive = await querySub.find({json:true, sessionToken: 'r:ba1ffd2c136f8384cc0912f594e5273b'});
+
+                const Instrument = Parse.Object.extend('Instrument');
+                const queryItem = new Parse.Query(Instrument);
+                queryItem.include("status")
+                queryItem.equalTo("owner", {className: "_User", objectId: id, __type: "Pointer"});
+                queryUsers[j].role = roleName;
+                queryUsers[j].instruments = await queryItem.find({json:true});
             }
             allUsers.push(...queryUsers)
         }

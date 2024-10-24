@@ -7,7 +7,7 @@ import NumberedList from "@/components/NumberedList.vue";
   <section class="h-screen w-screen relative text-center">
     <div class="relative z-10" style="top:55%; transform:translateY(-55%);">
       <h1>
-        <span class="font-italic text-braun text-9xlb font-extralight"><em>Come nasce</em></span>
+        <span class="font-italic text-braun text-9xlb font-extralight"><em>What is</em></span>
         <span class="font-regular text-braun text-8xl ml-4">Mir</span>
       </h1>
       <p class="font-regular text-braun text-2.5xl font-light mt-6 w-[65%] m-auto">Lorem ipsum dolor sit amet, consectetur adipiscing elit.

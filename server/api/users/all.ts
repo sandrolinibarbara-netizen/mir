@@ -19,7 +19,9 @@ export default defineEventHandler(async (event) => {
                 const querySub = new Parse.Query(Sub)
                 querySub.equalTo("user", {className: "_User", objectId: id, __type: "Pointer"});
                 queryUsers[j].subActive = await querySub.find({json:true, sessionToken: body.sessionToken});
-
+                if(queryUsers[j].subActive.length === 0) {
+                    queryUsers[j].subActive.push({isActive: false})
+                }
                 const Instrument = Parse.Object.extend('Instrument');
                 const queryItem = new Parse.Query(Instrument);
                 queryItem.include("status")

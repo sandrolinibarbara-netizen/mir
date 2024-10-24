@@ -6,10 +6,10 @@ definePageMeta({
 
 const userStore = useUserStore();
 const page = ref(1);
-const itemsPerPage = ref(5)
+const itemsPerPage = ref(10)
 userStore.getAllUsers(page.value, itemsPerPage.value);
 const {allUsers, isLoading} = storeToRefs(userStore);
-
+console.log(allUsers)
 const headers = [
   {title: 'Name', key: 'fullName', value: (data:any) => {
     if(data.company) {
@@ -19,26 +19,11 @@ const headers = [
     }
     }},
   {title: 'Subscription', value: 'role'},
-  {title: 'Subscription status', key: "subStatus", value: (data:any) => {
-      for(let i=0; i < data.subActive.length; i++) {
-        if(data.subActive[i].isActive) {
-          return "V";
-        }
-      }
-      return "X"
-    }
+  {title: 'Subscription status', key: "subStatus"
   },
   {title: 'Created', value: 'createdAt'},
-  {title: 'Instruments status', key: 'status', value: (data:any) => {
-      for(let i=0; i < data.instruments.length; i++) {
-        if(data.instruments[i].status.name !== 'Approved' && data.instruments[i].status.name !== 'Published') {
-          return data.instruments[i].status.name;
-        }
-      }
-      return "-"
-    }
-  },
-  {title: 'Actions', key:'actions', value: (data:any) => 'GO'}
+  {title: 'Instruments status', key: 'status'},
+  {title: 'Actions', key:'actions'}
 
 ]
 
@@ -50,6 +35,15 @@ function paginate(newPage:number) {
 function updateItems(newNum: number) {
   itemsPerPage.value = newNum
   userStore.getAllUsers(page.value, itemsPerPage.value)
+}
+
+function status(data) {
+  for(let i=0; i < data.instruments.length; i++) {
+    if(data.instruments[i].status.name !== 'Approved' && data.instruments[i].status.name !== 'Published') {
+      return data.instruments[i].status.name;
+    }
+  }
+  return "-"
 }
 </script>
 
@@ -65,6 +59,31 @@ function updateItems(newNum: number) {
         :items-length="allUsers.total"
         :headers="headers"
         :items="allUsers.users">
+      <template v-slot:item.status="{item}">
+        <div>
+          <v-chip
+              :text="status(item)"
+              :color="status(item) === '-' ? '#38bdf8' : '#f87171'"
+          ></v-chip>
+        </div>
+      </template>
+      <template v-slot:item.subStatus="{item}">
+        <div>
+            <v-chip
+                :text="item.subActive[0].isActive ? '&or;' : '&times;'"
+                :color="item.subActive[0].isActive ? '#4ade80' : '#f87171'"
+            ></v-chip>
+        </div>
+      </template>
+    <template v-slot:item.actions="{item}">
+        <div>
+          <NuxtLink to="/">
+            <v-chip
+            :text="item.objectId"
+            ></v-chip>
+          </NuxtLink>
+        </div>
+    </template>
     </v-data-table-server>
   </div>
 </template>

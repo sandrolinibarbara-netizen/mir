@@ -16,7 +16,7 @@
     <div class="flex flex-col gap-4">
       <div class="flex gap-4 w-full">
         <div class="flex flex-col w-2/4">
-          <label for="name-surname" class="text-slate-950 font-light pl-1">Nome e Cognome</label>
+          <label for="name-surname" class="text-slate-950 font-light pl-1">Name and Surname</label>
           <input type="text" id="name-surname" class="p-2 rounded bg-white" placeholder="es.: Mario Rossi"/>
         </div>
         <div class="flex flex-col w-2/4">
@@ -25,12 +25,11 @@
         </div>
       </div>
       <div class="flex flex-col">
-        <label for="message" class="text-slate-950 font-light pl-1">Messaggio</label>
-        <textarea type="text" id="message" class="p-2 rounded bg-white" placeholder="es.: Il tuo messaggio"/>
+        <label for="message" class="text-slate-950 font-light pl-1">Message</label>
+        <textarea type="text" id="message" class="p-2 rounded bg-white" placeholder="es.: Your message"/>
       </div>
       <div class="flex flex-col mt-4 px-2">
-        <label class="text-sm flex align-center gap-2"><input type="checkbox"/> Accetto e dichiaro di aver letto e compreso le politiche del sito.</label>
-        <label class="text-sm flex align-center gap-2"><input type="checkbox"/> Iscrivendoti, accetti i nostri Termini di Utilizzo e la nostra Informativa sulla Privacy.</label>
+        <label class="text-sm flex align-center gap-2"><input type="checkbox"/> I have read and agree to the privacy policy, terms of service and community guidelines.</label>
       </div>
     </div>
     <div class="py-8 w-full text-end">

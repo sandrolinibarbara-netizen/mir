@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <section class="w-screen h-screen bg-menu flex">
+  <section class="h-screen bg-menu flex m-0">
     <aside class="w-[20vw] h-full bg-grei">
     </aside>
     <slot/>

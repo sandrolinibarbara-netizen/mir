@@ -3,7 +3,14 @@ import Parse from "~/parseClient"
 export const useUserStore = defineStore('userStore', {
     state: () => ({
         currentUser: {},
-        errorMessage: ''
+        errorMessage: '',
+        fullName: '',
+        isLogged: false,
+        isLoading: false,
+        allUsers: {
+            users:[],
+            total: 0,
+        }
     }),
 
     actions: {
@@ -17,6 +24,7 @@ export const useUserStore = defineStore('userStore', {
                 const token = user.getSessionToken();
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
+                this.isLogged = true;
                 await navigateTo('/login/success')
             } catch(error) {
                 this.errorMessage = error.message;
@@ -41,20 +49,25 @@ export const useUserStore = defineStore('userStore', {
                 const token = user.getSessionToken();
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
-                return {
-                    name: user.get('name'),
-                    surname: user.get('lastname')
-                }
-            } else {
-                return false
+                this.fullName = user.get('name') + " " + user.get('lastname');
+                this.isLogged = true;
             }
         },
         getUser() {
             const user = Parse.User.current();
-            return {
-                name: user.get('name'),
-                surname: user.get('lastname')
-            }
+            this.fullName = user.get('name') + " " + user.get('lastname')
+        },
+        async getAllUsers(page:number, itemsPerPage:number) {
+            this.isLoading = true;
+            const users = await $fetch('/api/users/all', {
+                method: 'post',
+                body: {sessionToken: this.currentUser.token}
+            });
+            const start = (page - 1) * itemsPerPage
+            const end = start + itemsPerPage
+            this.allUsers.users = users.slice(start, end);
+            this.allUsers.total = users.length;
+            this.isLoading = false;
         }
     }
 })

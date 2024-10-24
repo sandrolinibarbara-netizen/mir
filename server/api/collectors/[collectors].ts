@@ -19,7 +19,6 @@ export default defineEventHandler(async (event) => {
                 const id = collectors[i].id;
                 queryItem.include("instrumentType")
                 queryItem.equalTo("owner", {className: "_User", objectId: id, __type: "Pointer"});
-                query.include("owner")
                 const results = await queryItem.find();
                 instruments.push(results)
             }
@@ -33,7 +32,6 @@ export default defineEventHandler(async (event) => {
                 const id = collectors[i].id;
                 queryItem.include("instrumentType")
                 queryItem.equalTo("owner", {className: "_User", objectId: id, __type: "Pointer"});
-                query.include("owner")
                 const results = await queryItem.find();
                 instruments.push(results)
             }

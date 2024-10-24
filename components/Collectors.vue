@@ -12,7 +12,7 @@ const range = ref()
 </script>
 
 <template>
-  <div v-if="isLoading === true" class="text-9xl">Loading...</div>
+  <div v-if="isLoading === true" class="text-9xl h-screen text-braun flex align-center justify-center pt-32 font-regular">Loading...</div>
   <ListPage v-else title="Collectors" :data=displayed color="braun" :type-user="`${type}`" user="collectors">
     <div class="w-1/3 font-regular text-lg mt-8">
       <h4 class="text-slate-950 mr-20 pb-2" style="border-bottom: #0a0a0a solid 1px">Starts with</h4>

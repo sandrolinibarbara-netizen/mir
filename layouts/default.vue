@@ -24,7 +24,7 @@ watch(currentUser, async (currentUser) => {
 <!-- bisogna rendere il menu client-side only -->
   <ClientOnly>
     <header class="relative z-10">
-  <nav class="fixed top-0 bg-menu/50 backdrop-blur-sm flex gap-4 align-center justify-evenly w-100 text-slate-950">
+  <nav class="text-regular fixed top-0 bg-menu/50 backdrop-blur-sm flex gap-4 align-center justify-evenly w-100 text-slate-950">
     <NuxtLink to="/"><Logo class="h-16"/></NuxtLink>
     <NuxtLink to="/who" class="pb-1 text-slate-950">Who we are</NuxtLink>
     <div class="pb-1 relative show-menu">Constructors

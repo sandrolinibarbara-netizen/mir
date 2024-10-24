@@ -7,7 +7,7 @@
 </script>
 
 <template>
-  <div v-if="userLoading === 'pending' || instrumentsLoading === 'pending'" ></div>
+  <div v-if="userLoading === 'pending' || instrumentsLoading === 'pending'" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
   <PublicProfile v-else :user=user :user-loading=userLoading role="constructor" type="company" :instruments=instruments />
 </template>
 

@@ -7,7 +7,7 @@ const {data: instrument, status} = useFetch(`/api/instruments/${id}`)
 
 <template>
   <section>
-    <div v-if="status === 'pending'">Loading...</div>
+    <div v-if="status === 'pending'" class="text-9xl h-screen text-slate-950 flex align-center justify-center pt-32 font-regular">Loading...</div>
     <div v-else class="w-[90vw] m-auto flex flex-col gap-12 align-center justify-center pt-16 pb-16">
       <div class="flex align-center justify-center gap-12 h-[70vh]">
       <InstrumentCard

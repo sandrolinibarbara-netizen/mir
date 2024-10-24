@@ -47,7 +47,7 @@
         </div>
       </div>
     </div>
-    <div>
+    <div v-if="instruments.length > 0">
       <H2 title-italic="Instruments" title-reg="" class="pb-12" :color-italic="`${color}`" :color-reg="`${color}`"/>
       <ul class="flex gap-4 w-full">
         <li class="w-2/4" v-for="(item, index) in instruments" :key="index">

@@ -14,20 +14,6 @@ import 'vuetify/styles'
 export default defineNuxtPlugin(nuxtApp => {
   const cookieThemeValues = {
     defaultTheme: resolveVuetifyTheme(themeConfig.app.theme),
-    themes: {
-      light: {
-        colors: {
-          'primary': cookieRef('lightThemePrimaryColor', staticPrimaryColor).value,
-          'primary-darken-1': cookieRef('lightThemePrimaryDarkenColor', staticPrimaryDarkenColor).value,
-        },
-      },
-      dark: {
-        colors: {
-          'primary': cookieRef('darkThemePrimaryColor', staticPrimaryColor).value,
-          'primary-darken-1': cookieRef('darkThemePrimaryDarkenColor', staticPrimaryDarkenColor).value,
-        },
-      },
-    },
   }
 
   const optionTheme = deepMerge({ themes }, cookieThemeValues)
@@ -39,8 +25,6 @@ export default defineNuxtPlugin(nuxtApp => {
     },
     defaults,
     icons,
-    theme: optionTheme,
-
   })
 
   nuxtApp.vueApp.use(vuetify)

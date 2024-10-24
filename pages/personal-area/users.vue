@@ -51,14 +51,17 @@ async function loadUsers() {
 </script>
 
 <template>
-
-  <v-data-table-server
-      @update:options="loadUsers"
-      :loading="isLoading"
-      :items-per-page="10"
-      :items-length="total"
-      :headers="headers"
-      :items="data"></v-data-table-server>
+  <div class="w-[70vw] m-auto rounded">
+    <v-data-table-server
+        width="100%"
+        @update:options="loadUsers"
+        :loading="isLoading"
+        :items-per-page="10"
+        :items-length="total"
+        :headers="headers"
+        :items="data">
+    </v-data-table-server>
+  </div>
 </template>
 
 <style scoped lang="scss">

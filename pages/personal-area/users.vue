@@ -3,7 +3,6 @@
 definePageMeta({
     layout: 'backoffice'
 })
-
 const userStore = useUserStore();
 const page = ref(1);
 const itemsPerPage = ref(10)
@@ -19,9 +18,11 @@ const headers = [
     }
     }},
   {title: 'Subscription', value: 'role'},
-  {title: 'Subscription status', key: "subStatus"
-  },
-  {title: 'Created', value: 'createdAt'},
+  {title: 'Subscription status', key: "subStatus"},
+  {title: 'Created', key: 'createdAt', value: (data:any) => {
+    const date = useDateFormat(data.createdAt, 'DD/MM/YYYY');
+    return date.value
+    }},
   {title: 'Instruments status', key: 'status'},
   {title: 'Actions', key:'actions'}
 
@@ -77,7 +78,7 @@ function status(data) {
       </template>
     <template v-slot:item.actions="{item}">
         <div>
-          <NuxtLink to="/">
+          <NuxtLink :to="`/personal-area/user/${item.objectId}`">
             <v-chip
             :text="item.objectId"
             ></v-chip>

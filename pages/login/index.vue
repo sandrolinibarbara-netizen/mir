@@ -25,7 +25,7 @@
         </div>
       </div>
       <div class="py-8 w-full text-end">
-        <button type="submit" class="bg-braun rounded text-lg text-slate-50 px-6 py-2 font-regular w-fit`">Login</button>
+        <button type="submit" class="bg-braun rounded text-lg text-white px-6 py-2 font-regular w-fit">Login</button>
       </div>
     </form>
     <div class="px-8 py-4 mb-4 bg-red-500 rounded text-white" style="border: #fca5a5 solid 1px" v-if="errorMessage !== ''">

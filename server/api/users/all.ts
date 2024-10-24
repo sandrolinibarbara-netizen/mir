@@ -1,7 +1,7 @@
 import Parse from "~/parseServer";
 
-export default defineEventHandler(async () => {
-
+export default defineEventHandler(async (event) => {
+    const body = await readBody(event)
     const Role = Parse.Object.extend('_Role');
     const query = new Parse.Query(Role);
     query.notEqualTo("name", "Administrator");
@@ -18,7 +18,7 @@ export default defineEventHandler(async () => {
                 const Sub = Parse.Object.extend('Subscription');
                 const querySub = new Parse.Query(Sub)
                 querySub.equalTo("user", {className: "_User", objectId: id, __type: "Pointer"});
-                queryUsers[j].subActive = await querySub.find({json:true, sessionToken: 'r:ba1ffd2c136f8384cc0912f594e5273b'});
+                queryUsers[j].subActive = await querySub.find({json:true, sessionToken: body.sessionToken});
 
                 const Instrument = Parse.Object.extend('Instrument');
                 const queryItem = new Parse.Query(Instrument);

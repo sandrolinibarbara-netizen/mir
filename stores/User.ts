@@ -5,7 +5,12 @@ export const useUserStore = defineStore('userStore', {
         currentUser: {},
         errorMessage: '',
         fullName: '',
-        isLogged: false
+        isLogged: false,
+        isLoading: false,
+        allUsers: {
+            users:[],
+            total: 0,
+        }
     }),
 
     actions: {
@@ -51,6 +56,18 @@ export const useUserStore = defineStore('userStore', {
         getUser() {
             const user = Parse.User.current();
             this.fullName = user.get('name') + " " + user.get('lastname')
+        },
+        async getAllUsers(page:number, itemsPerPage:number) {
+            this.isLoading = true;
+            const users = await $fetch('/api/users/all', {
+                method: 'post',
+                body: {sessionToken: this.currentUser.token}
+            });
+            const start = (page - 1) * itemsPerPage
+            const end = start + itemsPerPage
+            this.allUsers.users = users.slice(start, end);
+            this.allUsers.total = users.length;
+            this.isLoading = false;
         }
     }
 })

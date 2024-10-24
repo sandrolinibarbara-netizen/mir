@@ -1,11 +1,15 @@
 <script setup lang="ts">
+
 definePageMeta({
     layout: 'backoffice'
 })
 
-const isLoading = ref(true);
-const data = ref();
-const total = ref(0)
+const userStore = useUserStore();
+const page = ref(1);
+const itemsPerPage = ref(5)
+userStore.getAllUsers(page.value, itemsPerPage.value);
+const {allUsers, isLoading} = storeToRefs(userStore);
+
 const headers = [
   {title: 'Name', key: 'fullName', value: (data:any) => {
     if(data.company) {
@@ -33,33 +37,34 @@ const headers = [
       }
       return "-"
     }
-  }
+  },
+  {title: 'Actions', key:'actions', value: (data:any) => 'GO'}
 
 ]
-async function loadUsers() {
-    try {
-      isLoading.value = true;
-      const {data: users} = await useFetch('/api/users/all');
-        console.log(users.value)
-        data.value = users.value;
-        total.value = users.value.length;
-        isLoading.value = false;
-    } catch(error) {
-      console.log(error)
-    }
-  }
+
+function paginate(newPage:number) {
+  page.value = newPage;
+  userStore.getAllUsers(page.value, itemsPerPage.value)
+}
+
+function updateItems(newNum: number) {
+  itemsPerPage.value = newNum
+  userStore.getAllUsers(page.value, itemsPerPage.value)
+}
 </script>
 
 <template>
-  <div class="w-[70vw] m-auto rounded">
+  <div class="w-[75vw] m-auto rounded">
     <v-data-table-server
         width="100%"
-        @update:options="loadUsers"
+        @update:page="paginate"
+        @update:itemsPerPage="updateItems"
+        :page="page"
         :loading="isLoading"
-        :items-per-page="10"
-        :items-length="total"
+        :items-per-page="itemsPerPage"
+        :items-length="allUsers.total"
         :headers="headers"
-        :items="data">
+        :items="allUsers.users">
     </v-data-table-server>
   </div>
 </template>

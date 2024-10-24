@@ -26,7 +26,7 @@ watch(currentUser, async (currentUser) => {
     <header class="relative z-10">
   <nav class="fixed top-0 bg-menu/50 backdrop-blur-sm flex gap-4 align-center justify-evenly w-100 text-slate-950">
     <NuxtLink to="/"><Logo class="h-16"/></NuxtLink>
-    <NuxtLink to="/who" class="pb-1">Who we are</NuxtLink>
+    <NuxtLink to="/who" class="pb-1 text-slate-950">Who we are</NuxtLink>
     <div class="pb-1 relative show-menu">Constructors
       <div class="absolute text-sm w-[100px] menu">
         <NuxtLink to="/constructors/persona" class="p-2 hover rounded-t" style="border-bottom: #F8F2EF solid 1px">Persona</NuxtLink>
@@ -39,9 +39,9 @@ watch(currentUser, async (currentUser) => {
         <NuxtLink to="/collectors/company" class="p-2 hover rounded-b">Company</NuxtLink>
       </div>
     </div>
-    <NuxtLink to="/pricing" class="pb-1">Pricing</NuxtLink>
-    <NuxtLink to="/guide" class="pb-1">Guide & Rules</NuxtLink>
-    <NuxtLink to="/contacts" class="pb-1">Contacts</NuxtLink>
+    <NuxtLink to="/pricing" class="pb-1 text-slate-950">Pricing</NuxtLink>
+    <NuxtLink to="/guide" class="pb-1 text-slate-950">Guide & Rules</NuxtLink>
+    <NuxtLink to="/contacts" class="pb-1 text-slate-950">Contacts</NuxtLink>
 <!--    <SearchBar type="persona"/>-->
     <div v-if="isLogged" class="flex align-center gap-2">
       <LinkWeb :content="`${fullName}`" color="grei" to="/personal-area/users">
@@ -62,12 +62,12 @@ watch(currentUser, async (currentUser) => {
   <footer class="h-[40vh] m-auto bg-web-back flex gap-12 px-12" style="border-top: #61524C solid 1px">
     <NuxtLink to="/" class="pt-12"><Logo class="h-16"/></NuxtLink>
     <div class="flex flex-col font-regular font-light pt-12">
-      <NuxtLink to="/who" class="pb-3 pt-1">Who we are</NuxtLink>
-      <NuxtLink to="/constructors/persona" class="pb-3">Constructors</NuxtLink>
-      <NuxtLink to="/collectors/persona" class="pb-3">Collectors</NuxtLink>
-      <NuxtLink to="/pricing" class="pb-3">Pricing</NuxtLink>
-      <NuxtLink to="/guide" class="pb-3">Guide & Rules</NuxtLink>
-      <NuxtLink to="/contacts" class="pb-3">Contacts</NuxtLink>
+      <NuxtLink to="/who" class="pb-3 pt-1 text-braun">Who we are</NuxtLink>
+      <NuxtLink to="/constructors/persona" class="pb-3 text-braun">Constructors</NuxtLink>
+      <NuxtLink to="/collectors/persona" class="pb-3 text-braun">Collectors</NuxtLink>
+      <NuxtLink to="/pricing" class="pb-3 text-braun">Pricing</NuxtLink>
+      <NuxtLink to="/guide" class="pb-3 text-braun">Guide & Rules</NuxtLink>
+      <NuxtLink to="/contacts" class="pb-3 text-braun">Contacts</NuxtLink>
     </div>
   </footer>
 </template>

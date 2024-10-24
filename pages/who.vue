@@ -21,7 +21,7 @@ import NumberedList from "@/components/NumberedList.vue";
       <Slide image="a6d33e69da24169a3486a1b671c85171.jpeg" class="h-[85%] rounded" order="flex-row-reverse">
         <div class="w-2/4">
         <H2 title-italic="Our" title-reg="History" class="pt-8 pb-12" color-italic="menu" color-reg="menu" :thin='true'/>
-          <p class="font-regular text-lg">Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          <p class="font-regular text-lg text-white">Lorem ipsum dolor sit amet, consectetur adipiscing elit.
             Fusce pharetra vulputate facilisis. Sed ante leo,
             commodo sit amet tempor nec, tincidunt sed libero. Morbi eu ipsum vel tortor pharetra faucibus eget in erat.
             Phasellus at porta nisl. Curabitur tellus nibh, aliquet a hendrerit sed, tincidunt in diam.

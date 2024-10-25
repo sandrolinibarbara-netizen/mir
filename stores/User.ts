@@ -22,8 +22,13 @@ export const useUserStore = defineStore('userStore', {
                 await Parse.User.logIn(username, password);
                 const user = Parse.User.current();
                 const token = user.getSessionToken();
+                const [data, userRole] =  await $fetch(`/api/users/${user.id}`, {
+                    method: 'post',
+                    body: {sessionToken: token}
+                });
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
+                this.currentUser.role = userRole[0].name
                 this.isLogged = true;
                 await navigateTo('/login/success')
             } catch(error) {
@@ -41,16 +46,24 @@ export const useUserStore = defineStore('userStore', {
         clearError() {
             this.errorMessage = "";
         },
-        restoreSession() {
+        async restoreSession(options = {}) {
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
             const user = Parse.User.current();
             if(user) {
                 const token = user.getSessionToken();
+                const [data, userRole] =  await $fetch(`/api/users/${user.id}`, {
+                    method: 'post',
+                    body: {sessionToken: token}
+                });
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
+                this.currentUser.role = userRole[0].name
                 this.fullName = user.get('name') + " " + user.get('lastname');
                 this.isLogged = true;
+                if(options.type) {
+                    await this.getAllUsers(options.values[0], options.values[1])
+                }
             }
         },
         getUser() {

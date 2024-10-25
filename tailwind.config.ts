@@ -17,6 +17,7 @@ module.exports = {
                 'h-orange': '#D4712F',
                 'menu': '#EFEFEF',
                 'braun': '#61524C',
+                'backoffice-menu': '#060922',
                 'grei': '#3F4254',
                 'web-back' : '#F8F2EF',
             }

@@ -18,6 +18,7 @@ module.exports = {
                 'menu': '#EFEFEF',
                 'braun': '#61524C',
                 'backoffice-menu': '#060922',
+                'active-menu-link': '#242742',
                 'grei': '#3F4254',
                 'web-back' : '#F8F2EF',
             }

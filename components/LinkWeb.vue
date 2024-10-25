@@ -4,10 +4,12 @@
     color: String,
     path: String
   })
+
+  const color = computed(() => `bg-${props.color}`)
 </script>
 
 <template>
-  <NuxtLink :to="`${props.path}`" :class="`bg-${props.color} rounded text-slate-50 px-3 py-1 mb-1 flex gap-2 align-center`">
+  <NuxtLink :to="`${props.path}`" :class="`${color} rounded text-slate-50 px-3 py-1 mb-1 flex gap-2 align-center`">
     <slot/>
     {{content}}
   </NuxtLink>

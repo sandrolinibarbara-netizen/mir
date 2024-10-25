@@ -58,9 +58,8 @@ function status(data) {
 
 <template>
 
-  <div class="w-[75vw] mx-auto">
     <h3 class="font-regular text-3xl pt-16 pb-4 pl-2">USERS LIST</h3>
-    <div class="rounded">
+    <div class="rounded pb-16">
       <v-data-table-server
           width="100%"
           @update:page="paginate"
@@ -98,7 +97,6 @@ function status(data) {
       </template>
       </v-data-table-server>
     </div>
-  </div>
 </template>
 
 <style scoped lang="scss">

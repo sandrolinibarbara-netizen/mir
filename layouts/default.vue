@@ -8,7 +8,7 @@ const route = useRoute();
 
 watch(currentUser, async (currentUser) => {
   if(currentUser.id){
-    userStore.getUser();
+    userStore.getUserFullname();
   } else {
     // MIDDLEWARE STUFF
     if(route.path === '/login/success') {

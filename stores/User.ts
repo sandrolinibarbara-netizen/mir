@@ -66,7 +66,14 @@ export const useUserStore = defineStore('userStore', {
                 }
             }
         },
-        getUser() {
+        async getUser(id:string) {
+            const [data, userRole] = await $fetch(`/api/users/${id}`, {
+                method: 'post',
+                body: {sessionToken: this.currentUser.token}
+            });
+            return [data, userRole];
+        },
+        getUserFullname() {
             const user = Parse.User.current();
             this.fullName = user.get('name') + " " + user.get('lastname')
         },

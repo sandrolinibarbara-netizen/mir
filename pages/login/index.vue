@@ -9,19 +9,19 @@
 </script>
 
 <template>
-  <section class="w-[90vw] m-auto h-screen flex flex-col justify-center align-center">
+  <section class="w-[90vw] m-auto h-screen flex flex-col align-center pt-44">
     <div>
       <H2 title-italic="Login" title-reg="" class="pt-8 pb-12" color-italic="slate-950" color-reg="slate-950"/>
     </div>
     <form class="w-[40%] flex flex-col justify-center align-center mb-4" @submit.prevent="userStore.login(username, password)">
       <div class="flex flex-col gap-4 w-full">
         <div class="flex flex-col">
-          <label for="name-surname" class="text-slate-950 font-light pl-1">Username</label>
-          <input @input="userStore.clearError" type="text" id="name-surname" class="p-2 rounded bg-white" placeholder="Username" v-model="username"/>
+          <label for="username" class="text-slate-950 font-light pl-1">Username</label>
+          <input @input="userStore.clearError" type="text" id="username" class="p-2 rounded bg-white" placeholder="Username" v-model="username"/>
         </div>
         <div class="flex flex-col">
-          <label for="message" class="text-slate-950 font-light pl-1">Password</label>
-          <input @input="userStore.clearError" type="text" id="message" class="p-2 rounded bg-white" placeholder="Password" v-model="password"/>
+          <label for="password" class="text-slate-950 font-light pl-1">Password</label>
+          <input @input="userStore.clearError" type="password" id="password" class="p-2 rounded bg-white" placeholder="Password" v-model="password"/>
         </div>
       </div>
       <div class="py-8 w-full text-end">

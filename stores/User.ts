@@ -1,7 +1,32 @@
 import {  defineStore } from 'pinia';
 import Parse from "~/parseClient"
+
+type UserStore = {
+    currentUser: User,
+    errorMessage: string,
+    fullName: string,
+    isLogged: boolean,
+    isLoading: boolean,
+    allUsers: UsersList
+}
+
+type User = {
+    id?: string,
+    token?: string,
+    role?: string
+}
+
+type UsersList = {
+    users: any[],
+    total: number
+}
+
+type Options = {
+    type?: string,
+    values?: any[]
+}
 export const useUserStore = defineStore('userStore', {
-    state: () => ({
+    state: ():UserStore => ({
         currentUser: {},
         errorMessage: '',
         fullName: '',
@@ -21,7 +46,6 @@ export const useUserStore = defineStore('userStore', {
             try {
                 await Parse.User.logIn(username, password);
                 const user = Parse.User.current();
-                console.log(user)
                 const token = user.getSessionToken();
                 const [data, userRole] =  await $fetch(`/api/users/${user.id}`, {
                     method: 'post',
@@ -29,12 +53,45 @@ export const useUserStore = defineStore('userStore', {
                 });
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
-                this.currentUser.role = userRole[0].name
+                this.currentUser.role = userRole[0].name;
+                if(user.get('name') !== undefined) {
+                    this.fullName = user.get('name') + " " + user.get('lastname');
+                } else if(user.get('company') !== undefined) {
+                    this.fullName = user.get('company')
+                } else {
+                    this.fullName = user.get('username')
+                }
                 this.isLogged = true;
                 await navigateTo('/login/success')
                 console.log(this.currentUser)
             } catch(error) {
                 this.errorMessage = error.message;
+            }
+        },
+        async signup(username:string, password:string, email:string, privacy:boolean ) {
+            if(privacy) {
+                Parse.enableEncryptedUser();
+                Parse.secret = 'QUASO';
+
+                const user = new Parse.User();
+                user.set("username", username);
+                user.set("password", password);
+                user.set("email", email);
+                try {
+                    await user.signUp();
+                    const loggedUser = Parse.User.current();
+                    const token = loggedUser.getSessionToken();
+                    this.currentUser.id = loggedUser.id;
+                    this.currentUser.token = token;
+                    this.fullName = username;
+                    this.isLogged = true;
+                    await navigateTo('/signup/success')
+
+                } catch (error) {
+                    this.errorMessage = error.message;
+                }
+            } else {
+                this.errorMessage = "Privacy policy has to be accepted before proceeding."
             }
         },
         async logout() {
@@ -48,7 +105,7 @@ export const useUserStore = defineStore('userStore', {
         clearError() {
             this.errorMessage = "";
         },
-        async restoreSession(options = {}) {
+        async restoreSession(options:Options = {}) {
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
             const user = Parse.User.current();
@@ -61,10 +118,16 @@ export const useUserStore = defineStore('userStore', {
                 });
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
-                this.currentUser.role = userRole[0].name
-                this.fullName = user.get('name') + " " + user.get('lastname');
+                this.currentUser.role = userRole[0]?.name ;
+                if(user.get('name') !== undefined) {
+                    this.fullName = user.get('name') + " " + user.get('lastname');
+                } else if(user.get('company') !== undefined) {
+                    this.fullName = user.get('company')
+                } else {
+                    this.fullName = user.get('username')
+                }
                 this.isLogged = true;
-                if(options.type) {
+                if(options.type && options.values) {
                     await this.getAllUsers(options.values[0], options.values[1])
                 }
             }
@@ -78,7 +141,13 @@ export const useUserStore = defineStore('userStore', {
         },
         getUserFullname() {
             const user = Parse.User.current();
-            this.fullName = user.get('name') + " " + user.get('lastname')
+            if(user.get('name') !== undefined) {
+                this.fullName = user.get('name') + " " + user.get('lastname');
+            } else if(user.get('company') !== undefined) {
+                this.fullName = user.get('company')
+            } else {
+                this.fullName = user.get('username')
+            }
         },
         getAllUsers(page:number, itemsPerPage:number) {
             this.isLoading = true;

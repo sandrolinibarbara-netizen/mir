@@ -22,7 +22,7 @@ watch(currentUser, async (currentUser) => {
 <template>
 <!-- dal momento che Parse salva le informazioni dell'utente corrente nel localStorage, e che il localStorage non e' accessibile server-side,  -->
 <!-- bisogna rendere il menu client-side only -->
-  <ClientOnly>
+
     <header class="relative z-20">
   <nav class="text-regular fixed top-0 bg-menu/50 backdrop-blur-sm flex gap-4 align-center justify-evenly w-100 text-slate-950">
     <NuxtLink to="/"><Logo class="h-16"/></NuxtLink>
@@ -42,7 +42,7 @@ watch(currentUser, async (currentUser) => {
     <NuxtLink to="/pricing" class="pb-1 text-slate-950">Pricing</NuxtLink>
     <NuxtLink to="/guide" class="pb-1 text-slate-950">Guide & Rules</NuxtLink>
     <NuxtLink to="/contacts" class="pb-1 text-slate-950">Contacts</NuxtLink>
-<!--    <SearchBar type="persona"/>-->
+    <ClientOnly>
     <div v-if="isLogged" class="flex align-center gap-2">
       <LinkWeb :content="`${fullName}`" color="grei" to="/personal-area/users">
         <User width="20px" height="20px"/>
@@ -51,11 +51,11 @@ watch(currentUser, async (currentUser) => {
     </div>
     <div v-else class="flex align-center gap-2">
       <LinkWeb content="Login" color="grei" to="/login"/>
-      <LinkWeb content="Sign up" color="grei" to="/"/>
+      <LinkWeb content="Sign up" color="grei" to="/signup"/>
     </div>
+  </ClientOnly>
   </nav>
 </header>
-  </ClientOnly>
   <main class="bg-web-back">
   <slot />
   </main>

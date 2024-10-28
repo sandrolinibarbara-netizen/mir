@@ -6,6 +6,14 @@ userStore.restoreSession()
 const {currentUser, fullName, isLogged} = storeToRefs(userStore);
 const route = useRoute();
 
+const link = computed(() => {
+  if(!currentUser.role) {
+    return 'temporary/' + currentUser.value.id
+  } else {
+    return 'users'
+  }
+})
+
 watch(currentUser, async (currentUser) => {
   if(currentUser.id){
     userStore.getUserFullname();
@@ -44,7 +52,7 @@ watch(currentUser, async (currentUser) => {
     <NuxtLink to="/contacts" class="pb-1 text-slate-950">Contacts</NuxtLink>
     <ClientOnly>
     <div v-if="isLogged" class="flex align-center gap-2">
-      <LinkWeb :content="`${fullName}`" color="grei" to="/personal-area/users">
+      <LinkWeb :content="`${fullName}`" color="grei" :to="`/personal-area/${link}`">
         <User width="20px" height="20px"/>
       </LinkWeb>
       <ButtonWeb content="Logout" color="grei" :click=userStore.logout />

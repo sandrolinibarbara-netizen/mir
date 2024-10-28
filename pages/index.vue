@@ -1,3 +1,6 @@
+<script setup lang="ts">
+
+</script>
 <template>
   <section class="h-screen w-screen relative text-center">
     <img class="absolute z-0 object-cover object-center h-screen w-screen" src="@/assets/images/da465aa15acdd84de8687aa450df1300.jpeg" alt="hero-violin"/>
@@ -85,6 +88,3 @@
   </section>
 
 </template>
-<script setup lang="ts">
-
-</script>

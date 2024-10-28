@@ -7,7 +7,7 @@ const {currentUser, fullName, isLogged} = storeToRefs(userStore);
 const route = useRoute();
 
 const link = computed(() => {
-  if(!currentUser.role) {
+  if(!currentUser.value.role) {
     return 'temporary/' + currentUser.value.id
   } else {
     return 'users'

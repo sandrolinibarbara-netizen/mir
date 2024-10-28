@@ -67,3 +67,8 @@ input[type="range"]::-moz-range-thumb {
     /*  slider progress trick  */
     box-shadow: -407px 0 0 400px #D4712F;
 }
+
+.v-stepper-header {
+    width: 50%;
+    margin: 0 auto;
+}

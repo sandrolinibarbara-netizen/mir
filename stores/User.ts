@@ -53,7 +53,7 @@ export const useUserStore = defineStore('userStore', {
                 });
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
-                this.currentUser.role = userRole[0].name;
+                this.currentUser.role = userRole[0]?.name;
                 if(user.get('name') !== undefined) {
                     this.fullName = user.get('name') + " " + user.get('lastname');
                 } else if(user.get('company') !== undefined) {

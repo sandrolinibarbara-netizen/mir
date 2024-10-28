@@ -44,7 +44,7 @@ console.log(data)
       <p class="text-sm">Please, keep in mind that this is just a temporary profile. To unlock the platform's features you have to subscribe to one of our plans.</p>
     </div>
     <div class="w-full text-end">
-      <ButtonCta content="Subscribe &rarr;" color="braun"/>
+      <ButtonCta content="Subscribe &rarr;" color="braun" :to="`/subscription/${id}`"/>
     </div>
   </section>
 </template>

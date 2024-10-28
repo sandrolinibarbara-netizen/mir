@@ -1,11 +1,13 @@
 <script setup lang="ts">
 
 definePageMeta({
-    layout: 'backoffice'
+    layout: 'backoffice',
+    middleware: ['backoffice']
 })
 const userStore = useUserStore();
 const page = ref(1);
 const itemsPerPage = ref(10)
+const {allUsers, currentUser, isLoading} = storeToRefs(userStore);
 
 if(!userStore.currentUser.id) {
   userStore.restoreSession({
@@ -15,8 +17,7 @@ if(!userStore.currentUser.id) {
 } else {
   userStore.getAllUsers(page.value, itemsPerPage.value);
 }
-const {allUsers, currentUser, isLoading} = storeToRefs(userStore);
-console.log(currentUser)
+
 const headers = [
   {title: 'Name', key: 'fullName', value: (data:any) => {
     if(data.company) {
@@ -46,7 +47,7 @@ function updateItems(newNum: number) {
   userStore.getAllUsers(page.value, itemsPerPage.value)
 }
 
-function status(data) {
+function status(data:any) {
   for(let i=0; i < data.instruments.length; i++) {
     if(data.instruments[i].status.name !== 'Approved' && data.instruments[i].status.name !== 'Published') {
       return data.instruments[i].status.name;
@@ -59,13 +60,13 @@ function status(data) {
 <template>
 
     <h3 class="font-regular text-3xl pt-16 pb-4 pl-2">USERS LIST</h3>
-    <div class="rounded pb-16">
-      <v-data-table-server
+    <div v-if="isLoading">Loading...</div>
+    <div v-else class="rounded pb-16">
+      <v-data-table
           width="100%"
           @update:page="paginate"
           @update:itemsPerPage="updateItems"
           :page="page"
-          :loading="isLoading"
           :items-per-page="itemsPerPage"
           :items-length="allUsers.total"
           :headers="headers"
@@ -95,7 +96,7 @@ function status(data) {
             </NuxtLink>
           </div>
       </template>
-      </v-data-table-server>
+      </v-data-table>
     </div>
 </template>
 

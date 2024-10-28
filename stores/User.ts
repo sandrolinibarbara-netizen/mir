@@ -21,6 +21,7 @@ export const useUserStore = defineStore('userStore', {
             try {
                 await Parse.User.logIn(username, password);
                 const user = Parse.User.current();
+                console.log(user)
                 const token = user.getSessionToken();
                 const [data, userRole] =  await $fetch(`/api/users/${user.id}`, {
                     method: 'post',
@@ -31,6 +32,7 @@ export const useUserStore = defineStore('userStore', {
                 this.currentUser.role = userRole[0].name
                 this.isLogged = true;
                 await navigateTo('/login/success')
+                console.log(this.currentUser)
             } catch(error) {
                 this.errorMessage = error.message;
             }
@@ -50,6 +52,7 @@ export const useUserStore = defineStore('userStore', {
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
             const user = Parse.User.current();
+
             if(user) {
                 const token = user.getSessionToken();
                 const [data, userRole] =  await $fetch(`/api/users/${user.id}`, {
@@ -77,17 +80,24 @@ export const useUserStore = defineStore('userStore', {
             const user = Parse.User.current();
             this.fullName = user.get('name') + " " + user.get('lastname')
         },
-        async getAllUsers(page:number, itemsPerPage:number) {
+        getAllUsers(page:number, itemsPerPage:number) {
             this.isLoading = true;
-            const users = await $fetch('/api/users/all', {
-                method: 'post',
-                body: {sessionToken: this.currentUser.token}
-            });
-            const start = (page - 1) * itemsPerPage
-            const end = start + itemsPerPage
-            this.allUsers.users = users.slice(start, end);
-            this.allUsers.total = users.length;
-            this.isLoading = false;
+            try {
+                let users;
+                $fetch('/api/users/all', {
+                    method: 'post',
+                    body: {sessionToken: this.currentUser.token}
+                }).then((res) => {
+                    users = res;
+                    const start = (page - 1) * itemsPerPage
+                    const end = start + itemsPerPage
+                    this.allUsers.users = users.slice(start, end);
+                    this.allUsers.total = users.length;
+                    this.isLoading = false;
+                });
+            } catch(error) {
+                console.error(error.message)
+            }
         }
     }
 })

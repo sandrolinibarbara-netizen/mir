@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <v-stepper :items="['Choose you subscription', 'Your data']" header="Quaso" bg-color="#F8F2EF" next-text="Next &rarr;" class="w-[60vw] m-auto py-24">
+  <v-stepper editable :items="['Choose you subscription', 'Your data']" header="Quaso" bg-color="#F8F2EF" next-text="Next &rarr;" class="w-[70vw] m-auto py-24">
     <template v-slot:item.1>
       <div class="flex flex-col align-center justify-center gap-8">
         <H2 title-italic="Choose your" title-reg="subscription" class="pt-8 pb-12" color-italic="slate-950" color-reg="slate-950" :thin='true'/>

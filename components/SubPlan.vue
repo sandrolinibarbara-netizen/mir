@@ -73,7 +73,7 @@ const link = computed(() => {
           <Check width="24px" height="24px" class="pb-1"/>
           {{bulletPoints[n-1]}}
         </li>
-        <li v-for="n in notChecked" :key="n" class="text-inactive text-sm line-through flex gap-2 align-items">
+        <li v-for="n in notChecked" :key="n" class="text-inactive text-sm line-through flex gap-2 text-start">
           <Minus width="24px" height="24px" class="pb-1"/>
           {{bulletPoints[props.checked + n -1]}}
         </li>

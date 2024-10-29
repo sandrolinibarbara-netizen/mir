@@ -63,7 +63,7 @@ const link = computed(() => {
 
 <template>
   <div :class="`rounded ${selectable ? 'w-full' : 'w-1/3'} bg-white`" style="border: #61524C solid 1px">
-    <div :class="`${color} rounded-t p-4`">
+    <div :class="`${color} rounded-t-[5px] p-4`">
       <h4 class="text-0.5xl text-menu font-italic">{{name}}</h4>
     </div>
       <h5 class="text-braun font-regular p-4" style="border-bottom: #61524C solid 1px"><span class="text-0.5xl">€ {{price}},00 </span><span class="text-md">/ MONTH</span></h5>

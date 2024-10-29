@@ -76,3 +76,16 @@ input[type="range"]::-moz-range-thumb {
 .v-stepper-item i {
     margin: 4px;
 }
+
+.active {
+    border: #D4712F solid 3px;
+    background-color: #D4712F;
+}
+
+input::file-selector-button {
+    background-color: #bae6fd;
+    border:#0ea5e9 dashed 2px;
+    border-radius: 6px;
+    padding: 24px 8px 4px 8px;
+    cursor: pointer;
+}

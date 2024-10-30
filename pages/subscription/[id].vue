@@ -98,7 +98,9 @@
           <div class="mb-4 mt-12">
             <h3 class="font-medium text-lg">Profile picture</h3>
           </div>
-          <FileInput id="avatar" label="Choose your profile picture"/>
+          <div class="flex gap-4">
+            <FileInput id="avatar" label="Choose your profile picture"/>
+          </div>
         </div>
 
         <div class="w-[50%] text-start">
@@ -115,35 +117,50 @@
           <div class="mb-4 mt-12">
             <h3 class="font-medium text-lg">Personal information</h3>
           </div>
-          <div class="flex gap-4 mt-2">
-            <label for="name" class="flex flex-col gap-1">Name
+          <div class="flex justify-between gap-4 mt-2 w-full">
+            <label for="name" class="flex flex-col gap-1 w-[50%]">Name
               <input id="name" type="text" class="rounded bg-white p-2"/>
             </label>
-            <label for="surname" class="flex flex-col gap-1">Surname
+            <label for="surname" class="flex flex-col gap-1 w-[50%]">Surname
               <input id="surname" type="text" class="rounded bg-white p-2"/>
             </label>
           </div>
-          <div class="flex gap-4 mt-2">
-            <label for="vat" class="flex flex-col gap-1">VAT
-              <input id="vat" type="text" class="rounded bg-white p-2"/>
-            </label>
-            <label for="birthday" class="flex flex-col gap-1">Birthday
-              <input id="birthday" type="text" class="rounded bg-white p-2"/>
+          <div class="flex align-center gap-2 rounded w-full mt-4">
+            <div class="bg-braun h-[1px] w-[50%]"></div>
+            <p>or</p>
+            <div class="bg-braun h-[1px] w-[50%]"></div>
+          </div>
+          <div class="mt-2">
+            <label for="company" class="flex flex-col gap-1">Company
+              <input id="company" type="text" class="rounded bg-white p-2"/>
             </label>
           </div>
-          <div class="flex gap-4 mt-2">
-            <label for="phone" class="flex flex-col gap-1">Phone
+          <div class="w-full mt-8">
+            <label for="birthday" class="flex flex-col gap-1">Birthday
+              <input id="birthday" type="date" class="rounded bg-white p-2"/>
+            </label>
+          </div>
+          <div class="flex justify-between gap-4 mt-2">
+            <label for="vat" class="flex flex-col gap-1 w-[50%]">VAT
+              <input id="vat" type="text" class="rounded bg-white p-2"/>
+            </label>
+            <label for="fiscal-code" class="flex flex-col gap-1 w-[50%]">Fiscal code
+              <input id="fiscal-code" type="text" class="rounded bg-white p-2"/>
+            </label>
+          </div>
+          <div class="flex justify-between gap-4 mt-2">
+            <label for="phone" class="flex flex-col gap-1 w-[50%]">Phone
               <input id="phone" type="text" class="rounded bg-white p-2"/>
             </label>
-            <label for="contact-email" class="flex flex-col gap-1">Contact email
+            <label for="contact-email" class="flex flex-col gap-1 w-[50%]">Contact email
               <input id="contact-email" type="text" class="rounded bg-white p-2"/>
             </label>
           </div>
-          <div class="flex gap-4 mt-2">
-            <label for="city" class="flex flex-col gap-1">City
+          <div class="flex justify-between gap-4 mt-2">
+            <label for="city" class="flex flex-col gap-1 w-[50%]">City
               <input id="city" type="text" class="rounded bg-white p-2"/>
             </label>
-            <label for="country" class="flex flex-col gap-1">Country
+            <label for="country" class="flex flex-col gap-1 w-[50%]">Country
               <input id="country" type="text" class="rounded bg-white p-2"/>
             </label>
           </div>

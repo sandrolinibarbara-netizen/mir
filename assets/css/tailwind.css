@@ -82,10 +82,18 @@ input[type="range"]::-moz-range-thumb {
     background-color: #D4712F;
 }
 
-input::file-selector-button {
-    background-color: #bae6fd;
-    border:#0ea5e9 dashed 2px;
-    border-radius: 6px;
-    padding: 24px 8px 4px 8px;
-    cursor: pointer;
+input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap; /* 1 */
+    clip-path: inset(50%);
+    border: 0;
+}
+
+.label:focus-within {
+    outline: 2px solid #0ea5e9;
 }

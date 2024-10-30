@@ -1,6 +1,6 @@
 <script setup lang="ts">
-  import FileInput from "@/components/FileInput.vue";
-
+  const userStore = useUserStore();
+  const {errorMessage} = storeToRefs(userStore)
   const plans = [
     {
       value: '1',
@@ -24,20 +24,37 @@
       color: 'braun'
     }
   ]
+  const selectedStepper = ref(1);
+
   const selectedPlan = ref({
     value: 0,
     name: '',
     price: 0,
     color: ''
   });
-  const selectedStepper = ref(1)
+
+  const userInfo = ref({
+    name: '',
+    surname: '',
+    company: '',
+    birthday: '',
+    vat: '',
+    fiscalCode: '',
+    phone: '',
+    email: '',
+    city: '',
+    country: '',
+    plan: 0
+  })
   const next = () => {
     if (selectedStepper.value < 2) {
       selectedStepper.value += 1;
     }
   }
   function selectPlan(e) {
+    userStore.clearError();
     const selected = Number(e.currentTarget.value)
+    userInfo.value.plan = selected;
     selectedPlan.value.value = selected;
     selectedPlan.value.name = plans[selected - 1].name;
     selectedPlan.value.price = plans[selected - 1].price;
@@ -56,7 +73,8 @@
   }
 
   function log() {
-    console.log('QUASO')
+    userInfo.value.birthday = new Date(userInfo.value.birthday)
+    userStore.subscribe(userInfo.value);
   }
 </script>
 
@@ -118,11 +136,11 @@
             <h3 class="font-medium text-lg">Personal information</h3>
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
-            <label for="name" class="flex flex-col gap-1 w-[50%]">Name
-              <input id="name" type="text" class="rounded bg-white p-2"/>
+            <label for="name" class="flex flex-col gap-1 w-[50%]">Name (*)
+              <input @input="userStore.clearError" id="name" type="text" class="rounded bg-white p-2" v-model="userInfo.name"/>
             </label>
-            <label for="surname" class="flex flex-col gap-1 w-[50%]">Surname
-              <input id="surname" type="text" class="rounded bg-white p-2"/>
+            <label for="surname" class="flex flex-col gap-1 w-[50%]">Surname (*)
+              <input @input="userStore.clearError" id="surname" type="text" class="rounded bg-white p-2" v-model="userInfo.surname"/>
             </label>
           </div>
           <div class="flex align-center gap-2 rounded w-full mt-4">
@@ -131,37 +149,37 @@
             <div class="bg-braun h-[1px] w-[50%]"></div>
           </div>
           <div class="mt-2">
-            <label for="company" class="flex flex-col gap-1">Company
-              <input id="company" type="text" class="rounded bg-white p-2"/>
+            <label for="company" class="flex flex-col gap-1">Company (*)
+              <input @input="userStore.clearError" id="company" type="text" class="rounded bg-white p-2" v-model="userInfo.company"/>
             </label>
           </div>
           <div class="w-full mt-8">
-            <label for="birthday" class="flex flex-col gap-1">Birthday
-              <input id="birthday" type="date" class="rounded bg-white p-2"/>
+            <label for="birthday" class="flex flex-col gap-1">Birthday (*)
+              <input @input="userStore.clearError" id="birthday" type="date" class="rounded bg-white p-2" v-model="userInfo.birthday"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2">
-            <label for="vat" class="flex flex-col gap-1 w-[50%]">VAT
-              <input id="vat" type="text" class="rounded bg-white p-2"/>
+            <label for="vat" class="flex flex-col gap-1 w-[50%]">VAT (*)
+              <input @input="userStore.clearError" id="vat" type="text" class="rounded bg-white p-2" v-model="userInfo.vat"/>
             </label>
             <label for="fiscal-code" class="flex flex-col gap-1 w-[50%]">Fiscal code
-              <input id="fiscal-code" type="text" class="rounded bg-white p-2"/>
+              <input @input="userStore.clearError" id="fiscal-code" type="text" class="rounded bg-white p-2" v-model="userInfo.fiscalCode"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2">
-            <label for="phone" class="flex flex-col gap-1 w-[50%]">Phone
-              <input id="phone" type="text" class="rounded bg-white p-2"/>
+            <label for="phone" class="flex flex-col gap-1 w-[50%]">Phone (*)
+              <input @input="userStore.clearError" id="phone" type="tel" class="rounded bg-white p-2" v-model="userInfo.phone"/>
             </label>
             <label for="contact-email" class="flex flex-col gap-1 w-[50%]">Contact email
-              <input id="contact-email" type="text" class="rounded bg-white p-2"/>
+              <input @input="userStore.clearError" id="contact-email" type="email" class="rounded bg-white p-2" v-model="userInfo.email"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2">
-            <label for="city" class="flex flex-col gap-1 w-[50%]">City
-              <input id="city" type="text" class="rounded bg-white p-2"/>
+            <label for="city" class="flex flex-col gap-1 w-[50%]">City (*)
+              <input @input="userStore.clearError" id="city" type="text" class="rounded bg-white p-2" v-model="userInfo.city"/>
             </label>
-            <label for="country" class="flex flex-col gap-1 w-[50%]">Country
-              <input id="country" type="text" class="rounded bg-white p-2"/>
+            <label for="country" class="flex flex-col gap-1 w-[50%]">Country (*)
+              <input @input="userStore.clearError" id="country" type="text" class="rounded bg-white p-2" v-model="userInfo.country"/>
             </label>
           </div>
         </div>
@@ -173,6 +191,9 @@
       <button v-if="selectedStepper !== 2" @click="next" type="button" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Next &rarr;</button>
       <button v-else form="personal-data" type="submit" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Submit &rarr;</button>
     </template>
+    <div class="w-[50%] mx-auto px-8 py-4 mb-4 bg-red-500 rounded text-white" style="border: #fca5a5 solid 1px" v-if="errorMessage !== ''">
+      {{errorMessage}}
+    </div>
   </v-stepper>
 </template>
 

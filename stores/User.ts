@@ -10,6 +10,20 @@ type UserStore = {
     allUsers: UsersList
 }
 
+type Subscription = {
+    name?: string,
+    surname?: string,
+    company?: string,
+    birthday: Date | string,
+    vat: string,
+    fiscalCode?: string,
+    phone: string,
+    email?: string,
+    city: string,
+    country: string,
+    plan: number
+}
+
 type User = {
     id?: string,
     token?: string,
@@ -103,7 +117,9 @@ export const useUserStore = defineStore('userStore', {
             }
         },
         clearError() {
-            this.errorMessage = "";
+            if(this.errorMessage !== '') {
+                this.errorMessage = "";
+            }
         },
         async restoreSession(options:Options = {}) {
             Parse.enableEncryptedUser();
@@ -167,6 +183,105 @@ export const useUserStore = defineStore('userStore', {
             } catch(error) {
                 console.error(error.message)
             }
+        },
+        async subscribe(infos:Subscription) {
+            if(infos.plan === 0) {
+                this.errorMessage = 'Please select a subscription plan';
+                return;
+            }
+
+            if((infos.name !== '' && infos.company !== '') || (infos.surname !== '' && infos.company !== '')) {
+                this.errorMessage = 'Please choose either an individual person name/surname or a company name';
+                return;
+            }
+
+            if((infos.name !== '' && infos.surname === '') || (infos.surname !== '' && infos.name === '')) {
+                this.errorMessage = 'If you are subscribing as an individual, both name and surname are required';
+                return;
+            }
+
+            if((infos.name === '' && infos.surname === '' && infos.company === '') || infos.birthday === '' || infos.vat === '' || infos.phone === '' || infos.city === '' || infos.country === '') {
+                this.errorMessage = 'Please fill in all the required fields';
+                return;
+            }
+
+            let roleName;
+
+            switch(infos.plan) {
+                case 1:
+                    roleName = 'SimpleUser';
+                    break;
+                case 2:
+                    roleName = 'Constructor';
+                    break;
+                case 3:
+                    roleName = 'Collector';
+                    break;
+            }
+
+            Parse.enableEncryptedUser();
+            Parse.secret = 'QUASO';
+            const user = Parse.User.current();
+
+            const Role = Parse.Object.extend('_Role');
+            const query = new Parse.Query(Role);
+            query.equalTo('name', 'Administrator');
+            const adminRole = await query.first();
+            const admins = adminRole.relation("users");
+            const res = await admins.query().find();
+            const acl = new Parse.ACL();
+            for(let i = 0; i < res.length; i++) {
+                acl.setReadAccess(res[i].id, true);
+                acl.setWriteAccess(res[i].id, true);
+            }
+            acl.setReadAccess(this.currentUser.id, true);
+            acl.setWriteAccess(this.currentUser.id, true);
+
+            user.setACL(acl);
+            await user.save();
+
+            const Sub = Parse.Object.extend('Subscription');
+            const sub = new Sub();
+            sub.set('type', roleName);
+            sub.set('user', user);
+            sub.set('isActive', false);
+            sub.setACL(acl);
+
+            await sub.save();
+
+            if(infos.name !== '') {
+                user.set('name', infos.name);
+                user.set('lastname', infos.surname)
+            }
+
+            if(infos.company !== '') {
+                user.set('company', infos.company)
+            }
+
+            user.set('birthday', infos.birthday);
+            user.set('vat', infos.vat);
+            user.set('phone', infos.phone);
+            user.set('city', infos.city);
+            user.set('country', infos.country);
+
+            if(infos.fiscalCode) {
+                user.set('fiscalCode', infos.fiscalCode)
+            }
+
+            if(infos.email) {
+                user.set('contactMail', infos.email)
+            }
+
+            const Status = Parse.Object.extend('UserStatus');
+            const queryStatus = new Parse.Query(Status);
+            queryStatus.equalTo('name', 'pending');
+            const pending = await queryStatus.first();
+            user.set('status', pending);
+            console.log(pending)
+
+            await user.save();
+
+            await navigateTo('/')
         }
     }
 })

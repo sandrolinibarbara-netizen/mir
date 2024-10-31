@@ -7,6 +7,7 @@ export default defineEventHandler(async (event) => {
     const User = Parse.Object.extend('_User');
     const query = new Parse.Query(User);
     query.equalTo("objectId", id);
+    query.include('status');
     try {
         const data = await query.find({sessionToken: body.sessionToken});
         let role = data[0].relation('role');

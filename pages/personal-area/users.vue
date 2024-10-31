@@ -6,17 +6,30 @@ definePageMeta({
 })
 const userStore = useUserStore();
 const page = ref(1);
-const itemsPerPage = ref(10)
-const {allUsers, currentUser, isLoading} = storeToRefs(userStore);
+const itemsPerPage = ref(10);
+const users = ref();
+const total = ref();
 
-if(!userStore.currentUser.id) {
-  userStore.restoreSession({
-    type: 'admin',
-    values: [page.value, itemsPerPage.value]
-  });
-} else {
-  userStore.getAllUsers(page.value, itemsPerPage.value);
-}
+const {data, status: loading} = await useLazyFetch('/api/users/all', {
+  method: 'post',
+  body: {sessionToken: userStore.currentUser.token},
+  transform: (data) => {
+    const start = (page.value - 1) * itemsPerPage.value
+    const end = start + itemsPerPage.value;
+    users.value = data.slice(start, end);
+    total.value = data.length;
+    console.log(users.value)
+  }
+})
+//
+// if(!userStore.currentUser.id) {
+//   userStore.restoreSession({
+//     type: 'admin',
+//     values: [page.value, itemsPerPage.value]
+//   });
+// } else {
+//   userStore.getAllUsers(page.value, itemsPerPage.value);
+// }
 
 const headers = [
   {title: 'Name', key: 'fullName', value: (data:any) => {
@@ -26,7 +39,9 @@ const headers = [
       return `${data.name + " " + data.lastname}`
     }
     }},
-  {title: 'Subscription', value: 'role'},
+  {title: 'Subscription', key:'subName', value: (data:any) => {
+    return data.subActive[0].type
+    }},
   {title: 'Subscription status', key: "subStatus"},
   {title: 'Created', key: 'createdAt', value: (data:any) => {
     const date = useDateFormat(data.createdAt, 'DD/MM/YYYY');
@@ -37,9 +52,9 @@ const headers = [
 
 ]
 
-function paginate(newPage:number) {
+async function paginate(newPage:number) {
   page.value = newPage;
-  userStore.getAllUsers(page.value, itemsPerPage.value)
+  users.value = await userStore.getAllUsers(page.value, itemsPerPage.value)
 }
 
 function updateItems(newNum: number) {
@@ -60,17 +75,17 @@ function status(data:any) {
 <template>
 
     <h3 class="font-regular text-3xl pt-16 pb-4 pl-2">USERS LIST</h3>
-    <div v-if="isLoading">Loading...</div>
+  <div v-if="loading === 'pending'">Loading...</div>
     <div v-else class="rounded pb-16">
-      <v-data-table
+      <v-data-table-server
           width="100%"
           @update:page="paginate"
           @update:itemsPerPage="updateItems"
           :page="page"
           :items-per-page="itemsPerPage"
-          :items-length="allUsers.total"
+          :items-length="total"
           :headers="headers"
-          :items="allUsers.users">
+          :items="users">
         <template v-slot:item.status="{item}">
           <div>
             <v-chip
@@ -96,7 +111,7 @@ function status(data:any) {
             </NuxtLink>
           </div>
       </template>
-      </v-data-table>
+      </v-data-table-server>
     </div>
 </template>
 

@@ -6,22 +6,28 @@ definePageMeta({
   const userStore = useUserStore();
   const router = useRoute();
   const id = router.params.id;
-  const [data, userRole] = await userStore.getUser(id)
-console.log(data)
-  const companyName = computed(() => data[0].company ? data[0].company.toUpperCase() : null)
-  const fullName = computed(() => data[0].name ? data[0].name.toUpperCase() + " " + data[0].lastname.toUpperCase() : null);
+  const {data, status} = await useLazyFetch(`/api/single-user/${id}`, {
+    method: 'post',
+    body: {
+      sessionToken: userStore.currentUser.token
+    }
+  })
+
+  const companyName = computed(() => data.value.company ? data.value.company.toUpperCase() : null)
+  const fullName = computed(() => data.value.name ? data.value.name.toUpperCase() + " " + data.value.lastname.toUpperCase() : null);
   const tab = ref()
 </script>
 
 <template>
-  <div class="flex flex-col gap-4 py-16">
-    <h3 class="font-regular text-3xl pb-4 pl-2">&lt; {{userRole[0].name.toUpperCase()}} LIST / {{companyName ?? fullName}}</h3>
+  <div v-if="status==='pending'">Loading...</div>
+  <div v-else class="flex flex-col gap-4 py-16">
+    <h3 class="font-regular text-3xl pb-4 pl-2">&lt; {{data.subType.toUpperCase()}} LIST / {{companyName ?? fullName}}</h3>
     <v-card class="w-full px-8 py-8 font-regular">
       <div class="flex gap-4">
         <div class="bg-grei w-24 h-24 rounded"></div>
         <div>
-          <h4 class="font-bold pt-2">{{data[0].company ?? data[0].name + " " + data[0].lastname}}</h4>
-          <p class="text-sm">{{userRole[0].name}}</p>
+          <h4 class="font-bold pt-2">{{data.company ?? data.name + " " + data.lastname}}</h4>
+          <p class="text-sm">{{data.subType.name}}</p>
         </div>
       </div>
       <v-tabs
@@ -38,7 +44,7 @@ console.log(data)
     </v-card>
     <div class="flex gap-4">
       <v-card title="Status" class="w-1/3 h-[200px]">
-
+        <p>{{data.status.name}}</p>
       </v-card>
       <v-tabs-window v-model="tab" class="w-2/3">
         <v-tabs-window-item :value=1>
@@ -55,27 +61,27 @@ console.log(data)
                 </tr>
                 <tr>
                   <td class="px-6">Subscription</td>
-                  <td class="py-4">{{userRole[0].name}}</td>
+                  <td class="py-4">{{data.subType}}</td>
                 </tr>
                 <tr>
                   <td class="px-6">Name</td>
-                  <td class="py-4">{{data[0].company ?? data[0].name + " " + data[0].lastname}}</td>
+                  <td class="py-4">{{data.company ?? data.name + " " + data.lastname}}</td>
                 </tr>
                 <tr>
                   <td class="px-6">Email</td>
-                  <td class="py-4">{{data[0].contactMail}}</td>
+                  <td class="py-4">{{data.contactMail}}</td>
                 </tr>
                 <tr>
                   <td class="px-6">City</td>
-                  <td class="py-4">{{data[0].city}}</td>
+                  <td class="py-4">{{data.city}}</td>
                 </tr>
                 <tr>
                   <td class="px-6">Country</td>
-                  <td class="py-4">{{data[0].country}}</td>
+                  <td class="py-4">{{data.country}}</td>
                 </tr>
                 <tr>
                   <td class="px-6">Phone</td>
-                  <td class="py-4">{{data[0].phone}}</td>
+                  <td class="py-4">{{data.phone}}</td>
                 </tr>
               </tbody>
             </table>

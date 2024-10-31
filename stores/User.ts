@@ -3,6 +3,8 @@ import Parse from "~/parseClient"
 
 type UserStore = {
     currentUser: User,
+    userData: any,
+    role: string,
     errorMessage: string,
     fullName: string,
     isLogged: boolean,
@@ -42,6 +44,8 @@ type Options = {
 export const useUserStore = defineStore('userStore', {
     state: ():UserStore => ({
         currentUser: {},
+        userData: {},
+        role: '',
         errorMessage: '',
         fullName: '',
         isLogged: false,
@@ -153,7 +157,7 @@ export const useUserStore = defineStore('userStore', {
                 method: 'post',
                 body: {sessionToken: this.currentUser.token}
             });
-            return [data, userRole];
+            return [data, userRole]
         },
         getUserFullname() {
             const user = Parse.User.current();
@@ -165,21 +169,17 @@ export const useUserStore = defineStore('userStore', {
                 this.fullName = user.get('username')
             }
         },
-        getAllUsers(page:number, itemsPerPage:number) {
+        async getAllUsers(page:number, itemsPerPage:number) {
             this.isLoading = true;
             try {
-                let users;
-                $fetch('/api/users/all', {
+                const users = await $fetch('/api/users/all', {
                     method: 'post',
                     body: {sessionToken: this.currentUser.token}
-                }).then((res) => {
-                    users = res;
+                })
                     const start = (page - 1) * itemsPerPage
                     const end = start + itemsPerPage
-                    this.allUsers.users = users.slice(start, end);
-                    this.allUsers.total = users.length;
                     this.isLoading = false;
-                });
+                    return users.slice(start, end);
             } catch(error) {
                 console.error(error.message)
             }
@@ -282,6 +282,6 @@ export const useUserStore = defineStore('userStore', {
             await user.save();
 
             await navigateTo('/')
-        }
+        },
     }
 })

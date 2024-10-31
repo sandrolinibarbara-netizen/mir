@@ -6,16 +6,42 @@ definePageMeta({
   const userStore = useUserStore();
   const router = useRoute();
   const id = router.params.id;
+  const accountStatus = ref(0);
+  const items = ref([])
   const {data, status} = await useLazyFetch(`/api/single-user/${id}`, {
     method: 'post',
     body: {
-      sessionToken: userStore.currentUser.token
+      sessionToken: userStore.currentUser.token,
+    },
+    transform: (data) => {
+      accountStatus.value = data.status.name;
+      items.value = [{title: 'Active', props: {value: 'active'}}, {title: 'Disabled', props: {value: 'disabled'}}, {title: 'Pending', props: {value: 'pending'}}, {title: 'Approved', props: {value: 'approved'}},{title: 'Rejected', props: {value: 'rejected'}}]
+      return data;
     }
   })
-
+console.log(data)
   const companyName = computed(() => data.value.company ? data.value.company.toUpperCase() : null)
   const fullName = computed(() => data.value.name ? data.value.name.toUpperCase() + " " + data.value.lastname.toUpperCase() : null);
-  const tab = ref()
+  const tab = ref();
+  const updateMessage = ref(false)
+
+function changeSelect(reset = false) {
+    updateMessage.value = !updateMessage.value
+    if(reset) {
+      accountStatus.value = data.value.status.name
+    }
+}
+
+async function changeStatus() {
+    return await $fetch('/api/users/changeStatus', {
+      method: 'post',
+      body: {
+        userId: id,
+        sessionToken: userStore.currentUser.token,
+        status: accountStatus.value
+      }
+    })
+}
 </script>
 
 <template>
@@ -27,7 +53,7 @@ definePageMeta({
         <div class="bg-grei w-24 h-24 rounded"></div>
         <div>
           <h4 class="font-bold pt-2">{{data.company ?? data.name + " " + data.lastname}}</h4>
-          <p class="text-sm">{{data.subType.name}}</p>
+          <p class="text-sm">{{data.subType}}</p>
         </div>
       </div>
       <v-tabs
@@ -42,10 +68,21 @@ definePageMeta({
         <v-tab :value="5">Download</v-tab>
       </v-tabs>
     </v-card>
+
     <div class="flex gap-4">
-      <v-card title="Status" class="w-1/3 h-[200px]">
-        <p>{{data.status.name}}</p>
+
+      <v-card title="Status" class="w-1/3">
+        <v-select @update:modelValue="changeSelect(false)" :items="items" v-model="accountStatus" class="w-[90%] mx-auto">
+        </v-select>
+        <div v-if="updateMessage" class="px-8 py-4 my-4 bg-red-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
+          <p>Are you sure you want to proceed?</p>
+          <div class="flex gap-2 w-full justify-center">
+            <button class="bg-slate-300 px-2 py-1 rounded">Ok</button>
+            <button @click="changeSelect(true)" class="bg-slate-100 px-2 py-1 rounded">Cancel</button>
+          </div>
+        </div>
       </v-card>
+
       <v-tabs-window v-model="tab" class="w-2/3">
         <v-tabs-window-item :value=1>
           <v-card title="Info" >

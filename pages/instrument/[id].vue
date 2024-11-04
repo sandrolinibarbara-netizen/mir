@@ -1,23 +1,35 @@
 <script setup lang="ts">
+
 const router = useRoute();
 const id = router.params.id;
-const {data: instrument, status} = useFetch(`/api/instruments/${id}`)
+const roleStore = useRoleListStore();
+const {role, users} = storeToRefs(roleStore);
+const instrument = computed(() => {
+  for(let i = 0; i < users.value.length; i++) {
+    for(let j = 0; j < users.value[i].instruments.length; j++)
+      if(users.value[i].instruments[j].objectId === id) {
+        users.value[i].instruments[j].owner = users.value[i].name + ' ' + users.value[i].lastname ?? users.value[i].name.company;
+        return users.value[i].instruments[j];
+      }
+  }
+  return null;
+})
 
 </script>
 
 <template>
   <section>
-    <div v-if="status === 'pending'" class="text-9xl h-screen text-slate-950 flex align-center justify-center pt-32 font-regular">Loading...</div>
+    <div v-if="instrument === null" class="text-9xl h-screen text-slate-950 flex align-center justify-center pt-32 font-regular">No instrument was found.</div>
     <div v-else class="w-[90vw] m-auto flex flex-col gap-12 align-center justify-center pt-16 pb-16">
       <div class="flex align-center justify-center gap-12 h-[70vh]">
       <InstrumentCard
-                    :name="`${instrument[0][0].name}`"
-                    :owner="`${instrument[0][0].owner.name? instrument[0][0].owner.name + ' ' + instrument[0][0].owner.lastname : instrument[0][0].owner.company}`"
-                    :description="`${instrument[0][0].description}`"
-                    :year=instrument[0][0].yearOfConstruction
-                    :varnish="`${instrument[0][0].varnish}`"
-                    :color="`${instrument[1][0].name === 'Constructor' ? 'h-orange' : 'braun'}`"
-                    :size="`${instrument[0][0].measurements['width']}cm x ${instrument[0][0].measurements['height']}cm x ${instrument[0][0].measurements['depth']}cm`"/>
+                    :name="`${instrument.name}`"
+                    :owner="`${instrument.owner}`"
+                    :description="`${instrument.description}`"
+                    :year=instrument.yearOfConstruction
+                    :varnish="`${instrument.varnish}`"
+                    :color="`${role === 'constructors' ? 'h-orange' : 'braun'}`"
+                    :size="`${instrument.measurements['width']}cm x ${instrument.measurements['height']}cm x ${instrument.measurements['depth']}cm`"/>
       </div>
 
       <div class="flex gap-5 flex-wrap align-center pb-16" style="border-bottom: #61524C solid 1px">

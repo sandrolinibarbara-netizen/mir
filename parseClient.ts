@@ -1,5 +1,5 @@
 import Parse from 'parse';
 
-Parse.initialize('kpD3l87Y3eabcqMQFML8NAXvRh05XfyXEuf158sC', 'q2FDR9jcPXNb8EWEko0oxt9gxXnHIuZVTKYpqTVU');
+Parse.initialize('2wSH4Fx4xEl8eMbqkYK7aTPPARU7JZVXRScBGyTP', 'L0kXltU27MzcmCMiHhBgxzICOhX0XGO69G6lTVVx');
 Parse.serverURL = 'https://parseapi.back4app.com';
 export default Parse;

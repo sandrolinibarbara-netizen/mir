@@ -1,9 +1,10 @@
 <script setup lang="ts">
 
+import RoleList from "@/components/RoleList.vue";
 </script>
 
 <template>
-  <Constructors type="persona" />
+  <RoleList role="constructors" type="persona" />
 </template>
 
 <style scoped lang="scss">

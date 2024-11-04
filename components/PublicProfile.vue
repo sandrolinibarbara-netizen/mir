@@ -2,13 +2,19 @@
   type Response = {
     userLoading: 'idle' | 'pending' | 'success' | 'error',
     user: unknown,
-    instruments: unknown,
-    role: 'constructor' | 'collector',
+    instruments: unknown[],
+    role: 'constructors' | 'collectors' | undefined,
     type: 'persona' | 'company'
   }
 
   const props = defineProps<Response>();
-  const color = computed(() => props.role === 'collector' ? 'braun' : 'h-orange');
+  const color = computed(() => {
+    return props.role === 'constructors'
+        ? 'h-orange'
+        : props.role === 'collectors'
+            ? 'braun'
+            : 'slate-950'
+  });
   const companyName = computed(() => {
     if(props.type === 'company') {
       const arr = props.user[0].company.split(' ');

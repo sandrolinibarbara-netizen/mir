@@ -11,6 +11,8 @@ export default defineEventHandler(async (event) => {
     try {
         const data = await query.first({sessionToken: body.sessionToken});
         let role = data.relation('role');
+        // bug?
+        console.log(role)
         const userRole = await role.query().find()
         return await Promise.all([data, userRole])
     } catch(error: any) {

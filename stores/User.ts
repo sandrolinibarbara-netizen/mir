@@ -107,6 +107,7 @@ export const useUserStore = defineStore('userStore', {
             try {
                 await Parse.User.logOut();
                 this.$reset();
+                localStorage.clear();
             } catch(error) {
                 this.errorMessage = error.message;
             }

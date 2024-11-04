@@ -1,34 +1,34 @@
 <script setup lang="ts">
+import {useAllUsersStore} from "@/stores/Users";
+
 definePageMeta({
   layout: 'backoffice'
 })
 
   const userStore = useUserStore();
+  const allUsersStore = useAllUsersStore();
+  const {users} = storeToRefs(allUsersStore);
+
   const router = useRoute();
   const id = router.params.id;
-  const accountStatus = ref(0);
-  const items = ref([])
-  const {data, status} = await useLazyFetch(`/api/single-user/${id}`, {
-    method: 'post',
-    body: {
-      sessionToken: userStore.currentUser.token,
-    },
-    transform: (data) => {
-      accountStatus.value = data.status.name;
-      items.value = [{title: 'Active', props: {value: 'active'}}, {title: 'Disabled', props: {value: 'disabled'}}, {title: 'Pending', props: {value: 'pending'}}, {title: 'Approved', props: {value: 'approved'}},{title: 'Rejected', props: {value: 'rejected'}}]
-      return data;
-    }
-  })
-console.log(data)
-  const companyName = computed(() => data.value.company ? data.value.company.toUpperCase() : null)
-  const fullName = computed(() => data.value.name ? data.value.name.toUpperCase() + " " + data.value.lastname.toUpperCase() : null);
+
+  const singleUser = users.value.filter(el => el.user.objectId === id)[0];
+
+  const userStatus = singleUser.userStatus.name === 'Approved' || singleUser.userStatus.name === 'Rejected' || singleUser.userStatus.name === 'Pending'
+                        ? ['Approved', 'Rejected', 'Pending']
+                        : ['Active', 'Disabled']
+
+  const accountStatus = ref(singleUser.userStatus.name);
+
+  const companyName = computed(() => singleUser.user.company ? singleUser.user.company.toUpperCase() : null)
+  const fullName = computed(() => singleUser.user.name ? singleUser.user.name.toUpperCase() + " " + singleUser.user.lastname.toUpperCase() : null);
   const tab = ref();
   const updateMessage = ref(false)
 
 function changeSelect(reset = false) {
     updateMessage.value = !updateMessage.value
     if(reset) {
-      accountStatus.value = data.value.status.name
+      accountStatus.value = singleUser.userStatus.name
     }
 }
 
@@ -45,15 +45,14 @@ async function changeStatus() {
 </script>
 
 <template>
-  <div v-if="status==='pending'">Loading...</div>
-  <div v-else class="flex flex-col gap-4 py-16">
-    <h3 class="font-regular text-3xl pb-4 pl-2">&lt; {{data.subType.toUpperCase()}} LIST / {{companyName ?? fullName}}</h3>
+  <div class="flex flex-col gap-4 py-16">
+    <h3 class="font-regular text-3xl pb-4 pl-2">&lt; {{singleUser.type.toUpperCase()}} LIST / {{companyName ?? fullName}}</h3>
     <v-card class="w-full px-8 py-8 font-regular">
       <div class="flex gap-4">
         <div class="bg-grei w-24 h-24 rounded"></div>
         <div>
-          <h4 class="font-bold pt-2">{{data.company ?? data.name + " " + data.lastname}}</h4>
-          <p class="text-sm">{{data.subType}}</p>
+          <h4 class="font-bold pt-2">{{singleUser.user.company ?? singleUser.user.name + " " + singleUser.user.lastname}}</h4>
+          <p class="text-sm">{{singleUser.type}}</p>
         </div>
       </div>
       <v-tabs
@@ -72,7 +71,7 @@ async function changeStatus() {
     <div class="flex gap-4">
 
       <v-card title="Status" class="w-1/3">
-        <v-select @update:modelValue="changeSelect(false)" :items="items" v-model="accountStatus" class="w-[90%] mx-auto">
+        <v-select @update:modelValue="changeSelect(false)" :items="userStatus" v-model="accountStatus" class="w-[90%] mx-auto">
         </v-select>
         <div v-if="updateMessage" class="px-8 py-4 my-4 bg-red-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
           <p>Are you sure you want to proceed?</p>
@@ -98,27 +97,27 @@ async function changeStatus() {
                 </tr>
                 <tr>
                   <td class="px-6">Subscription</td>
-                  <td class="py-4">{{data.subType}}</td>
+                  <td class="py-4">{{singleUser.type}}</td>
                 </tr>
                 <tr>
                   <td class="px-6">Name</td>
-                  <td class="py-4">{{data.company ?? data.name + " " + data.lastname}}</td>
+                  <td class="py-4">{{singleUser.user.company ?? singleUser.user.name + " " + singleUser.user.lastname}}</td>
                 </tr>
                 <tr>
                   <td class="px-6">Email</td>
-                  <td class="py-4">{{data.contactMail}}</td>
+                  <td class="py-4">{{singleUser.user.contactMail}}</td>
                 </tr>
                 <tr>
                   <td class="px-6">City</td>
-                  <td class="py-4">{{data.city}}</td>
+                  <td class="py-4">{{singleUser.user.city}}</td>
                 </tr>
                 <tr>
                   <td class="px-6">Country</td>
-                  <td class="py-4">{{data.country}}</td>
+                  <td class="py-4">{{singleUser.user.country}}</td>
                 </tr>
                 <tr>
                   <td class="px-6">Phone</td>
-                  <td class="py-4">{{data.phone}}</td>
+                  <td class="py-4">{{singleUser.user.phone}}</td>
                 </tr>
               </tbody>
             </table>

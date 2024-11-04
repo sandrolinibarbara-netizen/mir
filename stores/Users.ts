@@ -1,15 +1,9 @@
-import {  defineStore } from 'pinia';
-import Parse from "~/parseClient"
+import { defineStore } from 'pinia';
 
 type UsersList = {
     users: any[],
     isLoading: boolean,
     errorMessage: string
-}
-
-type Options = {
-    type?: string,
-    values?: any[]
 }
 export const useAllUsersStore = defineStore('allUserStore', {
     state: ():UsersList => ({

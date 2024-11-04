@@ -9,7 +9,6 @@ type UserStore = {
     fullName: string,
     isLogged: boolean,
     isLoading: boolean,
-    allUsers: UsersList
 }
 
 type Subscription = {
@@ -32,10 +31,6 @@ type User = {
     role?: string
 }
 
-type UsersList = {
-    users: any[],
-    total: number
-}
 
 type Options = {
     type?: string,
@@ -50,10 +45,6 @@ export const useUserStore = defineStore('userStore', {
         fullName: '',
         isLogged: false,
         isLoading: false,
-        allUsers: {
-            users:[],
-            total: 0,
-        }
     }),
 
     actions: {
@@ -167,21 +158,6 @@ export const useUserStore = defineStore('userStore', {
                 this.fullName = user.get('company')
             } else {
                 this.fullName = user.get('username')
-            }
-        },
-        async getAllUsers(page:number, itemsPerPage:number) {
-            this.isLoading = true;
-            try {
-                const users = await $fetch('/api/users/all', {
-                    method: 'post',
-                    body: {sessionToken: this.currentUser.token}
-                })
-                    const start = (page - 1) * itemsPerPage
-                    const end = start + itemsPerPage
-                    this.isLoading = false;
-                    return users.slice(start, end);
-            } catch(error) {
-                console.error(error.message)
             }
         },
         async subscribe(infos:Subscription) {

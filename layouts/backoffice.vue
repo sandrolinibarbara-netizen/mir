@@ -11,7 +11,7 @@
   <div class="relative">
     <aside class="w-[20vw] h-screen bg-backoffice-menu fixed">
       <Logo class="mb-32"/>
-      <div v-if="currentUser.role === 'Administrator'" class="flex flex-col">
+      <div v-if="currentUser.role === 'Admin'" class="flex flex-col">
         <MenuLink to="/" content="Tutorial" />
         <MenuLink to="/personal-area/users" content="Users" />
         <MenuLink to="/" content="Instrument requests" />

@@ -9,8 +9,8 @@ export default defineEventHandler(async (event) => {
     query.equalTo("objectId", id);
     query.include('status');
     try {
-        const data = await query.find({sessionToken: body.sessionToken});
-        let role = data[0].relation('role');
+        const data = await query.first({sessionToken: body.sessionToken});
+        let role = data.relation('role');
         const userRole = await role.query().find()
         return await Promise.all([data, userRole])
     } catch(error: any) {

@@ -7,14 +7,14 @@ export default defineEventHandler(async (event) => {
     const User = Parse.Object.extend('_User');
     const query = new Parse.Query(User);
     query.equalTo("objectId", id);
-    query.include('status');
     try {
-        const data = await query.first({sessionToken: body.sessionToken});
-        let role = data.relation('role');
-        // bug?
-        console.log(role)
-        const userRole = await role.query().find()
-        return await Promise.all([data, userRole])
+        const user = await query.first({sessionToken: body.sessionToken});
+        const Sub = Parse.Object.extend('Subscription');
+        const querySub = new Parse.Query(Sub);
+        querySub.equalTo('user', {className: "_User", objectId: id, __type: "Pointer"})
+        querySub.include("userStatus");
+        const sub = await querySub.find({sessionToken: body.sessionToken});
+        return await Promise.all([user, sub]);
     } catch(error: any) {
         return error.message
     }

@@ -2,7 +2,8 @@
 const userStore = useUserStore();
 const router = useRoute();
 const id = router.params.id;
-const [data, userRole] = await userStore.getUser(id);
+const [user, sub] = await userStore.getUser(id);
+console.log(user, sub)
 </script>
 
 <template>
@@ -14,14 +15,14 @@ const [data, userRole] = await userStore.getUser(id);
         <tbody class="w-full">
         <tr class="w-full" style="border-bottom: #020617 solid 1px">
           <td class="py-4 w-[25%]">Username</td>
-          <td class="w-[45%]">{{data[0].username}}</td>
+          <td class="w-[45%]">{{user.username}}</td>
           <td class="w-[30%] text-end">
             <v-chip color="primary"><button>Change username</button></v-chip>
           </td>
         </tr>
         <tr style="border-bottom: #020617 solid 1px">
           <td class="py-4">Email</td>
-          <td>{{data[0].email}}</td>
+          <td>{{user.email}}</td>
         </tr>
         <tr style="border-bottom: #020617 solid 1px">
           <td class="py-4">Password</td>
@@ -39,11 +40,7 @@ const [data, userRole] = await userStore.getUser(id);
         </tr>
         </tbody>
       </table>
-      <div v-if="data[0].status.name === 'pending'" class="mb-8">
-        <p class="text-sm">Your subscription is under evaluation. You will receive an email when the process is complete.</p>
-      </div>
-
-      <div v-if="data[0].status.name === 'notSubbed'">
+      <div v-if="sub.length === 0">
         <div class="mb-8">
           <p class="text-sm">Please, keep in mind that this is just a temporary profile. To unlock the platform's features you have to subscribe to one of our plans.</p>
         </div>
@@ -52,7 +49,12 @@ const [data, userRole] = await userStore.getUser(id);
         </div>
       </div>
 
-    <div v-if="data[0].status.name === 'approved'">
+      <div v-else-if="sub[0].userStatus.name === 'Pending'" class="mb-8">
+        <p class="text-sm">Your subscription is under evaluation. You will receive an email when the process is complete.</p>
+      </div>
+
+
+    <div v-else-if="sub[0].userStatus.name === 'Approved'">
       <div class="mb-8">
         <p class="text-sm">Congratulations! Your subscription has been accepted. You may now proceed to the payment.</p>
       </div>
@@ -60,8 +62,8 @@ const [data, userRole] = await userStore.getUser(id);
         <ButtonCta content="Go to checkout &rarr;" color="braun" :to="`/subscription/${id}`"/>
       </div>
     </div>
-    
-    <div v-if="data[0].status.name === 'rejected'">
+
+    <div v-else-if="sub[0].userStatus.name === 'Rejected'">
       <div class="mb-8">
         <p class="text-sm">We're sorry to inform you that your subscription has been rejected. Please contact the administration to understand what went wrong,</p>
       </div>

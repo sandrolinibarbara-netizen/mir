@@ -31,7 +31,6 @@ type User = {
     role?: string
 }
 
-
 type Options = {
     type?: string,
     values?: any[]
@@ -56,13 +55,18 @@ export const useUserStore = defineStore('userStore', {
                 await Parse.User.logIn(username, password);
                 const user = Parse.User.current();
                 const token = user.getSessionToken();
-                const [data, userRole] =  await $fetch(`/api/users/${user.id}`, {
-                    method: 'post',
-                    body: {sessionToken: token}
-                });
+                const roleQuery = new Parse.Query(Parse.Role);
+                roleQuery.equalTo('users', user);
+                const userRole = await roleQuery.find({sessionToken: token});
+                let role;
+                if(userRole.length > 0) {
+                    role = userRole[0].get('name')
+                } else {
+                    role = undefined;
+                }
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
-                this.currentUser.role = userRole[0]?.name;
+                this.currentUser.role = role;
                 if(user.get('name') !== undefined) {
                     this.fullName = user.get('name') + " " + user.get('lastname');
                 } else if(user.get('company') !== undefined) {
@@ -78,6 +82,7 @@ export const useUserStore = defineStore('userStore', {
             }
         },
         async signup(username:string, password:string, email:string, privacy:boolean ) {
+            console.log(username)
             if(privacy) {
                 Parse.enableEncryptedUser();
                 Parse.secret = 'QUASO';
@@ -88,6 +93,7 @@ export const useUserStore = defineStore('userStore', {
                 user.set("email", email);
                 try {
                     await user.signUp();
+                    console.log(user)
                     const loggedUser = Parse.User.current();
                     const token = loggedUser.getSessionToken();
                     this.currentUser.id = loggedUser.id;
@@ -107,7 +113,7 @@ export const useUserStore = defineStore('userStore', {
             try {
                 await Parse.User.logOut();
                 this.$reset();
-                localStorage.clear();
+                // localStorage.clear();
             } catch(error) {
                 this.errorMessage = error.message;
             }
@@ -124,13 +130,18 @@ export const useUserStore = defineStore('userStore', {
 
             if(user) {
                 const token = user.getSessionToken();
-                const [data, userRole] =  await $fetch(`/api/users/${user.id}`, {
-                    method: 'post',
-                    body: {sessionToken: token}
-                });
+                const roleQuery = new Parse.Query(Parse.Role);
+                roleQuery.equalTo('users', user);
+                const userRole = await roleQuery.find({sessionToken: token});
+                let role;
+                if(userRole.length > 0) {
+                    role = userRole[0].get('name')
+                } else {
+                    role = undefined;
+                }
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
-                this.currentUser.role = userRole[0]?.name ;
+                this.currentUser.role = role;
                 if(user.get('name') !== undefined) {
                     this.fullName = user.get('name') + " " + user.get('lastname');
                 } else if(user.get('company') !== undefined) {
@@ -139,17 +150,13 @@ export const useUserStore = defineStore('userStore', {
                     this.fullName = user.get('username')
                 }
                 this.isLogged = true;
-                if(options.type && options.values) {
-                    await this.getAllUsers(options.values[0], options.values[1])
-                }
             }
         },
         async getUser(id:string) {
-            const [data, userRole] = await $fetch(`/api/users/${id}`, {
+            return await $fetch(`/api/users/${id}`, {
                 method: 'post',
                 body: {sessionToken: this.currentUser.token}
             });
-            return [data, userRole]
         },
         getUserFullname() {
             const user = Parse.User.current();
@@ -222,6 +229,7 @@ export const useUserStore = defineStore('userStore', {
             sub.set('type', roleName);
             sub.set('user', user);
             sub.set('isActive', false);
+            sub.set('userStatus', {className: "UserStatus", objectId: 'UkoGsHEFwi', __type: "Pointer"})
             sub.setACL(acl);
 
             await sub.save();
@@ -248,13 +256,6 @@ export const useUserStore = defineStore('userStore', {
             if(infos.email) {
                 user.set('contactMail', infos.email)
             }
-
-            const Status = Parse.Object.extend('UserStatus');
-            const queryStatus = new Parse.Query(Status);
-            queryStatus.equalTo('name', 'pending');
-            const pending = await queryStatus.first();
-            user.set('status', pending);
-            console.log(pending)
 
             await user.save();
 

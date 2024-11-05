@@ -1,26 +1,27 @@
 <script setup lang="ts">
 
 import {useAllUsersStore} from "@/stores/Users";
+import {useUserStore} from "@/stores/User";
 
 definePageMeta({
     layout: 'backoffice',
     middleware: ['backoffice']
 })
 const allUsersStore = useAllUsersStore();
-allUsersStore.fetchAllUsers()
+const userStore = useUserStore();
+
 const {isLoading, users, errorMessage} = storeToRefs(allUsersStore);
+const {currentUser} = storeToRefs(userStore)
 const itemsPerPage = ref(10);
 console.log(users)
 
-
-// if(!userStore.currentUser.id) {
-//   userStore.restoreSession({
-//     type: 'admin',
-//     values: [page.value, itemsPerPage.value]
-//   });
-// } else {
-//   userStore.getAllUsers(page.value, itemsPerPage.value);
-// }
+//not working
+if(!userStore.currentUser.id) {
+  userStore.restoreSession();
+  allUsersStore.fetchAllUsers()
+} else {
+  allUsersStore.fetchAllUsers()
+}
 
 const headers = [
   {title: 'Name', key: 'fullName', value: (data:any) => {

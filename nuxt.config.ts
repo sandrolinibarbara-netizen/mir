@@ -148,7 +148,17 @@ export default defineNuxtConfig({
     config: {},
     viewer: true,
   },
-  modules: ['@vueuse/nuxt', '@nuxtjs/i18n', '@nuxtjs/device', '@pinia/nuxt', '@nuxtjs/tailwindcss'],
+  modules: ['@vueuse/nuxt', '@nuxtjs/i18n', '@nuxtjs/device', '@pinia/nuxt', '@nuxtjs/tailwindcss', 'nuxt-nodemailer'],
+  nodemailer: {
+    from: '"MIR" <hello@kapeeto.com>',
+    host: 'mail.kapeeto.com',
+    port: 587,
+    secure: true,
+    auth: {
+      user: 'hello@kapeeto.com',
+      pass: 'RizGdZ+=;x5q',
+    },
+  },
   runtimeConfig: {
     appId: process.env.APP_ID,
     jsKey: process.env.JS_KEY

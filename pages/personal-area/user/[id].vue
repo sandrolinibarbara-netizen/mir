@@ -15,8 +15,8 @@ definePageMeta({
   const singleUser = users.value.filter(el => el.user.objectId === id)[0];
 
   const userStatus = singleUser.userStatus.name === 'Approved' || singleUser.userStatus.name === 'Rejected' || singleUser.userStatus.name === 'Pending'
-                        ? ['Approved', 'Rejected', 'Pending']
-                        : ['Active', 'Disabled']
+                        ? {status: ['Approved', 'Rejected', 'Pending'], user: 'temporary'}
+                        : {status: ['Active', 'Disabled'], user: 'subbed'}
 
   const accountStatus = ref(singleUser.userStatus.name);
 
@@ -32,8 +32,8 @@ function changeSelect(reset = false) {
     }
 }
 
-async function changeStatus() {
-    return await $fetch('/api/users/changeStatus', {
+async function confirmStatus() {
+    const data = await $fetch('/api/users/confirmStatus', {
       method: 'post',
       body: {
         userId: id,
@@ -41,6 +41,7 @@ async function changeStatus() {
         status: accountStatus.value
       }
     })
+  console.log(data)
 }
 </script>
 
@@ -71,13 +72,13 @@ async function changeStatus() {
     <div class="flex gap-4">
 
       <v-card title="Status" class="w-1/3">
-        <v-select @update:modelValue="changeSelect(false)" :items="userStatus" v-model="accountStatus" class="w-[90%] mx-auto">
+        <v-select :disabled="userStatus.user === 'subbed'" @update:modelValue="changeSelect(false)" :items="userStatus.status" v-model="accountStatus" class="w-[90%] mx-auto">
         </v-select>
         <div v-if="updateMessage" class="px-8 py-4 my-4 bg-red-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
-          <p>Are you sure you want to proceed?</p>
+          <p class="mb-2">Are you sure you want to proceed?</p>
           <div class="flex gap-2 w-full justify-center">
-            <button class="bg-slate-300 px-2 py-1 rounded">Ok</button>
-            <button @click="changeSelect(true)" class="bg-slate-100 px-2 py-1 rounded">Cancel</button>
+            <button @click="confirmStatus" class="bg-slate-300 text-slate-950 px-2 py-1 rounded">Ok</button>
+            <button @click="changeSelect(true)" class="bg-slate-500 text-white px-2 py-1 rounded">Cancel</button>
           </div>
         </div>
       </v-card>
@@ -104,7 +105,7 @@ async function changeStatus() {
                   <td class="py-4">{{singleUser.user.company ?? singleUser.user.name + " " + singleUser.user.lastname}}</td>
                 </tr>
                 <tr>
-                  <td class="px-6">Email</td>
+                  <td class="px-6">Contact email</td>
                   <td class="py-4">{{singleUser.user.contactMail}}</td>
                 </tr>
                 <tr>

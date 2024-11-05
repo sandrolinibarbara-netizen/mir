@@ -153,11 +153,14 @@ export default defineNuxtConfig({
     from: '"MIR" <hello@kapeeto.com>',
     host: 'mail.kapeeto.com',
     port: 587,
-    secure: true,
+    secure: false,
     auth: {
       user: 'hello@kapeeto.com',
       pass: 'RizGdZ+=;x5q',
     },
+    tls: {
+      ciphers:'SSLv3'
+    }
   },
   runtimeConfig: {
     appId: process.env.APP_ID,

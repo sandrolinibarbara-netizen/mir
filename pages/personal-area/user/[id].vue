@@ -14,9 +14,11 @@ definePageMeta({
 
   const singleUser = users.value.filter(el => el.user.objectId === id)[0];
 
-  const userStatus = singleUser.userStatus.name === 'Approved' || singleUser.userStatus.name === 'Rejected' || singleUser.userStatus.name === 'Pending'
+  const userStatus = ref(singleUser.userStatus.name === 'Pending'
                         ? {status: ['Approved', 'Rejected', 'Pending'], user: 'temporary'}
-                        : {status: ['Active', 'Disabled'], user: 'subbed'}
+                        : singleUser.userStatus.name === 'Approved' || singleUser.userStatus.name === 'Rejected'
+                          ? {status: [singleUser.userStatus.name], user: 'deliberated'}
+                          : {status: ['Active', 'Disabled'], user: 'subbed'})
 
   const accountStatus = ref(singleUser.userStatus.name);
 
@@ -33,7 +35,7 @@ function changeSelect(reset = false) {
 }
 
 async function confirmStatus() {
-    const data = await $fetch('/api/users/confirmStatus', {
+    await $fetch('/api/users/confirmStatus', {
       method: 'post',
       body: {
         userId: id,
@@ -41,7 +43,8 @@ async function confirmStatus() {
         status: accountStatus.value
       }
     })
-  console.log(data)
+  updateMessage.value = false;
+  userStatus.value.user = 'deliberated';
 }
 </script>
 
@@ -72,7 +75,7 @@ async function confirmStatus() {
     <div class="flex gap-4">
 
       <v-card title="Status" class="w-1/3">
-        <v-select :disabled="userStatus.user === 'subbed'" @update:modelValue="changeSelect(false)" :items="userStatus.status" v-model="accountStatus" class="w-[90%] mx-auto">
+        <v-select :disabled="userStatus.user === 'subbed' || userStatus.user === 'deliberated'" @update:modelValue="changeSelect(false)" :items="userStatus.status" v-model="accountStatus" class="w-[90%] mx-auto">
         </v-select>
         <div v-if="updateMessage" class="px-8 py-4 my-4 bg-red-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
           <p class="mb-2">Are you sure you want to proceed?</p>

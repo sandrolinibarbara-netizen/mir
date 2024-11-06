@@ -28,7 +28,8 @@ type Subscription = {
 type User = {
     id?: string,
     token?: string,
-    role?: string
+    role?: string,
+    sub?: any
 }
 
 type Options = {
@@ -113,6 +114,7 @@ export const useUserStore = defineStore('userStore', {
             try {
                 await Parse.User.logOut();
                 this.$reset();
+                await navigateTo('/')
                 // localStorage.clear();
             } catch(error) {
                 this.errorMessage = error.message;
@@ -157,6 +159,11 @@ export const useUserStore = defineStore('userStore', {
                 method: 'post',
                 body: {sessionToken: this.currentUser.token}
             });
+        },
+        async getSub(id:string) {
+            this.isLoading = true;
+            this.currentUser.sub = await $fetch(`/api/subscription/${id}`);
+            this.isLoading = false;
         },
         getUserFullname() {
             const user = Parse.User.current();
@@ -209,7 +216,7 @@ export const useUserStore = defineStore('userStore', {
 
             const Role = Parse.Object.extend('_Role');
             const query = new Parse.Query(Role);
-            query.equalTo('name', 'Administrator');
+            query.equalTo('name', 'Admin');
             const adminRole = await query.first();
             const admins = adminRole.relation("users");
             const res = await admins.query().find();
@@ -261,5 +268,44 @@ export const useUserStore = defineStore('userStore', {
 
             await navigateTo('/')
         },
+        async updateSub() {
+            if(!this.currentUser.id) return;
+            this.isLoading = true;
+            try {
+
+                if(!this.currentUser.sub) {
+                    await this.getSub(this.currentUser.id)
+                }
+                const user = Parse.User.current();
+
+                const roleQuery = new Parse.Query(Parse.Role);
+                roleQuery.equalTo('name', this.currentUser.sub.type);
+                const role = await roleQuery.first();
+                const relationRole = role.relation('users');
+                relationRole.add(user);
+                await role.save();
+
+                const userRelation = user.relation('role');
+                userRelation.add(role);
+                await user.save();
+
+                const startDate = new Date();
+                const now = new Date();
+                const endDate = new Date(now.setMonth(now.getMonth() + 1));
+                const Sub = Parse.Object.extend('Subscription');
+                const querySub = new Parse.Query(Sub)
+                querySub.equalTo("objectId", this.currentUser.sub.objectId);
+                const sub = await querySub.first();
+                sub.set('isActive', true);
+                sub.set('userStatus', {className: "UserStatus", objectId: 'vhMxzir5Xu', __type: "Pointer"});
+                sub.set('startDate', startDate);
+                sub.set('endDate', endDate)
+                await sub.save();
+                this.isLoading = false;
+            } catch(error) {
+                console.log(error.message)
+            }
+
+        }
     }
 })

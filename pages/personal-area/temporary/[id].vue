@@ -56,10 +56,10 @@ console.log(user, sub)
 
     <div v-else-if="sub[0].userStatus.name === 'Approved'">
       <div class="mb-8">
-        <p class="text-sm">Congratulations! Your subscription has been accepted. You may now proceed to the payment.</p>
+        <p class="text-sm">Congratulations! Your subscription has been accepted. You may now proceed with the payment.</p>
       </div>
       <div class="w-full text-end">
-        <ButtonCta content="Go to checkout &rarr;" color="braun" :to="`/subscription/${id}`"/>
+        <ButtonCta content="Go to checkout &rarr;" color="braun" :to="`/checkout/${id}`"/>
       </div>
     </div>
 

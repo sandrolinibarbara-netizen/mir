@@ -5,17 +5,33 @@
 
   const {currentUser} = storeToRefs(userStore)
 
+  const colorMenu = computed(() => {
+    if(currentUser.value.role === 'Admin') {
+      return 'bg-backoffice-admin'
+    } else if(currentUser.value.role === 'Constructor') {
+      return 'bg-h-orange'
+    } else if(currentUser.value.role === 'Collector') {
+      return 'bg-h-orange'
+    } else {
+      return 'bg-visitor'
+    }
+  })
+
 </script>
 
 <template>
   <div class="relative">
-    <aside class="w-[20vw] h-screen bg-backoffice-menu fixed">
+    <aside :class="`w-[20vw] h-screen fixed ${colorMenu}`">
       <Logo class="mb-32"/>
       <div v-if="currentUser.role === 'Admin'" class="flex flex-col">
-        <MenuLink to="/" content="Tutorial" />
-        <MenuLink to="/personal-area/users" content="Users" />
-        <MenuLink to="/" content="Instrument requests" />
-        <MenuLink to="/" content="Top instruments" />
+        <MenuLink to="/" content="Tutorial" :color=currentUser.role />
+        <MenuLink to="/personal-area/users" content="Users" :color=currentUser.role />
+        <MenuLink to="/" content="Instrument requests" :color=currentUser.role />
+        <MenuLink to="/" content="Top instruments" :color=currentUser.role />
+      </div>
+      <div v-else-if="currentUser.role === 'Constructor' || currentUser.role === 'Collector'" class="flex flex-col">
+        <MenuLink to="/" content="Tutorial" :color=currentUser.role />
+        <MenuLink :to="`/personal-area/profile/${currentUser.id}`" content="Profile" :color=currentUser.role />
       </div>
     </aside>
   </div>

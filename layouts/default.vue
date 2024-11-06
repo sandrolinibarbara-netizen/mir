@@ -9,8 +9,10 @@ const route = useRoute();
 const link = computed(() => {
   if(!currentUser.value.role) {
     return 'temporary/' + currentUser.value.id
-  } else {
+  } else if(currentUser.value.role === 'Admin') {
     return 'users'
+  } else {
+    return 'profile/' + currentUser.value.id
   }
 })
 

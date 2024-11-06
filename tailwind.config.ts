@@ -17,8 +17,11 @@ module.exports = {
                 'h-orange': '#D4712F',
                 'menu': '#EFEFEF',
                 'braun': '#61524C',
-                'backoffice-menu': '#060922',
-                'active-menu-link': '#242742',
+                'backoffice-admin': '#060922',
+                'active-menu-admin': '#242742',
+                'active-menu-constructor': '#be6427',
+                'active-menu-collector': '#242742',
+                'active-menu-visitor': '#242742',
                 'grei': '#3F4254',
                 'web-back' : '#F8F2EF',
             }

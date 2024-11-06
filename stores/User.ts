@@ -32,10 +32,6 @@ type User = {
     sub?: any
 }
 
-type Options = {
-    type?: string,
-    values?: any[]
-}
 export const useUserStore = defineStore('userStore', {
     state: ():UserStore => ({
         currentUser: {},
@@ -125,7 +121,7 @@ export const useUserStore = defineStore('userStore', {
                 this.errorMessage = "";
             }
         },
-        async restoreSession(options:Options = {}) {
+        async restoreSession() {
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
             const user = Parse.User.current();
@@ -152,6 +148,23 @@ export const useUserStore = defineStore('userStore', {
                     this.fullName = user.get('username')
                 }
                 this.isLogged = true;
+            }
+        },
+        async getAllUserInfo(id:string) {
+            this.isLoading = true;
+            try {
+                const [user, instruments] = await $fetch(`/api/user/${id}`, {
+                    method: 'post',
+                    body: {sessionToken: this.currentUser.token}
+                });
+                user.instruments = [];
+                for(let j = 0; j < instruments.length; j++) {
+                    user.instruments.push(instruments[j]);
+                }
+                this.userData = user;
+                this.isLoading = false;
+            } catch(error) {
+                console.log(error.message)
             }
         },
         async getUser(id:string) {

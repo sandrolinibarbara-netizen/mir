@@ -31,6 +31,7 @@ export const useAllUsersStore = defineStore('allUserStore', {
                     }
                 }
                 this.users = users;
+                console.log(users)
                 this.isLoading = false;
             } catch(error) {
                 console.error(error.message)

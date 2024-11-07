@@ -11,6 +11,7 @@
   const typesList = ref<any>([]);
   const instrumentPics = ref(1);
   const audioFiles = ref(1);
+  const links = ref(1);
   const errorMessage = ref('');
   function selectCategory(e) {
     clearError();
@@ -67,12 +68,17 @@
       audioPreview.textContent = file.name;
     }
   }
+
+  function generateNewLink(e) {
+    links.value += 1;
+    const linkButton = document.getElementById(e.target.id);
+    linkButton.classList.add('d-none')
+  }
 </script>
 
 <template>
   <v-stepper editable v-model="selectedStepper" :items="['Instrument type', 'Data and photo', 'Video links', 'Audio files', 'Recap']" bg-color="#EFEFEF" class="w-[100%] m-auto py-12 large">
     <template v-slot:item.1>
-
       <div class="flex flex-col align-center justify-center gap-8">
         <h3 class="font-semibold text-xl font-regular">Instrument category info</h3>
         <p class="w-[80%] text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
@@ -111,11 +117,79 @@
           </label>
           </div>
         </div>
-        <div class="w-[80%]  flex flex-col align-center justify-center gap-8">
+        <div v-if="selectedCategory === 1" class="w-[80%] flex flex-col align-center justify-center gap-8">
             <h3 class="font-semibold text-xl font-regular">Instrument data</h3>
             <p class="text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
               Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
               Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
+
+          <div class="flex justify-between gap-4 mt-2 w-full">
+            <label for="name" class="flex flex-col gap-1 w-[50%]">Nome
+              <input id="name" type="text" class="rounded bg-white p-2"/>
+            </label>
+            <label for="year" class="flex flex-col gap-1 w-[50%]">Anno di costruzione
+              <input id="year" type="text" class="rounded bg-white p-2" />
+            </label>
+          </div>
+          <div class="flex justify-between gap-4 mt-2 w-full">
+            <label for="paletta" class="flex flex-col gap-1 w-[50%]">Paletta
+              <input id="paletta" type="text" class="rounded bg-white p-2" />
+            </label>
+            <label for="manico" class="flex flex-col gap-1 w-[50%]">Manico
+              <input id="manico" type="text" class="rounded bg-white p-2" />
+            </label>
+          </div>
+          <div class="flex justify-between gap-4 mt-2 w-full">
+            <label for="board" class="flex flex-col gap-1 w-[50%]">Tavola
+              <input id="board" type="tel" class="rounded bg-white p-2"/>
+            </label>
+            <label for="mech" class="flex flex-col gap-1 w-[50%]">Meccaniche
+              <input id="mech" type="email" class="rounded bg-white p-2" />
+            </label>
+          </div>
+          <div class="flex justify-between gap-4 mt-2 w-full">
+            <label for="binding" class="flex flex-col gap-1 w-[50%]">Binding
+              <input id="binding" type="text" class="rounded bg-white p-2"/>
+            </label>
+            <label for="battip" class="flex flex-col gap-1 w-[50%]">Battipenna
+              <input id="battip" type="text" class="rounded bg-white p-2"/>
+            </label>
+          </div>
+          <div class="flex justify-between gap-4 mt-2 w-full">
+            <label for="cordiera" class="flex flex-col gap-1 w-[50%]">Cordiera
+              <input id="cordiera" type="text" class="rounded bg-white p-2"/>
+            </label>
+            <label for="chords" class="flex flex-col gap-1 w-[50%]">Corde
+              <input id="chords" type="text" class="rounded bg-white p-2"/>
+            </label>
+          </div>
+          <div class="flex justify-between gap-4 mt-2 w-full">
+            <label for="diapason" class="flex flex-col gap-1 w-[50%]">Diapason
+              <input id="diapason" type="text" class="rounded bg-white p-2"/>
+            </label>
+            <label for="pickup" class="flex flex-col gap-1 w-[50%]">Pick up
+              <input id="pickup" type="text" class="rounded bg-white p-2"/>
+            </label>
+          </div>
+          <div class="flex justify-between gap-4 mt-2 w-full">
+            <label for="keys" class="flex flex-col gap-1 w-[50%]">Tastiera
+              <input id="keys" type="text" class="rounded bg-white p-2"/>
+            </label>
+            <label for="varnish" class="flex flex-col gap-1 w-[50%]">Finitura/Vernice
+              <input id="varnish" type="text" class="rounded bg-white p-2"/>
+            </label>
+          </div>
+          <div class="flex justify-between gap-4 mt-2 mb-8 w-full">
+            <label for="bio" class="flex flex-col gap-1 w-full">Bio
+              <textarea id="bio" type="text" class="rounded bg-white p-2"/>
+            </label>
+          </div>
+        </div>
+        <div v-else class="w-[80%] flex flex-col align-center justify-center gap-8">
+          <h3 class="font-semibold text-xl font-regular">Instrument data</h3>
+          <p class="text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
+            Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
+            Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
 
           <div class="flex justify-between gap-4 mt-2 w-full">
             <label for="name" class="flex flex-col gap-1 w-[50%]">Nome
@@ -184,6 +258,12 @@
         <p class="w-[80%] text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
           Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
           Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
+        <div class="flex flex-col gap-2 w-[80%]">
+          <div v-for="n in links" class="flex flex-col gap-2">
+            <input placeholder="ex.: https://www.google.com" class="rounded bg-white p-2" type="text" :id="`link-${n}`"/>
+            <div :id="`button-link-${n}`" class="flex align-center justify-between p-2 rounded bg-stone-400 text-white" @click="generateNewLink">Add new link <AddIcon/></div>
+          </div>
+        </div>
       </div>
     </template>
     <template v-slot:item.4>
@@ -211,7 +291,9 @@
           Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
           Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
         <div class="flex flex-wrap gap-4">
+          <v-card>
 
+          </v-card>
         </div>
       </div>
     </template>

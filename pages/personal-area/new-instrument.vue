@@ -1,0 +1,105 @@
+<script setup lang="ts">
+  definePageMeta({
+    layout: 'backoffice',
+    middleware: ['backoffice']
+  });
+
+  const selectedStepper = ref(1);
+
+  const selectedCategory = ref(0);
+  const selectedType = ref()
+  const typesList = ref<any>([]);
+  const instrumentPics = ref(1)
+  const errorMessage = ref('');
+  function selectCategory(e) {
+    clearError();
+    selectedCategory.value = Number(e.currentTarget.value);
+    typesList.value = [];
+    selectedType.value = undefined;
+    if(Number(e.currentTarget.value) === 2) {
+      typesList.value.push('Violin');
+      typesList.value.push('Viola');
+      typesList.value.push('Cello');
+      typesList.value.push('Double Bass');
+    } else if(Number(e.currentTarget.value) === 1) {
+      typesList.value.push('Classical Guitar');
+      typesList.value.push('Electric Guitar');
+      typesList.value.push('Lute');
+      typesList.value.push('Harp');
+      typesList.value.push('Mandolin');
+
+    }
+  }
+
+  function clearError() {
+    errorMessage.value = '';
+  }
+
+  const next = () => {
+    if(selectedStepper.value === 1 && (selectedCategory.value === 0 || !selectedType.value)) {
+      errorMessage.value = 'Please choose both the category and the type of the instrument you want to add.';
+      return;
+    }
+    if (selectedStepper.value < 5) {
+      selectedStepper.value += 1;
+    }
+  }
+
+  function generateNewInput(e) {
+    instrumentPics.value += 1;
+    console.log(instrumentPics.value)
+    console.log(e.target.files)
+  }
+</script>
+
+<template>
+  <v-stepper editable v-model="selectedStepper" :items="['Instrument type', 'Data and photo', 'Video link', 'Audio files', 'Recap']" bg-color="#EFEFEF" class="w-[100%] m-auto py-12 large">
+    <template v-slot:item.1>
+      <div class="flex flex-col align-center justify-center gap-8">
+        <div class="flex align-center justify-center w-full gap-4">
+          <div class="flex flex-col gap-4 align-center w-[40%]">
+            <button value="1" @click="selectCategory" :class="`rounded ${selectedCategory === 1 ? 'active' : ''}`">
+            <img alt="guitar" src="@/assets/images/pc_main_acoustic_guitars_na_sp.jpg" class="w-full rounded"/>
+            </button>
+              <p>Plucked Instrument</p>
+          </div>
+          <div class="flex flex-col gap-4 align-center w-[40%]">
+            <button value="2" @click="selectCategory" :class="`rounded ${selectedCategory === 2 ? 'active' : ''}`">
+              <img alt="violin" src="@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp"/>
+            </button>
+            <p>Bowed String Instrument</p>
+          </div>
+        </div>
+        <v-select v-model="selectedType" :items="typesList" :disabled="typesList.length === 0" class="w-[200px]" @update:modelValue="clearError"></v-select>
+      </div>
+    </template>
+    <template v-slot:item.2>
+      <div class="w-[50%] text-start">
+        <div class="mb-4 mt-12">
+          <h3 class="font-medium text-lg">Instrument pictures</h3>
+        </div>
+        <div class="flex gap-4">
+          <div v-for="n in instrumentPics" :key="`pic-${n}`">
+          <label :for="`pic-${n}`" class="label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
+            <Upload width="48px" height="48px"/>
+            Choose a photo
+            <input :id="`pic-${n}`" type="file" @change="generateNewInput"/>
+          </label>
+          </div>
+<!--        <input v-for="n in instrumentPics" :key="`pic-${n}`" type="file" @change="generateNewInput"/>-->
+        </div>
+      </div>
+    </template>
+    <template v-slot:next>
+      <button @click="next" type="button" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Next &rarr;</button>
+<!--      <button v-else form="personal-data" type="submit" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Submit &rarr;</button>-->
+    </template>
+    <div class="w-[50%] mx-auto px-8 py-4 mb-4 bg-red-500 rounded text-white" style="border: #fca5a5 solid 1px" v-if="errorMessage !== ''">
+      {{errorMessage}}
+    </div>
+  </v-stepper>
+</template>
+
+<style scoped lang="scss">
+
+</style>

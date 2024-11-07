@@ -37,7 +37,7 @@
       </v-card>
       <div class="flex gap-4">
 
-        <v-card title="Status" class="w-1/3 max-h-[175px]">
+        <v-card title="Status" class="w-1/3 h-[150px]">
           <v-select :items="userStatus.status" v-model="userData.userStatus.name" class="w-[90%] mx-auto" :disabled=true>
           </v-select>
         </v-card>
@@ -89,8 +89,14 @@
           </v-tabs-window-item>
 
           <v-tabs-window-item :value=2>
-            <v-card title="Instruments list">
-
+            <v-card>
+              <v-card-title class="w-full d-flex justify-between align-center px-6 py-6">
+                <p class="inline-block">Instrument List</p>
+                <NuxtLink to="/personal-area/new-instrument" class="flex gap-2 align-center rounded text-white text-sm px-3 bg-sky-600 inline-block py-2 font-regular w-fit">
+                  <AddIcon/>
+                  Add an instrument
+                </NuxtLink>
+              </v-card-title>
             </v-card>
           </v-tabs-window-item>
 

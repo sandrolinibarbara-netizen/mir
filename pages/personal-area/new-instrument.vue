@@ -128,16 +128,19 @@
   }
 
   function generateNewInputAudio(e) {
-    const audioPreview = document.getElementById('preview-' + e.target.id);
+    const audioFilesPosition = Number(e.target.id.split('-')[1])
     const labelInput = document.getElementById('label-' + e.target.id);
-    audioPreview?.classList.remove('d-none');
-    labelInput?.classList.add('d-none');
-    const [file] = e.target.files;
-    audioFiles.value.push(file);
-    if(audioPreview) {
-      audioPreview.textContent = file.name;
+    while(labelInput.firstChild) {
+      labelInput.removeChild(labelInput.lastChild)
     }
-    console.log(audioFiles.value)
+    labelInput.classList.add('break-all')
+    const [file] = e.target.files;
+    if(audioFilesPosition <= audioFiles.value.length) {
+      audioFiles.value[audioFilesPosition - 1] = file
+    } else {
+      audioFiles.value.push(file);
+    }
+    labelInput.textContent = file.name;
   }
 
   function generateNewLink() {
@@ -350,12 +353,11 @@
           Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
         <div class="flex flex-wrap gap-4">
           <div v-for="n in audioFiles.length + 1" :key="`audio-${n}`">
-            <div :id="`preview-audio-${n}`" class="break-all d-none w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px"></div>
             <label :for="`audio-${n}`" :id="`label-audio-${n}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
               <Upload width="48px" height="48px"/>
               Choose a file
-              <input :id="`audio-${n}`" type="file" @change="generateNewInputAudio"/>
             </label>
+            <input :id="`audio-${n}`" type="file" @change="generateNewInputAudio"/>
           </div>
         </div>
       </div>

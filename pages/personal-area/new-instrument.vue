@@ -175,7 +175,7 @@
             Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
         <div class="flex flex-wrap gap-4">
           <div v-for="n in picsFiles.length + 1" :key="`pic-${n}`">
-            <img class="d-none rounded w-[200px] h-[200px] object-cover" alt="instrument-pic" :id="`preview-pic-${n}`" src="#"/>
+          <img class="d-none rounded w-[200px] h-[200px] object-cover" alt="instrument-pic" :id="`preview-pic-${n}`" src="#"/>
           <label :for="`pic-${n}`" :id="`label-pic-${n}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
             <Upload width="48px" height="48px"/>
             Choose a photo

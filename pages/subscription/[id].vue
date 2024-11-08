@@ -26,6 +26,12 @@
   ]
   const selectedStepper = ref(1);
 
+  const userPics = ref({
+    avatar: '',
+    'id-front': '',
+    'id-back': ''
+  })
+
   const selectedPlan = ref({
     value: 0,
     name: '',
@@ -76,6 +82,23 @@
     userInfo.value.birthday = new Date(userInfo.value.birthday)
     userStore.subscribe(userInfo.value);
   }
+
+  function generateNewInput(e) {
+    const labelInput = document.getElementById('label-' + e.target.id);
+    while(labelInput.firstChild) {
+      labelInput.removeChild(labelInput.lastChild)
+    }
+    labelInput.classList.remove('px-8', 'py-2')
+    const imagePreview = document.createElement('img');
+    imagePreview.classList.add('rounded', 'w-[200px]', 'h-[200px]', 'object-cover');
+    imagePreview.setAttribute('id', 'preview-' + e.target.id);
+    imagePreview.setAttribute('alt', 'user-' + e.target.id);
+    labelInput.append(imagePreview)
+    const [file] = e.target.files;
+    userPics.value[e.target.id] = file;
+    imagePreview?.setAttribute('src', URL.createObjectURL(file));
+    console.log(userPics)
+  }
 </script>
 
 <template>
@@ -117,7 +140,13 @@
             <h3 class="font-medium text-lg">Profile picture</h3>
           </div>
           <div class="flex gap-4">
-            <FileInput id="avatar" label="Choose your profile picture"/>
+            <div>
+              <label for="avatar" id="label-avatar" class="w-[200px] h-[200px] flex flex-col align-center justify-center text-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
+                <Upload width="48px" height="48px"/>
+                Choose your profile picture
+              </label>
+              <input id="avatar" type="file" @change="generateNewInput"/>
+            </div>
           </div>
         </div>
 
@@ -126,8 +155,22 @@
             <h3 class="font-medium text-lg">ID</h3>
           </div>
           <div class="flex gap-4">
-            <FileInput id="id-front" label="ID Front"/>
-            <FileInput id="id-back" label="ID Back"/>
+            <div>
+              <img class="d-none rounded w-[200px] h-[200px] object-cover" alt="instrument-pic" id="preview-id-front" src="#"/>
+              <label for="id-front" id="label-id-front" class="w-[200px] h-[200px] flex flex-col align-center text-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
+                <Upload width="48px" height="48px"/>
+                ID Front
+              </label>
+              <input id="id-front" type="file" @change="generateNewInput"/>
+            </div>
+            <div>
+              <img class="d-none rounded w-[200px] h-[200px] object-cover" alt="instrument-pic" id="preview-id-back" src="#"/>
+              <label for="id-back" id="label-id-back" class="w-[200px] h-[200px] flex flex-col align-center text-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
+                <Upload width="48px" height="48px"/>
+                ID Back
+              </label>
+              <input id="id-back" type="file" @change="generateNewInput"/>
+            </div>
           </div>
         </div>
 

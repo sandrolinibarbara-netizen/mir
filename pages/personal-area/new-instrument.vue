@@ -107,12 +107,23 @@
   }
 
   function generateNewInput(e) {
-    const imagePreview = document.getElementById('preview-' + e.target.id);
+    const picsFilesPosition = Number(e.target.id.split('-')[1])
     const labelInput = document.getElementById('label-' + e.target.id);
-    imagePreview?.classList.remove('d-none');
-    labelInput?.classList.add('d-none');
+    while(labelInput.firstChild) {
+      labelInput.removeChild(labelInput.lastChild)
+    }
+    labelInput.classList.remove('px-8', 'py-2')
+    const imagePreview = document.createElement('img');
+    imagePreview.classList.add('rounded', 'w-[200px]', 'h-[200px]', 'object-cover');
+    imagePreview.setAttribute('id', 'preview-' + e.target.id);
+    imagePreview.setAttribute('alt', 'user-' + e.target.id);
+    labelInput.append(imagePreview)
     const [file] = e.target.files;
-    picsFiles.value.push(file);
+    if(picsFilesPosition <= picsFiles.value.length) {
+      picsFiles.value[picsFilesPosition - 1] = file
+    } else {
+      picsFiles.value.push(file);
+    }
     imagePreview?.setAttribute('src', URL.createObjectURL(file));
   }
 
@@ -175,12 +186,11 @@
             Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
         <div class="flex flex-wrap gap-4">
           <div v-for="n in picsFiles.length + 1" :key="`pic-${n}`">
-          <img class="d-none rounded w-[200px] h-[200px] object-cover" alt="instrument-pic" :id="`preview-pic-${n}`" src="#"/>
           <label :for="`pic-${n}`" :id="`label-pic-${n}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
             <Upload width="48px" height="48px"/>
             Choose a photo
-            <input :id="`pic-${n}`" type="file" @change="generateNewInput"/>
           </label>
+          <input :id="`pic-${n}`" type="file" @change="generateNewInput"/>
           </div>
         </div>
         <div v-if="selectedType === 'Electric Guitar'" class="w-[80%] flex flex-col align-center justify-center gap-8">

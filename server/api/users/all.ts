@@ -11,6 +11,7 @@ export default defineEventHandler(async () => {
         const Instrument = Parse.Object.extend('Instrument');
         const queryItem = new Parse.Query(Instrument);
         queryItem.include("status");
+        queryItem.include('type');
         const instruments = await queryItem.find();
 
         return await Promise.all([users, instruments]);

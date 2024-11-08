@@ -72,13 +72,13 @@
   <div class="max-w-[640px]">
     <H3 :title-italic="`${name}`" :title-reg="`${year}`" class="pt-2 pb-4" :color-italic="`${color}`" :color-reg="`${color}`"/>
     <div class="flex gap-6 text-xs border-slate-950 py-2" style="border-bottom-width: 1px">
-      <p>Collezionista</p>
+      <p>Owner</p>
       <p class="text-justify">
         {{owner}}
       </p>
     </div>
     <div class="flex gap-6 text-xs border-slate-950 py-2" style="border-bottom-width: 1px">
-      <p>Descrizione</p>
+      <p>Bio</p>
       <p class="text-justify">
         {{description}}
       </p>
@@ -86,43 +86,43 @@
     <table class="text-xs w-100">
       <tbody>
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Nome</td>
+        <td class="w-[72px]">Name</td>
         <td class="w-[72px]">{{name}}</td>
-        <td class="w-[104px]">Larghezza superiore</td>
+        <td class="w-[104px]">Top width</td>
         <td>{{widthSup}}</td>
       </tr>
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Anno</td>
+        <td class="w-[72px]">Year</td>
         <td class="w-[72px]">{{year}}</td>
-        <td class="w-[104px]">Larghezza centrale</td>
+        <td class="w-[104px]">Central width</td>
         <td>{{widthCentr}}</td>
       </tr>
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Vernice</td>
+        <td class="w-[72px]">Varnish</td>
         <td class="w-[72px]">{{varnish}}</td>
-        <td class="w-[104px]">Larghezza inferiore</td>
+        <td class="w-[104px]">Bottom width</td>
         <td>{{widthInf}}</td>
       </tr>
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Tavola</td>
+        <td class="w-[72px]">Board</td>
         <td class="w-[72px]">{{board}}</td>
-        <td class="w-[104px]">Larghezza etichetta</td>
+        <td class="w-[104px]">Tag</td>
         <td>{{widthTag}}</td>
       </tr>
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Fondo</td>
+        <td class="w-[72px]">Bottom</td>
         <td class="w-[72px]">{{bottom}}</td>
-        <td class="w-[104px]">Diapason</td>
+        <td class="w-[104px]">Fork</td>
         <td>{{fork}}</td>
       </tr>
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Fasce a testa</td>
+        <td class="w-[72px]">Strips</td>
         <td class="w-[72px]">{{strips}}</td>
-        <td class="w-[104px]">Ponticello</td>
+        <td class="w-[104px]">Bridge</td>
         <td>{{bridge}}</td>
       </tr>
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Misure</td>
+        <td class="w-[72px]">Size</td>
         <td>{{size}}</td>
       </tr>
       </tbody>

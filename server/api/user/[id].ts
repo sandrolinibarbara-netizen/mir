@@ -13,6 +13,7 @@ export default defineEventHandler(async (event) => {
         const Instrument = Parse.Object.extend('Instrument');
         const queryItem = new Parse.Query(Instrument);
         queryItem.include("status");
+        queryItem.include('type');
         queryItem.equalTo('owner', {className: "_User", objectId: id, __type: "Pointer"})
         const instruments = await queryItem.find();
         return await Promise.all([user, instruments]);

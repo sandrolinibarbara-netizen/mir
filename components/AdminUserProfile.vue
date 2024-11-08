@@ -23,10 +23,28 @@ const fullName = computed(() => singleUser.user.name ? singleUser.user.name.toUp
 const tab = ref();
 const updateMessage = ref(false)
 
+
+const headers = [
+  {title: 'Name', key: 'name', value: 'name'},
+  {title: 'Year', key:'year', value: 'yearOfConstruction'},
+  {title: 'Created', key: 'createdAt', value: (data:any) => {
+      const date = useDateFormat(data.createdAt, 'DD/MM/YYYY');
+      return date.value
+    }},
+  {title: 'Instruments status', key: 'status'},
+  {title: 'Actions', key:'actions'}
+
+]
+
 function changeSelect(reset = false) {
-  updateMessage.value = !updateMessage.value
+  if(instrumentStatus.value !== instrument.status.name) {
+    updateMessage.value = true
+  } else {
+    updateMessage.value = false
+  }
   if(reset) {
-    accountStatus.value = singleUser.userStatus.name
+    instrumentStatus.value = instrument.status.name;
+    updateMessage.value = false
   }
 }
 
@@ -70,7 +88,7 @@ async function confirmStatus() {
 
     <div class="flex gap-4">
 
-      <v-card title="Status" class="w-1/3">
+      <v-card title="Status" :class="`w-1/3 ${updateMessage ? 'h-[275px]' : 'h-[150px]'}`">
         <v-select :disabled="userStatus.user === 'subbed' || userStatus.user === 'deliberated'" @update:modelValue="changeSelect(false)" :items="userStatus.status" v-model="accountStatus" class="w-[90%] mx-auto">
         </v-select>
         <div v-if="updateMessage" class="px-8 py-4 my-4 bg-red-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
@@ -125,8 +143,31 @@ async function confirmStatus() {
         </v-tabs-window-item>
 
         <v-tabs-window-item :value=2>
-          <v-card title="Instruments list">
-
+          <v-card>
+            <v-card-title class="w-full d-flex justify-between align-center px-6 py-6">
+              <p class="inline-block">Instrument List</p>
+            </v-card-title>
+            <v-card-item>
+              <v-data-table :items="singleUser.instruments" :headers="headers">
+                <template v-slot:item.status="{item}">
+                  <div>
+                    <v-chip
+                        :text="item.status.name"
+                        :color="item.status.name === 'Approved' || item.status.name === 'Published' ? '#4ade80' : '#f87171'"
+                    ></v-chip>
+                  </div>
+                </template>
+                <template v-slot:item.actions="{item}">
+                  <div>
+                    <NuxtLink :to="`/personal-area/user/${id}/instrument/${item.objectId}`">
+                      <v-chip
+                          :text="item.objectId"
+                      ></v-chip>
+                    </NuxtLink>
+                  </div>
+                </template>
+              </v-data-table>
+            </v-card-item>
           </v-card>
         </v-tabs-window-item>
 

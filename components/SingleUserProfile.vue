@@ -8,6 +8,18 @@
 
   const userStatus = {status: ['Active', 'Disabled'], user: 'subbed'}
   const tab = ref();
+
+  const headers = [
+    {title: 'Name', key: 'name', value: 'name'},
+    {title: 'Year', key:'year', value: 'yearOfConstruction'},
+    {title: 'Created', key: 'createdAt', value: (data:any) => {
+        const date = useDateFormat(data.createdAt, 'DD/MM/YYYY');
+        return date.value
+      }},
+    {title: 'Instruments status', key: 'status'},
+    {title: 'Actions', key:'actions'}
+
+  ]
 </script>
 
 <template>
@@ -97,6 +109,27 @@
                   Add an instrument
                 </NuxtLink>
               </v-card-title>
+              <v-card-item>
+                <v-data-table :items="userData.instruments" :headers="headers">
+                  <template v-slot:item.status="{item}">
+                    <div>
+                      <v-chip
+                          :text="item.status.name"
+                          :color="item.status.name === 'Approved' || item.status.name === 'Published' ? '#4ade80' : '#f87171'"
+                      ></v-chip>
+                    </div>
+                  </template>
+                  <template v-slot:item.actions="{item}">
+                    <div>
+                      <NuxtLink :to="`/personal-area/profile/${id}/instrument/${item.objectId}`">
+                        <v-chip
+                            :text="item.objectId"
+                        ></v-chip>
+                      </NuxtLink>
+                    </div>
+                  </template>
+                </v-data-table>
+              </v-card-item>
             </v-card>
           </v-tabs-window-item>
 

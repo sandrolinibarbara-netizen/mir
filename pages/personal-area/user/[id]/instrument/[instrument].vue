@@ -10,19 +10,44 @@ const router = useRoute();
 const userId = router.params.id;
 const instrumentId = router.params.instrument;
 
-
 const userStore = useUserStore();
 const allUsersStore = useAllUsersStore();
 const {users} = storeToRefs(allUsersStore);
+const links = ref([]);
+const pics = ref([]);
+const audios = ref([]);
+
+const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
 
 const tab = ref();
 const updateMessage = ref(false);
+const disabled = computed(() => {
+  if(instrument.status.name === 'Approved' || instrument.status.name === 'Published') return true;
+  return false;
+})
 
 const singleUser = users.value.filter(el => el.user.objectId === userId)[0];
-const instrument = singleUser.instruments.filter(el => el.objectId === instrumentId)[0]
+const instrument = singleUser.instruments.filter(el => el.objectId === instrumentId)[0];
+const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/${instrumentId}`, {
+  transform: (data) => {
+    data.forEach(el => {
+      switch(el.type) {
+        case 'link':
+          links.value.push(el);
+          break;
+        case 'image':
+          pics.value.push(el);
+          break;
+        case 'audio':
+          audios.value.push(el);
+          break;
+      }
+    })
+  }
+})
 
 const instrumentStatus = ref(instrument.status.name)
-const status = ['Approved', 'Published', 'Pending', 'Action Requested']
+const status = ['Approved', 'Pending', 'Action Requested']
 
 function changeSelect(reset = false) {
   if(instrumentStatus.value !== instrument.status.name) {
@@ -37,6 +62,19 @@ function changeSelect(reset = false) {
   }
 }
 
+async function confirmStatus() {
+  await $fetch('/api/instruments/confirmStatus', {
+    method: 'post',
+    body: {
+      instrumentId: instrumentId,
+      sessionToken: userStore.currentUser.token,
+      status: instrumentStatus.value
+    }
+  })
+  updateMessage.value = false;
+  disabled.value = true;
+}
+
 </script>
 
 <template>
@@ -44,7 +82,7 @@ function changeSelect(reset = false) {
     <h3 class="font-regular text-3xl pb-4 pl-2">INSTRUMENT PROFILE</h3>
     <v-card class="w-full px-8 py-8 font-regular">
       <div class="flex gap-4">
-        <div class="bg-grei w-24 h-24 rounded"></div>
+        <img class="w-24 h-24 rounded" :src="instrument.previewImage ? instrument.previewImage.url : defaultPic" alt="instrument-preview"/>
         <div>
           <h4 class="font-bold pt-2">{{instrument.name}}</h4>
           <p class="text-sm">{{singleUser.user.company ?? singleUser.user.name + " " + singleUser.user.lastname}}</p>
@@ -62,12 +100,12 @@ function changeSelect(reset = false) {
     <div class="flex gap-4">
 
       <v-card title="Status" :class="`w-1/3 ${updateMessage ? 'h-[275px]' : 'h-[150px]'}`">
-        <v-select :items="status" v-model="instrumentStatus" @update:modelValue="changeSelect(false)" class="w-[90%] mx-auto">
+        <v-select :items="status" v-model="instrumentStatus" @update:modelValue="changeSelect(false)" class="w-[90%] mx-auto" :disabled="disabled">
         </v-select>
         <div v-if="updateMessage" class="px-8 py-4 my-4 bg-red-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
           <p class="mb-2">Are you sure you want to proceed?</p>
           <div class="flex gap-2 w-full justify-center">
-            <button class="bg-slate-300 text-slate-950 px-2 py-1 rounded">Ok</button>
+            <button @click="confirmStatus" class="bg-slate-300 text-slate-950 px-2 py-1 rounded">Ok</button>
             <button @click="changeSelect(true)" class="bg-slate-500 text-white px-2 py-1 rounded">Cancel</button>
           </div>
         </div>
@@ -75,17 +113,25 @@ function changeSelect(reset = false) {
 
       <v-tabs-window v-model="tab" class="w-2/3">
         <v-tabs-window-item :value=1>
-          <v-card title="Instrument info" >
+          <v-card class="mb-4">
+            <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Instrument type</v-card-title>
+            <div class="flex align-center gap-8 p-6">
+              <img class="rounded w-[50px] h-[50px] object-cover" alt="instrument-pic" src="@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp"/>
+              <p>{{instrument.type.name}}</p>
+            </div>
+          </v-card>
+
+          <v-card class="mb-4">
+            <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Instrument info</v-card-title>
             <table class="w-full">
               <tbody class="text-sm">
               <tr>
-                <td class="px-6 min-w-[150px]">Picture</td>
-                <td><div class="h-12 w-12 bg-grei rounded"></div></td>
+                <td class="px-6 min-w-[150px]">Images</td>
+                <td class="flex gap-2 py-4">
+                  <p v-if="mediaStatus === 'pending'">Loading...</p>
+                  <img v-else v-for="img in pics" :key="img.name" class="h-12 w-12 object-cover rounded" :src="img.file.url" alt="instrument-pic"/></td>
               </tr>
-              <tr>
-                <td class="px-6">Audio Files</td>
-                <td class="flex gap-2 py-4"><div class="h-12 w-12 bg-grei rounded"></div> <div class="h-12 w-12 bg-grei rounded"></div></td>
-              </tr>
+
               <tr v-if="instrument.type.name === 'Violin'">
                 <td class="px-6">Size</td>
                 <td class="py-4">{{instrument.measurements.width}} x {{instrument.measurements.height}} x {{instrument.measurements.depth}}</td>
@@ -172,6 +218,28 @@ function changeSelect(reset = false) {
               </tr>
               </tbody>
             </table>
+          </v-card>
+          <v-card class="mb-4">
+            <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Video links</v-card-title>
+            <v-card-item>
+              <ul>
+                <li v-for="link in links" :key="link.name" class="flex gap-8 py-2">
+                  <p v-if="mediaStatus === 'pending'">Loading...</p>
+                  <p v-else>{{link.name}}</p>
+                </li>
+              </ul>
+            </v-card-item>
+          </v-card>
+          <v-card>
+            <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Audio files</v-card-title>
+            <v-card-item>
+              <ul>
+                <li v-for="audio in audios" :key="audio.file.name" class="flex gap-8 py-2">
+                  <p v-if="mediaStatus === 'pending'">Loading...</p>
+                  <p v-else>{{audio.file.name}}</p>
+                </li>
+              </ul>
+            </v-card-item>
           </v-card>
         </v-tabs-window-item>
 

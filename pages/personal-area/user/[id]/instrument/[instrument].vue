@@ -21,7 +21,7 @@ const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce0
 
 const tab = ref();
 const updateMessage = ref(false);
-const disabled = computed(() => {
+const disabled = ref(() => {
   if(instrument.status.name === 'Approved' || instrument.status.name === 'Published') return true;
   return false;
 })

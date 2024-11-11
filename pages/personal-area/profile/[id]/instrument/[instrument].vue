@@ -6,15 +6,35 @@ definePageMeta({
 
 const router = useRoute();
 const id = router.params.instrument;
-console.log(id)
 
 const userStore = useUserStore();
 const {userData} = storeToRefs(userStore);
 const tab = ref();
 
-const status = ['Approved', 'Published', 'Pending', 'ActionRequested']
+const status = ['Approved', 'Published', 'Pending', 'ActionRequested'];
+const links = ref([]);
+const pics = ref([]);
+const audios = ref([])
 
 const instrument = userData.value.instruments.filter(el => el.objectId === id)[0]
+const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/${id}`, {
+  transform: (data) => {
+    data.forEach(el => {
+      switch(el.type) {
+        case 'link':
+          links.value.push(el);
+          break;
+        case 'image':
+          pics.value.push(el);
+          break;
+        case 'audio':
+          audios.value.push(el);
+          break;
+      }
+    })
+  }
+})
+console.log(instrument)
 
 </script>
 
@@ -23,7 +43,7 @@ const instrument = userData.value.instruments.filter(el => el.objectId === id)[0
     <h3 class="font-regular text-3xl pb-4 pl-2">INSTRUMENT PROFILE</h3>
     <v-card class="w-full px-8 py-8 font-regular">
       <div class="flex gap-4">
-        <div class="bg-grei w-24 h-24 rounded"></div>
+        <img class="w-24 h-24 rounded" :src="instrument.previewImage.url" alt="instrument-preview"/>
         <div>
           <h4 class="font-bold pt-2">{{instrument.name}}</h4>
           <p class="text-sm">{{userData.user.company ?? userData.user.name + " " + userData.user.lastname}}</p>
@@ -47,16 +67,20 @@ const instrument = userData.value.instruments.filter(el => el.objectId === id)[0
 
       <v-tabs-window v-model="tab" class="w-2/3">
         <v-tabs-window-item :value=1>
-          <v-card title="Instrument info" >
+          <v-card class="mb-4">
+            <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Instrument type</v-card-title>
+            <div class="flex align-center gap-8 p-6">
+              <img class="rounded w-[50px] h-[50px] object-cover" alt="instrument-pic" src="@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp"/>
+              <p>{{instrument.type.name}}</p>
+            </div>
+          </v-card>
+          <v-card class="mb-4">
+            <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Instrument info</v-card-title>
             <table class="w-full">
               <tbody class="text-sm">
               <tr>
-                <td class="px-6 min-w-[150px]">Picture</td>
-                <td><div class="h-12 w-12 bg-grei rounded"></div></td>
-              </tr>
-              <tr>
-                <td class="px-6">Audio Files</td>
-                <td class="flex gap-2 py-4"><div class="h-12 w-12 bg-grei rounded"></div> <div class="h-12 w-12 bg-grei rounded"></div></td>
+                <td class="px-6 min-w-[150px]">Images</td>
+                <td class="flex gap-2 py-4"><img v-for="img in pics" :key="img.name" class="h-12 w-12 object-cover rounded" :src="img.file.url" alt="instrument-pic"/></td>
               </tr>
               <tr v-if="instrument.type.name === 'Violin'">
                 <td class="px-6">Size</td>
@@ -144,6 +168,26 @@ const instrument = userData.value.instruments.filter(el => el.objectId === id)[0
               </tr>
               </tbody>
             </table>
+          </v-card>
+          <v-card class="mb-4">
+            <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Video links</v-card-title>
+            <v-card-item>
+              <ul>
+                <li v-for="link in links" :key="link.name" class="flex gap-8 py-2">
+                  <p>{{link.name}}</p>
+                </li>
+              </ul>
+            </v-card-item>
+          </v-card>
+          <v-card>
+            <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Audio files</v-card-title>
+            <v-card-item>
+              <ul>
+                <li v-for="audio in audios" :key="audio.file.name" class="flex gap-8 py-2">
+                  <p>{{audio.file.name}}</p>
+                </li>
+              </ul>
+            </v-card-item>
           </v-card>
         </v-tabs-window-item>
 

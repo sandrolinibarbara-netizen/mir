@@ -291,10 +291,10 @@
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
             <label for="board" class="flex flex-col gap-1 w-[50%]">Tavola
-              <input id="board" type="tel" class="rounded bg-white p-2" v-model="electricGuitar.board"/>
+              <input id="board" type="text" class="rounded bg-white p-2" v-model="electricGuitar.board"/>
             </label>
             <label for="mech" class="flex flex-col gap-1 w-[50%]">Meccaniche
-              <input id="mech" type="email" class="rounded bg-white p-2" v-model="electricGuitar.mech"/>
+              <input id="mech" type="text" class="rounded bg-white p-2" v-model="electricGuitar.mech"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
@@ -359,10 +359,10 @@
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
             <label for="bottom" class="flex flex-col gap-1 w-[50%]">Fondo
-              <input id="bottom" type="tel" class="rounded bg-white p-2" v-model="violin.bottom"/>
+              <input id="bottom" type="text" class="rounded bg-white p-2" v-model="violin.bottom"/>
             </label>
             <label for="head" class="flex flex-col gap-1 w-[50%]">Fasce a testa
-              <input id="head" type="email" class="rounded bg-white p-2" v-model="violin.strips"/>
+              <input id="head" type="text" class="rounded bg-white p-2" v-model="violin.strips"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
@@ -370,15 +370,15 @@
               <input id="measurements" type="text" class="rounded bg-white p-2" v-model="violin.measurements"/>
             </label>
             <label for="width-top" class="flex flex-col gap-1 w-[50%]">Larghezza superiore
-              <input id="width-top" type="text" class="rounded bg-white p-2" v-model="violin.larghezzaS"/>
+              <input id="width-top" type="text" class="rounded bg-white p-2" v-model="violin['top-width']"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
             <label for="width-central" class="flex flex-col gap-1 w-[50%]">Larghezza centrale
-              <input id="width-central" type="text" class="rounded bg-white p-2" v-model="violin.larghezzaC"/>
+              <input id="width-central" type="text" class="rounded bg-white p-2" v-model="violin['central-width']"/>
             </label>
             <label for="width-bottom" class="flex flex-col gap-1 w-[50%]">Larghezza inferiore
-              <input id="width-bottom" type="text" class="rounded bg-white p-2" v-model="violin.larghezzaI"/>
+              <input id="width-bottom" type="text" class="rounded bg-white p-2" v-model="violin['bottom-width']"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">

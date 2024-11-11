@@ -361,6 +361,8 @@ export const useUserStore = defineStore('userStore', {
             instrument.set('owner', user);
             instrument.set('name', infos.name);
             instrument.set('yearOfConstruction', Number(infos.year));
+            const parseFile = new Parse.File(infos.instrumentPics[0].name, infos.instrumentPics[0]);
+            instrument.set('previewImage', parseFile);
 
             if(infos.measurements) {
                 const sizes = infos.measurements.split('x');
@@ -432,36 +434,39 @@ export const useUserStore = defineStore('userStore', {
             await instrument.save();
 
             const mediaArr = [];
+            const Media = Parse.Object.extend('InstrumentMedia');
 
-            const Link = Parse.Object.extend('InstrumentLinks');
             infos.instrumentLinks.forEach(el => {
-                const link = new Link();
-                link.set('link', el);
+                const link = new Media();
+                link.set('name', el);
+                link.set('type', 'link')
                 link.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
                 mediaArr.push(link);
             })
 
-            const Pic = Parse.Object.extend('InstrumentPics');
             infos.instrumentPics.forEach(el => {
-                const pic = new Pic();
+                const pic = new Media();
                 const parseFile = new Parse.File(el.name, el)
                 pic.set('name', el.name);
-                pic.set('image', parseFile);
+                pic.set('file', parseFile);
+                pic.set('type', 'image')
                 pic.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
                 mediaArr.push(pic);
             })
 
-            const Audio = Parse.Object.extend('InstrumentAudios');
             infos.instrumentAudios.forEach(el => {
-                const audio = new Audio();
+                const audio = new Media();
                 const parseFile = new Parse.File(el.name, el)
                 audio.set('name', el.name);
-                audio.set('image', parseFile);
+                audio.set('file', parseFile);
+                audio.set('type', 'audio')
                 audio.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
                 mediaArr.push(audio);
             })
 
             await Parse.Object.saveAll(mediaArr);
+
+            await navigateTo(`personal-area/profile/${user.id}`)
         }
     }
 })

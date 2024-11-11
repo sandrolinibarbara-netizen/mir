@@ -25,6 +25,37 @@ type Subscription = {
     plan: number
 }
 
+type Instrument = {
+    name: string,
+    year: string,
+    type: string,
+    instrumentPics?: File[],
+    instrumentLinks?: string[],
+    instrumentAudios?: File[],
+    paletta?: string,
+    manico?: string,
+    board?: string,
+    mech?: string,
+    binding?: string,
+    battipenna?: string,
+    cordiera?: string,
+    corde?: string,
+    fork?: string,
+    pickup?: string,
+    tastiera?: string,
+    varnish?: string,
+    bio?: string,
+    bottom?: string,
+    strips?: string,
+    measurements?: string,
+    'top-width'?: string,
+    'central-width'?: string,
+    'bottom-width'?: string,
+    tag?: string,
+    bridge?: string,
+
+}
+
 type User = {
     id?: string,
     token?: string,
@@ -319,6 +350,118 @@ export const useUserStore = defineStore('userStore', {
                 console.log(error.message)
             }
 
+        },
+        async createInstrument(infos:Instrument) {
+            Parse.enableEncryptedUser();
+            Parse.secret = 'QUASO';
+
+            const user = Parse.User.current();
+            const Instrument = Parse.Object.extend('Instrument');
+            const instrument = new Instrument();
+            instrument.set('owner', user);
+            instrument.set('name', infos.name);
+            instrument.set('yearOfConstruction', Number(infos.year));
+
+            if(infos.measurements) {
+                const sizes = infos.measurements.split('x');
+                instrument.set('measurements', {"width": sizes[0], "height": sizes[1], "depth": sizes[2]})
+            }
+            if(infos["top-width"]) {
+                instrument.set('topWidth', infos["top-width"])
+            }
+            if(infos["central-width"]) {
+                instrument.set('centralWidth', infos["central-width"])
+            }
+            if(infos["bottom-width"]) {
+                instrument.set('bottomWidth', infos["bottom-width"])
+            }
+            if(infos.varnish) {
+                instrument.set('varnish', infos.varnish)
+            }
+            if(infos.board) {
+                instrument.set('board', infos.board)
+            }
+            if(infos.bottom) {
+                instrument.set('bottom', infos.bottom)
+            }
+            if(infos.strips) {
+                instrument.set('strips', infos.strips)
+            }
+            if(infos.fork) {
+                instrument.set('fork', infos.fork)
+            }
+            if(infos.bridge) {
+                instrument.set('bridge', infos.bridge)
+            }
+            if(infos.tag) {
+                instrument.set('tag', infos.tag)
+            }
+            if(infos.paletta) {
+                instrument.set('paletta', infos.paletta)
+            }
+            if(infos.manico) {
+                instrument.set('manico', infos.manico)
+            }
+            if(infos.mech) {
+                instrument.set('mech', infos.mech)
+            }
+            if(infos.binding) {
+                instrument.set('binding', infos.binding)
+            }
+            if(infos.battipenna) {
+                instrument.set('battipenna', infos.battipenna)
+            }
+            if(infos.cordiera) {
+                instrument.set('cordiera', infos.cordiera)
+            }
+            if(infos.corde) {
+                instrument.set('corde', infos.corde)
+            }
+            if(infos.pickup) {
+                instrument.set('pickUp', infos.pickup)
+            }
+            if(infos.tastiera) {
+                instrument.set('tastiera', infos.tastiera)
+            }
+            if(infos.bio) {
+                instrument.set('description', infos.bio)
+            }
+
+            instrument.set('type', {className: "InstrumentType", objectId: infos.type, __type: "Pointer"})
+            instrument.set('status', {className: "InstrumentStatus", objectId: 'UCCCOZxhe3', __type: "Pointer"});
+            await instrument.save();
+
+            const mediaArr = [];
+
+            const Link = Parse.Object.extend('InstrumentLinks');
+            infos.instrumentLinks.forEach(el => {
+                const link = new Link();
+                link.set('link', el);
+                link.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
+                mediaArr.push(link);
+            })
+
+            const Pic = Parse.Object.extend('InstrumentPics');
+            infos.instrumentPics.forEach(el => {
+                const pic = new Pic();
+                const parseFile = new Parse.File(el.name, el)
+                pic.set('name', el.name);
+                pic.set('image', parseFile);
+                pic.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
+                mediaArr.push(pic);
+            })
+
+            const Audio = Parse.Object.extend('InstrumentAudios');
+            infos.instrumentAudios.forEach(el => {
+                const audio = new Audio();
+                const parseFile = new Parse.File(el.name, el)
+                audio.set('name', el.name);
+                audio.set('image', parseFile);
+                audio.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
+                mediaArr.push(audio);
+            })
+
+            await Parse.Object.saveAll(mediaArr);
         }
     }
 })

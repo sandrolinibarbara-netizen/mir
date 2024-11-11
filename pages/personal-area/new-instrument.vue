@@ -1,5 +1,7 @@
 <script setup lang="ts">
 
+  import {useUserStore} from "@/stores/User";
+
   definePageMeta({
     layout: 'backoffice',
     middleware: ['backoffice']
@@ -9,6 +11,8 @@
     name: string,
     src: string
   }
+
+  const userStore = useUserStore();
 
   const { data:types, status } = useLazyFetch('/api/instruments/categoriesTypes', {
     transform: (data) => {
@@ -26,7 +30,7 @@
       return data;
     }
   });
-  console.log(types);
+
 
   const selectedStepper = ref(1);
   const errorMessage = ref('');
@@ -42,44 +46,59 @@
 
   // instruments data refs
   const electricGuitar = ref({
-    nome: '',
-    anno: '',
+    name: '',
+    year: '',
     paletta: '',
     manico: '',
-    tavola: '',
-    meccaniche: '',
+    board: '',
+    mech: '',
     binding: '',
     battipenna: '',
     cordiera: '',
     corde: '',
-    diapason: '',
+    fork: '',
     pickup: '',
     tastiera: '',
-    vernice: '',
-    bio: ''
+    varnish: '',
+    bio: '',
+    instrumentPics: [],
+    instrumentLinks: [],
+    instrumentAudios: [],
+    type: ''
   });
   let electricGuitarMap;
   const violin = ref({
-    nome: '',
-    anno: '',
-    fondo: '',
-    fasce: '',
-    tavola: '',
-    misure: '',
-    'larghezza-superiore': '',
-    'larghezza-centrale': '',
-    'larghezza-inferiore': '',
-    etichetta: '',
-    diapason: '',
-    ponticello: '',
-    vernice: '',
-    bio: ''
+    name: '',
+    year: '',
+    bottom: '',
+    strips: '',
+    board: '',
+    measurements: '',
+    'top-width': '',
+    'central-width': '',
+    'bottom-width': '',
+    tag: '',
+    fork: '',
+    bridge: '',
+    varnish: '',
+    bio: '',
+    instrumentPics: [],
+    instrumentLinks: [],
+    instrumentAudios: [],
+    type: ''
   });
   let violinMap;
 
   const fileObjectURL = (file: File) => {
     return URL.createObjectURL(file);
   };
+  const linksArrLength = computed(() => {
+    if(links.value.length === 0 || links.value.length === 1) {
+      return 1;
+    } else {
+      return links.value.length
+    }
+  })
 
   function selectCategory(e) {
     clearError();
@@ -89,18 +108,28 @@
     if(e.currentTarget.value === 'Bowed String Instrument') {
       types.value.forEach(el => {
           if(el.name && el.category.name === 'Bowed String Instrument') typesList.value.push(el.name);
-          console.log(typesList.value)
       })
     } else if(e.currentTarget.value === 'Plucked Instrument') {
       types.value.forEach(el => {
         if(el.name && el.category.name === 'Plucked Instrument') typesList.value.push(el.name);
-        console.log(typesList.value)
       })
     }
   }
 
   function clearError() {
     errorMessage.value = '';
+  }
+
+  function addType() {
+    clearError();
+    const type = types.value.filter(el => el.name === selectedType.value)[0];
+    switch(selectedType.value) {
+      case 'Violin':
+        violin.value.type = type.objectId;
+        break;
+      case 'Electric Guitar':
+        electricGuitar.value.type = type.objectId;
+    }
   }
 
   const next = () => {
@@ -113,9 +142,17 @@
     }
     if(selectedStepper.value === 5 && selectedType.value === 'Violin') {
       violinMap = new Map(Object.entries(violin.value));
+      violinMap.delete('instrumentPics');
+      violinMap.delete('instrumentAudios');
+      violinMap.delete('instrumentLinks');
+      violinMap.delete('type');
 
     } else if(selectedStepper.value === 5 && selectedType.value === 'Electric Guitar') {
-      electricGuitarMap = new Map(Object.entries(electricGuitar.value))
+      electricGuitarMap = new Map(Object.entries(electricGuitar.value));
+      electricGuitar.delete('instrumentPics');
+      electricGuitar.delete('instrumentAudios');
+      electricGuitar.delete('instrumentLinks');
+      electricGuitar.delete('type');
     }
   }
 
@@ -177,13 +214,22 @@
     links.value.push('')
   }
 
-  const linksArrLength = computed(() => {
-    if(links.value.length === 0 || links.value.length === 1) {
-      return 1;
-    } else {
-      return links.value.length
+  function submit(type:string) {
+    switch(type) {
+      case 'violin':
+        violin.value.instrumentPics = picsFiles;
+        violin.value.instrumentAudios = audioFiles;
+        violin.value.instrumentLinks = links;
+        userStore.createInstrument(violin.value);
+        break;
+      case 'electricGuitar':
+        electricGuitar.value.instrumentPics = picsFiles;
+        electricGuitar.value.instrumentAudios = audioFiles;
+        electricGuitar.value.instrumentLinks = links;
+        userStore.createInstrument(electricGuitar.value);
+        break;
     }
-  })
+  }
 </script>
 
 <template>
@@ -203,7 +249,7 @@
               <p>{{category.name}}</p>
           </div>
         </div>
-        <v-select v-model="selectedType" :items="typesList" :disabled="typesList.length === 0" class="w-[200px]" @update:modelValue="clearError"></v-select>
+        <v-select v-model="selectedType" :items="typesList" :disabled="typesList.length === 0" class="w-[200px]" @update:modelValue="addType"></v-select>
       </div>
     </template>
     <template v-slot:item.2>
@@ -221,7 +267,7 @@
           <input :id="`pic-${n}`" type="file" @change="generateNewInput"/>
           </div>
         </div>
-        <div v-if="selectedType === 'Electric Guitar'" class="w-[80%] flex flex-col align-center justify-center gap-8">
+        <form @submit.prevent="submit('electricGuitar')" id="instrument-data" v-if="selectedType === 'Electric Guitar'" class="w-[80%] flex flex-col align-center justify-center gap-8">
             <h3 class="font-semibold text-xl font-regular">Instrument data</h3>
             <p class="text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
               Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
@@ -229,10 +275,10 @@
 
           <div class="flex justify-between gap-4 mt-2 w-full">
             <label for="name" class="flex flex-col gap-1 w-[50%]">Nome
-              <input id="name" type="text" class="rounded bg-white p-2" v-model="electricGuitar.nome"/>
+              <input id="name" type="text" class="rounded bg-white p-2" v-model="electricGuitar.name"/>
             </label>
             <label for="year" class="flex flex-col gap-1 w-[50%]">Anno di costruzione
-              <input id="year" type="text" class="rounded bg-white p-2" v-model="electricGuitar.anno"/>
+              <input id="year" type="text" class="rounded bg-white p-2" v-model="electricGuitar.year"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
@@ -245,10 +291,10 @@
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
             <label for="board" class="flex flex-col gap-1 w-[50%]">Tavola
-              <input id="board" type="tel" class="rounded bg-white p-2" v-model="electricGuitar.tavola"/>
+              <input id="board" type="tel" class="rounded bg-white p-2" v-model="electricGuitar.board"/>
             </label>
             <label for="mech" class="flex flex-col gap-1 w-[50%]">Meccaniche
-              <input id="mech" type="email" class="rounded bg-white p-2" v-model="electricGuitar.meccaniche"/>
+              <input id="mech" type="email" class="rounded bg-white p-2" v-model="electricGuitar.mech"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
@@ -268,8 +314,8 @@
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
-            <label for="diapason" class="flex flex-col gap-1 w-[50%]">Diapason
-              <input id="diapason" type="text" class="rounded bg-white p-2" v-model="electricGuitar.diapason"/>
+            <label for="fork" class="flex flex-col gap-1 w-[50%]">Diapason
+              <input id="fork" type="text" class="rounded bg-white p-2" v-model="electricGuitar.fork"/>
             </label>
             <label for="pickup" class="flex flex-col gap-1 w-[50%]">Pick up
               <input id="pickup" type="text" class="rounded bg-white p-2" v-model="electricGuitar.pickup"/>
@@ -280,7 +326,7 @@
               <input id="keys" type="text" class="rounded bg-white p-2" v-model="electricGuitar.tastiera"/>
             </label>
             <label for="varnish" class="flex flex-col gap-1 w-[50%]">Finitura/Vernice
-              <input id="varnish" type="text" class="rounded bg-white p-2" v-model="electricGuitar.vernice"/>
+              <input id="varnish" type="text" class="rounded bg-white p-2" v-model="electricGuitar.varnish"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 mb-8 w-full">
@@ -288,8 +334,8 @@
               <textarea id="bio" type="text" class="rounded bg-white p-2" v-model="electricGuitar.bio"/>
             </label>
           </div>
-        </div>
-        <div v-else class="w-[80%] flex flex-col align-center justify-center gap-8">
+        </form>
+        <form @submit.prevent="submit('violin')" id="instrument-data" v-else-if="selectedType === 'Violin'" class="w-[80%] flex flex-col align-center justify-center gap-8">
           <h3 class="font-semibold text-xl font-regular">Instrument data</h3>
           <p class="text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
             Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
@@ -297,31 +343,31 @@
 
           <div class="flex justify-between gap-4 mt-2 w-full">
             <label for="name" class="flex flex-col gap-1 w-[50%]">Nome
-              <input id="name" type="text" class="rounded bg-white p-2" v-model="violin.nome"/>
+              <input id="name" type="text" class="rounded bg-white p-2" v-model="violin.name"/>
             </label>
             <label for="year" class="flex flex-col gap-1 w-[50%]">Anno di costruzione
-              <input id="year" type="text" class="rounded bg-white p-2" v-model="violin.anno"/>
+              <input id="year" type="text" class="rounded bg-white p-2" v-model="violin.year"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
             <label for="varnish" class="flex flex-col gap-1 w-[50%]">Vernice
-              <input id="varnish" type="text" class="rounded bg-white p-2" v-model="violin.vernice"/>
+              <input id="varnish" type="text" class="rounded bg-white p-2" v-model="violin.varnish"/>
             </label>
             <label for="board" class="flex flex-col gap-1 w-[50%]">Tavola
-              <input id="board" type="text" class="rounded bg-white p-2" v-model="violin.tavola"/>
+              <input id="board" type="text" class="rounded bg-white p-2" v-model="violin.board"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
             <label for="bottom" class="flex flex-col gap-1 w-[50%]">Fondo
-              <input id="bottom" type="tel" class="rounded bg-white p-2" v-model="violin.fondo"/>
+              <input id="bottom" type="tel" class="rounded bg-white p-2" v-model="violin.bottom"/>
             </label>
             <label for="head" class="flex flex-col gap-1 w-[50%]">Fasce a testa
-              <input id="head" type="email" class="rounded bg-white p-2" v-model="violin.fasce"/>
+              <input id="head" type="email" class="rounded bg-white p-2" v-model="violin.strips"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
             <label for="measurements" class="flex flex-col gap-1 w-[50%]">Misure
-              <input id="measurements" type="text" class="rounded bg-white p-2" v-model="violin.misure"/>
+              <input id="measurements" type="text" class="rounded bg-white p-2" v-model="violin.measurements"/>
             </label>
             <label for="width-top" class="flex flex-col gap-1 w-[50%]">Larghezza superiore
               <input id="width-top" type="text" class="rounded bg-white p-2" v-model="violin.larghezzaS"/>
@@ -337,15 +383,15 @@
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
             <label for="brand" class="flex flex-col gap-1 w-[50%]">Etichetta
-              <input id="brand" type="text" class="rounded bg-white p-2" v-model="violin.etichetta"/>
+              <input id="brand" type="text" class="rounded bg-white p-2" v-model="violin.tag"/>
             </label>
-            <label for="diapason" class="flex flex-col gap-1 w-[50%]">Diapason
-              <input id="diapason" type="text" class="rounded bg-white p-2" v-model="violin.diapason"/>
+            <label for="fork" class="flex flex-col gap-1 w-[50%]">Diapason
+              <input id="fork" type="text" class="rounded bg-white p-2" v-model="violin.fork"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 w-full">
             <label for="bridge" class="flex flex-col gap-1 w-[50%]">Ponticello
-              <input id="bridge" type="text" class="rounded bg-white p-2" v-model="violin.ponticello"/>
+              <input id="bridge" type="text" class="rounded bg-white p-2" v-model="violin.bridge"/>
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 mb-8 w-full">
@@ -353,7 +399,7 @@
               <textarea id="bio" type="text" class="rounded bg-white p-2" v-model="violin.bio"/>
             </label>
           </div>
-        </div>
+        </form>
       </div>
     </template>
     <template v-slot:item.3>
@@ -407,7 +453,7 @@
             <ul v-if="selectedType === 'Electric Guitar'">
               <li class="flex align-center gap-8 pb-2" style="border-bottom: #94a3b8 solid 1px">
                 <p>Immagini</p>
-                <div class="flex gap-2">
+                <div class="flex gap-2 pb-2">
                   <img :id="img.name" :src="fileObjectURL(img)" alt="instrument-photo" class="w-[50px] h-[50px] object-cover rounded" v-for="img in picsFiles"/>
                 </div>
               </li>
@@ -417,7 +463,7 @@
               </li>
             </ul>
             <ul v-if="selectedType === 'Violin'">
-              <li class="flex align-center gap-8" style="border-bottom: #94a3b8 solid 1px">
+              <li class="flex align-center gap-8 pb-2" style="border-bottom: #94a3b8 solid 1px">
                 <p>Immagini</p>
                 <div class="flex gap-2 pb-2">
                   <img :id="img.name" :src="fileObjectURL(img)" alt="instrument-photo" class="w-[50px] h-[50px] object-cover rounded" v-for="img in picsFiles"/>
@@ -425,7 +471,7 @@
               </li>
                 <li v-for="(value, key) in violinMap" :key="key" style="border-bottom: #94a3b8 solid 1px" class="flex gap-8 py-2">
                   <p>{{propertyName(value[0])}}</p>
-                  <p>{{value[1]}}</p>
+                  <p >{{value[1]}}</p>
                 </li>
             </ul>
             </v-card-item>
@@ -455,7 +501,7 @@
     </template>
     <template v-slot:next>
       <button v-if="selectedStepper < 5" @click="next" type="button" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Next &rarr;</button>
-      <button v-else form="personal-data" type="submit" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Submit &rarr;</button>
+      <button v-else form="instrument-data" type="submit" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Submit &rarr;</button>
     </template>
     <div class="w-[50%] mx-auto px-8 py-4 mb-4 bg-red-500 rounded text-white" style="border: #fca5a5 solid 1px" v-if="errorMessage !== ''">
       {{errorMessage}}

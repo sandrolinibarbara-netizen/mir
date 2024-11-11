@@ -1,8 +1,32 @@
 <script setup lang="ts">
+
   definePageMeta({
     layout: 'backoffice',
     middleware: ['backoffice']
   });
+
+  type Category = {
+    name: string,
+    src: string
+  }
+
+  const { data:types, status } = useLazyFetch('/api/instruments/categoriesTypes', {
+    transform: (data) => {
+      const categoriesArr:Category[] = [];
+      data.forEach(el => {
+        if(!categoriesArr.includes(el.category.name)) {
+          if(el.category.name === 'Plucked Instrument') {
+            categoriesArr.push({name: el.category.name, src : new URL(`@/assets/images/pc_main_acoustic_guitars_na_sp.jpg`, import.meta.url).href})
+          } else if(el.category.name === 'Bowed String Instrument') {
+            categoriesArr.push({name: el.category.name, src : new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href})
+          }
+        }
+      })
+      data.unshift({categories: categoriesArr});
+      return data;
+    }
+  });
+  console.log(types);
 
   const selectedStepper = ref(1);
   const errorMessage = ref('');
@@ -63,9 +87,15 @@
     typesList.value = [];
     selectedType.value = undefined;
     if(e.currentTarget.value === 'Bowed String Instrument') {
-      typesList.value.push('Violin');
+      types.value.forEach(el => {
+          if(el.name && el.category.name === 'Bowed String Instrument') typesList.value.push(el.name);
+          console.log(typesList.value)
+      })
     } else if(e.currentTarget.value === 'Plucked Instrument') {
-      typesList.value.push('Electric Guitar');
+      types.value.forEach(el => {
+        if(el.name && el.category.name === 'Plucked Instrument') typesList.value.push(el.name);
+        console.log(typesList.value)
+      })
     }
   }
 
@@ -109,7 +139,7 @@
   function generateNewInput(e) {
     const picsFilesPosition = Number(e.target.id.split('-')[1])
     const labelInput = document.getElementById('label-' + e.target.id);
-    while(labelInput.firstChild) {
+    while(labelInput?.firstChild) {
       labelInput.removeChild(labelInput.lastChild)
     }
     labelInput.classList.remove('px-8', 'py-2')
@@ -130,10 +160,10 @@
   function generateNewInputAudio(e) {
     const audioFilesPosition = Number(e.target.id.split('-')[1])
     const labelInput = document.getElementById('label-' + e.target.id);
-    while(labelInput.firstChild) {
+    while(labelInput?.firstChild) {
       labelInput.removeChild(labelInput.lastChild)
     }
-    labelInput.classList.add('break-all')
+    labelInput?.classList.add('break-all')
     const [file] = e.target.files;
     if(audioFilesPosition <= audioFiles.value.length) {
       audioFiles.value[audioFilesPosition - 1] = file
@@ -157,7 +187,8 @@
 </script>
 
 <template>
-  <v-stepper editable v-model="selectedStepper" :items="['Instrument type', 'Data and photo', 'Video links', 'Audio files', 'Recap']" bg-color="#EFEFEF" class="w-[100%] m-auto py-12 large">
+  <div v-if="status === 'pending'"> Loading...</div>
+  <v-stepper v-else editable v-model="selectedStepper" :items="['Instrument type', 'Data and photo', 'Video links', 'Audio files', 'Recap']" bg-color="#EFEFEF" class="w-[100%] m-auto py-12 large">
     <template v-slot:item.1>
       <div class="flex flex-col align-center justify-center gap-8">
         <h3 class="font-semibold text-xl font-regular">Instrument category info</h3>
@@ -165,17 +196,11 @@
           Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
           Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
         <div class="flex align-center justify-center w-full gap-4">
-          <div class="flex flex-col gap-4 align-center w-[40%]">
-            <button value="Plucked Instrument" @click="selectCategory" :class="`rounded ${selectedCategory === 'Plucked Instrument' ? 'active' : ''}`">
-            <img alt="guitar" src="@/assets/images/pc_main_acoustic_guitars_na_sp.jpg" class="w-full rounded"/>
+          <div v-for="category in types[0].categories" :key="category.name" class="flex flex-col gap-4 align-center w-[40%]">
+            <button :value="`${category.name}`" @click="selectCategory" :class="`rounded ${selectedCategory === category.name ? 'active' : ''}`">
+            <img alt="guitar" :src="`${category.src}`" class="w-full rounded"/>
             </button>
-              <p>Plucked Instrument</p>
-          </div>
-          <div class="flex flex-col gap-4 align-center w-[40%]">
-            <button value="Bowed String Instrument" @click="selectCategory" :class="`rounded ${selectedCategory === 'Bowed String Instrument' ? 'active' : ''}`">
-              <img alt="violin" src="@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp"/>
-            </button>
-            <p>Bowed String Instrument</p>
+              <p>{{category.name}}</p>
           </div>
         </div>
         <v-select v-model="selectedType" :items="typesList" :disabled="typesList.length === 0" class="w-[200px]" @update:modelValue="clearError"></v-select>

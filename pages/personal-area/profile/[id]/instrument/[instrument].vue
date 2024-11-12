@@ -14,7 +14,8 @@ const tab = ref();
 const status = ['Approved', 'Published', 'Pending', 'ActionRequested'];
 const links = ref([]);
 const pics = ref([]);
-const audios = ref([])
+const audios = ref([]);
+const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
 
 const instrument = userData.value.instruments.filter(el => el.objectId === id)[0]
 const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/${id}`, {
@@ -42,7 +43,7 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
     <h3 class="font-regular text-3xl pb-4 pl-2">INSTRUMENT PROFILE</h3>
     <v-card class="w-full px-8 py-8 font-regular">
       <div class="flex gap-4">
-        <img class="w-24 h-24 rounded" :src="instrument.previewImage.url" alt="instrument-preview"/>
+        <img class="w-24 h-24 rounded" :src="instrument.previewImage ? instrument.previewImage.url : defaultPic" alt="instrument-preview"/>
         <div>
           <h4 class="font-bold pt-2">{{instrument.name}}</h4>
           <p class="text-sm">{{userData.user.company ?? userData.user.name + " " + userData.user.lastname}}</p>
@@ -81,7 +82,11 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
                 <td class="px-6 min-w-[150px]">Images</td>
                 <td class="flex gap-2 py-4">
                   <p v-if="mediaStatus === 'pending'">Loading...</p>
-                  <img v-else v-for="img in pics" :key="img.name" class="h-12 w-12 object-cover rounded" :src="img.file.url" alt="instrument-pic"/></td>
+                  <div v-else class="flex gap-2">
+                    <img v-if="pics.length > 0" v-for="img in pics" :key="img.name" class="h-12 w-12 object-cover rounded" :src="img.file.url" alt="instrument-pic"/>
+                    <p v-else>No pictures were uploaded for this instrument</p>
+                  </div>
+                </td>
               </tr>
               <tr v-if="instrument.type.name === 'Violin'">
                 <td class="px-6">Size</td>
@@ -174,10 +179,13 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Video links</v-card-title>
             <v-card-item>
               <ul>
-                <li v-for="link in links" :key="link.name" class="flex gap-8 py-2">
-                  <p v-if="mediaStatus === 'pending'">Loading...</p>
-                  <p v-else>{{link.name}}</p>
-                </li>
+                <li v-if="mediaStatus === 'pending'">Loading...</li>
+                <div v-else>
+                  <p v-if="links.length === 0">No links were uploaded for this instrument</p>
+                  <li v-else v-for="link in links" :key="link.name" class="flex gap-8 py-2">
+                      <p>{{link.name}}</p>
+                  </li>
+                </div>
               </ul>
             </v-card-item>
           </v-card>
@@ -185,10 +193,13 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Audio files</v-card-title>
             <v-card-item>
               <ul>
-                <li v-for="audio in audios" :key="audio.file.name" class="flex gap-8 py-2">
-                  <p v-if="mediaStatus === 'pending'">Loading...</p>
-                  <p v-else>{{audio.file.name}}</p>
-                </li>
+                <li v-if="mediaStatus === 'pending'">Loading...</li>
+                <div v-else>
+                  <p v-if="audios.length === 0">No audio files were uploaded for this instrument</p>
+                  <li v-else v-for="audio in audios" :key="audio.file.name" class="flex gap-8 py-2">
+                      <p>{{audio.file.name}}</p>
+                  </li>
+                </div>
               </ul>
             </v-card-item>
           </v-card>

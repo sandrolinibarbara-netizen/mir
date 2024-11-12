@@ -326,7 +326,7 @@ export const useUserStore = defineStore('userStore', {
 
             await sub.save();
 
-            await navigateTo('/')
+            await navigateTo('/subscription/wait-approval')
         },
         async updateSub() {
             if(!this.currentUser.id) return;

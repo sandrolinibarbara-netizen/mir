@@ -5,7 +5,7 @@
   const userStore = useUserStore();
   userStore.getAllUserInfo(id);
   const {userData, isLoading} = storeToRefs(userStore)
-
+  const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
   const userStatus = {status: ['Active', 'Disabled'], user: 'subbed'}
   const tab = ref();
 
@@ -29,7 +29,7 @@
       <h3 class="font-regular text-3xl pb-4 pl-2">USER PROFILE</h3>
       <v-card class="w-full px-8 py-8 font-regular">
         <div class="flex gap-4">
-          <div class="bg-grei w-24 h-24 rounded"></div>
+          <img class="h-24 w-24 object-cover rounded" :src="userData.user.avatar?.url ? userData.user.avatar.url : defaultPic" alt="user-avatar"/>
           <div>
             <h4 class="font-bold pt-2">{{userData.user.company ?? userData.user.name + " " + userData.user.lastname}}</h4>
             <p class="text-sm">{{userData.type}}</p>
@@ -61,11 +61,11 @@
                 <tbody class="text-sm">
                 <tr>
                   <td class="px-6">Picture</td>
-                  <td><div class="h-12 w-12 bg-grei rounded"></div></td>
+                  <td><img class="h-12 w-12 object-cover rounded" :src="userData.user.avatar?.url ? userData.user.avatar.url : defaultPic" alt="user-avatar"/></td>
                 </tr>
                 <tr>
                   <td class="px-6">ID Card</td>
-                  <td class="flex gap-2 py-4"><div class="h-12 w-12 bg-grei rounded"></div> <div class="h-12 w-12 bg-grei rounded"></div></td>
+                  <td class="flex gap-2 py-4"><img class="h-12 w-12 object-cover rounded" :src="userData.user.idFront?.url ? userData.user.idFront.url : defaultPic" alt="user-avatar"/> <img class="h-12 w-12 object-cover rounded" :src="userData.user.idBack?.url ? userData.user.idBack.url : defaultPic" alt="user-avatar"/></td>
                 </tr>
                 <tr>
                   <td class="px-6">Subscription</td>

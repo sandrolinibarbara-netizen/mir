@@ -13,8 +13,8 @@ const {isLoading, currentUser} = storeToRefs(userStore);
       return '399,00'
     }
   })
-async function goTo() {
-    await navigateTo('/subscription/success');
+function goTo() {
+  userStore.updateUserACL();
 }
 </script>
 

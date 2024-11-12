@@ -26,12 +26,6 @@
   ]
   const selectedStepper = ref(1);
 
-  const userPics = ref({
-    avatar: '',
-    'id-front': '',
-    'id-back': ''
-  })
-
   const selectedPlan = ref({
     value: 0,
     name: '',
@@ -50,7 +44,12 @@
     email: '',
     city: '',
     country: '',
-    plan: 0
+    plan: 0,
+    userPics: {
+      avatar: '',
+      'id-front': '',
+      'id-back': ''
+    }
   })
   const next = () => {
     if (selectedStepper.value < 2) {
@@ -86,7 +85,7 @@
   function generateNewInput(e) {
     const labelInput = document.getElementById('label-' + e.target.id);
     while(labelInput.firstChild) {
-      labelInput.removeChild(labelInput.lastChild)
+      labelInput?.removeChild(labelInput.lastChild)
     }
     labelInput.classList.remove('px-8', 'py-2')
     const imagePreview = document.createElement('img');
@@ -95,9 +94,8 @@
     imagePreview.setAttribute('alt', 'user-' + e.target.id);
     labelInput.append(imagePreview)
     const [file] = e.target.files;
-    userPics.value[e.target.id] = file;
+    userInfo.value.userPics[e.target.id] = file;
     imagePreview?.setAttribute('src', URL.createObjectURL(file));
-    console.log(userPics)
   }
 </script>
 

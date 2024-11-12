@@ -13,7 +13,6 @@ export default defineEventHandler(async () => {
         queryItem.include("status");
         queryItem.include('type');
         const instruments = await queryItem.find();
-
         return await Promise.all([users, instruments]);
 
     } catch(error: any) {

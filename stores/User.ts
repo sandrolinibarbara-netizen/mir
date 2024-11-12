@@ -22,7 +22,12 @@ type Subscription = {
     email?: string,
     city: string,
     country: string,
-    plan: number
+    plan: number,
+    userPics: {
+        avatar: File,
+        'id-front': File,
+        'id-back': File
+    }
 }
 
 type Instrument = {
@@ -266,24 +271,13 @@ export const useUserStore = defineStore('userStore', {
             const res = await admins.query().find();
             const acl = new Parse.ACL();
             for(let i = 0; i < res.length; i++) {
-                acl.setReadAccess(res[i].id, true);
                 acl.setWriteAccess(res[i].id, true);
             }
+            acl.setPublicReadAccess(true);
             acl.setReadAccess(this.currentUser.id, true);
             acl.setWriteAccess(this.currentUser.id, true);
 
             user.setACL(acl);
-            await user.save();
-
-            const Sub = Parse.Object.extend('Subscription');
-            const sub = new Sub();
-            sub.set('type', roleName);
-            sub.set('user', user);
-            sub.set('isActive', false);
-            sub.set('userStatus', {className: "UserStatus", objectId: 'UkoGsHEFwi', __type: "Pointer"})
-            sub.setACL(acl);
-
-            await sub.save();
 
             if(infos.name !== '') {
                 user.set('name', infos.name);
@@ -293,6 +287,14 @@ export const useUserStore = defineStore('userStore', {
             if(infos.company !== '') {
                 user.set('company', infos.company)
             }
+
+            const avatarFile = new Parse.File(infos.userPics.avatar.name, infos.userPics.avatar)
+            const idFrontFile = new Parse.File(infos.userPics["id-front"].name, infos.userPics["id-front"])
+            const idBackFile = new Parse.File(infos.userPics["id-back"].name, infos.userPics["id-back"])
+
+            user.set('avatar', avatarFile);
+            user.set('idFront', idFrontFile);
+            user.set('idBack', idBackFile);
 
             user.set('birthday', infos.birthday);
             user.set('vat', infos.vat);
@@ -309,6 +311,20 @@ export const useUserStore = defineStore('userStore', {
             }
 
             await user.save();
+
+            const Sub = Parse.Object.extend('Subscription');
+            const sub = new Sub();
+            sub.set('type', roleName);
+            sub.set('user', user);
+            sub.set('isActive', false);
+            sub.set('userStatus', {className: "UserStatus", objectId: 'UkoGsHEFwi', __type: "Pointer"})
+
+            const aclSub = new Parse.ACL();
+            aclSub.setPublicReadAccess(true);
+            aclSub.setPublicWriteAccess(true);
+            sub.setACL(aclSub)
+
+            await sub.save();
 
             await navigateTo('/')
         },
@@ -433,10 +449,10 @@ export const useUserStore = defineStore('userStore', {
             instrument.set('status', {className: "InstrumentStatus", objectId: 'UCCCOZxhe3', __type: "Pointer"});
             await instrument.save();
 
-            const mediaArr = [];
+            const mediaArr:any[] = [];
             const Media = Parse.Object.extend('InstrumentMedia');
 
-            infos.instrumentLinks.forEach(el => {
+            infos.instrumentLinks?.forEach(el => {
                 const link = new Media();
                 link.set('name', el);
                 link.set('type', 'link')
@@ -444,7 +460,7 @@ export const useUserStore = defineStore('userStore', {
                 mediaArr.push(link);
             })
 
-            infos.instrumentPics.forEach(el => {
+            infos.instrumentPics?.forEach(el => {
                 const pic = new Media();
                 const parseFile = new Parse.File(el.name, el)
                 pic.set('name', el.name);
@@ -454,7 +470,7 @@ export const useUserStore = defineStore('userStore', {
                 mediaArr.push(pic);
             })
 
-            infos.instrumentAudios.forEach(el => {
+            infos.instrumentAudios?.forEach(el => {
                 const audio = new Media();
                 const parseFile = new Parse.File(el.name, el)
                 audio.set('name', el.name);
@@ -467,6 +483,18 @@ export const useUserStore = defineStore('userStore', {
             await Parse.Object.saveAll(mediaArr);
 
             await navigateTo(`personal-area/profile/${user.id}`)
+        },
+        async updateUserACL() {
+            Parse.enableEncryptedUser();
+            Parse.secret = 'QUASO';
+            const user = Parse.User.current();
+
+            const acl = new Parse.ACL();
+            acl.setPublicReadAccess(true);
+            user.setACL(acl);
+            await user.save();
+
+            await navigateTo('/subscription/success');
         }
     }
 })

@@ -9,6 +9,7 @@ const allUsersStore = useAllUsersStore();
 const {users} = storeToRefs(allUsersStore);
 
 const singleUser = users.value.filter(el => el.user.objectId === id)[0];
+const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
 
 const userStatus = ref(singleUser.userStatus.name === 'Pending'
     ? {status: ['Approved', 'Rejected', 'Pending'], user: 'temporary'}
@@ -21,7 +22,7 @@ const accountStatus = ref(singleUser.userStatus.name);
 const companyName = computed(() => singleUser.user.company ? singleUser.user.company.toUpperCase() : null)
 const fullName = computed(() => singleUser.user.name ? singleUser.user.name.toUpperCase() + " " + singleUser.user.lastname.toUpperCase() : null);
 const tab = ref();
-const updateMessage = ref(false)
+const updateMessage = ref(false);
 
 
 const headers = [
@@ -37,13 +38,14 @@ const headers = [
 ]
 
 function changeSelect(reset = false) {
-  if(instrumentStatus.value !== instrument.status.name) {
+  console.log(accountStatus.value)
+  if(accountStatus.value !== singleUser.userStatus.name) {
     updateMessage.value = true
   } else {
     updateMessage.value = false
   }
   if(reset) {
-    instrumentStatus.value = instrument.status.name;
+    accountStatus.value = singleUser.userStatus.name;
     updateMessage.value = false
   }
 }
@@ -67,7 +69,7 @@ async function confirmStatus() {
     <h3 class="font-regular text-3xl pb-4 pl-2">&lt; {{singleUser.type.toUpperCase()}} LIST / {{companyName ?? fullName}}</h3>
     <v-card class="w-full px-8 py-8 font-regular">
       <div class="flex gap-4">
-        <div class="bg-grei w-24 h-24 rounded"></div>
+        <img class="h-24 w-24 object-cover rounded" :src="singleUser.user.avatar?.url ? singleUser.user.avatar.url : defaultPic" alt="user-avatar"/>
         <div>
           <h4 class="font-bold pt-2">{{singleUser.user.company ?? singleUser.user.name + " " + singleUser.user.lastname}}</h4>
           <p class="text-sm">{{singleUser.type}}</p>
@@ -89,7 +91,7 @@ async function confirmStatus() {
     <div class="flex gap-4">
 
       <v-card title="Status" :class="`w-1/3 ${updateMessage ? 'h-[275px]' : 'h-[150px]'}`">
-        <v-select :disabled="userStatus.user === 'subbed' || userStatus.user === 'deliberated'" @update:modelValue="changeSelect(false)" :items="userStatus.status" v-model="accountStatus" class="w-[90%] mx-auto">
+        <v-select :disabled="userStatus.user === 'subbed' || userStatus.user === 'deliberated'" :items="userStatus.status" v-model="accountStatus" @update:modelValue="changeSelect(false)" class="w-[90%] mx-auto">
         </v-select>
         <div v-if="updateMessage" class="px-8 py-4 my-4 bg-red-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
           <p class="mb-2">Are you sure you want to proceed?</p>
@@ -107,11 +109,11 @@ async function confirmStatus() {
               <tbody class="text-sm">
               <tr>
                 <td class="px-6">Picture</td>
-                <td><div class="h-12 w-12 bg-grei rounded"></div></td>
+                <td><img class="h-12 w-12 object-cover rounded" :src="singleUser.user.avatar?.url ? singleUser.user.avatar.url : defaultPic" alt="user-avatar"/></td>
               </tr>
               <tr>
                 <td class="px-6">ID Card</td>
-                <td class="flex gap-2 py-4"><div class="h-12 w-12 bg-grei rounded"></div> <div class="h-12 w-12 bg-grei rounded"></div></td>
+                <td class="flex gap-2 py-4"><img class="h-12 w-12 object-cover rounded" :src="singleUser.user.idFront?.url ? singleUser.user.idFront.url : defaultPic" alt="user-avatar"/> <img class="h-12 w-12 object-cover rounded" :src="singleUser.user.idBack?.url ? singleUser.user.idBack.url : defaultPic" alt="user-avatar"/></td>
               </tr>
               <tr>
                 <td class="px-6">Subscription</td>

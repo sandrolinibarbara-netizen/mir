@@ -25,7 +25,7 @@ export const useAllUsersStore = defineStore('allUserStore', {
                 for(let i = 0; i < users.length; i++) {
                     users[i].instruments = [];
                     for(let j = 0; j < instruments.length; j++) {
-                        if(instruments[j].owner.objectId === users[i].user.objectId) {
+                        if(instruments[j].owner?.objectId === users[i].user?.objectId) {
                             users[i].instruments.push(instruments[j]);
                         }
                     }

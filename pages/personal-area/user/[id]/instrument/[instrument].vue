@@ -16,15 +16,19 @@ const {users} = storeToRefs(allUsersStore);
 const links = ref([]);
 const pics = ref([]);
 const audios = ref([]);
-
+const notSelectable = ref({process:'', disabled:false});
 const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
 
 const tab = ref();
 const updateMessage = ref(false);
-const disabled = ref(() => {
-  if(instrument.status.name === 'Approved' || instrument.status.name === 'Published') return true;
-  return false;
-})
+const disabled = computed(() => {
+    if(instrument.status.name === 'Approved' || instrument.status.name === 'Published' || notSelectable.value.process === 'deliberated') {
+      notSelectable.value.disabled = true;
+    } else {
+      notSelectable.value.disabled = false;
+    }
+    return notSelectable.value.disabled
+  })
 
 const singleUser = users.value.filter(el => el.user.objectId === userId)[0];
 const instrument = singleUser.instruments.filter(el => el.objectId === instrumentId)[0];
@@ -72,7 +76,7 @@ async function confirmStatus() {
     }
   })
   updateMessage.value = false;
-  disabled.value = true;
+  notSelectable.value.process = 'deliberated';
 }
 
 </script>
@@ -129,7 +133,11 @@ async function confirmStatus() {
                 <td class="px-6 min-w-[150px]">Images</td>
                 <td class="flex gap-2 py-4">
                   <p v-if="mediaStatus === 'pending'">Loading...</p>
-                  <img v-else v-for="img in pics" :key="img.name" class="h-12 w-12 object-cover rounded" :src="img.file.url" alt="instrument-pic"/></td>
+                  <div v-else class="flex gap-2">
+                    <img v-if="pics.length > 0" v-for="img in pics" :key="img.name" class="h-12 w-12 object-cover rounded" :src="img.file.url" alt="instrument-pic"/>
+                    <p v-else>No pictures were uploaded for this instrument</p>
+                  </div>
+                </td>
               </tr>
 
               <tr v-if="instrument.type.name === 'Violin'">

@@ -10,6 +10,8 @@ export default defineEventHandler(async (event) => {
     const Instrument = Parse.Object.extend('Instrument');
     const queryInstrument = new Parse.Query(Instrument);
     queryInstrument.include("type");
+    queryInstrument.include("status");
+    queryInstrument.equalTo("status", {className: "InstrumentStatus", objectId: 'zpgMOJ8CXD', __type: "Pointer"})
     try {
         const roles = await query.find();
         let constructorsRole = roles[0].relation('users');

@@ -266,67 +266,72 @@ export const useUserStore = defineStore('userStore', {
             const Role = Parse.Object.extend('_Role');
             const query = new Parse.Query(Role);
             query.equalTo('name', 'Admin');
-            const adminRole = await query.first();
-            const admins = adminRole.relation("users");
-            const res = await admins.query().find();
-            const acl = new Parse.ACL();
-            for(let i = 0; i < res.length; i++) {
-                acl.setWriteAccess(res[i].id, true);
+            try {
+                const adminRole = await query.first();
+                const admins = adminRole.relation("users");
+                const res = await admins.query().find();
+                const acl = new Parse.ACL();
+                for(let i = 0; i < res.length; i++) {
+                    acl.setWriteAccess(res[i].id, true);
+                }
+                acl.setPublicReadAccess(true);
+                acl.setReadAccess(this.currentUser.id, true);
+                acl.setWriteAccess(this.currentUser.id, true);
+
+                user.setACL(acl);
+
+                if(infos.name !== '') {
+                    user.set('name', infos.name);
+                    user.set('lastname', infos.surname)
+                }
+
+                if(infos.company !== '') {
+                    user.set('company', infos.company)
+                }
+
+                const avatarFile = new Parse.File(infos.userPics.avatar.name, infos.userPics.avatar)
+                const idFrontFile = new Parse.File(infos.userPics["id-front"].name, infos.userPics["id-front"])
+                const idBackFile = new Parse.File(infos.userPics["id-back"].name, infos.userPics["id-back"])
+
+                user.set('avatar', avatarFile);
+                user.set('idFront', idFrontFile);
+                user.set('idBack', idBackFile);
+
+                user.set('birthday', infos.birthday);
+                user.set('vat', infos.vat);
+                user.set('phone', infos.phone);
+                user.set('city', infos.city);
+                user.set('country', infos.country);
+
+                if(infos.fiscalCode) {
+                    user.set('fiscalCode', infos.fiscalCode)
+                }
+
+                if(infos.email) {
+                    user.set('contactMail', infos.email)
+                }
+
+                await user.save();
+
+                const Sub = Parse.Object.extend('Subscription');
+                const sub = new Sub();
+                sub.set('type', roleName);
+                sub.set('user', user);
+                sub.set('isActive', false);
+                sub.set('userStatus', {className: "UserStatus", objectId: 'UkoGsHEFwi', __type: "Pointer"})
+
+                const aclSub = new Parse.ACL();
+                aclSub.setPublicReadAccess(true);
+                aclSub.setPublicWriteAccess(true);
+                sub.setACL(aclSub)
+
+                await sub.save();
+
+                await navigateTo('/subscription/wait-approval')
+
+            } catch(error) {
+                this.errorMessage = error.message
             }
-            acl.setPublicReadAccess(true);
-            acl.setReadAccess(this.currentUser.id, true);
-            acl.setWriteAccess(this.currentUser.id, true);
-
-            user.setACL(acl);
-
-            if(infos.name !== '') {
-                user.set('name', infos.name);
-                user.set('lastname', infos.surname)
-            }
-
-            if(infos.company !== '') {
-                user.set('company', infos.company)
-            }
-
-            const avatarFile = new Parse.File(infos.userPics.avatar.name, infos.userPics.avatar)
-            const idFrontFile = new Parse.File(infos.userPics["id-front"].name, infos.userPics["id-front"])
-            const idBackFile = new Parse.File(infos.userPics["id-back"].name, infos.userPics["id-back"])
-
-            user.set('avatar', avatarFile);
-            user.set('idFront', idFrontFile);
-            user.set('idBack', idBackFile);
-
-            user.set('birthday', infos.birthday);
-            user.set('vat', infos.vat);
-            user.set('phone', infos.phone);
-            user.set('city', infos.city);
-            user.set('country', infos.country);
-
-            if(infos.fiscalCode) {
-                user.set('fiscalCode', infos.fiscalCode)
-            }
-
-            if(infos.email) {
-                user.set('contactMail', infos.email)
-            }
-
-            await user.save();
-
-            const Sub = Parse.Object.extend('Subscription');
-            const sub = new Sub();
-            sub.set('type', roleName);
-            sub.set('user', user);
-            sub.set('isActive', false);
-            sub.set('userStatus', {className: "UserStatus", objectId: 'UkoGsHEFwi', __type: "Pointer"})
-
-            const aclSub = new Parse.ACL();
-            aclSub.setPublicReadAccess(true);
-            aclSub.setPublicWriteAccess(true);
-            sub.setACL(aclSub)
-
-            await sub.save();
-
-            await navigateTo('/subscription/wait-approval')
         },
         async updateSub() {
             if(!this.currentUser.id) return;

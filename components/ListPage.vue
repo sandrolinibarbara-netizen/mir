@@ -1,7 +1,7 @@
 <script setup lang="ts">
   type List = {
     data: any,
-    title: string,
+    title: string | undefined,
     color: string,
     typeUser: 'persona' | 'company',
     user: 'collectors' | 'constructors'

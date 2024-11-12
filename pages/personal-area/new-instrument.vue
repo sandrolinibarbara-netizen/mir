@@ -13,7 +13,7 @@
   }
 
   const userStore = useUserStore();
-
+  const {userData} = storeToRefs(userStore)
   const { data:types, status } = useLazyFetch('/api/instruments/categoriesTypes', {
     transform: (data) => {
       const categoriesArr:Category[] = [];
@@ -149,10 +149,10 @@
 
     } else if(selectedStepper.value === 5 && selectedType.value === 'Electric Guitar') {
       electricGuitarMap = new Map(Object.entries(electricGuitar.value));
-      electricGuitar.delete('instrumentPics');
-      electricGuitar.delete('instrumentAudios');
-      electricGuitar.delete('instrumentLinks');
-      electricGuitar.delete('type');
+      electricGuitarMap.delete('instrumentPics');
+      electricGuitarMap.delete('instrumentAudios');
+      electricGuitarMap.delete('instrumentLinks');
+      electricGuitarMap.delete('type');
     }
   }
 
@@ -217,15 +217,15 @@
   function submit(type:string) {
     switch(type) {
       case 'violin':
-        violin.value.instrumentPics = picsFiles;
-        violin.value.instrumentAudios = audioFiles;
-        violin.value.instrumentLinks = links;
+        violin.value.instrumentPics = picsFiles.value;
+        violin.value.instrumentAudios = audioFiles.value;
+        violin.value.instrumentLinks = links.value;
         userStore.createInstrument(violin.value);
         break;
       case 'electricGuitar':
-        electricGuitar.value.instrumentPics = picsFiles;
-        electricGuitar.value.instrumentAudios = audioFiles;
-        electricGuitar.value.instrumentLinks = links;
+        electricGuitar.value.instrumentPics = picsFiles.value;
+        electricGuitar.value.instrumentAudios = audioFiles.value;
+        electricGuitar.value.instrumentLinks = links.value;
         userStore.createInstrument(electricGuitar.value);
         break;
     }
@@ -481,7 +481,7 @@
             <v-card-item>
             <ul>
               <li v-for="link in links" :key="link" class="flex gap-8 py-2" style="border-bottom: #94a3b8 solid 1px">
-                <p>{{link}}</p>
+                <NuxtLink :to="link">{{link}}</NuxtLink>
               </li>
             </ul>
             </v-card-item>
@@ -490,8 +490,9 @@
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Audio files</v-card-title>
             <v-card-item>
             <ul>
-              <li v-for="audio in audioFiles" :key="audio.name" style="border-bottom: #94a3b8 solid 1px" class="flex gap-8 py-2">
+              <li v-for="audio in audioFiles" :key="audio.name" style="border-bottom: #94a3b8 solid 1px" class="flex gap-8 py-2 align-center">
                 <p>{{audio.name}}</p>
+                <audio controls :src="fileObjectURL(audio)"></audio>
               </li>
             </ul>
             </v-card-item>

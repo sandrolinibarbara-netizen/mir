@@ -204,7 +204,7 @@ async function publish() {
               <ul v-else>
                 <li v-if="links.length === 0">No links were uploaded for this instrument</li>
                 <li v-else v-for="link in links" :key="link.name" class="flex gap-8 py-2">
-                  <p>{{link.name}}</p>
+                  <NuxtLink :to="link.name">{{link.name}}</NuxtLink>
                 </li>
               </ul>
             </v-card-item>
@@ -215,8 +215,8 @@ async function publish() {
               <div v-if="mediaStatus === 'pending'">Loading...</div>
               <ul v-else>
                   <li v-if="audios.length === 0">No audio files were uploaded for this instrument</li>
-                  <li v-else v-for="audio in audios" :key="audio.file.name" class="flex gap-8 py-2">
-                      <p>{{audio.file.name}}</p>
+                  <li v-else v-for="audio in audios" :key="audio.file.name" class="flex gap-8 py-2 align-center">
+                      <audio controls :src="audio.file.url"></audio>
                   </li>
               </ul>
             </v-card-item>

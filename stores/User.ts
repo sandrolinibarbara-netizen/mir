@@ -457,37 +457,42 @@ export const useUserStore = defineStore('userStore', {
             const mediaArr:any[] = [];
             const Media = Parse.Object.extend('InstrumentMedia');
 
-            infos.instrumentLinks?.forEach(el => {
-                const link = new Media();
-                link.set('name', el);
-                link.set('type', 'link')
-                link.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
-                mediaArr.push(link);
-            })
+            if(infos.instrumentLinks) {
+                infos.instrumentLinks.forEach(el => {
+                    const link = new Media();
+                    link.set('name', el);
+                    link.set('type', 'link')
+                    link.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
+                    mediaArr.push(link);
+                })
+            }
 
-            infos.instrumentPics?.forEach(el => {
-                const pic = new Media();
-                const parseFile = new Parse.File(el.name, el)
-                pic.set('name', el.name);
-                pic.set('file', parseFile);
-                pic.set('type', 'image')
-                pic.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
-                mediaArr.push(pic);
-            })
-
-            infos.instrumentAudios?.forEach(el => {
-                const audio = new Media();
-                const parseFile = new Parse.File(el.name, el)
-                audio.set('name', el.name);
-                audio.set('file', parseFile);
-                audio.set('type', 'audio')
-                audio.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
-                mediaArr.push(audio);
-            })
+            if(infos.instrumentPics) {
+                infos.instrumentPics.forEach(el => {
+                    const pic = new Media();
+                    const parseFile = new Parse.File(el.name, el)
+                    pic.set('name', el.name);
+                    pic.set('file', parseFile);
+                    pic.set('type', 'image')
+                    pic.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
+                    mediaArr.push(pic);
+                })
+            }
+            if(infos.instrumentAudios) {
+                infos.instrumentAudios.forEach(el => {
+                    const audio = new Media();
+                    const parseFile = new Parse.File(el.name, el)
+                    audio.set('name', el.name);
+                    audio.set('file', parseFile);
+                    audio.set('type', 'audio')
+                    audio.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
+                    mediaArr.push(audio);
+                })
+            }
 
             await Parse.Object.saveAll(mediaArr);
 
-            await navigateTo(`personal-area/profile/${user.id}`)
+            await navigateTo(`/personal-area/profile/${this.currentUser.id}`)
         },
         async updateUserACL() {
             Parse.enableEncryptedUser();

@@ -17,13 +17,21 @@ const color = computed(() => {
           ? 'braun'
           : 'slate-950'
 });
+const title = computed(() => {
+  if(role.value) {
+    const arr = role.value.split('');
+    const capital = arr[0].toUpperCase();
+    arr.shift();
+    return capital + arr.join('');
+  }
+})
 const range = ref();
 
 </script>
 
 <template>
   <div v-if="isLoading === true" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
-  <ListPage v-else title="Constructors" :data=displayed :color="`${color}`" :type-user="`${type}`" user="constructors">
+  <ListPage v-else :title="title" :data=displayed :color="`${color}`" :type-user="`${type}`" :user="props.role">
     <div class="w-1/3 font-regular text-lg mt-8">
       <h4 class="text-slate-950 mr-20 pb-2" style="border-bottom: #0a0a0a solid 1px">Starts with</h4>
       <div class="flex flex-wrap gap-1 w-2/4 pt-2 text-slate-400">

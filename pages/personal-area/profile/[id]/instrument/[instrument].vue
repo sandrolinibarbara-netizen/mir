@@ -17,7 +17,8 @@ const pics = ref([]);
 const audios = ref([]);
 const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
 
-const instrument = userData.value.instruments.filter(el => el.objectId === id)[0]
+const instrument = userData.value.instruments.filter(el => el.objectId === id)[0];
+const instrumentStatus = ref(instrument.status.name)
 const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/${id}`, {
   transform: (data) => {
     data.forEach(el => {
@@ -35,6 +36,21 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
     })
   }
 })
+
+async function publish() {
+  try{
+    await $fetch('/api/instruments/publish', {
+      method: 'post',
+      body: {
+        instrumentId: id,
+        sessionToken: userStore.currentUser.token,
+      }
+    })
+    instrumentStatus.value = 'Published';
+  } catch(error) {
+    console.log(error.message)
+  }
+}
 
 </script>
 
@@ -60,9 +76,15 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
     </v-card>
     <div class="flex gap-4">
 
-      <v-card title="Status" class="w-1/3 h-[150px]">
-        <v-select :items="status" v-model="instrument.status.name" class="w-[90%] mx-auto" :disabled="true">
+      <v-card title="Status" :class="`w-1/3 ${instrumentStatus === 'Approved' ? 'h-[300px]' : 'h-[150px]'}`">
+        <v-select :items="status" v-model="instrumentStatus" class="w-[90%] mx-auto" :disabled="true">
         </v-select>
+        <div v-if="instrumentStatus === 'Approved'" class="px-8 py-4 my-4 bg-green-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
+          <p class="mb-2">Your instrument has been approved!<br/>Do you want to publish it?</p>
+          <div class="flex gap-2 w-full justify-center">
+            <button @click="publish" class="bg-slate-300 text-slate-950 px-2 py-1 rounded">Ok</button>
+          </div>
+        </div>
       </v-card>
 
       <v-tabs-window v-model="tab" class="w-2/3">

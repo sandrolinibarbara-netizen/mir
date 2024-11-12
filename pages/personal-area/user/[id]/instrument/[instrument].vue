@@ -230,10 +230,11 @@ async function confirmStatus() {
           <v-card class="mb-4">
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Video links</v-card-title>
             <v-card-item>
-              <ul>
-                <li v-for="link in links" :key="link.name" class="flex gap-8 py-2">
-                  <p v-if="mediaStatus === 'pending'">Loading...</p>
-                  <p v-else>{{link.name}}</p>
+              <div v-if="mediaStatus === 'pending'">Loading...</div>
+              <ul v-else>
+                <li v-if="links.length === 0">No links were uploaded for this instrument</li>
+                <li v-else v-for="link in links" :key="link.name" class="flex gap-8 py-2">
+                  <p>{{link.name}}</p>
                 </li>
               </ul>
             </v-card-item>
@@ -241,10 +242,11 @@ async function confirmStatus() {
           <v-card>
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Audio files</v-card-title>
             <v-card-item>
-              <ul>
-                <li v-for="audio in audios" :key="audio.file.name" class="flex gap-8 py-2">
-                  <p v-if="mediaStatus === 'pending'">Loading...</p>
-                  <p v-else>{{audio.file.name}}</p>
+              <div v-if="mediaStatus === 'pending'">Loading...</div>
+              <ul v-else>
+                <li v-if="audios.length === 0">No audio files were uploaded for this instrument</li>
+                <li v-else v-for="audio in audios" :key="audio.file.name" class="flex gap-8 py-2">
+                  <p>{{audio.file.name}}</p>
                 </li>
               </ul>
             </v-card-item>

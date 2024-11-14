@@ -155,8 +155,8 @@ export default defineNuxtConfig({
     port: 587,
     secure: false,
     auth: {
-      user: process.env.NUXT_NODEMAILER_USER,
-      pass: process.env.NUXT_NODEMAILER_AUTH_PASS,
+      user: process.env.NUXT_ENV_NODEMAILER_USER,
+      pass: process.env.NUXT_ENV_NODEMAILER_AUTH_PASS,
     },
     tls: {
       ciphers:'SSLv3'

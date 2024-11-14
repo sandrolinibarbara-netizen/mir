@@ -31,7 +31,6 @@
     }
   });
 
-
   const selectedStepper = ref(1);
   const errorMessage = ref('');
 
@@ -88,6 +87,8 @@
     type: ''
   });
   let violinMap;
+
+  const disableButton = ref(false);
 
   const fileObjectURL = (file: File) => {
     return URL.createObjectURL(file);
@@ -215,6 +216,7 @@
   }
 
   function submit(type:string) {
+    disableButton.value = true;
     switch(type) {
       case 'violin':
         violin.value.instrumentPics = picsFiles.value;
@@ -502,7 +504,10 @@
     </template>
     <template v-slot:next>
       <button v-if="selectedStepper < 5" @click="next" type="button" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Next &rarr;</button>
-      <button v-else form="instrument-data" type="submit" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Submit &rarr;</button>
+      <button v-else-if="selectedStepper >= 5 && !disableButton" form="instrument-data" type="submit" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Submit &rarr;</button>
+      <button v-else type="button" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300" disabled>
+        <v-progress-circular indeterminate="disable-shrink"></v-progress-circular>
+      </button>
     </template>
     <div class="w-[50%] mx-auto px-8 py-4 mb-4 bg-red-500 rounded text-white" style="border: #fca5a5 solid 1px" v-if="errorMessage !== ''">
       {{errorMessage}}

@@ -101,7 +101,7 @@ async function publish() {
             <table class="w-full">
               <tbody class="text-sm">
               <tr>
-                <td class="px-6 min-w-[150px]">Images</td>
+                <td class="px-6 w-[240px]">Images</td>
                 <td class="flex gap-2 py-4">
                   <p v-if="mediaStatus === 'pending'">Loading...</p>
                   <div v-else class="flex gap-2">
@@ -110,88 +110,88 @@ async function publish() {
                   </div>
                 </td>
               </tr>
-              <tr v-if="instrument.type.name === 'Violin'">
+              <tr v-if="instrument.type.name === 'Violin' && instrument.measurements">
                 <td class="px-6">Size</td>
                 <td class="py-4">{{instrument.measurements.width}} x {{instrument.measurements.height}} x {{instrument.measurements.depth}}</td>
               </tr>
-              <tr>
+              <tr v-if="instrument.varnish">
                 <td class="px-6">Varnish</td>
                 <td class="py-4">{{instrument.varnish}}</td>
               </tr>
-              <tr>
+              <tr v-if="instrument.board">
                 <td class="px-6">Board</td>
                 <td class="py-4">{{instrument.board}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Electric Guitar'">
+              <tr v-if="instrument.type.name === 'Electric Guitar' && instrument.paletta">
                 <td class="px-6">Paletta</td>
                 <td class="py-4">{{instrument.paletta}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Electric Guitar'">
+              <tr v-if="instrument.type.name === 'Electric Guitar' && instrument.manico">
                 <td class="px-6">Manico</td>
                 <td class="py-4">{{instrument.manico}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Electric Guitar'">
+              <tr v-if="instrument.type.name === 'Electric Guitar' && instrument.mech">
                 <td class="px-6">Meccaniche</td>
                 <td class="py-4">{{instrument.mech}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Electric Guitar'">
+              <tr v-if="instrument.type.name === 'Electric Guitar' && instrument.binding">
                 <td class="px-6">Binding</td>
                 <td class="py-4">{{instrument.binding}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Electric Guitar'">
+              <tr v-if="instrument.type.name === 'Electric Guitar' && instrument.battipenna">
                 <td class="px-6">Battipenna</td>
                 <td class="py-4">{{instrument.battipenna}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Electric Guitar'">
+              <tr v-if="instrument.type.name === 'Electric Guitar' && instrument.cordiera">
                 <td class="px-6">Cordiera</td>
                 <td class="py-4">{{instrument.cordiera}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Electric Guitar'">
+              <tr v-if="instrument.type.name === 'Electric Guitar' && instrument.corde">
                 <td class="px-6">Corde</td>
                 <td class="py-4">{{instrument.corde}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Electric Guitar'">
+              <tr v-if="instrument.type.name === 'Electric Guitar' && instrument.pickUp">
                 <td class="px-6">Pick up</td>
                 <td class="py-4">{{instrument.pickUp}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Electric Guitar'">
+              <tr v-if="instrument.type.name === 'Electric Guitar' && instrument.tastiera">
                 <td class="px-6">Tastiera</td>
                 <td class="py-4">{{instrument.tastiera}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Violin'">
+              <tr v-if="instrument.type.name === 'Violin' && instrument.bottom">
                 <td class="px-6">Bottom</td>
                 <td class="py-4">{{instrument.bottom}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Violin'">
+              <tr v-if="instrument.type.name === 'Violin' && instrument.strips">
                 <td class="px-6">Strips</td>
                 <td class="py-4">{{instrument.strips}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Violin'">
+              <tr v-if="instrument.type.name === 'Violin' && instrument.topWidth">
                 <td class="px-6">Top width</td>
                 <td class="py-4">{{instrument.topWidth}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Violin'">
+              <tr v-if="instrument.type.name === 'Violin' && instrument.centralWidth">
                 <td class="px-6">Central width</td>
                 <td class="py-4">{{instrument.centralWidth}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Violin'">
+              <tr v-if="instrument.type.name === 'Violin' && instrument.bottomWidth">
                 <td class="px-6">Bottom width</td>
                 <td class="py-4">{{instrument.bottomWidth}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Violin'">
+              <tr v-if="instrument.type.name === 'Violin' && instrument.tag">
                 <td class="px-6">Tag</td>
                 <td class="py-4">{{instrument.tag}}</td>
               </tr>
-              <tr>
+              <tr v-if="instrument.fork">
                 <td class="px-6">Fork</td>
                 <td class="py-4">{{instrument.fork}}</td>
               </tr>
-              <tr v-if="instrument.type.name === 'Violin'">
+              <tr v-if="instrument.type.name === 'Violin' && instrument.bridge">
                 <td class="px-6">Bridge</td>
                 <td class="py-4">{{instrument.bridge}}</td>
               </tr>
-              <tr>
-                <td class="px-6">Bio</td>
+              <tr v-if="instrument.description">
+                <td class="px-6">Info</td>
                 <td class="py-4 pr-6">{{instrument.description}}</td>
               </tr>
               </tbody>

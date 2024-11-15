@@ -6,13 +6,18 @@ userStore.restoreSession()
 const {currentUser, fullName, isLogged} = storeToRefs(userStore);
 const route = useRoute();
 
-const link = computed(() => {
-  if(!currentUser.value.role) {
-    return 'temporary/' + currentUser.value.id
-  } else if(currentUser.value.role === 'Admin') {
-    return 'users'
-  } else {
-    return 'profile/' + currentUser.value.id
+const link = computed({
+  get(){
+    if (!currentUser.value.role) {
+      return 'temporary/' + currentUser.value.id
+    } else if (currentUser.value.role === 'Admin') {
+      return 'users'
+    } else {
+      return 'profile/' + currentUser.value.id
+    }
+  },
+  set(newValue) {
+    return newValue
   }
 })
 
@@ -24,6 +29,9 @@ watch(currentUser, async (currentUser) => {
     if(route.path === '/login/success') {
       await navigateTo('/');
     }
+  }
+  if(currentUser.role && currentUser.role !== 'Admin') {
+    link.value = 'profile/' + currentUser.id
   }
 }, {deep:true})
 

@@ -366,6 +366,7 @@ export const useUserStore = defineStore('userStore', {
                 sub.set('startDate', startDate);
                 sub.set('endDate', endDate)
                 await sub.save();
+                this.currentUser.role = this.currentUser.sub.type;
                 this.isLoading = false;
             } catch(error) {
                 console.log(error.message)

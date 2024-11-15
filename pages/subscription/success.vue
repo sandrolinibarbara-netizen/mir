@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const userStore = useUserStore();
-const {isLoading} = storeToRefs(userStore);
+const {currentUser, isLoading} = storeToRefs(userStore);
 userStore.updateSub();
 </script>
 
@@ -11,7 +11,7 @@ userStore.updateSub();
       <h2 class="text-9xl font-italic">Congratulations!</h2>
       <div>
         <p class="text-lg">Your subscription plan has been purchased successfully.</p>
-        <p class="text-lg">You may now go to your personal area and start uploading your instruments.</p>
+        <p class="text-lg">You may now go to <NuxtLink class="text-decoration-underline" :to="'/personal-area/profile/' + currentUser.id">your personal area</NuxtLink> and start uploading your instruments.</p>
       </div>
     </div>
   </section>

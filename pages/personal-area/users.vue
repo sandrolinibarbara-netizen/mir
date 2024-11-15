@@ -83,9 +83,9 @@ function status(data:any) {
       <template v-slot:item.actions="{item}">
           <div>
             <NuxtLink :to="`/personal-area/user/${item.user.objectId}`">
-              <v-chip
-              :text="item.user.objectId"
-              ></v-chip>
+              <v-chip>
+                &rarr;
+              </v-chip>
             </NuxtLink>
           </div>
       </template>

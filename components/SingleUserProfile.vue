@@ -122,9 +122,9 @@
                   <template v-slot:item.actions="{item}">
                     <div>
                       <NuxtLink :to="`/personal-area/profile/${id}/instrument/${item.objectId}`">
-                        <v-chip
-                            :text="item.objectId"
-                        ></v-chip>
+                        <v-chip>
+                          &rarr;
+                        </v-chip>
                       </NuxtLink>
                     </div>
                   </template>

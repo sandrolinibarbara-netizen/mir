@@ -169,9 +169,9 @@ async function confirmStatus() {
                 <template v-slot:item.actions="{item}">
                   <div>
                     <NuxtLink :to="`/personal-area/user/${id}/instrument/${item.objectId}`">
-                      <v-chip
-                          :text="item.objectId"
-                      ></v-chip>
+                      <v-chip>
+                        &rarr;
+                      </v-chip>
                     </NuxtLink>
                   </div>
                 </template>

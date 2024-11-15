@@ -25,6 +25,7 @@
     }
   ]
   const selectedStepper = ref(1);
+  const disableButton = ref(false)
 
   const selectedPlan = ref({
     value: 0,
@@ -78,6 +79,7 @@
   }
 
   function log() {
+    disableButton.value = true;
     userInfo.value.birthday = new Date(userInfo.value.birthday)
     userStore.subscribe(userInfo.value);
   }
@@ -200,7 +202,7 @@
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2">
-            <label for="vat" class="flex flex-col gap-1 w-[50%]">VAT (*)
+            <label for="vat" class="flex flex-col gap-1 w-[50%]">VAT
               <input @input="userStore.clearError" id="vat" type="text" class="rounded bg-white p-2" v-model="userInfo.vat"/>
             </label>
             <label for="fiscal-code" class="flex flex-col gap-1 w-[50%]">Fiscal code
@@ -229,8 +231,11 @@
       </form>
     </template>
     <template v-slot:next>
-      <button v-if="selectedStepper !== 2" @click="next" type="button" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Next &rarr;</button>
-      <button v-else form="personal-data" type="submit" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Submit &rarr;</button>
+      <button v-if="selectedStepper < 2" @click="next" type="button" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Next &rarr;</button>
+      <button v-else-if="selectedStepper >= 2 && !disableButton" form="personal-data" type="submit" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Submit &rarr;</button>
+      <button v-else type="button" class="rounded px-4 py-2 bg-gray-200" disabled>
+        <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
+      </button>
     </template>
     <div class="w-[50%] mx-auto px-8 py-4 mb-4 bg-red-500 rounded text-white" style="border: #fca5a5 solid 1px" v-if="errorMessage !== ''">
       {{errorMessage}}

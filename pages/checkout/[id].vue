@@ -4,6 +4,7 @@ const id = router.params.id;
 const userStore = useUserStore();
 userStore.getSub(id);
 const {isLoading, currentUser} = storeToRefs(userStore);
+const disableButton = ref(false)
   const subPrice = computed(() => {
     if(currentUser.value.sub.type === 'SimpleUser') {
       return '199,00'
@@ -14,6 +15,7 @@ const {isLoading, currentUser} = storeToRefs(userStore);
     }
   })
 function goTo() {
+  disableButton.value = true;
   userStore.updateUserACL();
 }
 </script>
@@ -25,7 +27,10 @@ function goTo() {
     <div v-else class="w-[90%] p-7 flex gap-8 justify-between bg-white rounded">
       <div class="w-[49.9%]">
         <img class="mb-4" alt="stripe" src="@/assets/images/stripe.png"/>
-        <button @click="goTo" class="w-full bg-sky-600 rounded px-4 py-2 text-white" >Pay</button>
+        <button v-if="!disableButton" @click="goTo" class="w-full bg-sky-600 rounded px-4 py-2 text-white" >Pay</button>
+        <button v-else type="button" class="rounded px-4 py-2 bg-gray-200" disabled>
+          <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
+        </button>
       </div>
       <v-divider :vertical=true :thickness="1" :opacity="100"></v-divider>
       <div class="w-[49.9%]">

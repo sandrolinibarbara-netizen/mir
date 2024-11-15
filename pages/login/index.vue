@@ -6,6 +6,13 @@
   const password = ref('');
   const {errorMessage} = storeToRefs(userStore);
 
+  const disableButton = ref(false)
+
+  function login(username:string, password:string) {
+    disableButton.value = true;
+    userStore.login(username, password)
+  }
+
 </script>
 
 <template>
@@ -13,7 +20,7 @@
     <div>
       <H2 title-italic="Login" title-reg="" class="pt-8 pb-12" color-italic="slate-950" color-reg="slate-950"/>
     </div>
-    <form class="w-[40%] flex flex-col justify-center align-center mb-4" @submit.prevent="userStore.login(username, password)">
+    <form class="w-[40%] flex flex-col justify-center align-center mb-4" @submit.prevent="login(username, password)">
       <div class="flex flex-col gap-4 w-full">
         <div class="flex flex-col">
           <label for="username" class="text-slate-950 font-light pl-1">Username</label>
@@ -25,7 +32,10 @@
         </div>
       </div>
       <div class="py-8 w-full text-end">
-        <button type="submit" class="bg-braun rounded text-lg text-white px-6 py-2 font-regular w-fit">Login</button>
+        <button v-if="!disableButton" type="submit" class="bg-braun rounded text-lg text-white px-6 py-2 font-regular w-fit">Login</button>
+        <button v-else type="button" class="rounded px-6 py-2 bg-gray-200" disabled>
+          <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
+        </button>
       </div>
     </form>
     <div class="px-8 py-4 mb-4 bg-red-500 rounded text-white" style="border: #fca5a5 solid 1px" v-if="errorMessage !== ''">

@@ -29,6 +29,7 @@ const disabled = computed(() => {
     }
     return notSelectable.value.disabled
   })
+const disableButton = ref(false)
 
 const singleUser = users.value.filter(el => el.user.objectId === userId)[0];
 const instrument = singleUser.instruments.filter(el => el.objectId === instrumentId)[0];
@@ -67,6 +68,8 @@ function changeSelect(reset = false) {
 }
 
 async function confirmStatus() {
+  disableButton.value = true;
+  allUsersStore.updateInstrumentStatus(userId, instrumentId, instrumentStatus.value);
   await $fetch('/api/instruments/confirmStatus', {
     method: 'post',
     body: {
@@ -108,9 +111,14 @@ async function confirmStatus() {
         </v-select>
         <div v-if="updateMessage" class="px-8 py-4 my-4 bg-red-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
           <p class="mb-2">Are you sure you want to proceed?</p>
-          <div class="flex gap-2 w-full justify-center">
+          <div v-if="!disableButton" class="flex gap-2 w-full justify-center">
             <button @click="confirmStatus" class="bg-slate-300 text-slate-950 px-2 py-1 rounded">Ok</button>
             <button @click="changeSelect(true)" class="bg-slate-500 text-white px-2 py-1 rounded">Cancel</button>
+          </div>
+          <div v-else class="flex gap-2 w-full justify-center">
+            <button type="button" class="rounded px-4 py-2 bg-gray-200" disabled>
+              <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
+            </button>
           </div>
         </div>
       </v-card>

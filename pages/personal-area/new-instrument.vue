@@ -397,7 +397,7 @@
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 mb-8 w-full">
-            <label for="bio" class="flex flex-col gap-1 w-full">Bio
+            <label for="bio" class="flex flex-col gap-1 w-full">Info
               <textarea id="bio" type="text" class="rounded bg-white p-2" v-model="violin.bio"/>
             </label>
           </div>
@@ -453,27 +453,28 @@
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Instrument data</v-card-title>
             <v-card-item>
             <ul v-if="selectedType === 'Electric Guitar'">
-              <li class="flex align-center gap-8 pb-2" style="border-bottom: #94a3b8 solid 1px">
-                <p>Immagini</p>
+              <li class="flex align-center pb-2" style="border-bottom: #94a3b8 solid 1px">
+                <p class="w-[175px] inline-block">Immagini</p>
                 <div class="flex gap-2 pb-2">
                   <img :id="img.name" :src="fileObjectURL(img)" alt="instrument-photo" class="w-[50px] h-[50px] object-cover rounded" v-for="img in picsFiles"/>
                 </div>
               </li>
-              <li v-for="(value, key) in electricGuitarMap" :key="key" class="flex gap-8 py-2" style="border-bottom: #94a3b8 solid 1px">
-                <p>{{propertyName(value[0])}}</p>
-                <p>{{value[1]}}</p>
+              <li v-for="(value, key) in electricGuitarMap" :key="key" class="py-2" style="border-bottom: #94a3b8 solid 1px">
+                <p class="w-[175px] inline-block">{{propertyName(value[0])}}</p>
+                <p class="inline-block">{{value[1]}}</p>
               </li>
             </ul>
             <ul v-if="selectedType === 'Violin'">
-              <li class="flex align-center gap-8 pb-2" style="border-bottom: #94a3b8 solid 1px">
-                <p>Immagini</p>
+              <li class="flex align-center pb-2" style="border-bottom: #94a3b8 solid 1px">
+                <p class="w-[175px] inline-block">Immagini</p>
                 <div class="flex gap-2 pb-2">
-                  <img :id="img.name" :src="fileObjectURL(img)" alt="instrument-photo" class="w-[50px] h-[50px] object-cover rounded" v-for="img in picsFiles"/>
+                  <img v-if="picsFiles.length > 0" :id="img.name" :src="fileObjectURL(img)" alt="instrument-photo" class="w-[50px] h-[50px] object-cover rounded" v-for="img in picsFiles"/>
+                  <p class="inline-block">No pictures were provided</p>
                 </div>
               </li>
-                <li v-for="(value, key) in violinMap" :key="key" style="border-bottom: #94a3b8 solid 1px" class="flex gap-8 py-2">
-                  <p>{{propertyName(value[0])}}</p>
-                  <p >{{value[1]}}</p>
+                <li v-for="(value, key) in violinMap" :key="key" style="border-bottom: #94a3b8 solid 1px" class="py-2">
+                  <p class="w-[175px] inline-block">{{propertyName(value[0])}}</p>
+                  <p class="inline-block">{{value[1]}}</p>
                 </li>
             </ul>
             </v-card-item>
@@ -482,9 +483,10 @@
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Video links</v-card-title>
             <v-card-item>
             <ul>
-              <li v-for="link in links" :key="link" class="flex gap-8 py-2" style="border-bottom: #94a3b8 solid 1px">
+              <li v-if="links.length > 0" v-for="link in links" :key="link" class="flex gap-8 py-2" style="border-bottom: #94a3b8 solid 1px">
                 <NuxtLink :to="link">{{link}}</NuxtLink>
               </li>
+              <li v-else>No links were provided</li>
             </ul>
             </v-card-item>
           </v-card>
@@ -492,10 +494,11 @@
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Audio files</v-card-title>
             <v-card-item>
             <ul>
-              <li v-for="audio in audioFiles" :key="audio.name" style="border-bottom: #94a3b8 solid 1px" class="flex gap-8 py-2 align-center">
+              <li v-if="audioFiles.length > 0" v-for="audio in audioFiles" :key="audio.name" style="border-bottom: #94a3b8 solid 1px" class="flex gap-8 py-2 align-center">
                 <p>{{audio.name}}</p>
                 <audio controls :src="fileObjectURL(audio)"></audio>
               </li>
+              <li v-else>No audio files were provided</li>
             </ul>
             </v-card-item>
           </v-card>
@@ -505,8 +508,8 @@
     <template v-slot:next>
       <button v-if="selectedStepper < 5" @click="next" type="button" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Next &rarr;</button>
       <button v-else-if="selectedStepper >= 5 && !disableButton" form="instrument-data" type="submit" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300">Submit &rarr;</button>
-      <button v-else type="button" class="rounded px-4 py-2 bg-gray-200 hover:bg-gray-300" disabled>
-        <v-progress-circular indeterminate="disable-shrink"></v-progress-circular>
+      <button v-else type="button" class="rounded px-4 py-2 bg-gray-200" disabled>
+        <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
       </button>
     </template>
     <div class="w-[50%] mx-auto px-8 py-4 mb-4 bg-red-500 rounded text-white" style="border: #fca5a5 solid 1px" v-if="errorMessage !== ''">

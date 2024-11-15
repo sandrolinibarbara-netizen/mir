@@ -37,5 +37,23 @@ export const useAllUsersStore = defineStore('allUserStore', {
                 console.error(error.message)
             }
         },
+        updateInstrumentStatus(userId:string, instrumentId:string, status:string) {
+            const singleUser = this.users.filter(el => el.user.objectId === userId)[0];
+            const index = this.users.indexOf(singleUser);
+            const singleInstrument = this.users[index].instruments.filter(el => el.objectId === instrumentId)[0];
+            const indexInstrument = this.users[index].instruments.indexOf(singleInstrument);
+            this.users[index].instruments[indexInstrument].status.name = status;
+            switch (status) {
+                case 'Pending':
+                    this.users[index].instruments[indexInstrument].status.objectId = 'UCCCOZxhe3';
+                    break;
+                case 'Approved':
+                    this.users[index].instruments[indexInstrument].status.objectId = 'lQEFc63ush';
+                    break;
+                case 'Action Requested':
+                    this.users[index].instruments[indexInstrument].status.objectId = 'NVPYY7oqqg';
+                    break;
+            }
+        }
     }
 })

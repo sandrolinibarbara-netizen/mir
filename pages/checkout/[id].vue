@@ -14,9 +14,10 @@ const disableButton = ref(false)
       return '399,00'
     }
   })
-function goTo() {
+async function goTo() {
   disableButton.value = true;
-  userStore.updateUserACL();
+  await userStore.updateUserACL();
+  disableButton.value = false;
 }
 </script>
 

@@ -215,22 +215,23 @@
     links.value.push('')
   }
 
-  function submit(type:string) {
+  async function submit(type:string) {
     disableButton.value = true;
     switch(type) {
       case 'violin':
         violin.value.instrumentPics = picsFiles.value;
         violin.value.instrumentAudios = audioFiles.value;
         violin.value.instrumentLinks = links.value;
-        userStore.createInstrument(violin.value);
+        await userStore.createInstrument(violin.value);
         break;
       case 'electricGuitar':
         electricGuitar.value.instrumentPics = picsFiles.value;
         electricGuitar.value.instrumentAudios = audioFiles.value;
         electricGuitar.value.instrumentLinks = links.value;
-        userStore.createInstrument(electricGuitar.value);
+        await userStore.createInstrument(electricGuitar.value);
         break;
     }
+    disableButton.value = false;
   }
 </script>
 

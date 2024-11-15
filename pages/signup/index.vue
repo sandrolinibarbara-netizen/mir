@@ -7,9 +7,10 @@
   const disableButton = ref(false)
   const {errorMessage} = storeToRefs(userStore);
 
-  function signup(username:string, password:string, email:string, privacy:boolean) {
+  async function signup(username:string, password:string, email:string, privacy:boolean) {
     disableButton.value = true;
-    userStore.signup(username, password, email, privacy)
+    await userStore.signup(username, password, email, privacy)
+    disableButton.value = false;
   }
 </script>
 

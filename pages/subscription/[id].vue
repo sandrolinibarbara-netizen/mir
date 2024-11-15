@@ -78,10 +78,11 @@
     }
   }
 
-  function log() {
+  async function log() {
     disableButton.value = true;
     userInfo.value.birthday = new Date(userInfo.value.birthday)
-    userStore.subscribe(userInfo.value);
+    await userStore.subscribe(userInfo.value);
+    disableButton.value = false;
   }
 
   function generateNewInput(e) {

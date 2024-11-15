@@ -79,6 +79,7 @@ async function confirmStatus() {
     }
   })
   updateMessage.value = false;
+  disableButton.value = false;
   notSelectable.value.process = 'deliberated';
 }
 

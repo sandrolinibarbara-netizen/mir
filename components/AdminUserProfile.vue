@@ -61,6 +61,7 @@ async function confirmStatus() {
     }
   })
   updateMessage.value = false;
+  disableButton.value = false;
   userStatus.value.user = 'deliberated';
 }
 </script>

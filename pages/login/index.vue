@@ -8,9 +8,10 @@
 
   const disableButton = ref(false)
 
-  function login(username:string, password:string) {
+  async function login(username:string, password:string) {
     disableButton.value = true;
-    userStore.login(username, password)
+    await userStore.login(username, password);
+    disableButton.value = false;
   }
 
 </script>

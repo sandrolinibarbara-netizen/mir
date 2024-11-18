@@ -12,6 +12,7 @@ const instrumentId = router.params.instrument;
 
 const userStore = useUserStore();
 const allUsersStore = useAllUsersStore();
+const {currentUser} = storeToRefs(userStore);
 const {users} = storeToRefs(allUsersStore);
 const links = ref([]);
 const pics = ref([]);
@@ -47,9 +48,13 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
           audios.value.push(el);
           break;
       }
-    })
+    });
+    const mediaArr = {links: links.value, pics: pics.value, audios: audios.value};
+    allUsersStore.storeInstrumentMedia(userId, instrumentId, mediaArr);
+    console.log(users)
   }
 })
+const {data: approval, status: approvalStatus} = useLazyFetch(`/api/instruments/approval/${instrumentId}`)
 
 const instrumentStatus = ref(instrument.status.name)
 const status = ['Approved', 'Pending', 'Action Requested']
@@ -264,7 +269,33 @@ async function confirmStatus() {
 
         <v-tabs-window-item :value=2>
           <v-card title="Approval process">
-
+            <div v-if="approvalStatus === 'pending'">Loading...</div>
+            <div v-else>
+              <ul class="p-4">
+                <li v-for="(step, i) in approval" :key="step.action.name + i">
+                  <div class="bg-slate-100 rounded p-4 w-full">
+                    <div class="flex align-center justify-between">
+                      <span v-if="step.action.name === 'Creation'">
+                        {{step.description}}.
+                        <span class="text-sm block">{{useDateFormat(step.createdAt, 'DD/MM/YYYY').value}}, {{useDateFormat(step.createdAt, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
+                      </span>
+                      <span v-else-if="step.action.name === 'Edit Request'">
+                        {{step.agent.objectId === currentUser.id ? 'You have' : step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has'}} requested an edit.
+                        <span class="text-sm block">{{useDateFormat(step.createdAt, 'DD/MM/YYYY').value}}, {{useDateFormat(step.createdAt, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}.</span>
+                      </span>
+                      <div v-if="i === approval.length - 1">
+                        <NuxtLink :to="`/personal-area/user/${userId}/instrument/${instrumentId}/approval`" class="px-3 py-2 rounded bg-sky-600 text-white">View</NuxtLink>
+                      </div>
+                    </div>
+                    <span v-if="step.action.name === 'Edit Request'" class="block rounded bg-slate-50 p-2 mt-4 flex gap-2 align-center">
+                      <Message/>
+                      {{step.description}}
+                    </span>
+                  </div>
+                  <div v-if="i !== approval.length - 1" class="ml-4 h-12 w-full text-white" style="border-left: dashed #94a3b8 2px">-</div>
+                </li>
+              </ul>
+            </div>
           </v-card>
         </v-tabs-window-item>
       </v-tabs-window>

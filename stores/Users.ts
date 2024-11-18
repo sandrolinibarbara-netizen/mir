@@ -54,6 +54,13 @@ export const useAllUsersStore = defineStore('allUserStore', {
                     this.users[index].instruments[indexInstrument].status.objectId = 'NVPYY7oqqg';
                     break;
             }
+        },
+        storeInstrumentMedia(userId:string, instrumentId:string, media:any) {
+            const singleUser = this.users.filter(el => el.user.objectId === userId)[0];
+            const index = this.users.indexOf(singleUser);
+            const singleInstrument = this.users[index].instruments.filter(el => el.objectId === instrumentId)[0];
+            const indexInstrument = this.users[index].instruments.indexOf(singleInstrument);
+            this.users[index].instruments[indexInstrument].media = media;
         }
     }
 })

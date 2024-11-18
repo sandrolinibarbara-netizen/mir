@@ -51,10 +51,17 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
     });
     const mediaArr = {links: links.value, pics: pics.value, audios: audios.value};
     allUsersStore.storeInstrumentMedia(userId, instrumentId, mediaArr);
-    console.log(users)
   }
 })
-const {data: approval, status: approvalStatus} = useLazyFetch(`/api/instruments/approval/${instrumentId}`)
+const {data: approval, status: approvalStatus} = useLazyFetch(`/api/instruments/approval/${instrumentId}`, {
+  transform: (data) => {
+    const steps = [];
+    data.forEach(el => steps.push(el))
+    allUsersStore.storeApprovalProcess(userId, instrumentId, steps)
+    console.log(users)
+    return data;
+  }
+})
 
 const instrumentStatus = ref(instrument.status.name)
 const status = ['Approved', 'Pending', 'Action Requested']

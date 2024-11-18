@@ -9,6 +9,7 @@ type UserStore = {
     fullName: string,
     isLogged: boolean,
     isLoading: boolean,
+    processTurn?: boolean
 }
 
 type Subscription = {
@@ -77,6 +78,7 @@ export const useUserStore = defineStore('userStore', {
         fullName: '',
         isLogged: false,
         isLoading: false,
+        processTurn: false
     }),
 
     actions: {
@@ -506,6 +508,42 @@ export const useUserStore = defineStore('userStore', {
             await user.save();
 
             await navigateTo('/subscription/success');
+        },
+        async isYourTurn(agentId:string) {
+            this.isLoading = true;
+                    switch(this.currentUser.role) {
+                        case 'Admin':
+                            const query = new Parse.Query(Parse.User);
+                            query.equalTo("objectId", agentId);
+                            try {
+                                const user = await query.first();
+                                const role = user.relation('role');
+                                const agentRole = await role.query().first();
+                                if(agentRole.get('name') === 'Admin') {
+                                    this.processTurn = false;
+                                    this.isLoading = false;
+                                } else {
+                                    this.processTurn = true;
+                                    this.isLoading = false;
+                                }
+                            } catch(error) {
+                                this.errorMessage = error.message
+                                this.isLoading = false;
+                            }
+                            break;
+                        case 'Constructor':
+                            if(agentId === this.currentUser.id) {
+                                this.processTurn = false;
+                                this.isLoading = false;
+                            }
+                            this.processTurn = true;
+                            this.isLoading = false;
+                            break;
+                        default:
+                            this.processTurn = false;
+                            this.isLoading = false;
+                            break;
+                    }
         }
     }
 })

@@ -9,31 +9,35 @@ const router = useRoute();
 const userId = router.params.id;
 const instrumentId = router.params.instrument;
 const allUsersStore = useAllUsersStore();
+const userStore = useUserStore();
 const {users} = storeToRefs(allUsersStore);
-
 const singleUser = users.value.filter(el => el.user.objectId === userId)[0];
 const instrument = singleUser.instruments.filter(el => el.objectId === instrumentId)[0];
+userStore.isYourTurn(instrument.process[instrument.process.length - 1].agent.objectId)
+const {processTurn, isLoading} = storeToRefs(userStore);
 
 </script>
 
 <template>
   <div class="flex flex-col gap-4 py-16">
+    <div v-if="isLoading === true">Loading...</div>
+    <div v-else>
+      <div class="w-full bg-white rounded shadow-md p-4 font-regular">
+        <div class="pt-2 pb-4 px-4 font-medium">
+          Constructor notes
+        </div>
+        <div >
+          <textarea class="bg-menu w-full rounded h-[175px] p-4" disabled>{{processTurn ? instrument.process[instrument.process.length - 1].description : ''}}</textarea>
+        </div>
+      </div>
 
-    <div class="w-full bg-white rounded shadow-md p-4 font-regular">
-      <div class="pt-2 pb-4 px-4 font-medium">
-        Constructor notes
-      </div>
-      <div >
-        <textarea class="bg-menu w-full rounded h-[175px] p-4" disabled></textarea>
-      </div>
-    </div>
-
-    <div class="w-full bg-white rounded shadow-md p-4 font-regular">
-      <div class="pt-2 pb-4 px-4 font-medium">
-        MIR notes
-      </div>
-      <div >
-        <textarea class="bg-menu w-full rounded h-[175px] p-4"></textarea>
+      <div class="w-full bg-white rounded shadow-md p-4 font-regular">
+        <div class="pt-2 pb-4 px-4 font-medium">
+          MIR notes
+        </div>
+        <div >
+          <textarea class="bg-menu w-full rounded h-[175px] p-4" :disabled="!processTurn">{{processTurn ? '' : instrument.process[instrument.process.length - 1].description}}</textarea>
+        </div>
       </div>
     </div>
 
@@ -129,8 +133,9 @@ const instrument = singleUser.instruments.filter(el => el.objectId === instrumen
        </table>
      </Accordion>
     <Accordion question="Images" item-classes="w-full bg-white rounded shadow-md p-4">
-       <img v-for="pic in instrument.media.pics" :key="pic.name" class="h-[200px] w-[200px] object-cover rounded" :src="pic.file.url" alt="instrument-pic"/>
-     </Accordion>
+       <img v-if="instrument.media.pics.length > 0" v-for="pic in instrument.media.pics" :key="pic.name" class="h-[200px] w-[200px] object-cover rounded" :src="pic.file.url" alt="instrument-pic"/>
+      <p v-else>No images were provided</p>
+    </Accordion>
     <Accordion question="Video links" item-classes="w-full bg-white rounded shadow-md p-4">
       <NuxtLink v-if="instrument.media.links.length > 0" v-for="link in instrument.media.links" :key="link.name" :to="link.name">{{link.name}}</NuxtLink>
       <p v-else>No links were provided</p>

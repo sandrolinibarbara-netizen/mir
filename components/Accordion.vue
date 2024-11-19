@@ -7,7 +7,7 @@
   })
 
   const toggled = ref(false)
-  const classes = computed(() => toggled.value ? "max-h-[500px] pt-6" : "max-h-0")
+  const classes = computed(() => toggled.value ? "max-h-[500px] py-6" : "max-h-0")
 
   function toggle() {
     toggled.value = !toggled.value

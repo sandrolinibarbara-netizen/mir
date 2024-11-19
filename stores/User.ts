@@ -535,6 +535,7 @@ export const useUserStore = defineStore('userStore', {
                             if(agentId === this.currentUser.id) {
                                 this.processTurn = false;
                                 this.isLoading = false;
+                                break;
                             }
                             this.processTurn = true;
                             this.isLoading = false;
@@ -544,6 +545,16 @@ export const useUserStore = defineStore('userStore', {
                             this.isLoading = false;
                             break;
                     }
+        },
+        storeInstrumentMedia(instrumentId:string, media:any) {
+            const singleInstrument = this.userData.instruments.filter(el => el.objectId === instrumentId)[0];
+            const indexInstrument = this.userData.instruments.indexOf(singleInstrument);
+            this.userData.instruments[indexInstrument].media = media;
+        },
+        storeApprovalProcess(instrumentId:string, process:any) {
+            const singleInstrument = this.userData.instruments.filter(el => el.objectId === instrumentId)[0];
+            const indexInstrument = this.userData.instruments.indexOf(singleInstrument);
+            this.userData.instruments[indexInstrument].process = process;
         }
     }
 })

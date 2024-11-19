@@ -4,8 +4,10 @@ const {currentUser} = storeToRefs(userStore)
 const link = computed(() => {
   if(!currentUser.value.role) {
     return '/personal-area/temporary/' + currentUser.value.id
-  } else {
+  } else if(currentUser.value.role === 'Admin') {
     return '/personal-area/users'
+  } else {
+    return '/personal-area/profile/' + currentUser.value.id
   }
 })
 </script>

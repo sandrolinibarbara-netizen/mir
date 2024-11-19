@@ -17,10 +17,43 @@ const lastAction = instrument.process[instrument.process.length - 1];
 userStore.isYourTurn(instrument.process[instrument.process.length - 1].agent.objectId)
 const {currentUser, processTurn, isLoading} = storeToRefs(userStore);
 
+const request = ref('');
+const showRequestModal = ref(false);
+const showApprovalModal = ref(false);
+const sendingRequest = ref('');
+const sendingApproval = ref('');
+
+function toggleModal(modal:string) {
+  switch(modal) {
+    case 'request':
+      showRequestModal.value = !showRequestModal.value;
+      break;
+    case 'approval':
+      showApprovalModal.value = !showApprovalModal.value;
+      break;
+  }
+}
+
+function sendRequest() {
+  sendingRequest.value = 'sending';
+  setTimeout(function () {
+    console.log(request.value);
+    sendingRequest.value = 'sent';
+  }, 1000);
+}
+
+function sendApproval() {
+  sendingApproval.value = 'sending';
+  setTimeout(function () {
+    console.log('Approved');
+    sendingApproval.value = 'sent';
+  }, 1000);
+}
+
 </script>
 
 <template>
-  <div class="flex flex-col gap-4 py-16">
+  <div class="flex flex-col gap-4 py-16 relative">
     <div v-if="isLoading === true">Loading...</div>
     <div v-else>
       <div class="w-full bg-white rounded shadow-md p-4 font-regular flex flex-col gap-4">
@@ -170,10 +203,66 @@ const {currentUser, processTurn, isLoading} = storeToRefs(userStore);
 
     <div v-if="processTurn" class="w-full bg-white rounded shadow-md p-4 font-regular flex flex-col gap-4">
       <div class="pt-2 pb-4 px-4 font-medium">
-        Your notes
+        Edit request
       </div>
       <div>
-        <textarea class="bg-menu w-full rounded h-[175px] p-4"></textarea>
+        <textarea v-model="request" class="bg-menu w-full rounded h-[175px] p-4" :disabled="sendingRequest === 'sent' || sendingApproval === 'sent'"></textarea>
+      </div>
+    </div>
+    <div class="w-full flex gap-4 justify-end mt-4">
+      <button :class="`px-2 py-1 ${sendingRequest === 'sent' || sendingApproval === 'sent' ? 'text-slate-400' : 'text-sky-600'} rounded`" @click="toggleModal('request')" :style="sendingRequest === 'sent' || sendingApproval === 'sent' ? 'border: solid #94a3b8 1px' : 'border: solid #0284c7 1px'" :disabled="sendingRequest === 'sent' || sendingApproval === 'sent'">Send edit request</button>
+      <div id="modal-request" :class="`${showRequestModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50`">
+        <div class="rounded bg-white shadow-lg p-8 w-[500px]">
+          <div v-if="sendingRequest === ''">
+            <p class="mb-6">{{request === '' ? "You didn't write any request for the constructor." : "Are you sure of your request?"}}</p>
+            <p class="bg-menu rounded p-4 mb-6" v-if="request !== ''">{{request}}</p>
+            <div class="w-full flex align-center justify-end gap-4">
+              <button class="px-2 py-1 bg-sky-600 rounded text-white" v-if="request !== ''" @click="sendRequest" >Yes</button>
+              <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="toggleModal('request')">{{request === '' ? 'Back' : 'No'}}</button>
+            </div>
+          </div>
+          <div v-else-if="sendingRequest === 'sending'">
+            <p class="mb-6">We are registering your edit request...</p>
+            <div class="w-full flex align-center justify-center gap-4">
+              <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
+            </div>
+          </div>
+          <div v-else>
+            <div class="w-full flex flex-col align-center justify-center gap-4">
+              <p class="mb-2">Your request has been sent!</p>
+              <div class="w-full flex align-center justify-center gap-4">
+                <button class="px-2 py-1 bg-sky-600 rounded text-white" @click="toggleModal('request')">Ok</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button :class="`px-2 py-1 ${request !== '' || sendingRequest === 'sent' || sendingApproval === 'sent' ? 'text-slate-400' : 'text-green-600'} rounded`" @click="toggleModal('approval')" :style="request !== '' || sendingRequest === 'sent' || sendingApproval === 'sent' ? 'border: solid #94a3b8 1px' : 'border: solid #16a34a 1px'" :disabled="request !== '' || sendingRequest === 'sent' || sendingApproval === 'sent'">Approve instrument</button>
+      <div id="modal-approval" :class="`${showApprovalModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50`">
+        <div class="rounded bg-white shadow-lg p-8 w-[500px]">
+          <div v-if="sendingApproval === ''">
+            <p class="mb-6">Are you sure to approve this instrument? This operation cannot be undone.</p>
+            <div class="w-full flex align-center justify-center gap-4">
+              <button class="px-2 py-1 bg-green-600 rounded text-white" @click="sendApproval" >Yes</button>
+              <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="toggleModal('approval')">No</button>
+            </div>
+          </div>
+          <div v-else-if="sendingApproval === 'sending'">
+            <p class="mb-6">The instrument is being approved...</p>
+            <div class="w-full flex align-center justify-center gap-4">
+              <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
+            </div>
+          </div>
+          <div v-else>
+            <div class="w-full flex flex-col align-center justify-center gap-4">
+              <p class="mb-2">The instrument has been approved!</p>
+              <div class="w-full flex align-center justify-center gap-4">
+                <button class="px-2 py-1 bg-green-600 rounded text-white" @click="toggleModal('approval')">Ok</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

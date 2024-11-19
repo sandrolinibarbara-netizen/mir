@@ -172,6 +172,10 @@ userStore.isYourTurn(lastAction.agent.objectId)
         <textarea class="bg-menu w-full rounded h-[175px] p-4"></textarea>
       </div>
     </div>
+    <div>
+      <button>Send edit request</button>
+      <button>Approve instrument</button>
+    </div>
   </div>
 </template>
 

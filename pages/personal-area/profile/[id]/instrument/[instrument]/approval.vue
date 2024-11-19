@@ -13,6 +13,47 @@ const instrument = userData.value.instruments.filter(el => el.objectId === instr
 const lastAction = instrument.process[instrument.process.length - 1];
 userStore.isYourTurn(lastAction.agent.objectId);
 
+const violin = ref({
+  name: instrument.name,
+  year: instrument.yearOfConstruction,
+  bottom: instrument.bottom,
+  strips: instrument.strips,
+  board: instrument.board,
+  measurements: instrument.measurements.width + 'x' + instrument.measurements.height + 'x' + instrument.measurements.depth,
+  'top-width': instrument.topWidth,
+  'central-width': instrument.centralWidth,
+  'bottom-width': instrument.bottomWidth,
+  tag: instrument.tag,
+  fork: instrument.fork,
+  bridge: instrument.bridge,
+  varnish: instrument.varnish,
+  bio: instrument.description,
+  instrumentPics: [],
+  instrumentLinks: [],
+  instrumentAudios: [],
+});
+const electricGuitar = ref({
+  name: instrument.name,
+  year: instrument.yearOfConstruction,
+  paletta: instrument.paletta,
+  manico: instrument.manico,
+  board: instrument.board,
+  mech: instrument.mech,
+  binding: instrument.binding,
+  battipenna: instrument.battipenna,
+  cordiera: instrument.cordiera,
+  corde: instrument.corde,
+  fork: instrument.fork,
+  pickup: instrument.pickUp,
+  tastiera: instrument.tastiera,
+  varnish: instrument.varnish,
+  bio: instrument.description,
+  instrumentPics: [],
+  instrumentLinks: [],
+  instrumentAudios: [],
+  type: ''
+});
+
 const request = ref('');
 const showRequestModal = ref(false);
 const sendingRequest = ref('');
@@ -22,14 +63,6 @@ function sendRequest() {
   setTimeout(function () {
     console.log(request.value);
     sendingRequest.value = 'sent';
-  }, 1000);
-}
-
-function sendApproval() {
-  sendingApproval.value = 'sending';
-  setTimeout(function () {
-    console.log('Approved');
-    sendingApproval.value = 'sent';
   }, 1000);
 }
 
@@ -73,96 +106,125 @@ function sendApproval() {
       </div>
       <Accordion question="Data" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <table class="w-full">
-          <tbody class="text-sm">
+          <tbody v-if="instrument.type.name === 'Violin'" class="text-sm">
+            <tr>
+              <td class="px-6 w-[200px]">Name</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.name"/></td>
+            </tr>
+            <tr>
+              <td class="px-6">Year</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.year"/></td>
+            </tr>
 
+            <tr>
+              <td class="px-6">Size</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.measurements"/></td>
+            </tr>
+            <tr>
+              <td class="px-6">Varnish</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.varnish"/></td>
+            </tr>
+            <tr>
+              <td class="px-6">Board</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.board"/></td>
+            </tr>
+            <tr>
+              <td class="px-6">Bottom</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bottom"/></td>
+            </tr>
+            <tr>
+              <td class="px-6">Strips</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.strips"/></td>
+            </tr>
+            <tr>
+              <td class="px-6">Top width</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin['top-width']"/></td>
+            </tr>
+            <tr>
+              <td class="px-6">Central width</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin['central-width']"/></td>
+            </tr>
+            <tr>
+              <td class="px-6">Bottom width</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin['bottom-width']"/></td>
+            </tr>
+            <tr>
+              <td class="px-6">Tag</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.tag"/></td>
+            </tr>
+            <tr>
+              <td class="px-6">Fork</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.fork"/></td>
+            </tr>
+            <tr>
+              <td class="px-6">Bridge</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.name"/></td>
+            </tr>
+            <tr>
+              <td class="px-6">Bio</td>
+              <td class="py-3 pr-6"><textarea class="bg-slate-50 p-1 rounded w-full" v-model="violin.bio"/></td>
+            </tr>
+          </tbody>
+          <tbody v-if="instrument.type.name === 'Electric Guitar'" class="text-sm">
           <tr>
             <td class="px-6 w-[200px]">Name</td>
-            <td class="py-4">{{instrument.name}}</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="instrument.name"/></td>
           </tr>
-
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Size</td>
-            <td class="py-4">{{instrument.measurements.width}} x {{instrument.measurements.height}} x {{instrument.measurements.depth}}</td>
+          <tr>
+            <td class="px-6">Year</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="instrument.name"/></td>
           </tr>
           <tr>
             <td class="px-6">Varnish</td>
-            <td class="py-4">{{instrument.varnish}}</td>
+            <td class="py-3">{{instrument.varnish}}</td>
           </tr>
           <tr>
             <td class="px-6">Board</td>
-            <td class="py-4">{{instrument.board}}</td>
+            <td class="py-3">{{instrument.board}}</td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Paletta</td>
-            <td class="py-4">{{instrument.paletta}}</td>
+            <td class="py-3">{{instrument.paletta}}</td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Manico</td>
-            <td class="py-4">{{instrument.manico}}</td>
+            <td class="py-3">{{instrument.manico}}</td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Meccaniche</td>
-            <td class="py-4">{{instrument.mech}}</td>
+            <td class="py-3">{{instrument.mech}}</td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Binding</td>
-            <td class="py-4">{{instrument.binding}}</td>
+            <td class="py-3">{{instrument.binding}}</td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Battipenna</td>
-            <td class="py-4">{{instrument.battipenna}}</td>
+            <td class="py-3">{{instrument.battipenna}}</td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Cordiera</td>
-            <td class="py-4">{{instrument.cordiera}}</td>
+            <td class="py-3">{{instrument.cordiera}}</td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Corde</td>
-            <td class="py-4">{{instrument.corde}}</td>
+            <td class="py-3">{{instrument.corde}}</td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Pick up</td>
-            <td class="py-4">{{instrument.pickUp}}</td>
+            <td class="py-3">{{instrument.pickUp}}</td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Tastiera</td>
-            <td class="py-4">{{instrument.tastiera}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Bottom</td>
-            <td class="py-4">{{instrument.bottom}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Strips</td>
-            <td class="py-4">{{instrument.strips}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Top width</td>
-            <td class="py-4">{{instrument.topWidth}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Central width</td>
-            <td class="py-4">{{instrument.centralWidth}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Bottom width</td>
-            <td class="py-4">{{instrument.bottomWidth}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Tag</td>
-            <td class="py-4">{{instrument.tag}}</td>
+            <td class="py-3">{{instrument.tastiera}}</td>
           </tr>
           <tr>
             <td class="px-6">Fork</td>
-            <td class="py-4">{{instrument.fork}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Bridge</td>
-            <td class="py-4">{{instrument.bridge}}</td>
+            <td class="py-3">{{instrument.fork}}</td>
           </tr>
           <tr>
             <td class="px-6">Bio</td>
-            <td class="py-4 pr-6">{{instrument.description}}</td>
+            <td class="py-3 pr-6">{{instrument.description}}</td>
           </tr>
           </tbody>
         </table>

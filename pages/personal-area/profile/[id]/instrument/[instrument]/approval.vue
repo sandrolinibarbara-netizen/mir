@@ -26,17 +26,22 @@ userStore.isYourTurn(lastAction.agent.objectId)
           </div>
           <div class="bg-menu w-full rounded p-4">
             <p :class="`${lastAction.action.name !== 'Creation' ? 'mb-4' : ''}`">{{lastAction.action.name === 'Creation' && lastAction.agent.objectId !== currentUser.id
-                                                      ? lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has submitted the instrument.'
+                                                      ? lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has ' + lastAction.action.description
                                                         : lastAction.action.name === 'Creation' && lastAction.agent.objectId === currentUser.id
-                                                        ? 'You have submitted the instrument.'
+                                                        ? 'You have ' + lastAction.action.description
                                                           : lastAction.action.name === 'Edit Request' && lastAction.agent.objectId === currentUser.id
-                                                              ?  'You have requested an edit:'
+                                                              ?  'You have ' + lastAction.action.description + ':'
                                                               : lastAction.action.name === 'Edit Request' && lastAction.agent.objectId !== currentUser.id
-                                                                  ? lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has requested an edit:'
+                                                                  ? lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has ' + lastAction.action.description + ':'
                                                                   : 'There is something to do with this instrument'}}</p>
-          <div v-if="lastAction.action.name !== 'Creation'" class="bg-slate-50 w-full rounded p-4 flex gap-2 align-center">
-            <Message/>
-            {{lastAction.description}}</div>
+            <div v-if="lastAction.action.name === 'Edit Request' || lastAction.action.name === 'Update + Request'" class="bg-slate-50 w-full rounded p-4 flex gap-2 align-center">
+              <Message/>
+              {{lastAction.request}}
+            </div>
+            <div v-if="lastAction.action.name !== 'Edit Request' && lastAction.action.name !== 'Creation' && lastAction.action.name !== 'Approval'" class="bg-slate-50 w-full rounded p-4 flex gap-2 align-center">
+              <Message/>
+              {{lastAction.updates}}
+            </div>
           </div>
         </div>
       </div>

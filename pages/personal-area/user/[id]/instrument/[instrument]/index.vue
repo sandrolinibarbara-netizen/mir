@@ -283,7 +283,11 @@ async function confirmStatus() {
                   <div class="bg-slate-100 rounded p-4 w-full">
                     <div class="flex align-center justify-between">
                       <span v-if="step.action.name === 'Creation'">
-                        {{step.description}}.
+                        {{step.action.name === 'Creation' && step.agent.objectId !== currentUser.id
+                          ? step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has ' + step.action.description
+                          : step.action.name === 'Creation' && step.agent.objectId === currentUser.id
+                              ? 'You have ' + step.action.description
+                              : 'The instrument has been submitted'}}.
                         <span class="text-sm block">{{useDateFormat(step.createdAt, 'DD/MM/YYYY').value}}, {{useDateFormat(step.createdAt, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
                       </span>
                       <span v-else-if="step.action.name === 'Edit Request'">
@@ -294,9 +298,13 @@ async function confirmStatus() {
                         <NuxtLink :to="`/personal-area/user/${userId}/instrument/${instrumentId}/approval`" class="px-3 py-2 rounded bg-sky-600 text-white">View</NuxtLink>
                       </div>
                     </div>
-                    <span v-if="step.action.name === 'Edit Request'" class="block rounded bg-slate-50 p-2 mt-4 flex gap-2 align-center">
+                    <span v-if="step.action.name === 'Edit Request' || step.action.name === 'Update + Request'" class="block rounded bg-slate-50 p-2 mt-4 flex gap-2 align-center">
                       <Message/>
-                      {{step.description}}
+                      {{step.request}}
+                    </span>
+                    <span v-if="step.action.name !== 'Edit Request' && step.action.name !== 'Creation' && step.action.name !== 'Approval'" class="block rounded bg-slate-50 p-2 mt-4 flex gap-2 align-center">
+                      <Message/>
+                      {{step.updates}}
                     </span>
                   </div>
                   <div v-if="i !== approval.length - 1" class="ml-4 h-12 w-full text-white" style="border-left: dashed #94a3b8 2px">-</div>

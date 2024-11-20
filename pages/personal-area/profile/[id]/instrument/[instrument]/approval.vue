@@ -13,11 +13,6 @@ const instrument = userData.value.instruments.filter(el => el.objectId === instr
 const lastAction = instrument.process[instrument.process.length - 1];
 userStore.isYourTurn(lastAction.agent.objectId);
 
-const links = [];
-instrument.media.links.forEach(el => {
-  links.push(el.name)
-})
-
 const violin = ref({
   name: instrument.name,
   yearOfConstruction: instrument.yearOfConstruction,
@@ -52,6 +47,11 @@ const electricGuitar = ref({
   description: instrument.description,
 });
 
+const links = [];
+instrument.media.links.forEach(el => {
+  links.push(el.name)
+})
+
 const media = ref({
   instrumentPics: instrument.media.pics,
   instrumentLinks: links,
@@ -63,15 +63,52 @@ const blobAudioUrls = ref({});
 
 const request = ref('');
 const showRequestModal = ref(false);
-const sendingRequest = ref('');
+const submittingUpdates = ref('');
 
-function sendRequest() {
-  sendingRequest.value = 'sending';
-  const updatedValues = [];
-  const updatedLinks = [];
-  const updatedPics = [];
-  const updatedAudios = [];
+const updatedData = ref([]);
+const updatedLinks = ref([]);
+const updatedPics = ref([]);
+const updatedAudios = ref([]);
+
+function submitUpdates() {
+  submittingUpdates.value = 'sending';
   setTimeout(function () {
+    submittingUpdates.value = 'sent';
+  }, 1000);
+}
+
+function updatePic(e) {
+  const [file] = e.target.files;
+
+  const picsFilesPosition = Number(e.target.id.split('-')[1]);
+  blobImageUrls.value[picsFilesPosition] = URL.createObjectURL(file);
+  media.value.instrumentPics[picsFilesPosition] = {
+    oldObjectId: media.value.instrumentPics[picsFilesPosition].objectId,
+    update: media.value.instrumentPics[picsFilesPosition].name + ' was replaced with ' + file.name,
+    file: file,
+    actionType: 'gDh7uY9Edh'
+  };
+}
+
+function updateAudio(e) {
+  const [file] = e.target.files;
+
+  const audioFilesPosition = Number(e.target.id.split('-')[1]);
+  blobAudioUrls.value[audioFilesPosition] = URL.createObjectURL(file);
+  media.value.instrumentAudios[audioFilesPosition] = {
+    oldObjectId: media.value.instrumentAudios[audioFilesPosition].objectId,
+    update: media.value.instrumentAudios[audioFilesPosition].name + ' was replaced with ' + file.name,
+    file: file,
+    actionType: 'vghMoh8LaC'
+  };
+}
+
+function toggleModal() {
+  showRequestModal.value = !showRequestModal.value;
+
+  if(showRequestModal.value) {
+    const requestMessage = {request: request.value, actionType: 'I8AA16xOSF'}
+    console.log(requestMessage)
 
     const violinMap = new Map(Object.entries(violin.value));
     for (let [key, value] of violinMap.entries()) {
@@ -89,76 +126,45 @@ function sendRequest() {
         } else {
           updatedValue = value;
         }
-        updatedValues.push({
+        updatedData.value.push({
           column: key,
-          value: updatedValue
+          value: updatedValue,
+          update: 'In the ' + key + ' column, "' + originalValue + '" was replaced with "' + updatedValue + '"',
+          actionType: 'EvFeL9d6iU'
         })
       }
     }
-    console.log(instrumentId, updatedValues);
+    console.log(instrumentId, updatedData.value);
 
     for(let i = 0; i < media.value.instrumentLinks.length; i++) {
       console.log(media.value.instrumentLinks[i], instrument.media.links[i].name)
       if(media.value.instrumentLinks[i] !== instrument.media.links[i].name) {
-        updatedLinks.push({
+        updatedLinks.value.push({
           oldObjectId: instrument.media.links[i].objectId,
-          oldLink: instrument.media.links[i].name,
-          newLink: media.value.instrumentLinks[i]
+          update: instrument.media.links[i].name + ' was replaced with ' + media.value.instrumentLinks[i],
+          newLink: media.value.instrumentLinks[i],
+          actionType: '0Y8M2n8Y1O'
         })
       }
     }
-    console.log(instrumentId, updatedLinks);
+    console.log(instrumentId, updatedLinks.value);
 
     for(let i = 0; i < media.value.instrumentPics.length; i++) {
       if(media.value.instrumentPics[i].oldObjectId) {
-        updatedPics.push(media.value.instrumentPics[i])
+        updatedPics.value.push(media.value.instrumentPics[i])
       }
     }
-    console.log(instrumentId, updatedPics);
+    console.log(instrumentId, updatedPics.value);
 
     for(let i = 0; i < media.value.instrumentAudios.length; i++) {
       if(media.value.instrumentAudios[i].oldObjectId) {
-        updatedAudios.push(media.value.instrumentAudios[i])
+        updatedAudios.value.push(media.value.instrumentAudios[i])
       }
     }
-    console.log(instrumentId, updatedAudios);
+    console.log(instrumentId, updatedAudios.value);
 
-    sendingRequest.value = '';
-  }, 1000);
-}
-
-function updatePic(e) {
-  const [file] = e.target.files;
-
-  const picsFilesPosition = Number(e.target.id.split('-')[1]);
-  blobImageUrls.value[picsFilesPosition] = URL.createObjectURL(file);
-  media.value.instrumentPics[picsFilesPosition] = {
-    oldObjectId: media.value.instrumentPics[picsFilesPosition].objectId,
-    oldName: media.value.instrumentPics[picsFilesPosition].name,
-    file: file
-  };
-}
-
-function updateAudio(e) {
-  const [file] = e.target.files;
-
-  const audioFilesPosition = Number(e.target.id.split('-')[1]);
-  blobAudioUrls.value[audioFilesPosition] = URL.createObjectURL(file);
-  media.value.instrumentAudios[audioFilesPosition] = {
-    oldObjectId: media.value.instrumentAudios[audioFilesPosition].objectId,
-    oldName: media.value.instrumentAudios[audioFilesPosition].name,
-    file: file
-  };
-}
-
-function toggleModal(modal:string) {
-  switch(modal) {
-    case 'request':
-      showRequestModal.value = !showRequestModal.value;
-      break;
-    case 'approval':
-      showApprovalModal.value = !showApprovalModal.value;
-      break;
+    const operationId = useUUID();
+    console.log(operationId);
   }
 }
 
@@ -205,122 +211,122 @@ function toggleModal(modal:string) {
           <tbody v-if="instrument.type.name === 'Violin'" class="text-sm">
             <tr>
               <td class="px-6 w-[200px]">Name</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.name"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.name" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
             <tr>
               <td class="px-6">Year</td>
-              <td class="py-3"><input type="number" class="bg-slate-50 p-1 rounded w-full" v-model="violin.yearOfConstruction"/></td>
+              <td class="py-3"><input type="number" class="bg-slate-50 p-1 rounded w-full" v-model="violin.yearOfConstruction" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
 
             <tr>
               <td class="px-6">Size</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.measurements"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.measurements" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
             <tr>
               <td class="px-6">Varnish</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.varnish"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.varnish" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
             <tr>
               <td class="px-6">Board</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.board"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.board" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
             <tr>
               <td class="px-6">Bottom</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bottom"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bottom" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
             <tr>
               <td class="px-6">Strips</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.strips"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.strips" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
             <tr>
               <td class="px-6">Top width</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.topWidth"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.topWidth" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
             <tr>
               <td class="px-6">Central width</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.centralWidth"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.centralWidth" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
             <tr>
               <td class="px-6">Bottom width</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bottomWidth"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bottomWidth" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
             <tr>
               <td class="px-6">Tag</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.tag"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.tag" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
             <tr>
               <td class="px-6">Fork</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.fork"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.fork" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
             <tr>
               <td class="px-6">Bridge</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bridge"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bridge" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
             <tr>
               <td class="px-6">Bio</td>
-              <td class="py-3 pr-6"><textarea class="bg-slate-50 p-1 rounded w-full" v-model="violin.description"/></td>
+              <td class="py-3 pr-6"><textarea class="bg-slate-50 p-1 rounded w-full" v-model="violin.description" :disabled="submittingUpdates === 'sent'"/></td>
             </tr>
           </tbody>
           <tbody v-if="instrument.type.name === 'Electric Guitar'" class="text-sm">
           <tr>
             <td class="px-6 w-[200px]">Name</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.name"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.name" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr>
             <td class="px-6">Year</td>
-            <td class="py-3"><input type="number" class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.yearOfConstruction"/></td>
+            <td class="py-3"><input type="number" class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.yearOfConstruction" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr>
             <td class="px-6">Varnish</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.varnish"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.varnish" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr>
             <td class="px-6">Board</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.board"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.board" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Paletta</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.paletta"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.paletta" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Manico</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.manico"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.manico" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Meccaniche</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.mech"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.mech" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Binding</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.binding"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.binding" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Battipenna</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.battipenna"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.battipenna" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Cordiera</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.cordiera"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.cordiera" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Corde</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.corde"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.corde" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Pick up</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.pickup"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.pickup" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Tastiera</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.tastiera"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.tastiera" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr>
             <td class="px-6">Fork</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.fork"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.fork" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           <tr>
             <td class="px-6">Bio</td>
-            <td class="py-3 pr-6"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.description"/></td>
+            <td class="py-3 pr-6"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.description" :disabled="submittingUpdates === 'sent'"/></td>
           </tr>
           </tbody>
         </table>
@@ -331,7 +337,7 @@ function toggleModal(modal:string) {
             <label :for="`pic-${i}`" :id="`label-pic-${i}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
               <img :id="`preview-pic-${i}`" class="rounded w-[200px] h-[200px] object-cover" :alt="pic.name" :src="pic.file?.url ?? blobImageUrls[i]"/>
             </label>
-            <input :id="`pic-${i}`" type="file" @change="updatePic"/>
+            <input :id="`pic-${i}`" type="file" @change="updatePic" :disabled="submittingUpdates === 'sent'"/>
             <p :id="`name-pic-${i}`" class="max-w-[200px] break-all">{{pic.name ?? pic.file.name}}</p>
           </div>
           <p v-else>No images were provided</p>
@@ -339,7 +345,7 @@ function toggleModal(modal:string) {
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <ul class="flex flex-col w-full gap-2">
-          <li v-if="media.instrumentLinks.length > 0" v-for="(link, i) in media.instrumentLinks" :key="link.objectId"><input class="p-1 bg-slate-50 rounded w-full" v-model="media.instrumentLinks[i]"/></li>
+          <li v-if="media.instrumentLinks.length > 0" v-for="(link, i) in media.instrumentLinks" :key="link.objectId"><input class="p-1 bg-slate-50 rounded w-full" v-model="media.instrumentLinks[i]" :disabled="submittingUpdates === 'sent'"/></li>
           <li v-else>No links were provided</li>
         </ul>
       </Accordion>
@@ -351,7 +357,7 @@ function toggleModal(modal:string) {
             <label :for="`audio-${i}`" :id="`label-audio-${i}`" class="flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
               <Update />
             </label>
-            <input class="bg-sky-600 w-12 h-12" :id="`audio-${i}`" type="file" @change="updateAudio"/>
+            <input class="bg-sky-600 w-12 h-12" :id="`audio-${i}`" type="file" @change="updateAudio" :disabled="submittingUpdates === 'sent'"/>
           </li>
           <li v-else>No audio files were provided</li>
         </ul>
@@ -364,22 +370,66 @@ function toggleModal(modal:string) {
       </div>
       <Accordion question="Ask MIR a question" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="rounded">
 
-        <textarea placeholder="If you are not sure on how to proceed, or have any doubt, do not hesitate to ask" v-model="request" class="bg-menu w-full rounded h-[175px] p-4" :disabled="sendingRequest === 'sent'"></textarea>
+        <textarea placeholder="If you are not sure on how to proceed, or have any doubt, do not hesitate to ask" v-model="request" class="bg-menu w-full rounded h-[175px] p-4" :disabled="submittingUpdates === 'sent'"></textarea>
       </Accordion>
       <div class="w-full text-end mt-2">
-        <button :class="`px-2 py-1 ${sendingRequest === 'sent' ? 'text-slate-400' : 'text-sky-600'} rounded`" @click="toggleModal('request')" :style="sendingRequest === 'sent' ? 'border: solid #94a3b8 1px' : 'border: solid #0284c7 1px'" :disabled="sendingRequest === 'sent'">Send MIR your updates and/or questions</button>
+        <button :class="`px-2 py-1 ${submittingUpdates === 'sent' ? 'text-slate-400' : 'text-sky-600'} rounded`" @click="toggleModal()" :style="submittingUpdates === 'sent' ? 'border: solid #94a3b8 1px' : 'border: solid #0284c7 1px'" :disabled="submittingUpdates === 'sent'">
+          {{ submittingUpdates === 'sent' ? 'Updates sent!' : 'Send MIR your updates and / or questions' }}</button>
       </div>
       <div id="modal-request" :class="`${showRequestModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50`">
-        <div class="rounded bg-white shadow-lg p-8 w-[500px]">
-          <div v-if="sendingRequest === ''">
-            <p class="mb-6">{{request === '' ? "You didn't write any request for the constructor." : "Are you sure of your request?"}}</p>
-            <p class="bg-menu rounded p-4 mb-6" v-if="request !== ''">{{request}}</p>
-            <div class="w-full flex align-center justify-end gap-4">
-              <button class="px-2 py-1 bg-sky-600 rounded text-white" v-if="request !== ''" @click="sendRequest" >Yes</button>
-              <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="toggleModal('request')">{{request === '' ? 'Back' : 'No'}}</button>
+        <div :class="`rounded bg-white shadow-lg p-8 w-[600px] ${submittingUpdates === '' ? 'h-[80vh]' : ''} overflow-y-auto`">
+          <div v-if="submittingUpdates === ''">
+            <p class="mb-6">Here's a list of the changes you made:</p>
+            <div v-if="updatedData.length > 0">
+              <h5 class="pt-2 pb-4 px-4 font-medium" >Instrument data</h5>
+            <ul class="bg-menu rounded p-4 mb-6">
+              <li v-for="data in updatedData" :key="data.update">
+                {{data.update}}
+              </li>
+            </ul>
+            </div>
+
+            <div v-if="updatedPics.length > 0">
+              <h5 class="pt-2 pb-4 px-4 font-medium" >Images</h5>
+              <ul class="bg-menu rounded p-4 mb-6">
+                <li v-for="data in updatedPics" :key="data.update">
+                  {{data.update}}
+                </li>
+              </ul>
+            </div>
+            <div v-if="updatedLinks.length > 0">
+              <h5 class="pt-2 pb-4 px-4 font-medium" >Video links</h5>
+              <ul class="bg-menu rounded p-4 mb-6">
+                <li v-for="data in updatedLinks" :key="data.update">
+                  {{data.update}}
+                </li>
+              </ul>
+            </div>
+            <div v-if="updatedAudios.length > 0">
+              <h5 class="pt-2 pb-4 px-4 font-medium" >Audio files</h5>
+            <ul class="bg-menu rounded p-4 mb-6">
+              <li v-for="data in updatedAudios" :key="data.update">
+                {{data.update}}
+              </li>
+            </ul>
+            </div>
+            <div>
+            <div v-if="request !== ''">
+              <h5 class="pt-2 pb-4 px-4 font-medium" >Requests</h5>
+              <p class="bg-menu rounded p-4 mb-6">
+                {{request}}
+              </p>
+            </div>
+            </div>
+            <div class="w-full flex align-center justify-between gap-4 mt-8">
+              <h5 class="font-medium" >Are you sure to proceed?</h5>
+              <div class="flex align-center gap-2">
+                <button class="px-2 py-1 bg-sky-600 rounded text-white" @click="submitUpdates" >Yes</button>
+                <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="toggleModal()">No</button>
+              </div>
             </div>
           </div>
-          <div v-else-if="sendingRequest === 'sending'">
+          <div v-else-if="submittingUpdates === 'sending'">
             <p class="mb-6">We are registering your edit request...</p>
             <div class="w-full flex align-center justify-center gap-4">
               <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
@@ -389,7 +439,7 @@ function toggleModal(modal:string) {
             <div class="w-full flex flex-col align-center justify-center gap-4">
               <p class="mb-2">Your request has been sent!</p>
               <div class="w-full flex align-center justify-center gap-4">
-                <button class="px-2 py-1 bg-sky-600 rounded text-white" @click="toggleModal('request')">Ok</button>
+                <button class="px-2 py-1 bg-sky-600 rounded text-white" @click="toggleModal()">Ok</button>
               </div>
             </div>
           </div>

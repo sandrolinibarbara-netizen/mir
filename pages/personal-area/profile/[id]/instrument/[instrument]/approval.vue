@@ -28,9 +28,6 @@ const violin = ref({
   bridge: instrument.bridge,
   varnish: instrument.varnish,
   bio: instrument.description,
-  instrumentPics: [],
-  instrumentLinks: [],
-  instrumentAudios: [],
 });
 const electricGuitar = ref({
   name: instrument.name,
@@ -48,11 +45,16 @@ const electricGuitar = ref({
   tastiera: instrument.tastiera,
   varnish: instrument.varnish,
   bio: instrument.description,
-  instrumentPics: [],
-  instrumentLinks: [],
-  instrumentAudios: [],
-  type: ''
 });
+
+const media = ref({
+  instrumentPics: instrument.media.pics,
+  instrumentLinks: instrument.media.links,
+  instrumentAudios: instrument.media.audios,
+})
+
+const blobImageUrls = ref({});
+const blobAudioUrls = ref({});
 
 const request = ref('');
 const showRequestModal = ref(false);
@@ -64,6 +66,30 @@ function sendRequest() {
     console.log(request.value);
     sendingRequest.value = 'sent';
   }, 1000);
+}
+
+function updatePic(e) {
+  const [file] = e.target.files;
+
+  const picsFilesPosition = Number(e.target.id.split('-')[1]);
+  blobImageUrls.value[picsFilesPosition] = URL.createObjectURL(file);
+  media.value.instrumentPics[picsFilesPosition] = file;
+
+  const imageName = document.getElementById('name-' + e.target.id)
+  imageName.textContent = file.name;
+  console.log(blobImageUrls)
+}
+
+function updateAudio(e) {
+  const [file] = e.target.files;
+
+  const audioFilesPosition = Number(e.target.id.split('-')[1]);
+  blobAudioUrls.value[audioFilesPosition] = URL.createObjectURL(file);
+  media.value.instrumentAudios[audioFilesPosition] = file;
+
+  const audioName = document.getElementById('name-' + e.target.id)
+  audioName.textContent = file.name;
+  console.log(blobAudioUrls)
 }
 
 </script>
@@ -168,86 +194,97 @@ function sendRequest() {
           <tbody v-if="instrument.type.name === 'Electric Guitar'" class="text-sm">
           <tr>
             <td class="px-6 w-[200px]">Name</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="instrument.name"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.name"/></td>
           </tr>
           <tr>
             <td class="px-6">Year</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="instrument.name"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.year"/></td>
           </tr>
           <tr>
             <td class="px-6">Varnish</td>
-            <td class="py-3">{{instrument.varnish}}</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.varnish"/></td>
           </tr>
           <tr>
             <td class="px-6">Board</td>
-            <td class="py-3">{{instrument.board}}</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.board"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Paletta</td>
-            <td class="py-3">{{instrument.paletta}}</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.paletta"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Manico</td>
-            <td class="py-3">{{instrument.manico}}</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.manico"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Meccaniche</td>
-            <td class="py-3">{{instrument.mech}}</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.mech"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Binding</td>
-            <td class="py-3">{{instrument.binding}}</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.binding"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Battipenna</td>
-            <td class="py-3">{{instrument.battipenna}}</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.battipenna"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Cordiera</td>
-            <td class="py-3">{{instrument.cordiera}}</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.cordiera"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Corde</td>
-            <td class="py-3">{{instrument.corde}}</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.corde"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Pick up</td>
-            <td class="py-3">{{instrument.pickUp}}</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.pickup"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Tastiera</td>
-            <td class="py-3">{{instrument.tastiera}}</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.tastiera"/></td>
           </tr>
           <tr>
             <td class="px-6">Fork</td>
-            <td class="py-3">{{instrument.fork}}</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.fork"/></td>
           </tr>
           <tr>
             <td class="px-6">Bio</td>
-            <td class="py-3 pr-6">{{instrument.description}}</td>
+            <td class="py-3 pr-6"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.bio"/></td>
           </tr>
           </tbody>
         </table>
       </Accordion>
       <Accordion question="Images" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <div class="flex flex-wrap gap-4">
-          <div class="flex flex-col gap-2" v-if="instrument.media.pics.length > 0" v-for="pic in instrument.media.pics" :key="pic.name">
-            <img  class="h-[200px] w-[200px] object-cover rounded" :src="pic.file.url" alt="instrument-pic"/>
-            <p class="w-[200px]">{{pic.name}}</p>
+          <div class="flex flex-col gap-2" v-if="media.instrumentPics.length > 0" v-for="(pic, i) in media.instrumentPics" :key="pic.name">
+            <label :for="`pic-${i}`" :id="`label-pic-${i}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
+              <img :id="`preview-pic-${i}`" class="rounded w-[200px] h-[200px] object-cover" :alt="pic.name" :src="pic.file?.url ?? blobImageUrls[i]"/>
+            </label>
+            <input :id="`pic-${i}`" type="file" @change="updatePic"/>
+            <p :id="`name-pic-${i}`" class="max-w-[200px] break-all">{{pic.name}}</p>
           </div>
           <p v-else>No images were provided</p>
         </div>
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
-        <NuxtLink v-if="instrument.media.links.length > 0" v-for="link in instrument.media.links" :key="link.name" :to="link.name">{{link.name}}</NuxtLink>
-        <p v-else>No links were provided</p>
+        <ul class="flex flex-col w-full gap-2">
+          <li v-if="media.instrumentLinks.length > 0" v-for="(link, i) in media.instrumentLinks" :key="link.name"><input class="p-1 bg-slate-50 rounded w-full" v-model="media.instrumentLinks[i].name"/></li>
+          <li v-else>No links were provided</li>
+        </ul>
       </Accordion>
       <Accordion question="Audio files" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
-        <div class="flex gap-4 align-center" v-if="instrument.media.audios.length > 0" v-for="audio in instrument.media.audios" :key="audio.name">
-          <audio controls :src="audio.file.url"></audio>
-          <p>{{ audio.name }}</p>
-        </div>
-        <p v-else>No audio files were provided</p>
+        <ul class="flex flex-col gap-4">
+          <li class="flex gap-4 align-center" v-if="media.instrumentAudios.length > 0" v-for="(audio, i) in media.instrumentAudios" :key="audio.name">
+            <audio controls :src="audio.file?.url ?? blobAudioUrls[i]"></audio>
+            <p>{{ audio.name }}</p>
+            <label :for="`audio-${i}`" :id="`label-audio-${i}`" class="flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
+              <Update />
+            </label>
+            <input class="bg-sky-600 w-12 h-12" :id="`audio-${i}`" type="file" @change="updateAudio"/>
+          </li>
+          <li v-else>No audio files were provided</li>
+        </ul>
       </Accordion>
     </div>
 

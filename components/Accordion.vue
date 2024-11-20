@@ -7,7 +7,7 @@
   })
 
   const toggled = ref(false)
-  const classes = computed(() => toggled.value ? "max-h-[500px] py-6" : "max-h-0")
+  const classes = computed(() => toggled.value ? "max-h-[500px] py-6 overflow-y-auto" : "max-h-0 overflow-hidden")
 
   function toggle() {
     toggled.value = !toggled.value
@@ -20,7 +20,7 @@
       {{question}}
       <button @click="toggle" class="text-lg">+</button>
     </div>
-    <div :class="`overflow-hidden transition-all duration-1000 px-4 ${bodyClasses} ${classes}`">
+    <div :class="`transition-all duration-1000 px-4 ${bodyClasses} ${classes}`">
       <slot />
     </div>
   </div>

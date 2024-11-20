@@ -13,6 +13,11 @@ const instrument = userData.value.instruments.filter(el => el.objectId === instr
 const lastAction = instrument.process[instrument.process.length - 1];
 userStore.isYourTurn(lastAction.agent.objectId);
 
+const links = [];
+instrument.media.links.forEach(el => {
+  links.push(el.name)
+})
+
 const violin = ref({
   name: instrument.name,
   yearOfConstruction: instrument.yearOfConstruction,
@@ -49,7 +54,7 @@ const electricGuitar = ref({
 
 const media = ref({
   instrumentPics: instrument.media.pics,
-  instrumentLinks: instrument.media.links,
+  instrumentLinks: links,
   instrumentAudios: instrument.media.audios,
 })
 
@@ -63,8 +68,11 @@ const sendingRequest = ref('');
 function sendRequest() {
   sendingRequest.value = 'sending';
   const updatedValues = [];
+  const updatedLinks = [];
+  const updatedPics = [];
+  const updatedAudios = [];
   setTimeout(function () {
-    console.log(request.value);
+
     const violinMap = new Map(Object.entries(violin.value));
     for (let [key, value] of violinMap.entries()) {
       let originalValue;
@@ -72,9 +80,6 @@ function sendRequest() {
         originalValue = instrument[key].width + 'x' + instrument[key].height + 'x' + instrument[key].depth
       } else {
         originalValue = instrument[key]
-      }
-      if(key === 'yearOfConstruction'){
-        originalValue = instrument[key].toString()
       }
       if(originalValue !== value) {
         let updatedValue;
@@ -84,16 +89,40 @@ function sendRequest() {
         } else {
           updatedValue = value;
         }
-        if(key === 'yearOfConstruction'){
-          updatedValue = Number(value);
-        }
         updatedValues.push({
           column: key,
           value: updatedValue
         })
       }
-      console.log(updatedValues)
     }
+    console.log(instrumentId, updatedValues);
+
+    for(let i = 0; i < media.value.instrumentLinks.length; i++) {
+      console.log(media.value.instrumentLinks[i], instrument.media.links[i].name)
+      if(media.value.instrumentLinks[i] !== instrument.media.links[i].name) {
+        updatedLinks.push({
+          oldObjectId: instrument.media.links[i].objectId,
+          oldLink: instrument.media.links[i].name,
+          newLink: media.value.instrumentLinks[i]
+        })
+      }
+    }
+    console.log(instrumentId, updatedLinks);
+
+    for(let i = 0; i < media.value.instrumentPics.length; i++) {
+      if(media.value.instrumentPics[i].oldObjectId) {
+        updatedPics.push(media.value.instrumentPics[i])
+      }
+    }
+    console.log(instrumentId, updatedPics);
+
+    for(let i = 0; i < media.value.instrumentAudios.length; i++) {
+      if(media.value.instrumentAudios[i].oldObjectId) {
+        updatedAudios.push(media.value.instrumentAudios[i])
+      }
+    }
+    console.log(instrumentId, updatedAudios);
+
     sendingRequest.value = '';
   }, 1000);
 }
@@ -103,10 +132,11 @@ function updatePic(e) {
 
   const picsFilesPosition = Number(e.target.id.split('-')[1]);
   blobImageUrls.value[picsFilesPosition] = URL.createObjectURL(file);
-  media.value.instrumentPics[picsFilesPosition] = file;
-
-  const imageName = document.getElementById('name-' + e.target.id)
-  imageName.textContent = file.name;
+  media.value.instrumentPics[picsFilesPosition] = {
+    oldObjectId: media.value.instrumentPics[picsFilesPosition].objectId,
+    oldName: media.value.instrumentPics[picsFilesPosition].name,
+    file: file
+  };
 }
 
 function updateAudio(e) {
@@ -114,10 +144,11 @@ function updateAudio(e) {
 
   const audioFilesPosition = Number(e.target.id.split('-')[1]);
   blobAudioUrls.value[audioFilesPosition] = URL.createObjectURL(file);
-  media.value.instrumentAudios[audioFilesPosition] = file;
-
-  const audioName = document.getElementById('name-' + e.target.id)
-  audioName.textContent = file.name;
+  media.value.instrumentAudios[audioFilesPosition] = {
+    oldObjectId: media.value.instrumentAudios[audioFilesPosition].objectId,
+    oldName: media.value.instrumentAudios[audioFilesPosition].name,
+    file: file
+  };
 }
 
 function toggleModal(modal:string) {
@@ -178,7 +209,7 @@ function toggleModal(modal:string) {
             </tr>
             <tr>
               <td class="px-6">Year</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.yearOfConstruction"/></td>
+              <td class="py-3"><input type="number" class="bg-slate-50 p-1 rounded w-full" v-model="violin.yearOfConstruction"/></td>
             </tr>
 
             <tr>
@@ -237,7 +268,7 @@ function toggleModal(modal:string) {
           </tr>
           <tr>
             <td class="px-6">Year</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.yearOfConstruction"/></td>
+            <td class="py-3"><input type="number" class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.yearOfConstruction"/></td>
           </tr>
           <tr>
             <td class="px-6">Varnish</td>
@@ -301,14 +332,14 @@ function toggleModal(modal:string) {
               <img :id="`preview-pic-${i}`" class="rounded w-[200px] h-[200px] object-cover" :alt="pic.name" :src="pic.file?.url ?? blobImageUrls[i]"/>
             </label>
             <input :id="`pic-${i}`" type="file" @change="updatePic"/>
-            <p :id="`name-pic-${i}`" class="max-w-[200px] break-all">{{pic.name}}</p>
+            <p :id="`name-pic-${i}`" class="max-w-[200px] break-all">{{pic.name ?? pic.file.name}}</p>
           </div>
           <p v-else>No images were provided</p>
         </div>
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <ul class="flex flex-col w-full gap-2">
-          <li v-if="media.instrumentLinks.length > 0" v-for="(link, i) in media.instrumentLinks" :key="link.name"><input class="p-1 bg-slate-50 rounded w-full" v-model="media.instrumentLinks[i].name"/></li>
+          <li v-if="media.instrumentLinks.length > 0" v-for="(link, i) in media.instrumentLinks" :key="link.objectId"><input class="p-1 bg-slate-50 rounded w-full" v-model="media.instrumentLinks[i]"/></li>
           <li v-else>No links were provided</li>
         </ul>
       </Accordion>
@@ -316,7 +347,7 @@ function toggleModal(modal:string) {
         <ul class="flex flex-col gap-4">
           <li class="flex gap-4 align-center" v-if="media.instrumentAudios.length > 0" v-for="(audio, i) in media.instrumentAudios" :key="audio.name">
             <audio controls :src="audio.file?.url ?? blobAudioUrls[i]"></audio>
-            <p>{{ audio.name }}</p>
+            <p>{{ audio.name ?? audio.file.name}}</p>
             <label :for="`audio-${i}`" :id="`label-audio-${i}`" class="flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
               <Update />
             </label>

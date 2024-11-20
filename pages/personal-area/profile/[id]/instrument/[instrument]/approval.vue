@@ -15,23 +15,23 @@ userStore.isYourTurn(lastAction.agent.objectId);
 
 const violin = ref({
   name: instrument.name,
-  year: instrument.yearOfConstruction,
+  yearOfConstruction: instrument.yearOfConstruction,
   bottom: instrument.bottom,
   strips: instrument.strips,
   board: instrument.board,
   measurements: instrument.measurements.width + 'x' + instrument.measurements.height + 'x' + instrument.measurements.depth,
-  'top-width': instrument.topWidth,
-  'central-width': instrument.centralWidth,
-  'bottom-width': instrument.bottomWidth,
+  topWidth: instrument.topWidth,
+  centralWidth: instrument.centralWidth,
+  bottomWidth: instrument.bottomWidth,
   tag: instrument.tag,
   fork: instrument.fork,
   bridge: instrument.bridge,
   varnish: instrument.varnish,
-  bio: instrument.description,
+  description: instrument.description,
 });
 const electricGuitar = ref({
   name: instrument.name,
-  year: instrument.yearOfConstruction,
+  yearOfConstruction: instrument.yearOfConstruction,
   paletta: instrument.paletta,
   manico: instrument.manico,
   board: instrument.board,
@@ -44,7 +44,7 @@ const electricGuitar = ref({
   pickup: instrument.pickUp,
   tastiera: instrument.tastiera,
   varnish: instrument.varnish,
-  bio: instrument.description,
+  description: instrument.description,
 });
 
 const media = ref({
@@ -62,9 +62,39 @@ const sendingRequest = ref('');
 
 function sendRequest() {
   sendingRequest.value = 'sending';
+  const updatedValues = [];
   setTimeout(function () {
     console.log(request.value);
-    sendingRequest.value = 'sent';
+    const violinMap = new Map(Object.entries(violin.value));
+    for (let [key, value] of violinMap.entries()) {
+      let originalValue;
+      if(key === 'measurements'){
+        originalValue = instrument[key].width + 'x' + instrument[key].height + 'x' + instrument[key].depth
+      } else {
+        originalValue = instrument[key]
+      }
+      if(key === 'yearOfConstruction'){
+        originalValue = instrument[key].toString()
+      }
+      if(originalValue !== value) {
+        let updatedValue;
+        if(key === 'measurements'){
+          const sizesArr = value.split("x");
+          updatedValue = {width: sizesArr[0], height: sizesArr[1], depth: sizesArr[2]}
+        } else {
+          updatedValue = value;
+        }
+        if(key === 'yearOfConstruction'){
+          updatedValue = Number(value);
+        }
+        updatedValues.push({
+          column: key,
+          value: updatedValue
+        })
+      }
+      console.log(updatedValues)
+    }
+    sendingRequest.value = '';
   }, 1000);
 }
 
@@ -77,7 +107,6 @@ function updatePic(e) {
 
   const imageName = document.getElementById('name-' + e.target.id)
   imageName.textContent = file.name;
-  console.log(blobImageUrls)
 }
 
 function updateAudio(e) {
@@ -89,7 +118,17 @@ function updateAudio(e) {
 
   const audioName = document.getElementById('name-' + e.target.id)
   audioName.textContent = file.name;
-  console.log(blobAudioUrls)
+}
+
+function toggleModal(modal:string) {
+  switch(modal) {
+    case 'request':
+      showRequestModal.value = !showRequestModal.value;
+      break;
+    case 'approval':
+      showApprovalModal.value = !showApprovalModal.value;
+      break;
+  }
 }
 
 </script>
@@ -139,7 +178,7 @@ function updateAudio(e) {
             </tr>
             <tr>
               <td class="px-6">Year</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.year"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.yearOfConstruction"/></td>
             </tr>
 
             <tr>
@@ -164,15 +203,15 @@ function updateAudio(e) {
             </tr>
             <tr>
               <td class="px-6">Top width</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin['top-width']"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.topWidth"/></td>
             </tr>
             <tr>
               <td class="px-6">Central width</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin['central-width']"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.centralWidth"/></td>
             </tr>
             <tr>
               <td class="px-6">Bottom width</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin['bottom-width']"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bottomWidth"/></td>
             </tr>
             <tr>
               <td class="px-6">Tag</td>
@@ -184,11 +223,11 @@ function updateAudio(e) {
             </tr>
             <tr>
               <td class="px-6">Bridge</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.name"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bridge"/></td>
             </tr>
             <tr>
               <td class="px-6">Bio</td>
-              <td class="py-3 pr-6"><textarea class="bg-slate-50 p-1 rounded w-full" v-model="violin.bio"/></td>
+              <td class="py-3 pr-6"><textarea class="bg-slate-50 p-1 rounded w-full" v-model="violin.description"/></td>
             </tr>
           </tbody>
           <tbody v-if="instrument.type.name === 'Electric Guitar'" class="text-sm">
@@ -198,7 +237,7 @@ function updateAudio(e) {
           </tr>
           <tr>
             <td class="px-6">Year</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.year"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.yearOfConstruction"/></td>
           </tr>
           <tr>
             <td class="px-6">Varnish</td>
@@ -250,7 +289,7 @@ function updateAudio(e) {
           </tr>
           <tr>
             <td class="px-6">Bio</td>
-            <td class="py-3 pr-6"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.bio"/></td>
+            <td class="py-3 pr-6"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.description"/></td>
           </tr>
           </tbody>
         </table>

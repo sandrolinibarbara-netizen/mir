@@ -193,7 +193,7 @@ function sendApproval() {
         </div>
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
-        <div class="flex flex-col">
+        <div class="flex flex-col gap-2">
           <NuxtLink v-if="instrument.media.links.length > 0" v-for="link in instrument.media.links" :key="link.name" :to="link.name">{{link.name}}</NuxtLink>
           <p v-else>No links were provided</p>
         </div>

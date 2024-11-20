@@ -287,12 +287,12 @@ async function confirmStatus() {
                           ? step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has ' + step.action.description
                           : step.action.name === 'Creation' && step.agent.objectId === currentUser.id
                               ? 'You have ' + step.action.description
-                              : 'The instrument has been submitted'}}.
+                              : 'The instrument has been submitted'}}
                         <span class="text-sm block">{{useDateFormat(step.createdAt, 'DD/MM/YYYY').value}}, {{useDateFormat(step.createdAt, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
                       </span>
                       <span v-else-if="step.action.name === 'Edit Request'">
-                        {{step.agent.objectId === currentUser.id ? 'You have' : step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has'}} requested an edit.
-                        <span class="text-sm block">{{useDateFormat(step.createdAt, 'DD/MM/YYYY').value}}, {{useDateFormat(step.createdAt, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}.</span>
+                        {{step.agent.objectId === currentUser.id ? 'You have' : step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has'}} requested an edit
+                        <span class="text-sm block">{{useDateFormat(step.createdAt, 'DD/MM/YYYY').value}}, {{useDateFormat(step.createdAt, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
                       </span>
                       <div v-if="i === approval.length - 1">
                         <NuxtLink :to="`/personal-area/user/${userId}/instrument/${instrumentId}/approval`" class="px-3 py-2 rounded bg-sky-600 text-white">View</NuxtLink>

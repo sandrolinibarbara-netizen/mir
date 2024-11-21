@@ -511,6 +511,9 @@ export const useUserStore = defineStore('userStore', {
             Parse.secret = 'QUASO';
             const user = Parse.User.current();
 
+            const Action = Parse.Object.extend('ActionHystory');
+            const actionsArr:any[] = [];
+
             // update instrumentInfo + update userData
             if(updatedData.length > 0) {
                 const Instrument = Parse.Object.extend('Instrument');
@@ -520,7 +523,8 @@ export const useUserStore = defineStore('userStore', {
                 try {
                     const instrument = await queryInstrument.first();
                     updatedData.forEach(el => {
-                        instrument.set(el.column, el.value)
+                        instrument.set(el.column, el.value);
+                        addAction(el);
                     })
                     await instrument.save();
 
@@ -547,7 +551,8 @@ export const useUserStore = defineStore('userStore', {
                     link.set('type', 'link')
                     link.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
                     mediaArr.push(link);
-                    oldObjectsIds.push(el.oldObjectId)
+                    addAction(el);
+                    oldObjectsIds.push(el.oldObjectId);
                 })
             }
             if(updatedPics.length > 0) {
@@ -559,6 +564,7 @@ export const useUserStore = defineStore('userStore', {
                     pic.set('type', 'image')
                     pic.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
                     mediaArr.push(pic);
+                    addAction(el);
                     oldObjectsIds.push(el.oldObjectId)
                 })
             }
@@ -571,8 +577,18 @@ export const useUserStore = defineStore('userStore', {
                     audio.set('type', 'audio')
                     audio.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
                     mediaArr.push(audio);
+                    addAction(el);
                     oldObjectsIds.push(el.oldObjectId)
                 })
+            }
+            if(requestMessage.request !== '') {
+                const action = new Action();
+                action.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
+                action.set('agent', user);
+                action.set('action', {className: "ActionType", objectId: requestMessage.actionType, __type: "Pointer"});
+                action.set('request',requestMessage.request);
+                action.set('operationId', operationId);
+                actionsArr.push(action);
             }
 
             if(mediaArr.length > 0) {
@@ -588,6 +604,20 @@ export const useUserStore = defineStore('userStore', {
                 })
 
                 await Parse.Object.saveAll(oldMedia);
+            }
+
+            if(actionsArr.length > 0) {
+                await Parse.Object.saveAll(actionsArr);
+            }
+            function addAction(el:any) {
+                const action = new Action();
+                action.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
+                action.set('agent', user);
+                action.set('action', {className: "ActionType", objectId: el.actionType, __type: "Pointer"});
+                action.set('updates', el.update);
+                action.set('operationId', operationId);
+                actionsArr.push(action);
+                console.log(actionsArr)
             }
 
             // insert rows for every action taken (new requests go here)
@@ -653,6 +683,6 @@ export const useUserStore = defineStore('userStore', {
             const singleInstrument = this.userData.instruments.filter(el => el.objectId === instrumentId)[0];
             const indexInstrument = this.userData.instruments.indexOf(singleInstrument);
             return this.userData.instruments[indexInstrument];
-        }
+        },
     }
 })

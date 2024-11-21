@@ -534,8 +534,62 @@ export const useUserStore = defineStore('userStore', {
                     instrumentData[el.column] = el.value
                 })
             }
-            // set old media to inactive
+
             // insert rows for new media
+            const Media = Parse.Object.extend('InstrumentMedia');
+            const mediaArr:any[] = [];
+            const oldObjectsIds:string[] = [];
+
+            if(updatedLinks.length > 0) {
+                updatedLinks.forEach(el => {
+                    const link = new Media();
+                    link.set('name', el.newLink);
+                    link.set('type', 'link')
+                    link.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
+                    mediaArr.push(link);
+                    oldObjectsIds.push(el.oldObjectId)
+                })
+            }
+            if(updatedPics.length > 0) {
+                updatedPics.forEach(el => {
+                    const pic = new Media();
+                    const parseFile = new Parse.File(el.file.name, el.file)
+                    pic.set('name', el.file.name);
+                    pic.set('file', parseFile);
+                    pic.set('type', 'image')
+                    pic.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
+                    mediaArr.push(pic);
+                    oldObjectsIds.push(el.oldObjectId)
+                })
+            }
+            if(updatedAudios.length > 0) {
+                updatedAudios.forEach(el => {
+                    const audio = new Media();
+                    const parseFile = new Parse.File(el.file.name, el.file)
+                    audio.set('name', el.file.name);
+                    audio.set('file', parseFile);
+                    audio.set('type', 'audio')
+                    audio.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
+                    mediaArr.push(audio);
+                    oldObjectsIds.push(el.oldObjectId)
+                })
+            }
+
+            if(mediaArr.length > 0) {
+
+                await Parse.Object.saveAll(mediaArr);
+
+                // set old media to inactive
+                const queryOldMedia = new Parse.Query(Media);
+                queryOldMedia.containedIn('objectId', oldObjectsIds);
+                const oldMedia = await queryOldMedia.find();
+                oldMedia.forEach(el => {
+                    el.set('isActive', false)
+                })
+
+                await Parse.Object.saveAll(oldMedia);
+            }
+
             // insert rows for every action taken (new requests go here)
         },
         async updateUserACL() {

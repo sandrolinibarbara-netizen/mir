@@ -7,6 +7,7 @@ export default defineEventHandler(async (event) => {
     const query = new Parse.Query(Media);
     query.include('instrument');
     query.equalTo("instrument", {className: "Instrument", objectId: id, __type: "Pointer"});
+    query.equalTo("isActive", true);
     try {
         return await query.find();
 

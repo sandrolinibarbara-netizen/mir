@@ -36,6 +36,7 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
     });
     const mediaArr = {links: links.value, pics: pics.value, audios: audios.value};
     userStore.storeInstrumentMedia(id, mediaArr);
+    console.log(userData)
   }
 })
 

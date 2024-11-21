@@ -54,7 +54,6 @@ const {data: approval, status: approvalStatus} = useLazyFetch(`/api/instruments/
         actions: el[1]
       })
     })
-    console.log(steps)
     userStore.storeApprovalProcess(id, steps)
     return steps;
   }
@@ -79,6 +78,7 @@ function operationSummary(actions:any) {
     return 'made a request'
   }
 }
+
 async function publish() {
   try{
     await $fetch('/api/instruments/publish', {
@@ -290,7 +290,7 @@ async function publish() {
                         <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
                       </span>
                       <span v-else>
-                        {{step.agent.objectId === currentUser.id ? 'You have' : step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has ' + operationSummary(step.actions)}}
+                        {{step.agent.objectId === currentUser.id ? 'You have ' : step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has '}}{{operationSummary(step.actions)}}
                         <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
                       </span>
                       <div v-if="i === approval.length - 1">
@@ -299,7 +299,10 @@ async function publish() {
                     </div>
                     <div v-if="step.actions[0].action.name !== 'Creation' && step.actions[0].action.name !== 'Approval'" class="block rounded bg-slate-50 p-2 mt-4">
                       <p class="flex gap-2 align-center" v-for="action in step.actions" :key="action.updates ?? action.request">
-                        <Message/>
+                        <span class="w-8">
+                          <Message v-if="action.request" class="w-8"/>
+                          <Update v-else class="w-8"/>
+                        </span>
                         {{action.updates ?? action.request}}
                       </p>
                     </div>

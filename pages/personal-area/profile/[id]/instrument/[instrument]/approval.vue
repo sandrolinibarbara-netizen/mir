@@ -227,11 +227,14 @@ function toggleModal() {
                     : 'The instrument has been approved'}}
                       </p>
             <p v-else class="mb-4">
-                        {{lastAction.agent.objectId === currentUser.id ? 'You have' : lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has ' + operationSummary(lastAction.actions)}}
+                        {{lastAction.agent.objectId === currentUser.id ? 'You have ' : lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has '}}{{operationSummary(lastAction.actions)}}
                       </p>
-            <div v-if="lastAction.actions[0].action.name !== 'Creation' && lastAction.actions[0].action.name !== 'Approval'" class="bg-slate-50 w-full rounded p-4 flex gap-2 align-center">
-              <p class="flex gap-2 align-center" v-for="action in lastAction.actions" :key="action.updates ?? action.request">
-                <Message/>
+            <div v-if="lastAction.actions[0].action.name !== 'Creation' && lastAction.actions[0].action.name !== 'Approval'" class="bg-slate-50 w-full rounded p-4 flex flex-col gap-2">
+              <p class="flex gap-2 align-center text-start" v-for="action in lastAction.actions" :key="action.updates ?? action.request">
+                <span class="w-8">
+                  <Message v-if="action.request" class="w-8"/>
+                  <Update v-else class="w-8"/>
+                </span>
                 {{action.updates ?? action.request}}
               </p>
             </div>

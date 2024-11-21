@@ -1,0 +1,32 @@
+export type UpdatedData = {
+    column: string,
+    value: string,
+    update: string,
+    actionType: 'EvFeL9d6iU'
+}
+
+export type UpdatedLinks = {
+    oldObjectId: string,
+    update: string,
+    newLink: string,
+    actionType: '0Y8M2n8Y1O'
+}
+
+export type UpdatedPics = {
+    oldObjectId: string,
+    update: string,
+    file: File,
+    actionType: 'gDh7uY9Edh'
+}
+
+export type UpdatedAudios = {
+    oldObjectId: string,
+    update: string,
+    file: File,
+    actionType: 'vghMoh8LaC'
+}
+
+export type Request = {
+    request: string,
+    actionType: 'I8AA16xOSF'
+}

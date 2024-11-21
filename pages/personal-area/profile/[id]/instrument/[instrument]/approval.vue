@@ -1,5 +1,8 @@
 <script setup lang="ts">
 
+
+import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request} from "@/composables/types";
+
 definePageMeta({
   layout: 'backoffice',
   middleware: ['backoffice']
@@ -47,7 +50,7 @@ const electricGuitar = ref({
   description: instrument.description,
 });
 
-const links = [];
+const links:string[] = [];
 instrument.media.links.forEach(el => {
   links.push(el.name)
 })
@@ -65,16 +68,24 @@ const request = ref('');
 const showRequestModal = ref(false);
 const submittingUpdates = ref('');
 
-const updatedData = ref([]);
-const updatedLinks = ref([]);
-const updatedPics = ref([]);
-const updatedAudios = ref([]);
+const updatedData = ref<UpdatedData[]>([]);
+const updatedLinks = ref<UpdatedLinks[]>([]);
+const updatedPics = ref<UpdatedPics[]>([]);
+const updatedAudios = ref<UpdatedAudios[]>([]);
+const requestMessage = ref<Request>({request: request.value, actionType: 'I8AA16xOSF'});
+const operationId = ref('');
 
-function submitUpdates() {
+async function submitUpdates() {
   submittingUpdates.value = 'sending';
-  setTimeout(function () {
-    submittingUpdates.value = 'sent';
-  }, 1000);
+  await userStore.updateInstrument(
+      instrumentId,
+      updatedData.value,
+      updatedPics.value,
+      updatedLinks.value,
+      updatedAudios.value,
+      requestMessage.value,
+      operationId.value)
+  submittingUpdates.value = 'sent';
 }
 
 function updatePic(e) {
@@ -107,8 +118,7 @@ function toggleModal() {
   showRequestModal.value = !showRequestModal.value;
 
   if(showRequestModal.value) {
-    const requestMessage = {request: request.value, actionType: 'I8AA16xOSF'}
-    console.log(requestMessage)
+    requestMessage.value.request = request.value
 
     const violinMap = new Map(Object.entries(violin.value));
     for (let [key, value] of violinMap.entries()) {
@@ -163,7 +173,7 @@ function toggleModal() {
     }
     console.log(instrumentId, updatedAudios.value);
 
-    const operationId = useUUID();
+    operationId.value = useUUID();
     console.log(operationId);
   }
 }

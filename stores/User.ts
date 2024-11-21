@@ -1,5 +1,6 @@
 import {  defineStore } from 'pinia';
 import Parse from "~/parseClient"
+import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request} from "@/composables/types";
 
 type UserStore = {
     currentUser: User,
@@ -378,8 +379,8 @@ export const useUserStore = defineStore('userStore', {
         async createInstrument(infos:Instrument) {
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
-
             const user = Parse.User.current();
+
             const Instrument = Parse.Object.extend('Instrument');
             const instrument = new Instrument();
             instrument.set('owner', user);
@@ -497,6 +498,46 @@ export const useUserStore = defineStore('userStore', {
 
             await navigateTo(`/personal-area/profile/${this.currentUser.id}`)
         },
+        async updateInstrument(
+            instrumentId:string,
+            updatedData:UpdatedData[],
+            updatedPics:UpdatedPics[],
+            updatedLinks:UpdatedLinks[],
+            updatedAudios:UpdatedAudios[],
+            requestMessage:Request,
+            operationId:string) {
+
+            Parse.enableEncryptedUser();
+            Parse.secret = 'QUASO';
+            const user = Parse.User.current();
+
+            // update instrumentInfo + update userData
+            if(updatedData.length > 0) {
+                const Instrument = Parse.Object.extend('Instrument');
+                const queryInstrument = new Parse.Query(Instrument);
+                queryInstrument.equalTo('objectId', instrumentId);
+
+                try {
+                    const instrument = await queryInstrument.first();
+                    updatedData.forEach(el => {
+                        instrument.set(el.column, el.value)
+                    })
+                    await instrument.save();
+
+                } catch(error) {
+                    this.errorMessage = error.message;
+                    console.log(error.message)
+                }
+
+                const instrumentData = this.findInstrument(instrumentId);
+                updatedData.forEach(el => {
+                    instrumentData[el.column] = el.value
+                })
+            }
+            // set old media to inactive
+            // insert rows for new media
+            // insert rows for every action taken (new requests go here)
+        },
         async updateUserACL() {
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
@@ -547,14 +588,17 @@ export const useUserStore = defineStore('userStore', {
                     }
         },
         storeInstrumentMedia(instrumentId:string, media:any) {
-            const singleInstrument = this.userData.instruments.filter(el => el.objectId === instrumentId)[0];
-            const indexInstrument = this.userData.instruments.indexOf(singleInstrument);
-            this.userData.instruments[indexInstrument].media = media;
+            const instrument = this.findInstrument(instrumentId);
+            instrument.media = media;
         },
         storeApprovalProcess(instrumentId:string, process:any) {
+            const instrument = this.findInstrument(instrumentId);
+            instrument.process = process;
+        },
+        findInstrument(instrumentId:string) {
             const singleInstrument = this.userData.instruments.filter(el => el.objectId === instrumentId)[0];
             const indexInstrument = this.userData.instruments.indexOf(singleInstrument);
-            this.userData.instruments[indexInstrument].process = process;
+            return this.userData.instruments[indexInstrument];
         }
     }
 })

@@ -60,6 +60,7 @@ const media = ref({
   instrumentLinks: links,
   instrumentAudios: instrument.media.audios,
 })
+console.log(media.value.instrumentLinks)
 
 const blobImageUrls = ref({});
 const blobAudioUrls = ref({});
@@ -252,122 +253,122 @@ function toggleModal() {
           <tbody v-if="instrument.type.name === 'Violin'" class="text-sm">
             <tr>
               <td class="px-6 w-[200px]">Name</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.name" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.name" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
             <tr>
               <td class="px-6">Year</td>
-              <td class="py-3"><input type="number" class="bg-slate-50 p-1 rounded w-full" v-model="violin.yearOfConstruction" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3"><input type="number" class="bg-slate-50 p-1 rounded w-full" v-model="violin.yearOfConstruction" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
 
             <tr>
               <td class="px-6">Size</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.measurements" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.measurements" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
             <tr>
               <td class="px-6">Varnish</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.varnish" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.varnish" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
             <tr>
               <td class="px-6">Board</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.board" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.board" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
             <tr>
               <td class="px-6">Bottom</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bottom" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bottom" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
             <tr>
               <td class="px-6">Strips</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.strips" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.strips" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
             <tr>
               <td class="px-6">Top width</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.topWidth" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.topWidth" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
             <tr>
               <td class="px-6">Central width</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.centralWidth" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.centralWidth" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
             <tr>
               <td class="px-6">Bottom width</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bottomWidth" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bottomWidth" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
             <tr>
               <td class="px-6">Tag</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.tag" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.tag" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
             <tr>
               <td class="px-6">Fork</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.fork" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.fork" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
             <tr>
               <td class="px-6">Bridge</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bridge" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bridge" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
             <tr>
               <td class="px-6">Bio</td>
-              <td class="py-3 pr-6"><textarea class="bg-slate-50 p-1 rounded w-full" v-model="violin.description" :disabled="submittingUpdates === 'sent'"/></td>
+              <td class="py-3 pr-6"><textarea class="bg-slate-50 p-1 rounded w-full" v-model="violin.description" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
           </tbody>
           <tbody v-if="instrument.type.name === 'Electric Guitar'" class="text-sm">
           <tr>
             <td class="px-6 w-[200px]">Name</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.name" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.name" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr>
             <td class="px-6">Year</td>
-            <td class="py-3"><input type="number" class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.yearOfConstruction" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input type="number" class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.yearOfConstruction" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr>
             <td class="px-6">Varnish</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.varnish" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.varnish" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr>
             <td class="px-6">Board</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.board" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.board" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Paletta</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.paletta" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.paletta" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Manico</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.manico" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.manico" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Meccaniche</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.mech" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.mech" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Binding</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.binding" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.binding" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Battipenna</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.battipenna" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.battipenna" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Cordiera</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.cordiera" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.cordiera" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Corde</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.corde" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.corde" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Pick up</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.pickup" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.pickup" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Electric Guitar'">
             <td class="px-6">Tastiera</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.tastiera" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.tastiera" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr>
             <td class="px-6">Fork</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.fork" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.fork" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr>
             <td class="px-6">Bio</td>
-            <td class="py-3 pr-6"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.description" :disabled="submittingUpdates === 'sent'"/></td>
+            <td class="py-3 pr-6"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.description" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           </tbody>
         </table>
@@ -378,7 +379,7 @@ function toggleModal() {
             <label :for="`pic-${i}`" :id="`label-pic-${i}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
               <img :id="`preview-pic-${i}`" class="rounded w-[200px] h-[200px] object-cover" :alt="pic.name" :src="pic.file?.url ?? blobImageUrls[i]"/>
             </label>
-            <input :id="`pic-${i}`" type="file" @change="updatePic" :disabled="submittingUpdates === 'sent'"/>
+            <input :id="`pic-${i}`" type="file" @change="updatePic" :disabled="submittingUpdates === 'sent' || !processTurn"/>
             <p :id="`name-pic-${i}`" class="max-w-[200px] break-all">{{pic.name ?? pic.file.name}}</p>
           </div>
           <p v-else>No images were provided</p>
@@ -386,7 +387,7 @@ function toggleModal() {
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <ul class="flex flex-col w-full gap-2">
-          <li v-if="media.instrumentLinks.length > 0" v-for="(link, i) in media.instrumentLinks" :key="link.objectId"><input class="p-1 bg-slate-50 rounded w-full" v-model="media.instrumentLinks[i]" :disabled="submittingUpdates === 'sent'"/></li>
+          <li v-if="media.instrumentLinks.length > 0" v-for="(link, i) in media.instrumentLinks" :key="link"><input class="p-1 bg-slate-50 rounded w-full" v-model="media.instrumentLinks[i]" :disabled="submittingUpdates === 'sent' || !processTurn"/></li>
           <li v-else>No links were provided</li>
         </ul>
       </Accordion>
@@ -398,7 +399,7 @@ function toggleModal() {
             <label :for="`audio-${i}`" :id="`label-audio-${i}`" class="flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
               <Update />
             </label>
-            <input class="bg-sky-600 w-12 h-12" :id="`audio-${i}`" type="file" @change="updateAudio" :disabled="submittingUpdates === 'sent'"/>
+            <input class="bg-sky-600 w-12 h-12" :id="`audio-${i}`" type="file" @change="updateAudio" :disabled="submittingUpdates === 'sent' || !processTurn"/>
           </li>
           <li v-else>No audio files were provided</li>
         </ul>

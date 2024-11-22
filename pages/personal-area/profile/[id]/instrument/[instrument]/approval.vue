@@ -385,8 +385,8 @@ function toggleModal() {
         </ul>
       </Accordion>
     </div>
-
-    <div v-if="processTurn" class="w-full bg-white rounded shadow-md p-4 font-regular flex flex-col gap-4">
+    <div v-if="isLoading === true">Loading...</div>
+    <div v-else-if="processTurn" class="w-full bg-white rounded shadow-md p-4 font-regular flex flex-col gap-4">
       <div class="pt-2 pb-4 px-4 font-medium">
         Did you make the changes that were requested?
       </div>

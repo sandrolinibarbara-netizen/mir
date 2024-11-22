@@ -34,20 +34,16 @@ function toggleModal(modal:string) {
   }
 }
 
-function sendRequest() {
+async function sendRequest() {
   sendingRequest.value = 'sending';
-  setTimeout(function () {
-    console.log(request.value);
-    sendingRequest.value = 'sent';
-  }, 1000);
+  await userStore.editRequest(instrumentId, request.value)
+  sendingRequest.value = 'sent';
 }
 
-function sendApproval() {
+async function sendApproval() {
   sendingApproval.value = 'sending';
-  setTimeout(function () {
-    console.log('Approved');
-    sendingApproval.value = 'sent';
-  }, 1000);
+  await userStore.approveInstrument(userId, instrumentId)
+  sendingApproval.value = 'sent';
 }
 
 </script>
@@ -217,8 +213,8 @@ function sendApproval() {
         <p v-else>No audio files were provided</p>
       </Accordion>
     </div>
-
-    <div v-if="processTurn" class="w-full bg-white rounded shadow-md p-4 font-regular flex flex-col gap-4">
+    <div v-if="isLoading === true">Loading...</div>
+    <div v-else-if="processTurn" class="w-full bg-white rounded shadow-md p-4 font-regular flex flex-col gap-4">
       <div class="pt-2 pb-4 px-4 font-medium">
         What do you want to do next?
       </div>

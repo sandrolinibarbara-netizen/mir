@@ -652,6 +652,56 @@ export const useUserStore = defineStore('userStore', {
                 console.log(error.message)
             }
         },
+        async editRequest(instrumentId:string, request:string) {
+            Parse.enableEncryptedUser();
+            Parse.secret = 'QUASO';
+            const user = Parse.User.current();
+
+            const Action = Parse.Object.extend('ActionHystory');
+            const action = new Action();
+            action.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
+            action.set('agent', user);
+            action.set('action', {className: "ActionType", objectId: 'I8AA16xOSF', __type: "Pointer"});
+            action.set('request', request);
+            action.set('operationId', useUUID());
+
+            try {
+                await action.save();
+            } catch(error) {
+                this.errorMessage = error.message;
+                console.log(error.message)
+            }
+        },
+        async approveInstrument(userId:string, instrumentId:string) {
+            const allUserStore = useAllUsersStore();
+            Parse.enableEncryptedUser();
+            Parse.secret = 'QUASO';
+            const user = Parse.User.current();
+
+            const Action = Parse.Object.extend('ActionHystory');
+            const action = new Action();
+            action.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
+            action.set('agent', user);
+            action.set('action', {className: "ActionType", objectId: 'dHbY5zP5mZ', __type: "Pointer"});
+            action.set('operationId', useUUID());
+
+            try {
+                await action.save();
+                await $fetch('/api/instruments/confirmStatus', {
+                    method: 'post',
+                    body: {
+                        instrumentId: instrumentId,
+                        sessionToken: this.currentUser.token,
+                        status: 'Approved'
+                    }
+
+                })
+                allUserStore.updateInstrumentStatus(userId, instrumentId, 'Approved')
+            } catch(error) {
+                this.errorMessage = error.message;
+                console.log(error.message)
+            }
+        },
         async isYourTurn(agentId:string) {
             this.isLoading = true;
                     switch(this.currentUser.role) {

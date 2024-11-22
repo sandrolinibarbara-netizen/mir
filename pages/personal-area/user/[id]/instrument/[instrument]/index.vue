@@ -21,16 +21,6 @@ const notSelectable = ref({process:'', disabled:false});
 const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
 
 const tab = ref();
-const updateMessage = ref(false);
-const disabled = computed(() => {
-    if(instrument.status.name === 'Approved' || instrument.status.name === 'Published' || notSelectable.value.process === 'deliberated') {
-      notSelectable.value.disabled = true;
-    } else {
-      notSelectable.value.disabled = false;
-    }
-    return notSelectable.value.disabled
-  })
-const disableButton = ref(false)
 
 const singleUser = users.value.filter(el => el.user.objectId === userId)[0];
 const instrument = singleUser.instruments.filter(el => el.objectId === instrumentId)[0];
@@ -75,35 +65,6 @@ const {data: approval, status: approvalStatus} = useLazyFetch(`/api/instruments/
 const instrumentStatus = ref(instrument.status.name)
 const status = ['Approved', 'Pending', 'Action Requested']
 
-function changeSelect(reset = false) {
-  if(instrumentStatus.value !== instrument.status.name) {
-    updateMessage.value = true
-  } else {
-    updateMessage.value = false
-  }
-  if(reset) {
-    instrumentStatus.value = instrument.status.name
-    updateMessage.value = false
-
-  }
-}
-
-async function confirmStatus() {
-  disableButton.value = true;
-  allUsersStore.updateInstrumentStatus(userId, instrumentId, instrumentStatus.value);
-  await $fetch('/api/instruments/confirmStatus', {
-    method: 'post',
-    body: {
-      instrumentId: instrumentId,
-      sessionToken: userStore.currentUser.token,
-      status: instrumentStatus.value
-    }
-  })
-  updateMessage.value = false;
-  disableButton.value = false;
-  notSelectable.value.process = 'deliberated';
-}
-
 </script>
 
 <template>
@@ -128,21 +89,9 @@ async function confirmStatus() {
     </v-card>
     <div class="flex gap-4">
 
-      <v-card title="Status" :class="`w-1/3 ${updateMessage ? 'h-[275px]' : 'h-[150px]'}`">
-        <v-select :items="status" v-model="instrumentStatus" @update:modelValue="changeSelect(false)" class="w-[90%] mx-auto" :disabled="disabled">
+      <v-card title="Status" class="w-1/3 h-[150px]">
+        <v-select :items="status" v-model="instrumentStatus" class="w-[90%] mx-auto" :disabled="true">
         </v-select>
-        <div v-if="updateMessage" class="px-8 py-4 my-4 bg-red-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
-          <p class="mb-2">Are you sure you want to proceed?</p>
-          <div v-if="!disableButton" class="flex gap-2 w-full justify-center">
-            <button @click="confirmStatus" class="bg-slate-300 text-slate-950 px-2 py-1 rounded">Ok</button>
-            <button @click="changeSelect(true)" class="bg-slate-500 text-white px-2 py-1 rounded">Cancel</button>
-          </div>
-          <div v-else class="flex gap-2 w-full justify-center">
-            <button type="button" class="rounded px-4 py-2 bg-gray-200" disabled>
-              <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
-            </button>
-          </div>
-        </div>
       </v-card>
 
       <v-tabs-window v-model="tab" class="w-2/3">

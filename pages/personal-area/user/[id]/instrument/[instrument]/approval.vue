@@ -72,7 +72,6 @@ async function sendApproval() {
                 : lastAction.actions[0].action.name === 'Approval' && lastAction.agent.objectId === currentUser.id
                     ? 'You have ' + lastAction.actions[0].action.description
                     : 'The instrument has been approved'}}
-              : 'The instrument has been approved'}}
             </p>
             <p v-else class="mb-4">
               {{lastAction.agent.objectId === currentUser.id ? 'You have ' : lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has '}}{{operationSummary(lastAction.actions)}}

@@ -273,7 +273,7 @@ async function publish() {
                         {{step.agent.objectId === currentUser.id ? 'You have ' : step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has '}}{{operationSummary(step.actions)}}
                         <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
                       </span>
-                      <div v-if="i === approval.length - 1">
+                      <div v-if="i === approval.length - 1 && step.actions[0].action.name !== 'Approval'">
                         <NuxtLink :to="`/personal-area/profile/${currentUser.id}/instrument/${id}/approval`" class="px-3 py-2 rounded bg-sky-600 text-white">View</NuxtLink>
                       </div>
                     </div>

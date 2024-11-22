@@ -62,22 +62,33 @@ function sendApproval() {
             Approval process current state
           </div>
           <div class="bg-menu w-full rounded p-4">
-            <p :class="`${lastAction.action.name !== 'Creation' ? 'mb-4' : ''}`">{{lastAction.action.name === 'Creation' && lastAction.agent.objectId !== currentUser.id
-                ? lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has ' + lastAction.action.description
-                : lastAction.action.name === 'Creation' && lastAction.agent.objectId === currentUser.id
-                    ? 'You have ' + lastAction.action.description
-                    : lastAction.action.name === 'Edit Request' && lastAction.agent.objectId === currentUser.id
-                        ?  'You have ' + lastAction.action.description + ':'
-                        : lastAction.action.name === 'Edit Request' && lastAction.agent.objectId !== currentUser.id
-                            ? lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has ' + lastAction.action.description + ':'
-                            : 'There is something to do with this instrument'}}</p>
-            <div v-if="lastAction.action.name === 'Edit Request' || lastAction.action.name === 'Update + Request'" class="bg-slate-50 w-full rounded p-4 flex gap-2 align-center">
-              <Message/>
-              {{lastAction.request}}
-            </div>
-            <div v-if="lastAction.action.name !== 'Edit Request' && lastAction.action.name !== 'Creation' && lastAction.action.name !== 'Approval'" class="bg-slate-50 w-full rounded p-4 flex gap-2 align-center">
-              <Message/>
-              {{lastAction.updates}}
+
+            <p v-if="lastAction.actions[0].action.name === 'Creation'">
+              {{lastAction.actions[0].action.name === 'Creation' && lastAction.agent.objectId !== currentUser.id
+                ? lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has ' + lastAction.actions[0].action.description
+                : lastAction.actions[0].action.name === 'Creation' && lastAction.agent.objectId === currentUser.id
+                    ? 'You have ' + lastAction.actions[0].action.description
+                    : 'The instrument has been submitted'}}
+            </p>
+            <p v-else-if="lastAction.actions[0].action.name === 'Approval'">
+              {{lastAction.actions[0].action.name === 'Approval' && lastAction.agent.objectId !== currentUser.id
+                ? lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has ' + lastAction.actions[0].action.description
+                : lastAction.actions[0].action.name === 'Approval' && lastAction.agent.objectId === currentUser.id
+                    ? 'You have ' + lastAction.actions[0].action.description
+                    : 'The instrument has been approved'}}
+              : 'The instrument has been approved'}}
+            </p>
+            <p v-else class="mb-4">
+              {{lastAction.agent.objectId === currentUser.id ? 'You have ' : lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has '}}{{operationSummary(lastAction.actions)}}
+            </p>
+            <div v-if="lastAction.actions[0].action.name !== 'Creation' && lastAction.actions[0].action.name !== 'Approval'" class="bg-slate-50 w-full rounded p-4 flex flex-col gap-2">
+              <p class="flex gap-2 align-center text-start" v-for="action in lastAction.actions" :key="action.updates ?? action.request">
+                <span class="w-8">
+                  <Message v-if="action.request" class="w-8"/>
+                  <Update v-else class="w-8"/>
+                </span>
+                {{action.updates ?? action.request}}
+              </p>
             </div>
           </div>
         </div>

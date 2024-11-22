@@ -55,11 +55,20 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
 })
 const {data: approval, status: approvalStatus} = useLazyFetch(`/api/instruments/approval/${instrumentId}`, {
   transform: (data) => {
-    const steps = [];
-    data.forEach(el => steps.push(el))
+    const steps:any[] = [];
+    const operations = Object.groupBy(data, ({operationId}) => operationId);
+    const operationsEntries = Object.entries(operations);
+    operationsEntries.sort((a,b) => new Date(a[1][0].createdAt) - new Date(b[1][0].createdAt));
+    operationsEntries.forEach(el => {
+      steps.push({
+        operationId: el[0],
+        date: el[1][0].createdAt,
+        agent: el[1][0].agent,
+        actions: el[1]
+      })
+    })
     allUsersStore.storeApprovalProcess(userId, instrumentId, steps)
-    console.log(users)
-    return data;
+    return steps;
   }
 })
 
@@ -279,33 +288,42 @@ async function confirmStatus() {
             <div v-if="approvalStatus === 'pending'">Loading...</div>
             <div v-else>
               <ul class="p-4">
-                <li v-for="(step, i) in approval" :key="step.action.name + i">
+                <li v-for="(step, i) in approval" :key="step.actions[0].action.name + i">
                   <div class="bg-slate-100 rounded p-4 w-full">
                     <div class="flex align-center justify-between">
-                      <span v-if="step.action.name === 'Creation'">
-                        {{step.action.name === 'Creation' && step.agent.objectId !== currentUser.id
-                          ? step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has ' + step.action.description
-                          : step.action.name === 'Creation' && step.agent.objectId === currentUser.id
-                              ? 'You have ' + step.action.description
+                      <span v-if="step.actions[0].action.name === 'Creation'">
+                        {{step.actions[0].action.name === 'Creation' && step.agent.objectId !== currentUser.id
+                          ? step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has ' + step.actions[0].action.description
+                          : step.actions[0].action.name === 'Creation' && step.agent.objectId === currentUser.id
+                              ? 'You have ' + step.actions[0].action.description
                               : 'The instrument has been submitted'}}
-                        <span class="text-sm block">{{useDateFormat(step.createdAt, 'DD/MM/YYYY').value}}, {{useDateFormat(step.createdAt, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
+                        <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
                       </span>
-                      <span v-else-if="step.action.name === 'Edit Request'">
-                        {{step.agent.objectId === currentUser.id ? 'You have' : step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has'}} requested an edit
-                        <span class="text-sm block">{{useDateFormat(step.createdAt, 'DD/MM/YYYY').value}}, {{useDateFormat(step.createdAt, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
+                      <span v-else-if="step.actions[0].action.name === 'Approval'">
+                        {{step.actions[0].action.name === 'Approval' && step.agent.objectId !== currentUser.id
+                          ? step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has ' + step.actions[0].action.description
+                          : step.actions[0].action.name === 'Approval' && step.agent.objectId === currentUser.id
+                              ? 'You have ' + step.actions[0].action.description
+                              : 'The instrument has been approved'}}
+                        <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
+                      </span>
+                      <span v-else>
+                        {{step.agent.objectId === currentUser.id ? 'You have ' : step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has '}}{{operationSummary(step.actions)}}
+                        <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
                       </span>
                       <div v-if="i === approval.length - 1">
                         <NuxtLink :to="`/personal-area/user/${userId}/instrument/${instrumentId}/approval`" class="px-3 py-2 rounded bg-sky-600 text-white">View</NuxtLink>
                       </div>
                     </div>
-                    <span v-if="step.action.name === 'Edit Request' || step.action.name === 'Update + Request'" class="block rounded bg-slate-50 p-2 mt-4 flex gap-2 align-center">
-                      <Message/>
-                      {{step.request}}
-                    </span>
-                    <span v-if="step.action.name !== 'Edit Request' && step.action.name !== 'Creation' && step.action.name !== 'Approval'" class="block rounded bg-slate-50 p-2 mt-4 flex gap-2 align-center">
-                      <Message/>
-                      {{step.updates}}
-                    </span>
+                    <div v-if="step.actions[0].action.name !== 'Creation' && step.actions[0].action.name !== 'Approval'" class="block rounded bg-slate-50 p-2 mt-4">
+                      <p class="flex gap-2 align-center" v-for="action in step.actions" :key="action.updates ?? action.request">
+                        <span class="w-8">
+                          <Message v-if="action.request" class="w-8"/>
+                          <Update v-else class="w-8"/>
+                        </span>
+                        {{action.updates ?? action.request}}
+                      </p>
+                    </div>
                   </div>
                   <div v-if="i !== approval.length - 1" class="ml-4 h-12 w-full text-white" style="border-left: dashed #94a3b8 2px">-</div>
                 </li>

@@ -470,7 +470,7 @@
                 <p class="w-[175px] inline-block">Immagini</p>
                 <div class="flex gap-2 pb-2">
                   <img v-if="picsFiles.length > 0" :id="img.name" :src="fileObjectURL(img)" alt="instrument-photo" class="w-[50px] h-[50px] object-cover rounded" v-for="img in picsFiles"/>
-                  <p class="inline-block">No pictures were provided</p>
+                  <p v-else class="inline-block">No pictures were provided</p>
                 </div>
               </li>
                 <li v-for="(value, key) in violinMap" :key="key" style="border-bottom: #94a3b8 solid 1px" class="py-2">

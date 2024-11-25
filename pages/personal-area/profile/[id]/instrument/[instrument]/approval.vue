@@ -95,8 +95,9 @@ function updatePic(e) {
   const picsFilesPosition = Number(e.target.id.split('-')[1]);
   blobImageUrls.value[picsFilesPosition] = URL.createObjectURL(file);
   media.value.instrumentPics[picsFilesPosition] = {
-    oldObjectId: media.value.instrumentPics[picsFilesPosition].objectId,
-    update: media.value.instrumentPics[picsFilesPosition].name + ' was replaced with ' + file.name,
+    oldObjectId: media.value.instrumentPics[picsFilesPosition]?.objectId ?? undefined,
+    update: media.value.instrumentPics[picsFilesPosition] ? media.value.instrumentPics[picsFilesPosition].name + ' was replaced with ' + file.name : file.name + ' was added',
+    newFile: !media.value.instrumentPics[picsFilesPosition],
     file: file,
     actionType: 'gDh7uY9Edh'
   };
@@ -161,7 +162,7 @@ function toggleModal() {
     console.log(instrumentId, updatedLinks.value);
 
     for(let i = 0; i < media.value.instrumentPics.length; i++) {
-      if(media.value.instrumentPics[i].oldObjectId) {
+      if(media.value.instrumentPics[i].oldObjectId || media.value.instrumentPics[i].newFile) {
         updatedPics.value.push(media.value.instrumentPics[i])
       }
     }
@@ -362,6 +363,13 @@ function toggleModal() {
             <p :id="`name-pic-${i}`" class="max-w-[200px] break-all">{{pic.name ?? pic.file.name}}</p>
           </div>
           <p v-else>No images were provided</p>
+          <div v-if="processTurn && submittingUpdates !== 'sent'">
+            <label :for="`pic-${media.instrumentPics.length}`" :id="`label-pic-${media.instrumentPics.length}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
+              <Upload width="48px" height="48px"/>
+              Choose a photo
+            </label>
+            <input :id="`pic-${media.instrumentPics.length}`" type="file" @change="updatePic"/>
+          </div>
         </div>
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">

@@ -16,6 +16,7 @@ export type UpdatedPics = {
     oldObjectId: string,
     update: string,
     file: File,
+    newFile: boolean,
     actionType: 'gDh7uY9Edh'
 }
 

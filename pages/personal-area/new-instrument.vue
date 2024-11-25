@@ -41,7 +41,7 @@
 
   const picsFiles = ref([]);
   const audioFiles = ref([]);
-  const links = ref([]);
+  const links = ref<string[]>([]);
 
   // instruments data refs
   const electricGuitar = ref({

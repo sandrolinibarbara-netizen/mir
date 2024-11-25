@@ -7,8 +7,10 @@ export type UpdatedData = {
 
 export type UpdatedLinks = {
     oldObjectId: string,
+    oldObjectName: string,
     update: string,
     newLink: string,
+    newFile: boolean,
     actionType: '0Y8M2n8Y1O'
 }
 

@@ -50,9 +50,10 @@ const electricGuitar = ref({
   description: instrument.description,
 });
 
-const links:string[] = [];
+const links:any[] = [[], []];
 instrument.media.links.forEach(el => {
-  links.push(el.name)
+  links[0].push({objectId: el.objectId, oldName:el.name, newFile: false});
+  links[1].push(el.name);
 })
 
 const media = ref({
@@ -60,7 +61,7 @@ const media = ref({
   instrumentLinks: links,
   instrumentAudios: instrument.media.audios,
 })
-console.log(media.value.instrumentPics)
+console.log(media.value.instrumentLinks)
 
 const blobImageUrls = ref({});
 const blobAudioUrls = ref({});
@@ -108,26 +109,28 @@ function updatePic(e) {
 
 function removePic(e) {
   const picsFilesPosition = Number(e.currentTarget.value.split('-')[1]);
-  deletedMedia.value.push({
-    oldObjectId: media.value.instrumentPics[picsFilesPosition].objectId ?? media.value.instrumentPics[picsFilesPosition].oldObjectId,
-    type: 'image',
-    update: media.value.instrumentPics[picsFilesPosition].name ? media.value.instrumentPics[picsFilesPosition].name + ' has been deleted' : media.value.instrumentPics[picsFilesPosition].oldObjectName + ' has been deleted',
-    actionType: 'gDh7uY9Edh'
-  });
+  if(!media.value.instrumentPics[picsFilesPosition].newFile) {
+    deletedMedia.value.push({
+      oldObjectId: media.value.instrumentPics[picsFilesPosition].objectId ?? media.value.instrumentPics[picsFilesPosition].oldObjectId,
+      type: 'image',
+      update: media.value.instrumentPics[picsFilesPosition].name ? media.value.instrumentPics[picsFilesPosition].name + ' has been deleted' : media.value.instrumentPics[picsFilesPosition].oldObjectName + ' has been deleted',
+      actionType: 'gDh7uY9Edh'
+    });
+  }
   media.value.instrumentPics.splice(picsFilesPosition, 1);
 }
 
 function removeAudio(e) {
   const audiosFilesPosition = Number(e.currentTarget.value.split('-')[1]);
-  deletedMedia.value.push({
-    oldObjectId: media.value.instrumentAudios[audiosFilesPosition].objectId ?? media.value.instrumentAudios[audiosFilesPosition].oldObjectId,
-    type: 'audio',
-    update: media.value.instrumentAudios[audiosFilesPosition].name ? media.value.instrumentAudios[audiosFilesPosition].name + ' has been deleted' : media.value.instrumentAudios[audiosFilesPosition].oldObjectName + ' has been deleted',
-    actionType: 'gDh7uY9Edh'
-  });
+  if(!media.value.instrumentAudios[audiosFilesPosition].newFile) {
+    deletedMedia.value.push({
+      oldObjectId: media.value.instrumentAudios[audiosFilesPosition].objectId ?? media.value.instrumentAudios[audiosFilesPosition].oldObjectId,
+      type: 'audio',
+      update: media.value.instrumentAudios[audiosFilesPosition].name ? media.value.instrumentAudios[audiosFilesPosition].name + ' has been deleted' : media.value.instrumentAudios[audiosFilesPosition].oldObjectName + ' has been deleted',
+      actionType: 'gDh7uY9Edh'
+    });
+  }
   media.value.instrumentAudios.splice(audiosFilesPosition, 1);
-  console.log(deletedMedia.value)
-  console.log(media.value.instrumentAudios)
 }
 
 function updateAudio(e) {
@@ -143,6 +146,26 @@ function updateAudio(e) {
     file: file,
     actionType: 'vghMoh8LaC'
   };
+}
+
+function removeLink(e) {
+  const linkPosition = Number(e.currentTarget.value.split('-')[1]);
+  if(!media.value.instrumentLinks[0][linkPosition].newFile) {
+    deletedMedia.value.push({
+      oldObjectId: media.value.instrumentLinks[0][linkPosition].objectId,
+      type: 'link',
+      update: media.value.instrumentLinks[0][linkPosition].oldName + ' has been deleted',
+      actionType: '0Y8M2n8Y1O'
+    });
+  }
+  media.value.instrumentLinks[0].splice(linkPosition, 1);
+  media.value.instrumentLinks[1].splice(linkPosition, 1);
+}
+
+function addLink() {
+  media.value.instrumentLinks[0].push({objectId: undefined, oldName:'', newFile: true});
+  media.value.instrumentLinks[1].push('');
+  console.log(media.value.instrumentLinks)
 }
 
 function toggleModal() {
@@ -178,12 +201,13 @@ function toggleModal() {
     console.log(instrumentId, updatedData.value);
 
     for(let i = 0; i < media.value.instrumentLinks.length; i++) {
-      console.log(media.value.instrumentLinks[i], instrument.media.links[i].name)
-      if(media.value.instrumentLinks[i] !== instrument.media.links[i].name) {
+      if(media.value.instrumentLinks[1][i] !== media.value.instrumentLinks[0][i].oldName || media.value.instrumentLinks[0][i].newFile) {
         updatedLinks.value.push({
-          oldObjectId: instrument.media.links[i].objectId,
-          update: instrument.media.links[i].name + ' was replaced with ' + media.value.instrumentLinks[i],
-          newLink: media.value.instrumentLinks[i],
+          oldObjectId: media.value.instrumentLinks[0][i].objectId,
+          oldObjectName: media.value.instrumentLinks[0][i].oldName,
+          update: media.value.instrumentLinks[0][i].newFile ? media.value.instrumentLinks[1][i] + ' was added' : media.value.instrumentLinks[0][i].oldName + ' was replaced with ' + media.value.instrumentLinks[1][i],
+          newLink: media.value.instrumentLinks[1][i],
+          newFile: media.value.instrumentLinks[0][i].newFile,
           actionType: '0Y8M2n8Y1O'
         })
       }
@@ -387,7 +411,7 @@ function toggleModal() {
           <div class="flex flex-col gap-2" v-if="media.instrumentPics.length > 0" v-for="(pic, i) in media.instrumentPics" :key="pic.name">
             <label :for="`pic-${i}`" :id="`label-pic-${i}`" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
               <img :id="`preview-pic-${i}`" class="rounded w-[200px] h-[200px] object-cover" :alt="pic.name" :src="pic.file?.url ?? blobImageUrls[i]"/>
-              <span class="absolute top-0 right-0 mt-2 mr-2">
+              <span v-if="processTurn && submittingUpdates !== 'sent'" class="absolute top-0 right-0 mt-2 mr-2">
                 <button class="bg-slate-50 rounded p-1" :value="`pic-${i}`" @click="removePic">
                   <Trash/>
                 </button>
@@ -408,33 +432,48 @@ function toggleModal() {
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <ul class="flex flex-col w-full gap-2">
-          <li v-if="media.instrumentLinks.length > 0" v-for="(link, i) in media.instrumentLinks" :key="link">
-            <input class="p-1 bg-slate-50 rounded w-full" v-model="media.instrumentLinks[i]" :disabled="submittingUpdates === 'sent' || !processTurn"/>
+          <li v-if="media.instrumentLinks[1].length > 0" v-for="(link, i) in media.instrumentLinks[1]" :key="`input-link-${i}`" class="flex align-center justify-between">
+            <input :id="`link-${i}`" class="py-1 px-4 bg-slate-50 rounded-l w-full" v-model="media.instrumentLinks[1][i]" :disabled="submittingUpdates === 'sent' || !processTurn"/>
+            <button class="rounded-r bg-slate-50 py-2 px-5" :value="`link-${i}`" @click="removeLink">
+              <Trash/>
+            </button>
           </li>
           <li v-else>No links were provided</li>
         </ul>
+          <div v-if="processTurn && submittingUpdates !== 'sent'">
+            <label class="mt-2 flex align-center justify-between py-2 px-4 rounded bg-stone-400 text-white">
+              Add a link
+              <button class="p-1 rounded cursor-pointer" @click="addLink">
+                <AddIcon/>
+              </button>
+            </label>
+          </div>
       </Accordion>
       <Accordion question="Audio files" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <ul class="flex flex-col gap-4">
-          <li class="flex gap-4 align-center" v-if="media.instrumentAudios.length > 0" v-for="(audio, i) in media.instrumentAudios" :key="audio.name">
-            <audio controls :src="audio.file?.url ?? blobAudioUrls[i]"></audio>
-            <p>{{ audio.name ?? audio.file.name}}</p>
-            <label :for="`audio-${i}`" :id="`label-audio-${i}`" class="flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
-              <Update />
-            </label>
-            <button :value="`audio-${i}`" @click="removeAudio">
-              <Trash/>
-            </button>
-            <input class="bg-sky-600 w-12 h-12" :id="`audio-${i}`" type="file" @change="updateAudio" :disabled="submittingUpdates === 'sent' || !processTurn"/>
+          <li class="flex align-center justify-between" v-if="media.instrumentAudios.length > 0" v-for="(audio, i) in media.instrumentAudios" :key="audio.name">
+            <div class="flex gap-4 align-center ">
+              <audio controls :src="audio.file?.url ?? blobAudioUrls[i]"></audio>
+              <p>{{ audio.name ?? audio.file.name}}</p>
+            </div>
+            <div v-if="processTurn && submittingUpdates !== 'sent'" class="flex gap-2 px-3">
+              <label :for="`audio-${i}`" :id="`label-audio-${i}`" class="flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center p-1" style="border: #00000099 solid 1px">
+                <Update />
+                <input class="bg-sky-600 w-12 h-12" :id="`audio-${i}`" type="file" @change="updateAudio" :disabled="submittingUpdates === 'sent' || !processTurn"/>
+              </label>
+              <button class="p-1 rounded" :value="`audio-${i}`" @click="removeAudio" style="border: #00000099 solid 1px">
+                <Trash/>
+              </button>
+            </div>
           </li>
           <li v-else>No audio files were provided</li>
         </ul>
         <div v-if="processTurn && submittingUpdates !== 'sent'">
-          <label :for="`audio-${media.instrumentAudios.length}`" :id="`label-audio-${media.instrumentAudios.length}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
-            <Upload width="48px" height="48px"/>
-            Choose a file
+          <label :for="`audio-${media.instrumentAudios.length}`" :id="`label-audio-${media.instrumentAudios.length}`" class="mt-4 flex align-center justify-between py-2 px-4 rounded bg-stone-400 text-white">
+            Add a file
+            <AddIcon class="cursor-pointer"/>
+            <input :id="`audio-${media.instrumentAudios.length}`" type="file" @change="updateAudio"/>
           </label>
-          <input :id="`audio-${media.instrumentAudios.length}`" type="file" @change="updateAudio"/>
         </div>
       </Accordion>
     </div>
@@ -475,10 +514,13 @@ function toggleModal() {
                 </li>
               </ul>
             </div>
-            <div v-if="updatedLinks.length > 0">
+            <div v-if="updatedLinks.length > 0 || deletedMedia.filter(el => el.type === 'link').length > 0">
               <h5 class="pt-2 pb-4 px-4 font-medium" >Video links</h5>
               <ul class="bg-menu rounded p-4 mb-6">
                 <li v-for="data in updatedLinks" :key="data.update">
+                  {{data.update}}
+                </li>
+                <li v-for="data in deletedMedia.filter(el => el.type === 'link')" :key="data.update">
                   {{data.update}}
                 </li>
               </ul>

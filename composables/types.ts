@@ -23,8 +23,10 @@ export type UpdatedPics = {
 
 export type UpdatedAudios = {
     oldObjectId: string,
+    oldObjectName: string,
     update: string,
     file: File,
+    newFile: boolean,
     actionType: 'vghMoh8LaC'
 }
 

@@ -592,7 +592,7 @@ export const useUserStore = defineStore('userStore', {
                     audio.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
                     mediaArr.push(audio);
                     addAction(el);
-                    oldObjectsIds.push(el.oldObjectId)
+                    if(el.oldObjectId !== undefined) oldObjectsIds.push(el.oldObjectId)
                 })
             }
             if(deletedMedia.length > 0) {

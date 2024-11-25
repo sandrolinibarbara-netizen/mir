@@ -117,14 +117,29 @@ function removePic(e) {
   media.value.instrumentPics.splice(picsFilesPosition, 1);
 }
 
+function removeAudio(e) {
+  const audiosFilesPosition = Number(e.currentTarget.value.split('-')[1]);
+  deletedMedia.value.push({
+    oldObjectId: media.value.instrumentAudios[audiosFilesPosition].objectId ?? media.value.instrumentAudios[audiosFilesPosition].oldObjectId,
+    type: 'audio',
+    update: media.value.instrumentAudios[audiosFilesPosition].name ? media.value.instrumentAudios[audiosFilesPosition].name + ' has been deleted' : media.value.instrumentAudios[audiosFilesPosition].oldObjectName + ' has been deleted',
+    actionType: 'gDh7uY9Edh'
+  });
+  media.value.instrumentAudios.splice(audiosFilesPosition, 1);
+  console.log(deletedMedia.value)
+  console.log(media.value.instrumentAudios)
+}
+
 function updateAudio(e) {
   const [file] = e.target.files;
 
   const audioFilesPosition = Number(e.target.id.split('-')[1]);
   blobAudioUrls.value[audioFilesPosition] = URL.createObjectURL(file);
   media.value.instrumentAudios[audioFilesPosition] = {
-    oldObjectId: media.value.instrumentAudios[audioFilesPosition].objectId,
-    update: media.value.instrumentAudios[audioFilesPosition].name + ' was replaced with ' + file.name,
+    oldObjectId: media.value.instrumentAudios[audioFilesPosition]?.objectId ?? undefined,
+    oldObjectName: media.value.instrumentAudios[audioFilesPosition]?.name ?? undefined,
+    update: media.value.instrumentAudios[audioFilesPosition] ? media.value.instrumentAudios[audioFilesPosition].name + ' was replaced with ' + file.name : file.name + ' was added',
+    newFile: !media.value.instrumentAudios[audioFilesPosition],
     file: file,
     actionType: 'vghMoh8LaC'
   };
@@ -183,7 +198,7 @@ function toggleModal() {
     console.log(instrumentId, updatedPics.value);
 
     for(let i = 0; i < media.value.instrumentAudios.length; i++) {
-      if(media.value.instrumentAudios[i].oldObjectId) {
+      if(media.value.instrumentAudios[i].oldObjectId || media.value.instrumentAudios[i].newFile) {
         updatedAudios.value.push(media.value.instrumentAudios[i])
       }
     }
@@ -393,7 +408,9 @@ function toggleModal() {
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <ul class="flex flex-col w-full gap-2">
-          <li v-if="media.instrumentLinks.length > 0" v-for="(link, i) in media.instrumentLinks" :key="link"><input class="p-1 bg-slate-50 rounded w-full" v-model="media.instrumentLinks[i]" :disabled="submittingUpdates === 'sent' || !processTurn"/></li>
+          <li v-if="media.instrumentLinks.length > 0" v-for="(link, i) in media.instrumentLinks" :key="link">
+            <input class="p-1 bg-slate-50 rounded w-full" v-model="media.instrumentLinks[i]" :disabled="submittingUpdates === 'sent' || !processTurn"/>
+          </li>
           <li v-else>No links were provided</li>
         </ul>
       </Accordion>
@@ -405,10 +422,20 @@ function toggleModal() {
             <label :for="`audio-${i}`" :id="`label-audio-${i}`" class="flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
               <Update />
             </label>
+            <button :value="`audio-${i}`" @click="removeAudio">
+              <Trash/>
+            </button>
             <input class="bg-sky-600 w-12 h-12" :id="`audio-${i}`" type="file" @change="updateAudio" :disabled="submittingUpdates === 'sent' || !processTurn"/>
           </li>
           <li v-else>No audio files were provided</li>
         </ul>
+        <div v-if="processTurn && submittingUpdates !== 'sent'">
+          <label :for="`audio-${media.instrumentAudios.length}`" :id="`label-audio-${media.instrumentAudios.length}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
+            <Upload width="48px" height="48px"/>
+            Choose a file
+          </label>
+          <input :id="`audio-${media.instrumentAudios.length}`" type="file" @change="updateAudio"/>
+        </div>
       </Accordion>
     </div>
     <div v-if="isLoading === true">Loading...</div>
@@ -456,10 +483,13 @@ function toggleModal() {
                 </li>
               </ul>
             </div>
-            <div v-if="updatedAudios.length > 0">
+            <div v-if="updatedAudios.length > 0 || deletedMedia.filter(el => el.type === 'audio').length > 0">
               <h5 class="pt-2 pb-4 px-4 font-medium" >Audio files</h5>
             <ul class="bg-menu rounded p-4 mb-6">
               <li v-for="data in updatedAudios" :key="data.update">
+                {{data.update}}
+              </li>
+              <li v-for="data in deletedMedia.filter(el => el.type === 'audio')" :key="data.update">
                 {{data.update}}
               </li>
             </ul>

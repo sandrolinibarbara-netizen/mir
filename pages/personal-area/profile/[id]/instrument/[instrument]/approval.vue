@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
 
-import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request} from "@/composables/types";
+import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request, DeletedMedia} from "@/composables/types";
 
 definePageMeta({
   layout: 'backoffice',
@@ -60,7 +60,7 @@ const media = ref({
   instrumentLinks: links,
   instrumentAudios: instrument.media.audios,
 })
-console.log(media.value.instrumentLinks)
+console.log(media.value.instrumentPics)
 
 const blobImageUrls = ref({});
 const blobAudioUrls = ref({});
@@ -73,6 +73,7 @@ const updatedData = ref<UpdatedData[]>([]);
 const updatedLinks = ref<UpdatedLinks[]>([]);
 const updatedPics = ref<UpdatedPics[]>([]);
 const updatedAudios = ref<UpdatedAudios[]>([]);
+const deletedMedia = ref<DeletedMedia[]>([])
 const requestMessage = ref<Request>({request: request.value, actionType: 'I8AA16xOSF'});
 const operationId = ref('');
 
@@ -84,6 +85,7 @@ async function submitUpdates() {
       updatedPics.value,
       updatedLinks.value,
       updatedAudios.value,
+      deletedMedia.value,
       requestMessage.value,
       operationId.value)
   submittingUpdates.value = 'sent';
@@ -96,11 +98,23 @@ function updatePic(e) {
   blobImageUrls.value[picsFilesPosition] = URL.createObjectURL(file);
   media.value.instrumentPics[picsFilesPosition] = {
     oldObjectId: media.value.instrumentPics[picsFilesPosition]?.objectId ?? undefined,
+    oldObjectName: media.value.instrumentPics[picsFilesPosition]?.name ?? undefined,
     update: media.value.instrumentPics[picsFilesPosition] ? media.value.instrumentPics[picsFilesPosition].name + ' was replaced with ' + file.name : file.name + ' was added',
     newFile: !media.value.instrumentPics[picsFilesPosition],
     file: file,
     actionType: 'gDh7uY9Edh'
   };
+}
+
+function removePic(e) {
+  const picsFilesPosition = Number(e.currentTarget.value.split('-')[1]);
+  deletedMedia.value.push({
+    oldObjectId: media.value.instrumentPics[picsFilesPosition].objectId ?? media.value.instrumentPics[picsFilesPosition].oldObjectId,
+    type: 'image',
+    update: media.value.instrumentPics[picsFilesPosition].name ? media.value.instrumentPics[picsFilesPosition].name + ' has been deleted' : media.value.instrumentPics[picsFilesPosition].oldObjectName + ' has been deleted',
+    actionType: 'gDh7uY9Edh'
+  });
+  media.value.instrumentPics.splice(picsFilesPosition, 1);
 }
 
 function updateAudio(e) {
@@ -356,8 +370,13 @@ function toggleModal() {
       <Accordion question="Images" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <div class="flex flex-wrap gap-4">
           <div class="flex flex-col gap-2" v-if="media.instrumentPics.length > 0" v-for="(pic, i) in media.instrumentPics" :key="pic.name">
-            <label :for="`pic-${i}`" :id="`label-pic-${i}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
+            <label :for="`pic-${i}`" :id="`label-pic-${i}`" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
               <img :id="`preview-pic-${i}`" class="rounded w-[200px] h-[200px] object-cover" :alt="pic.name" :src="pic.file?.url ?? blobImageUrls[i]"/>
+              <span class="absolute top-0 right-0 mt-2 mr-2">
+                <button class="bg-slate-50 rounded p-1" :value="`pic-${i}`" @click="removePic">
+                  <Trash/>
+                </button>
+              </span>
             </label>
             <input :id="`pic-${i}`" type="file" @change="updatePic" :disabled="submittingUpdates === 'sent' || !processTurn"/>
             <p :id="`name-pic-${i}`" class="max-w-[200px] break-all">{{pic.name ?? pic.file.name}}</p>
@@ -418,10 +437,13 @@ function toggleModal() {
             </ul>
             </div>
 
-            <div v-if="updatedPics.length > 0">
+            <div v-if="updatedPics.length > 0 || deletedMedia.filter(el => el.type === 'image').length > 0">
               <h5 class="pt-2 pb-4 px-4 font-medium" >Images</h5>
               <ul class="bg-menu rounded p-4 mb-6">
                 <li v-for="data in updatedPics" :key="data.update">
+                  {{data.update}}
+                </li>
+                <li v-for="data in deletedMedia.filter(el => el.type === 'image')" :key="data.update">
                   {{data.update}}
                 </li>
               </ul>

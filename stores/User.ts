@@ -1,6 +1,6 @@
 import {  defineStore } from 'pinia';
 import Parse from "~/parseClient"
-import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request} from "@/composables/types";
+import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request, DeletedMedia} from "@/composables/types";
 
 type UserStore = {
     currentUser: User,
@@ -517,6 +517,7 @@ export const useUserStore = defineStore('userStore', {
             updatedPics:UpdatedPics[],
             updatedLinks:UpdatedLinks[],
             updatedAudios:UpdatedAudios[],
+            deletedMedia:DeletedMedia[],
             requestMessage:Request,
             operationId:string) {
 
@@ -594,6 +595,12 @@ export const useUserStore = defineStore('userStore', {
                     oldObjectsIds.push(el.oldObjectId)
                 })
             }
+            if(deletedMedia.length > 0) {
+                deletedMedia.forEach(el => {
+                    oldObjectsIds.push(el.oldObjectId);
+                    addAction(el);
+                })
+            }
             if(requestMessage.request !== '') {
                 const action = new Action();
                 action.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
@@ -605,22 +612,37 @@ export const useUserStore = defineStore('userStore', {
             }
 
             if(mediaArr.length > 0) {
+                try {
+                    await Parse.Object.saveAll(mediaArr);
+                } catch(error) {
+                    this.errorMessage = error.message;
+                    console.log(error.message)
+                }
+            }
 
-                await Parse.Object.saveAll(mediaArr);
-
-                // set old media to inactive
+            // set old media to inactive
+            if(oldObjectsIds.length > 0) {
                 const queryOldMedia = new Parse.Query(Media);
                 queryOldMedia.containedIn('objectId', oldObjectsIds);
                 const oldMedia = await queryOldMedia.find();
                 oldMedia.forEach(el => {
                     el.set('isActive', false)
                 })
-
-                await Parse.Object.saveAll(oldMedia);
+                try {
+                    await Parse.Object.saveAll(oldMedia);
+                } catch(error) {
+                    this.errorMessage = error.message;
+                    console.log(error.message)
+                }
             }
 
             if(actionsArr.length > 0) {
-                await Parse.Object.saveAll(actionsArr);
+                try {
+                    await Parse.Object.saveAll(actionsArr);
+                } catch(error) {
+                    this.errorMessage = error.message;
+                    console.log(error.message)
+                }
             }
             function addAction(el:any) {
                 const action = new Action();
@@ -630,7 +652,6 @@ export const useUserStore = defineStore('userStore', {
                 action.set('updates', el.update);
                 action.set('operationId', operationId);
                 actionsArr.push(action);
-                console.log(actionsArr)
             }
 
             // insert rows for every action taken (new requests go here)

@@ -14,6 +14,7 @@ export type UpdatedLinks = {
 
 export type UpdatedPics = {
     oldObjectId: string,
+    oldObjectName: string,
     update: string,
     file: File,
     newFile: boolean,
@@ -30,4 +31,11 @@ export type UpdatedAudios = {
 export type Request = {
     request: string,
     actionType: 'I8AA16xOSF'
+}
+
+export type DeletedMedia = {
+    oldObjectId: string,
+    type: 'audio' | 'link' | 'image',
+    update: string,
+    actionType: 'gDh7uY9Edh'
 }

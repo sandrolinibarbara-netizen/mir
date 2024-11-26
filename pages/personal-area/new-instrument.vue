@@ -94,13 +94,6 @@
   const fileObjectURL = (file: File) => {
     return URL.createObjectURL(file);
   };
-  const linksArrLength = computed(() => {
-    if(links.value.length === 0 || links.value.length === 1) {
-      return 1;
-    } else {
-      return links.value.length
-    }
-  })
 
   function selectCategory(e) {
     clearError();
@@ -178,12 +171,11 @@
   function addPic(e) {
     const picsFilesPosition = Number(e.target.id.split('-')[1]);
     const [file] = e.target.files;
-    if(picsFilesPosition <= picsFiles.value.length) {
-      picsFiles.value[picsFilesPosition] = {file, url:URL.createObjectURL(file)}
+    if (picsFilesPosition <= picsFiles.value.length) {
+      picsFiles.value[picsFilesPosition] = {file, url: URL.createObjectURL(file)}
     } else {
-      picsFiles.value.push({file, url:URL.createObjectURL(file)});
+      picsFiles.value.push({file, url: URL.createObjectURL(file)});
     }
-    console.log(picsFiles.value)
   }
 
   function removePic(e) {
@@ -191,29 +183,31 @@
     picsFiles.value.splice(picsFilesPosition, 1);
   }
 
-  function generateNewInputAudio(e) {
+  function addAudio(e) {
     const audioFilesPosition = Number(e.target.id.split('-')[1])
-    const labelInput = document.getElementById('label-' + e.target.id);
-    while(labelInput?.firstChild) {
-      labelInput.removeChild(labelInput.lastChild)
-    }
-    labelInput?.classList.add('break-all')
     const [file] = e.target.files;
     if(audioFilesPosition <= audioFiles.value.length) {
-      audioFiles.value[audioFilesPosition - 1] = file
+      audioFiles.value[audioFilesPosition] = {file, url:URL.createObjectURL(file)}
     } else {
-      audioFiles.value.push(file);
+      audioFiles.value.push({file, url:URL.createObjectURL(file)});
     }
-    labelInput.textContent = file.name;
+  }
+
+  function removeAudio(e) {
+    const audioFilesPosition = Number(e.currentTarget.value.split('-')[1]);
+    audioFiles.value.splice(audioFilesPosition, 1);
   }
 
   function addLink() {
-    links.value.push('')
+    links.value.push('');
+    console.log(links.value)
   }
 
   function removeLink(e) {
+    console.log(links.value)
     const linkPosition = Number(e.currentTarget.value.split('-')[1]);
     links.value.splice(linkPosition, 1);
+    console.log(links.value)
   }
 
   async function submit(type:string) {
@@ -221,13 +215,13 @@
     switch(type) {
       case 'violin':
         violin.value.instrumentPics = picsFiles.value.map(el => el.file);
-        violin.value.instrumentAudios = audioFiles.value;
+        violin.value.instrumentAudios = audioFiles.value.map(el => el.file);
         violin.value.instrumentLinks = links.value;
         await userStore.createInstrument(violin.value);
         break;
       case 'electricGuitar':
-        electricGuitar.value.instrumentPics = picsFiles.value;
-        electricGuitar.value.instrumentAudios = audioFiles.value;
+        electricGuitar.value.instrumentPics = picsFiles.value.map(el => el.file);
+        electricGuitar.value.instrumentAudios = audioFiles.value.map(el => el.file);
         electricGuitar.value.instrumentLinks = links.value;
         await userStore.createInstrument(electricGuitar.value);
         break;
@@ -262,8 +256,8 @@
           <p class="w-[80%] text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
             Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
             Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
-        <div class="flex flex-wrap gap-4">
-          <div v-for="(pic, n) in picsFiles" :key="pic.file.name">
+        <ul class="flex flex-wrap gap-4">
+          <li v-for="(pic, n) in picsFiles" :key="pic.file.name">
             <label :for="`pic-${n}`" :id="`label-pic-${n}`" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
               <img :src="pic.url" :id="`preview-pic-${n}`" class="rounded w-[200px] h-[200px] object-cover" :alt="pic.file.name"/>
               <span class="absolute top-0 right-0 mt-2 mr-2">
@@ -273,15 +267,15 @@
               </span>
             </label>
           <input :id="`pic-${n}`" type="file" @change="addPic"/>
-          </div>
-          <div>
+          </li>
+          <li>
             <label :for="`pic-${picsFiles.length}`" :id="`label-pic-${picsFiles.length}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
               <Upload width="48px" height="48px"/>
               Choose a photo
             </label>
             <input :id="`pic-${picsFiles.length}`" type="file" @change="addPic"/>
-          </div>
-        </div>
+          </li>
+        </ul>
         <form @submit.prevent="submit('electricGuitar')" id="instrument-data" v-if="selectedType === 'Electric Guitar'" class="w-[80%] flex flex-col align-center justify-center gap-8">
             <h3 class="font-semibold text-xl font-regular">Instrument data</h3>
             <p class="text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
@@ -424,8 +418,8 @@
           Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
           Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
         <ul class="flex flex-col gap-2 w-[80%]">
-          <li v-for="(link, n) in links" class="flex" :key="link">
-            <input placeholder="ex.: https://www.google.com" class="rounded-l bg-white p-2 w-full" type="text" :id="`link-${n}`" v-model="links[n-1]"/>
+          <li v-for="(link, n) in links" class="flex" :key="`link-${n}`">
+            <input placeholder="ex.: https://www.google.com" class="rounded-l bg-white p-2 w-full" type="text" :id="`link-${n}`" v-model="links[n]"/>
             <button class="rounded-r bg-white py-2 px-4" :value="`link-${n}`" @click="removeLink">
               <Trash/>
             </button>
@@ -440,15 +434,30 @@
         <p class="w-[80%] text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
           Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
           Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
-        <div class="flex flex-wrap gap-4">
-          <div v-for="n in audioFiles.length + 1" :key="`audio-${n}`">
-            <label :for="`audio-${n}`" :id="`label-audio-${n}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
-              <Upload width="48px" height="48px"/>
-              Choose a file
+        <ul class="flex flex-wrap gap-4 w-[80%] align-center">
+          <li v-for="(audio, n) in audioFiles" :key="audio.file.name" class="w-full flex gap-4 justify-between break-all">
+            <div class="flex gap-4 align-center">
+              <audio controls :src="audio.url"></audio>
+              <p>{{audio.file.name}}</p>
+            </div>
+            <div class="flex gap-2 px-3 align-center">
+              <label :for="`audio-${n}`" :id="`label-audio-${n}`" class="flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center p-1 h-fit" style="border: #00000099 solid 1px">
+                <Update />
+                <input class="bg-sky-600 w-12 h-12" :id="`audio-${n}`" type="file" @change="addAudio" />
+              </label>
+              <button class="p-1 rounded h-fit" :value="`audio-${n}`" @click="removeAudio" style="border: #00000099 solid 1px">
+                <Trash/>
+              </button>
+            </div>
+          </li>
+          <li class="w-full">
+            <label :for="`audio-${audioFiles.length}`" :id="`label-audio-${audioFiles.length}`" class="mt-4 flex align-center justify-between py-2 px-4 rounded bg-stone-400 text-white">
+              Add a file
+              <AddIcon class="cursor-pointer"/>
+              <input :id="`audio-${audioFiles.length}`" type="file" @change="addAudio"/>
             </label>
-            <input :id="`audio-${n}`" type="file" @change="generateNewInputAudio"/>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
     </template>
     <template v-slot:item.5>
@@ -472,7 +481,7 @@
               <li class="flex align-center pb-2" style="border-bottom: #94a3b8 solid 1px">
                 <p class="w-[175px] inline-block">Immagini</p>
                 <div class="flex gap-2 pb-2">
-                  <img :id="img.name" :src="fileObjectURL(img)" alt="instrument-photo" class="w-[50px] h-[50px] object-cover rounded" v-for="img in picsFiles"/>
+                  <img :id="img.file.name" :src="img.url" alt="instrument-photo" class="w-[50px] h-[50px] object-cover rounded" v-for="img in picsFiles"/>
                 </div>
               </li>
               <li v-for="(value, key) in electricGuitarMap" :key="key" class="py-2" style="border-bottom: #94a3b8 solid 1px">
@@ -484,7 +493,7 @@
               <li class="flex align-center pb-2" style="border-bottom: #94a3b8 solid 1px">
                 <p class="w-[175px] inline-block">Immagini</p>
                 <div class="flex gap-2 pb-2">
-                  <img v-if="picsFiles.length > 0" :id="img.name" :src="fileObjectURL(img)" alt="instrument-photo" class="w-[50px] h-[50px] object-cover rounded" v-for="img in picsFiles"/>
+                  <img v-if="picsFiles.length > 0" :id="img.file.name" :src="img.url" alt="instrument-photo" class="w-[50px] h-[50px] object-cover rounded" v-for="img in picsFiles"/>
                   <p v-else class="inline-block">No pictures were provided</p>
                 </div>
               </li>
@@ -510,9 +519,9 @@
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Audio files</v-card-title>
             <v-card-item>
             <ul>
-              <li v-if="audioFiles.length > 0" v-for="audio in audioFiles" :key="audio.name" style="border-bottom: #94a3b8 solid 1px" class="flex gap-8 py-2 align-center">
-                <p>{{audio.name}}</p>
-                <audio controls :src="fileObjectURL(audio)"></audio>
+              <li v-if="audioFiles.length > 0" v-for="audio in audioFiles" :key="audio.file.name" style="border-bottom: #94a3b8 solid 1px" class="flex gap-8 py-2 align-center">
+                <p>{{audio.file.name}}</p>
+                <audio controls :src="audio.url"></audio>
               </li>
               <li v-else>No audio files were provided</li>
             </ul>

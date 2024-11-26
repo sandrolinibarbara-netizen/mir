@@ -149,6 +149,13 @@ async function confirmStatus() {
               </tbody>
             </table>
           </v-card>
+          <v-card title="Social media" class="mt-4">
+            <div class="flex flex-col px-6 pb-6">
+              <NuxtLink v-for="socialMedia in singleUser.socialMedia" :key="socialMedia.link" :to="socialMedia.link" class="">
+                {{socialMedia.link}}
+              </NuxtLink>
+            </div>
+          </v-card>
         </v-tabs-window-item>
 
         <v-tabs-window-item :value=2>

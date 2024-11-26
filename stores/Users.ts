@@ -21,12 +21,19 @@ export const useAllUsersStore = defineStore('allUserStore', {
         async fetchAllUsers() {
             this.isLoading = true;
             try {
-                const [users, instruments] = await $fetch('/api/users/all');
+                const [users, instruments, socialMedia] = await $fetch('/api/users/all');
                 for(let i = 0; i < users.length; i++) {
                     users[i].instruments = [];
                     for(let j = 0; j < instruments.length; j++) {
                         if(instruments[j].owner?.objectId === users[i].user?.objectId) {
                             users[i].instruments.push(instruments[j]);
+                        }
+                    }
+
+                    users[i].socialMedia = [];
+                    for(let j = 0; j < socialMedia.length; j++) {
+                        if(socialMedia[j].user?.objectId === users[i].user?.objectId) {
+                            users[i].socialMedia.push(socialMedia[j]);
                         }
                     }
                 }

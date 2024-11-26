@@ -192,13 +192,17 @@ export const useUserStore = defineStore('userStore', {
         async getAllUserInfo(id:string) {
             this.isLoading = true;
             try {
-                const [user, instruments] = await $fetch(`/api/user/${id}`, {
+                const [user, instruments, socialMedia] = await $fetch(`/api/user/${id}`, {
                     method: 'post',
                     body: {sessionToken: this.currentUser.token}
                 });
                 user.instruments = [];
                 for(let j = 0; j < instruments.length; j++) {
                     user.instruments.push(instruments[j]);
+                }
+                user.socialMedia = [];
+                for(let j = 0; j < socialMedia.length; j++) {
+                    user.socialMedia.push(socialMedia[j]);
                 }
                 this.userData = user;
                 this.isLoading = false;

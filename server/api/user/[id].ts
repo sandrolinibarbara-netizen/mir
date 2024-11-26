@@ -10,13 +10,20 @@ export default defineEventHandler(async (event) => {
     querySub.equalTo('user', {className: "_User", objectId: id, __type: "Pointer"})
     try {
         const user = await querySub.first({sessionToken: body.sessionToken});
+
         const Instrument = Parse.Object.extend('Instrument');
         const queryItem = new Parse.Query(Instrument);
         queryItem.include("status");
         queryItem.include('type');
         queryItem.equalTo('owner', {className: "_User", objectId: id, __type: "Pointer"})
         const instruments = await queryItem.find();
-        return await Promise.all([user, instruments]);
+
+        const UserSocialMedia = Parse.Object.extend('UserSocialMedia');
+        const querySocialMedia = new Parse.Query(UserSocialMedia);
+        querySocialMedia.equalTo('user', {className: "_User", objectId: id, __type: "Pointer"})
+        const socialMedia = await querySocialMedia.find();
+
+        return await Promise.all([user, instruments, socialMedia]);
 
     } catch(error: any) {
         return error.message

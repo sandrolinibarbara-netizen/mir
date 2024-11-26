@@ -8,12 +8,18 @@ export default defineEventHandler(async () => {
 
     try {
         const users = await querySub.find();
+
         const Instrument = Parse.Object.extend('Instrument');
         const queryItem = new Parse.Query(Instrument);
         queryItem.include("status");
         queryItem.include('type');
         const instruments = await queryItem.find();
-        return await Promise.all([users, instruments]);
+        const UserSocialMedia = Parse.Object.extend('UserSocialMedia');
+        const querySocialMedia = new Parse.Query(UserSocialMedia);
+        querySocialMedia.include('user');
+        const socialMedia = await querySocialMedia.find();
+
+        return await Promise.all([users, instruments, socialMedia]);
 
     } catch(error: any) {
         return error.message

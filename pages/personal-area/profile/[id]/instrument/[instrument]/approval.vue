@@ -338,7 +338,7 @@ function toggleModal() {
               <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bridge" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
             <tr>
-              <td class="px-6">Bio</td>
+              <td class="px-6">Info</td>
               <td class="py-3 pr-6"><textarea class="bg-slate-50 p-1 rounded w-full" v-model="violin.description" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
           </tbody>
@@ -400,7 +400,7 @@ function toggleModal() {
             <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.fork" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr>
-            <td class="px-6">Bio</td>
+            <td class="px-6">Info</td>
             <td class="py-3 pr-6"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.description" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           </tbody>
@@ -417,7 +417,7 @@ function toggleModal() {
                 </button>
               </span>
             </label>
-            <input :id="`pic-${i}`" type="file" @change="updatePic" :disabled="submittingUpdates === 'sent' || !processTurn"/>
+            <input :id="`pic-${i}`" type="file" @change="updatePic" accept="image/*" :disabled="submittingUpdates === 'sent' || !processTurn"/>
             <p :id="`name-pic-${i}`" class="max-w-[200px] break-all">{{pic.name ?? pic.file.name}}</p>
           </div>
           <p v-else>No images were provided</p>
@@ -426,7 +426,7 @@ function toggleModal() {
               <Upload width="48px" height="48px"/>
               Choose a photo
             </label>
-            <input :id="`pic-${media.instrumentPics.length}`" type="file" @change="updatePic"/>
+            <input :id="`pic-${media.instrumentPics.length}`" type="file" @change="updatePic" accept="image/*"/>
           </div>
         </div>
       </Accordion>
@@ -459,7 +459,7 @@ function toggleModal() {
             <div v-if="processTurn && submittingUpdates !== 'sent'" class="flex gap-2 px-3">
               <label :for="`audio-${i}`" :id="`label-audio-${i}`" class="flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center p-1" style="border: #00000099 solid 1px">
                 <Update />
-                <input class="bg-sky-600 w-12 h-12" :id="`audio-${i}`" type="file" @change="updateAudio" :disabled="submittingUpdates === 'sent' || !processTurn"/>
+                <input class="bg-sky-600 w-12 h-12" :id="`audio-${i}`" type="file" @change="updateAudio" accept="audio/*" :disabled="submittingUpdates === 'sent' || !processTurn"/>
               </label>
               <button class="p-1 rounded" :value="`audio-${i}`" @click="removeAudio" style="border: #00000099 solid 1px">
                 <Trash/>
@@ -472,7 +472,7 @@ function toggleModal() {
           <label :for="`audio-${media.instrumentAudios.length}`" :id="`label-audio-${media.instrumentAudios.length}`" class="mt-4 flex align-center justify-between py-2 px-4 rounded bg-stone-400 text-white">
             Add a file
             <AddIcon class="cursor-pointer"/>
-            <input :id="`audio-${media.instrumentAudios.length}`" type="file" @change="updateAudio"/>
+            <input :id="`audio-${media.instrumentAudios.length}`" type="file" @change="updateAudio" accept="audio/*"/>
           </label>
         </div>
       </Accordion>

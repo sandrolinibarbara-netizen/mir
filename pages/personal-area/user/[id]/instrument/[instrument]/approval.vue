@@ -183,7 +183,7 @@ async function sendApproval() {
             <td class="py-4">{{instrument.bridge}}</td>
           </tr>
           <tr>
-            <td class="px-6">Bio</td>
+            <td class="px-6">Info</td>
             <td class="py-4 pr-6">{{instrument.description}}</td>
           </tr>
           </tbody>

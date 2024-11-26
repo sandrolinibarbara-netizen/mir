@@ -266,14 +266,14 @@
                 </button>
               </span>
             </label>
-          <input :id="`pic-${n}`" type="file" @change="addPic"/>
+          <input :id="`pic-${n}`" type="file" @change="addPic" accept="image/*"/>
           </li>
           <li>
             <label :for="`pic-${picsFiles.length}`" :id="`label-pic-${picsFiles.length}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
               <Upload width="48px" height="48px"/>
               Choose a photo
             </label>
-            <input :id="`pic-${picsFiles.length}`" type="file" @change="addPic"/>
+            <input :id="`pic-${picsFiles.length}`" type="file" @change="addPic" accept="image/*"/>
           </li>
         </ul>
         <form @submit.prevent="submit('electricGuitar')" id="instrument-data" v-if="selectedType === 'Electric Guitar'" class="w-[80%] flex flex-col align-center justify-center gap-8">
@@ -339,7 +339,7 @@
             </label>
           </div>
           <div class="flex justify-between gap-4 mt-2 mb-8 w-full">
-            <label for="bio" class="flex flex-col gap-1 w-full">Bio
+            <label for="bio" class="flex flex-col gap-1 w-full">Info
               <textarea id="bio" type="text" class="rounded bg-white p-2" v-model="electricGuitar.bio"/>
             </label>
           </div>
@@ -443,7 +443,7 @@
             <div class="flex gap-2 px-3 align-center">
               <label :for="`audio-${n}`" :id="`label-audio-${n}`" class="flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center p-1 h-fit" style="border: #00000099 solid 1px">
                 <Update />
-                <input class="bg-sky-600 w-12 h-12" :id="`audio-${n}`" type="file" @change="addAudio" />
+                <input class="bg-sky-600 w-12 h-12" :id="`audio-${n}`" type="file" @change="addAudio" accept="audio/*"/>
               </label>
               <button class="p-1 rounded h-fit" :value="`audio-${n}`" @click="removeAudio" style="border: #00000099 solid 1px">
                 <Trash/>
@@ -454,7 +454,7 @@
             <label :for="`audio-${audioFiles.length}`" :id="`label-audio-${audioFiles.length}`" class="mt-4 flex align-center justify-between py-2 px-4 rounded bg-stone-400 text-white">
               Add a file
               <AddIcon class="cursor-pointer"/>
-              <input :id="`audio-${audioFiles.length}`" type="file" @change="addAudio"/>
+              <input :id="`audio-${audioFiles.length}`" type="file" @change="addAudio" accept="audio/*"/>
             </label>
           </li>
         </ul>

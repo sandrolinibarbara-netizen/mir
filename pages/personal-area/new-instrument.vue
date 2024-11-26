@@ -207,8 +207,13 @@
     labelInput.textContent = file.name;
   }
 
-  function generateNewLink() {
+  function addLink() {
     links.value.push('')
+  }
+
+  function removeLink(e) {
+    const linkPosition = Number(e.currentTarget.value.split('-')[1]);
+    links.value.splice(linkPosition, 1);
   }
 
   async function submit(type:string) {
@@ -418,12 +423,15 @@
         <p class="w-[80%] text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
           Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
           Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
-        <div class="flex flex-col gap-2 w-[80%]">
-          <div v-for="n in linksArrLength" class="flex flex-col gap-2">
-            <input placeholder="ex.: https://www.google.com" class="rounded bg-white p-2" type="text" :id="`link-${n}`" v-model="links[n-1]"/>
-          </div>
-          <div class="flex align-center justify-between p-2 rounded bg-stone-400 text-white" @click="generateNewLink">Add new link <AddIcon/></div>
-        </div>
+        <ul class="flex flex-col gap-2 w-[80%]">
+          <li v-for="(link, n) in links" class="flex" :key="link">
+            <input placeholder="ex.: https://www.google.com" class="rounded-l bg-white p-2 w-full" type="text" :id="`link-${n}`" v-model="links[n-1]"/>
+            <button class="rounded-r bg-white py-2 px-4" :value="`link-${n}`" @click="removeLink">
+              <Trash/>
+            </button>
+          </li>
+          <li class="flex align-center justify-between py-2 px-4 rounded bg-stone-400 text-white" @click="addLink">Add new link <AddIcon/></li>
+        </ul>
       </div>
     </template>
     <template v-slot:item.4>

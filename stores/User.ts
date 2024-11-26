@@ -318,7 +318,24 @@ export const useUserStore = defineStore('userStore', {
                     user.set('contactMail', infos.email)
                 }
 
+                if(infos.bio) {
+                    user.set('bio', infos.bio)
+                }
+
                 await user.save();
+
+                if(infos['social-media'].length > 0) {
+                    const socialMediaArr = [];
+                    const UserSocialMedia = Parse.Object.extend('UserSocialMedia');
+                    infos['social-media'].forEach(el => {
+                        const userSocialMedia = new UserSocialMedia();
+                        userSocialMedia.set('link', el);
+                        userSocialMedia.set('user', user);
+                        socialMediaArr.push(userSocialMedia);
+                    })
+
+                    await Parse.Object.saveAll(socialMediaArr)
+                }
 
                 const Sub = Parse.Object.extend('Subscription');
                 const sub = new Sub();

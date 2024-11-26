@@ -45,6 +45,8 @@
     email: '',
     city: '',
     country: '',
+    bio: '',
+    'social-media': [],
     plan: 0,
     userPics: {
       avatar: '',
@@ -99,6 +101,13 @@
     const [file] = e.target.files;
     userInfo.value.userPics[e.target.id] = file;
     imagePreview?.setAttribute('src', URL.createObjectURL(file));
+  }
+  function addLink() {
+    userInfo.value['social-media'].push('');
+  }
+  function removeLink(e) {
+    const linkPosition = Number(e.currentTarget.value.split('-')[1]);
+    userInfo.value['social-media'].splice(linkPosition, 1);
   }
 </script>
 
@@ -224,6 +233,29 @@
             </label>
             <label for="country" class="flex flex-col gap-1 w-[50%]">Country (*)
               <input @input="userStore.clearError" id="country" type="text" class="rounded bg-white p-2" v-model="userInfo.country"/>
+            </label>
+          </div>
+          <div class="flex flex-col mt-4">
+            <label class="mb-1">Social media</label>
+            <div>
+              <ul class="flex flex-col w-full gap-2">
+                <li v-if="userInfo['social-media'].length > 0" v-for="(link, i) in userInfo['social-media']" :key="`social-media-${i}`" class="flex align-center justify-between">
+                  <input @input="userStore.clearError" :id="`link-${i}`" class="py-1 px-4 bg-white rounded-l w-full" v-model="userInfo['social-media'][i]"/>
+                  <button type="button" class="rounded-r bg-white py-2 px-5" :value="`link-${i}`" @click="removeLink">
+                    <Trash/>
+                  </button>
+                </li>
+              </ul>
+
+              <div class="flex align-center justify-between py-2 px-4 rounded bg-stone-400 text-white mt-2">
+                Add a social media
+                <button type="button" class="p-1 rounded cursor-pointer" @click="addLink">
+                  <AddIcon/>
+                </button>
+              </div>
+            </div>
+            <label for="country" class="flex flex-col gap-1 w-full mt-4">Bio
+              <textarea @input="userStore.clearError" id="bio" type="text" class="rounded bg-white p-2" v-model="userInfo.bio"/>
             </label>
           </div>
         </div>

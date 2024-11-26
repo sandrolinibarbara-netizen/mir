@@ -441,12 +441,12 @@ function toggleModal() {
           <li v-else>No links were provided</li>
         </ul>
           <div v-if="processTurn && submittingUpdates !== 'sent'">
-            <label class="mt-2 flex align-center justify-between py-2 px-4 rounded bg-stone-400 text-white">
+            <div class="mt-2 flex align-center justify-between py-2 px-4 rounded bg-stone-400 text-white">
               Add a link
               <button class="p-1 rounded cursor-pointer" @click="addLink">
                 <AddIcon/>
               </button>
-            </label>
+            </div>
           </div>
       </Accordion>
       <Accordion question="Audio files" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">

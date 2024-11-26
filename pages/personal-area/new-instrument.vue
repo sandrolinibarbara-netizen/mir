@@ -1,6 +1,7 @@
 <script setup lang="ts">
 
   import {useUserStore} from "@/stores/User";
+  import {Trash} from "#components";
 
   definePageMeta({
     layout: 'backoffice',
@@ -174,25 +175,20 @@
     return first;
   }
 
-  function generateNewInput(e) {
-    const picsFilesPosition = Number(e.target.id.split('-')[1])
-    const labelInput = document.getElementById('label-' + e.target.id);
-    while(labelInput?.firstChild) {
-      labelInput.removeChild(labelInput.lastChild)
-    }
-    labelInput.classList.remove('px-8', 'py-2')
-    const imagePreview = document.createElement('img');
-    imagePreview.classList.add('rounded', 'w-[200px]', 'h-[200px]', 'object-cover');
-    imagePreview.setAttribute('id', 'preview-' + e.target.id);
-    imagePreview.setAttribute('alt', 'user-' + e.target.id);
-    labelInput.append(imagePreview)
+  function addPic(e) {
+    const picsFilesPosition = Number(e.target.id.split('-')[1]);
     const [file] = e.target.files;
     if(picsFilesPosition <= picsFiles.value.length) {
-      picsFiles.value[picsFilesPosition - 1] = file
+      picsFiles.value[picsFilesPosition] = {file, url:URL.createObjectURL(file)}
     } else {
-      picsFiles.value.push(file);
+      picsFiles.value.push({file, url:URL.createObjectURL(file)});
     }
-    imagePreview?.setAttribute('src', URL.createObjectURL(file));
+    console.log(picsFiles.value)
+  }
+
+  function removePic(e) {
+    const picsFilesPosition = Number(e.currentTarget.value.split('-')[1]);
+    picsFiles.value.splice(picsFilesPosition, 1);
   }
 
   function generateNewInputAudio(e) {
@@ -219,7 +215,7 @@
     disableButton.value = true;
     switch(type) {
       case 'violin':
-        violin.value.instrumentPics = picsFiles.value;
+        violin.value.instrumentPics = picsFiles.value.map(el => el.file);
         violin.value.instrumentAudios = audioFiles.value;
         violin.value.instrumentLinks = links.value;
         await userStore.createInstrument(violin.value);
@@ -262,12 +258,23 @@
             Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
             Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
         <div class="flex flex-wrap gap-4">
-          <div v-for="n in picsFiles.length + 1" :key="`pic-${n}`">
-          <label :for="`pic-${n}`" :id="`label-pic-${n}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
-            <Upload width="48px" height="48px"/>
-            Choose a photo
-          </label>
-          <input :id="`pic-${n}`" type="file" @change="generateNewInput"/>
+          <div v-for="(pic, n) in picsFiles" :key="pic.file.name">
+            <label :for="`pic-${n}`" :id="`label-pic-${n}`" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
+              <img :src="pic.url" :id="`preview-pic-${n}`" class="rounded w-[200px] h-[200px] object-cover" :alt="pic.file.name"/>
+              <span class="absolute top-0 right-0 mt-2 mr-2">
+                <button class="bg-slate-50 rounded p-1" :value="`pic-${n}`" @click="removePic">
+                  <Trash/>
+                </button>
+              </span>
+            </label>
+          <input :id="`pic-${n}`" type="file" @change="addPic"/>
+          </div>
+          <div>
+            <label :for="`pic-${picsFiles.length}`" :id="`label-pic-${picsFiles.length}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
+              <Upload width="48px" height="48px"/>
+              Choose a photo
+            </label>
+            <input :id="`pic-${picsFiles.length}`" type="file" @change="addPic"/>
           </div>
         </div>
         <form @submit.prevent="submit('electricGuitar')" id="instrument-data" v-if="selectedType === 'Electric Guitar'" class="w-[80%] flex flex-col align-center justify-center gap-8">

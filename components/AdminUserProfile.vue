@@ -23,7 +23,11 @@ const companyName = computed(() => singleUser.user.company ? singleUser.user.com
 const fullName = computed(() => singleUser.user.name ? singleUser.user.name.toUpperCase() + " " + singleUser.user.lastname.toUpperCase() : null);
 const tab = ref();
 const updateMessage = ref(false);
-const disableButton = ref(false)
+const disableButton = ref(false);
+const showFullPicModal = ref(false);
+const showArrows = ref(false);
+const carouselIndex = ref(0);
+const carouselImage = ref({src:'/', alt:''})
 
 const headers = [
   {title: 'Name', key: 'name', value: 'name'},
@@ -63,6 +67,40 @@ async function confirmStatus() {
   updateMessage.value = false;
   disableButton.value = false;
   userStatus.value.user = 'deliberated';
+}
+function toggleModal(i:number) {
+  carouselIndex.value = i;
+  if(i === 0) {
+    showArrows.value = true;
+    carouselImage.value.alt = 'user-idFront';
+    carouselImage.value.src = singleUser.user.idFront?.url ? singleUser.user.idFront.url : defaultPic;
+  } else if(i === 1) {
+    showArrows.value = true;
+
+    carouselImage.value.alt = 'user-idBack';
+    carouselImage.value.src = singleUser.user.idBack?.url ? singleUser.user.idBack.url : defaultPic;
+  } else {
+    showArrows.value = false;
+    carouselImage.value.alt = 'user-avatar';
+    carouselImage.value.src = singleUser.user.avatar?.url ? singleUser.user.avatar.url : defaultPic;
+  }
+  showFullPicModal.value = true;
+}
+
+function changeIndex() {
+  if(carouselIndex.value === 0) {
+    carouselIndex.value = 1;
+    carouselImage.value.alt = 'user-idBack';
+    carouselImage.value.src = singleUser.user.idBack?.url ? singleUser.user.idBack.url : defaultPic;
+  } else if(carouselIndex.value === 1) {
+    carouselIndex.value = 0;
+    carouselImage.value.alt = 'user-idFront';
+    carouselImage.value.src = singleUser.user.idFront?.url ? singleUser.user.idFront.url : defaultPic;
+  }
+}
+
+function closeModal() {
+  showFullPicModal.value = false;
 }
 </script>
 
@@ -116,11 +154,38 @@ async function confirmStatus() {
               <tbody class="text-sm">
               <tr>
                 <td class="px-6">Picture</td>
-                <td><img class="h-12 w-12 object-cover rounded" :src="singleUser.user.avatar?.url ? singleUser.user.avatar.url : defaultPic" alt="user-avatar"/></td>
+                <td>
+                  <button @click="toggleModal(2)">
+                    <img class="h-12 w-12 object-cover rounded" :src="singleUser.user.avatar?.url ? singleUser.user.avatar.url : defaultPic" alt="user-avatar"/>
+                  </button>
+                </td>
               </tr>
               <tr>
                 <td class="px-6">ID Card</td>
-                <td class="flex gap-2 py-4"><img class="h-12 w-12 object-cover rounded" :src="singleUser.user.idFront?.url ? singleUser.user.idFront.url : defaultPic" alt="user-avatar"/> <img class="h-12 w-12 object-cover rounded" :src="singleUser.user.idBack?.url ? singleUser.user.idBack.url : defaultPic" alt="user-avatar"/></td>
+                <td class="flex gap-2 py-4">
+                  <button @click="toggleModal(0)">
+                    <img class="h-12 w-12 object-cover rounded" :src="singleUser.user.idFront?.url ? singleUser.user.idFront.url : defaultPic" alt="user-idFront"/>
+                  </button>
+                  <button @click="toggleModal(1)">
+                    <img class="h-12 w-12 object-cover rounded" :src="singleUser.user.idBack?.url ? singleUser.user.idBack.url : defaultPic" alt="user-idBack"/>
+                  </button>
+                  <div id="modal-request" :class="`${showFullPicModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50`">
+                    <div class="rounded bg-white shadow-lg max-w-[80vw] max-h-[80vh] overflow-auto relative" id="div-img" style="border: solid 12px #FFFFFF; border-radius: 8px">
+                      <div class="fixed top-10 right-[8.5vw] rounded-full bg-slate-50 p-1 cursor-pointer" @click="closeModal">
+                        <Close class="w-6 h-6"/>
+                      </div>
+                      <div v-if="showArrows" class="fixed w-[90vw] flex justify-between align-center" style="transform: translate(-50%, -50%); top: 50%; left: 50%">
+                        <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex">
+                          <Left class="w-6 h-6"/>
+                        </div>
+                        <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex">
+                          <Right class="w-6 h-6"/>
+                        </div>
+                      </div>
+                      <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" class="rounded"/>
+                    </div>
+                  </div>
+                </td>
               </tr>
               <tr>
                 <td class="px-6">Subscription</td>
@@ -209,5 +274,31 @@ async function confirmStatus() {
 </template>
 
 <style scoped lang="scss">
+#div-img img {
+  width: auto;
+  height: auto;
+  max-width: fit-content;
+}
 
+/* width */
+::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  border-radius: 10px;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
 </style>

@@ -16,6 +16,9 @@ const instrument = singleUser.instruments.filter(el => el.objectId === instrumen
 const lastAction = instrument.process[instrument.process.length - 1];
 userStore.isYourTurn(instrument.process[instrument.process.length - 1].agent.objectId)
 const {currentUser, processTurn, isLoading} = storeToRefs(userStore);
+const showFullPicModal = ref(false);
+const carouselIndex = ref(0);
+const carouselImage = ref({src:'/', alt:''})
 
 const request = ref('');
 const showRequestModal = ref(false);
@@ -44,6 +47,33 @@ async function sendApproval() {
   sendingApproval.value = 'sending';
   await userStore.approveInstrument(userId, instrumentId)
   sendingApproval.value = 'sent';
+}
+
+function toggleModalPic(i:number) {
+  carouselIndex.value = i;
+  carouselImage.value.alt = instrument.media.pics[carouselIndex.value].name;
+  carouselImage.value.src = instrument.media.pics[carouselIndex.value].file.url;
+  showFullPicModal.value = true;
+}
+
+function changeIndex(step:'previous'|'next') {
+  if(step === 'previous') {
+    carouselIndex.value--;
+    if(carouselIndex.value < 0) {
+      carouselIndex.value = instrument.media.pics.length - 1
+    }
+  } else {
+    carouselIndex.value++;
+    if(carouselIndex.value > instrument.media.pics.length - 1) {
+      carouselIndex.value = 0
+    }
+  }
+  carouselImage.value.alt = instrument.media.pics[carouselIndex.value].name;
+  carouselImage.value.src = instrument.media.pics[carouselIndex.value].file.url;
+}
+
+function closeModal() {
+  showFullPicModal.value = false;
 }
 
 </script>
@@ -191,11 +221,34 @@ async function sendApproval() {
       </Accordion>
       <Accordion question="Images" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <div class="flex flex-wrap gap-4">
-          <div class="flex flex-col gap-2" v-if="instrument.media.pics.length > 0" v-for="pic in instrument.media.pics" :key="pic.name">
-            <img  class="h-[200px] w-[200px] object-cover rounded" :src="pic.file.url" alt="instrument-pic"/>
+          <div class="flex flex-col gap-2" v-if="instrument.media.pics.length > 0" v-for="(pic, i) in instrument.media.pics" :key="pic.name">
+            <div class="relative">
+              <span class="absolute top-0 right-0 mt-2 mr-2">
+                <button class="bg-slate-50 rounded p-1" :value="`pic-${i}`" @click="toggleModalPic(i)">
+                  <View/>
+                </button>
+              </span>
+              <img  class="h-[200px] w-[200px] object-cover rounded" :src="pic.file.url" alt="instrument-pic"/>
+            </div>
             <p class="w-[200px]">{{pic.name}}</p>
           </div>
           <p v-else>No images were provided</p>
+          <div id="modal-request" :class="`${showFullPicModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50`">
+            <div class="rounded bg-white shadow-lg max-w-[80vw] max-h-[80vh] overflow-auto relative" id="div-img" style="border: solid 12px #FFFFFF; border-radius: 8px">
+              <div class="fixed top-10 right-[8.5vw] rounded-full bg-slate-50 p-1 cursor-pointer" @click="closeModal">
+                <Close class="w-6 h-6"/>
+              </div>
+              <div class="fixed w-[90vw] flex justify-between align-center" style="transform: translate(-50%, -50%); top: 50%; left: 50%">
+                <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('previous')">
+                  <Left class="w-6 h-6"/>
+                </div>
+                <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('next')">
+                  <Right class="w-6 h-6"/>
+                </div>
+              </div>
+              <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" class="rounded"/>
+            </div>
+          </div>
         </div>
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
@@ -290,5 +343,31 @@ async function sendApproval() {
 </template>
 
 <style scoped lang="scss">
+#div-img img {
+  width: auto;
+  height: auto;
+  max-width: fit-content;
+}
 
+/* width */
+::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  border-radius: 10px;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
 </style>

@@ -61,10 +61,12 @@ const media = ref({
   instrumentLinks: links,
   instrumentAudios: instrument.media.audios,
 })
-console.log(media.value.instrumentLinks)
 
 const blobImageUrls = ref({});
 const blobAudioUrls = ref({});
+const showFullPicModal = ref(false);
+const carouselIndex = ref(0);
+const carouselImage = ref({src:'/', alt:''})
 
 const request = ref('');
 const showRequestModal = ref(false);
@@ -231,6 +233,33 @@ function toggleModal() {
     operationId.value = useUUID();
     console.log(operationId);
   }
+}
+
+function toggleModalPic(i:number) {
+  carouselIndex.value = i;
+  carouselImage.value.alt = media.value.instrumentPics[carouselIndex.value].name ? media.value.instrumentPics[carouselIndex.value].name : media.value.instrumentPics[carouselIndex.value].file.name;
+  carouselImage.value.src = media.value.instrumentPics[carouselIndex.value].file.url ? media.value.instrumentPics[carouselIndex.value].file.url : blobImageUrls.value[i];
+  showFullPicModal.value = true;
+}
+
+function changeIndex(step:'previous'|'next') {
+  if(step === 'previous') {
+    carouselIndex.value--;
+    if(carouselIndex.value < 0) {
+      carouselIndex.value = media.value.instrumentPics.length - 1
+    }
+  } else {
+    carouselIndex.value++;
+    if(carouselIndex.value > media.value.instrumentPics.length - 1) {
+      carouselIndex.value = 0
+    }
+  }
+  carouselImage.value.alt = media.value.instrumentPics[carouselIndex.value].name ? media.value.instrumentPics[carouselIndex.value].name : media.value.instrumentPics[carouselIndex.value].file.name;
+  carouselImage.value.src = media.value.instrumentPics[carouselIndex.value].file.url ? media.value.instrumentPics[carouselIndex.value].file.url : blobImageUrls.value[carouselIndex.value];
+}
+
+function closeModal() {
+  showFullPicModal.value = false;
 }
 
 </script>
@@ -411,14 +440,33 @@ function toggleModal() {
           <div class="flex flex-col gap-2" v-if="media.instrumentPics.length > 0" v-for="(pic, i) in media.instrumentPics" :key="pic.name">
             <label :for="`pic-${i}`" :id="`label-pic-${i}`" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
               <img :id="`preview-pic-${i}`" class="rounded w-[200px] h-[200px] object-cover" :alt="pic.name" :src="pic.file?.url ?? blobImageUrls[i]"/>
-              <span v-if="processTurn && submittingUpdates !== 'sent'" class="absolute top-0 right-0 mt-2 mr-2">
-                <button class="bg-slate-50 rounded p-1" :value="`pic-${i}`" @click="removePic">
+              <span class="absolute top-0 right-0 mt-2 mr-2 flex gap-2">
+                <button class="bg-slate-50 rounded p-1" :value="`pic-${i}`" @click="toggleModalPic(i)">
+                  <View/>
+                </button>
+                <button v-if="processTurn && submittingUpdates !== 'sent'" class="bg-slate-50 rounded p-1" :value="`pic-${i}`" @click="removePic">
                   <Trash/>
                 </button>
               </span>
             </label>
             <input :id="`pic-${i}`" type="file" @change="updatePic" accept="image/*" :disabled="submittingUpdates === 'sent' || !processTurn"/>
             <p :id="`name-pic-${i}`" class="max-w-[200px] break-all">{{pic.name ?? pic.file.name}}</p>
+            <div id="modal-request" :class="`${showFullPicModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50`">
+              <div class="rounded bg-white shadow-lg max-w-[80vw] max-h-[80vh] overflow-auto relative" id="div-img" style="border: solid 12px #FFFFFF; border-radius: 8px">
+                <div class="fixed top-10 right-[8.5vw] rounded-full bg-slate-50 p-1 cursor-pointer" @click="closeModal">
+                  <Close class="w-6 h-6"/>
+                </div>
+                <div class="fixed w-[90vw] flex justify-between align-center" style="transform: translate(-50%, -50%); top: 50%; left: 50%">
+                  <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('previous')">
+                    <Left class="w-6 h-6"/>
+                  </div>
+                  <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('next')">
+                    <Right class="w-6 h-6"/>
+                  </div>
+                </div>
+                <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" class="rounded"/>
+              </div>
+            </div>
           </div>
           <p v-else>No images were provided</p>
           <div v-if="processTurn && submittingUpdates !== 'sent'">
@@ -574,5 +622,31 @@ function toggleModal() {
 </template>
 
 <style scoped lang="scss">
+#div-img img {
+  width: auto;
+  height: auto;
+  max-width: fit-content;
+}
 
+/* width */
+::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  border-radius: 10px;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
 </style>

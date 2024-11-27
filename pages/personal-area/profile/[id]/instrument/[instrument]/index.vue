@@ -17,6 +17,7 @@ const pics = ref([]);
 const audios = ref([]);
 const showFullPicModal = ref(false);
 const carouselIndex = ref(0);
+const carouselImage = ref({src:'/', alt:''})
 const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
 
 const instrument = userData.value.instruments.filter(el => el.objectId === id)[0];
@@ -76,11 +77,27 @@ async function publish() {
   }
 }
 
-function toggleModal(url:string) {
-  // carouselIndex.value = i;
-  const img = document.getElementById('img-preview');
-  img.setAttribute('src', url)
+function toggleModal(i:number) {
+  carouselIndex.value = i;
+  carouselImage.value.alt = pics.value[carouselIndex.value].name;
+  carouselImage.value.src = pics.value[carouselIndex.value].file.url;
   showFullPicModal.value = true;
+}
+
+function changeIndex(step:'previous'|'next') {
+  if(step === 'previous') {
+    carouselIndex.value--;
+    if(carouselIndex.value < 0) {
+      carouselIndex.value = pics.value.length - 1
+    }
+  } else {
+    carouselIndex.value++;
+    if(carouselIndex.value > pics.value.length - 1) {
+      carouselIndex.value = 0
+    }
+  }
+  carouselImage.value.alt = pics.value[carouselIndex.value].name;
+  carouselImage.value.src = pics.value[carouselIndex.value].file.url;
 }
 
 function closeModal() {
@@ -131,7 +148,7 @@ function closeModal() {
               <p>{{instrument.type.name}}</p>
             </div>
           </v-card>
-          <v-card class="mb-4">
+          <v-card class="mb-4 relative z-50">
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Instrument info</v-card-title>
             <table class="w-full">
               <tbody class="text-sm">
@@ -140,7 +157,7 @@ function closeModal() {
                 <td class="flex gap-2 py-4">
                   <p v-if="mediaStatus === 'pending'">Loading...</p>
                   <div v-else class="flex gap-2 relative">
-                    <button v-if="pics.length > 0" v-for="(img, i) in pics" :key="img.name" @click="toggleModal(img.file.url)">
+                    <button v-if="pics.length > 0" v-for="(img, i) in pics" :key="img.name" @click="toggleModal(i)">
                       <img class="h-12 w-12 object-cover rounded" :src="img.file.url" :alt="img.name"/>
                     </button>
                     <p v-else>No pictures were uploaded for this instrument</p>
@@ -149,7 +166,15 @@ function closeModal() {
                         <div class="fixed top-10 right-[8.5vw] rounded-full bg-slate-50 p-1 cursor-pointer" @click="closeModal">
                           <Close class="w-6 h-6"/>
                         </div>
-                          <img id="img-preview" class="rounded"/>
+                        <div class="fixed w-[90vw] flex justify-between align-center" style="transform: translate(-50%, -50%); top: 50%; left: 50%">
+                          <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('previous')">
+                            <Left class="w-6 h-6"/>
+                          </div>
+                          <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('next')">
+                            <Right class="w-6 h-6"/>
+                          </div>
+                        </div>
+                          <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" class="rounded"/>
                       </div>
                     </div>
                   </div>
@@ -243,7 +268,7 @@ function closeModal() {
             </table>
           </v-card>
           <v-card class="mb-4">
-            <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Video links</v-card-title>
+            <v-card-title class="px-4 py-4 relative z-0" style="border-bottom: #0f172a solid 1px">Video links</v-card-title>
             <v-card-item>
               <div v-if="mediaStatus === 'pending'">Loading...</div>
               <ul v-else>

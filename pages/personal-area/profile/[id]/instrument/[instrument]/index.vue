@@ -15,6 +15,8 @@ const status = ['Approved', 'Published', 'Pending', 'ActionRequested'];
 const links = ref([]);
 const pics = ref([]);
 const audios = ref([]);
+const showFullPicModal = ref(false);
+const carouselIndex = ref(0);
 const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
 
 const instrument = userData.value.instruments.filter(el => el.objectId === id)[0];
@@ -74,6 +76,17 @@ async function publish() {
   }
 }
 
+function toggleModal(url:string) {
+  // carouselIndex.value = i;
+  const img = document.getElementById('img-preview');
+  img.setAttribute('src', url)
+  showFullPicModal.value = true;
+}
+
+function closeModal() {
+  showFullPicModal.value = false;
+}
+
 </script>
 
 <template>
@@ -126,9 +139,19 @@ async function publish() {
                 <td class="px-6 w-[240px]">Images</td>
                 <td class="flex gap-2 py-4">
                   <p v-if="mediaStatus === 'pending'">Loading...</p>
-                  <div v-else class="flex gap-2">
-                    <img v-if="pics.length > 0" v-for="img in pics" :key="img.name" class="h-12 w-12 object-cover rounded" :src="img.file.url" alt="instrument-pic"/>
+                  <div v-else class="flex gap-2 relative">
+                    <button v-if="pics.length > 0" v-for="(img, i) in pics" :key="img.name" @click="toggleModal(img.file.url)">
+                      <img class="h-12 w-12 object-cover rounded" :src="img.file.url" :alt="img.name"/>
+                    </button>
                     <p v-else>No pictures were uploaded for this instrument</p>
+                    <div id="modal-request" :class="`${showFullPicModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50`">
+                      <div class="rounded bg-white shadow-lg max-w-[80vw] max-h-[80vh] overflow-auto relative" id="div-img" style="border: solid 12px #FFFFFF; border-radius: 8px">
+                        <div class="fixed top-10 right-[8.5vw] rounded-full bg-slate-50 p-1 cursor-pointer" @click="closeModal">
+                          <Close class="w-6 h-6"/>
+                        </div>
+                          <img id="img-preview" class="rounded"/>
+                      </div>
+                    </div>
                   </div>
                 </td>
               </tr>
@@ -299,5 +322,33 @@ async function publish() {
 </template>
 
 <style scoped lang="scss">
+
+  #div-img img {
+    width: auto;
+    height: auto;
+    max-width: fit-content;
+  }
+
+  /* width */
+  ::-webkit-scrollbar {
+    height: 7px;
+    width: 7px;
+  }
+
+  /* Track */
+  ::-webkit-scrollbar-track {
+    border-radius: 10px;
+  }
+
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+  }
+
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
 
 </style>

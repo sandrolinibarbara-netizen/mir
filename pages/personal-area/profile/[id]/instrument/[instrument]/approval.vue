@@ -491,7 +491,7 @@ function toggleModal() {
           {{ submittingUpdates === 'sent' ? 'Updates sent!' : 'Send MIR your updates and / or questions' }}</button>
       </div>
       <div id="modal-request" :class="`${showRequestModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50`">
-        <div :class="`rounded bg-white shadow-lg p-8 w-[600px] ${submittingUpdates === '' ? 'h-[80vh]' : ''} overflow-y-auto`">
+        <div :class="`rounded bg-white shadow-lg p-8 w-[600px] ${submittingUpdates === '' ? 'max-h-[80vh]' : ''} overflow-y-auto`">
           <div v-if="submittingUpdates === ''">
             <p class="mb-6">Here's a list of the changes you made:</p>
             <div v-if="updatedData.length > 0">

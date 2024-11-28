@@ -1,129 +1,136 @@
 <script setup lang="ts">
-  const props = defineProps({
-    owner: {
-      default: 'Mario Rossi',
-      type: String
-    },
-    description: {
-      default: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam efficitur eros ante, vitae rutrum erat tristique nec.Sed efficitur elementum vehicula. Praesent a tortor ac sem gravida maximus ut nec dolor. nteger eu sem accumsan augue rutrum semper. Curabitur tellus metus, laoreet eget consequat ac, tempor non nisl.",
-      type: String
-    },
-    name: {
-      default: 'Violin',
-      type: String
-    },
-    widthSup: {
-      default: '##@#@##',
-      type: String
-    },
-    year: {
-      default: 1896,
-      type: Number
-    },
-    widthCentr: {
-      default: '##@#@##',
-      type: String
-    },
-    varnish: {
-      default: '##@#@##',
-      type: String
-    },
-    widthInf: {
-      default: '##@#@##',
-      type: String
-    },
-    board: {
-      default: '##@#@##',
-      type: String
-    },
-    widthTag: {
-      default: '##@#@##',
-      type: String
-    },
-    bottom: {
-      default: '##@#@##',
-      type: String
-    },
-    fork: {
-      default: '##@#@##',
-      type: String
-    },
-    strips: {
-      default: '##@#@##',
-      type: String
-    },
-    bridge: {
-      default: '##@#@##',
-      type: String
-    },
-    size: {
-      default: '##@#@## x ###@#@# x @#@#@#@#@',
-      type: String
-    },
-    color: {
-      default: 'braun',
-      type: String
-    }
-  })
+type Instrument = {
+  owner: string,
+  type: string,
+  name: string,
+  yearOfConstruction: string,
+  bottom?: string,
+  strips?: string,
+  board?: string,
+  measurements?: string,
+  topWidth?: string,
+  centralWidth?: string,
+  bottomWidth?: string,
+  tag?: string,
+  fork?: string,
+  bridge?: string,
+  varnish?: string,
+  paletta?: string,
+  manico?: string,
+  mech?: string,
+  binding?: string,
+  battipenna?: string,
+  cordiera?: string,
+  corde?: string,
+  pickUp?: string,
+  tastiera?: string,
+  description?: string,
+  color: 'braun' | 'h-orange'
+}
+
+const props = defineProps<Instrument>()
 </script>
 
 <template>
-  <img class="object-cover object-center h-[85%] w-[300px] rounded" src="@/assets/images/2a62f135df95431cd1d9bd9198447e1a.png" alt="subscribe-violin"/>
   <div class="max-w-[640px]">
-    <H3 :title-italic="`${name}`" :title-reg="`${year}`" class="pt-2 pb-4" :color-italic="`${color}`" :color-reg="`${color}`"/>
+    <H3 :title-italic="`${name}`" :title-reg="`${yearOfConstruction}`" class="pt-2 pb-4" :color-italic="`${color}`" :color-reg="`${color}`"/>
     <div class="flex gap-6 text-xs border-slate-950 py-2" style="border-bottom-width: 1px">
-      <p>Owner</p>
-      <p class="text-justify">
+      <p class="w-[5%]">Owner</p>
+      <p class="w-[95%] text-justify">
         {{owner}}
       </p>
     </div>
     <div class="flex gap-6 text-xs border-slate-950 py-2" style="border-bottom-width: 1px">
-      <p>Bio</p>
-      <p class="text-justify">
+      <p class="w-[5%]">Bio</p>
+      <p class="w-[95%] text-justify">
         {{description}}
       </p>
     </div>
     <table class="text-xs w-100">
-      <tbody>
+      <tbody v-if="type === 'Violin'">
+        <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
+          <td class="w-[72px]">Name</td>
+          <td class="w-[72px]">{{name}}</td>
+          <td class="w-[104px]">Top width</td>
+          <td>{{topWidth ?? '-'}}</td>
+        </tr>
+        <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
+          <td class="w-[72px]">Year</td>
+          <td class="w-[72px]">{{yearOfConstruction}}</td>
+          <td class="w-[104px]">Central width</td>
+          <td>{{centralWidth ?? '-'}}</td>
+        </tr>
+        <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
+          <td class="w-[72px]">Varnish</td>
+          <td class="w-[72px]">{{varnish ?? '-'}}</td>
+          <td class="w-[104px]">Bottom width</td>
+          <td>{{bottomWidth ?? '-'}}</td>
+        </tr>
+        <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
+          <td class="w-[72px]">Board</td>
+          <td class="w-[72px]">{{board ?? '-'}}</td>
+          <td class="w-[104px]">Tag</td>
+          <td>{{tag ?? '-'}}</td>
+        </tr>
+        <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
+          <td class="w-[72px]">Bottom</td>
+          <td class="w-[72px]">{{bottom ?? '-'}}</td>
+          <td class="w-[104px]">Fork</td>
+          <td>{{fork ?? '-'}}</td>
+        </tr>
+        <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
+          <td class="w-[72px]">Strips</td>
+          <td class="w-[72px]">{{strips ?? '-'}}</td>
+          <td class="w-[104px]">Bridge</td>
+          <td>{{bridge ?? '-'}}</td>
+        </tr>
+        <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
+          <td class="w-[72px]">Size</td>
+          <td>{{measurements ?? '-'}}</td>
+        </tr>
+      </tbody>
+      <tbody v-if="type === 'Electric Guitar'">
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
         <td class="w-[72px]">Name</td>
         <td class="w-[72px]">{{name}}</td>
-        <td class="w-[104px]">Top width</td>
-        <td>{{widthSup}}</td>
+        <td class="w-[104px]">Paletta</td>
+        <td>{{paletta ?? '-'}}</td>
       </tr>
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
         <td class="w-[72px]">Year</td>
-        <td class="w-[72px]">{{year}}</td>
-        <td class="w-[104px]">Central width</td>
-        <td>{{widthCentr}}</td>
+        <td class="w-[72px]">{{yearOfConstruction}}</td>
+        <td class="w-[104px]">Manico</td>
+        <td>{{manico ?? '-'}}</td>
       </tr>
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
         <td class="w-[72px]">Varnish</td>
-        <td class="w-[72px]">{{varnish}}</td>
-        <td class="w-[104px]">Bottom width</td>
-        <td>{{widthInf}}</td>
+        <td class="w-[72px]">{{varnish ?? '-'}}</td>
+        <td class="w-[104px]">Mechanics</td>
+        <td>{{mech ?? '-'}}</td>
       </tr>
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
         <td class="w-[72px]">Board</td>
-        <td class="w-[72px]">{{board}}</td>
-        <td class="w-[104px]">Tag</td>
-        <td>{{widthTag}}</td>
+        <td class="w-[72px]">{{board ?? '-'}}</td>
+        <td class="w-[104px]">Binding</td>
+        <td>{{binding ?? '-'}}</td>
       </tr>
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Bottom</td>
-        <td class="w-[72px]">{{bottom}}</td>
+        <td class="w-[72px]">Battipenna</td>
+        <td class="w-[72px]">{{battipenna ?? '-'}}</td>
         <td class="w-[104px]">Fork</td>
-        <td>{{fork}}</td>
+        <td>{{fork ?? '-'}}</td>
       </tr>
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Strips</td>
-        <td class="w-[72px]">{{strips}}</td>
-        <td class="w-[104px]">Bridge</td>
-        <td>{{bridge}}</td>
+        <td class="w-[72px]">Cordiera</td>
+        <td class="w-[72px]">{{cordiera ?? '-'}}</td>
+        <td class="w-[104px]">Corde</td>
+        <td>{{corde ?? '-'}}</td>
       </tr>
       <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Size</td>
-        <td>{{size}}</td>
+        <td class="w-[72px]">Pick up</td>
+        <td>{{pickUp ?? '-'}}</td>
+        <td class="w-[104px]">Tastiera</td>
+        <td>{{tastiera ?? '-'}}</td>
       </tr>
       </tbody>
     </table>

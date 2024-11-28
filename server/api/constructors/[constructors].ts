@@ -15,7 +15,7 @@ export default defineEventHandler(async (event) => {
     try {
         const roles = await query.find();
         let constructorsRole = roles[0].relation('users');
-        const data = await constructorsRole.query().select(['name', 'lastname', 'company']).find();
+        const data = await constructorsRole.query().select(['name', 'lastname', 'company', 'avatar', 'bio', 'phone', 'city', 'contactMail', 'country']).find();
         let users;
 
         if(typeConstructor === 'persona') {

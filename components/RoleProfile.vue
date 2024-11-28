@@ -16,13 +16,11 @@
     }
     return [];
   })
-  const {data: user, status: userLoading} = useLazyFetch(`/api/${role.value}/profile/${id}`);
-  console.log(user)
+const user = users.value.filter(el => el.objectId === id)[0]
 </script>
 
 <template>
-  <div v-if="userLoading === 'pending'" class="text-9xl h-screen text-braun flex align-center justify-center pt-32 font-regular">Loading...</div>
-  <PublicProfile v-else :user=user :user-loading=userLoading :role="`${role}`" :type="`${type}`" :instruments=instruments />
+  <PublicProfile :user=user :role=role :type="`${type}`" :instruments=instruments />
 </template>
 
 <style scoped lang="scss">

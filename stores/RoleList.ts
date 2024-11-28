@@ -100,6 +100,9 @@ export const useRoleListStore = defineStore('usersStore', {
                     }
                 }
             }
+        },
+        resetFilter() {
+            this.displayed = this.users;
         }
     }
 })

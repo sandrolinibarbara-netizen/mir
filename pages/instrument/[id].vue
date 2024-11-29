@@ -43,32 +43,32 @@ console.log(pics)
 <template>
   <section>
     <div v-if="instrument === null" class="text-9xl h-screen text-slate-950 flex align-center justify-center pt-32 font-regular">No instrument was found.</div>
-    <div v-else class="w-[90vw] m-auto flex flex-col gap-12 align-center justify-center pt-16 pb-16">
-      <div class="flex align-center justify-center gap-12 h-[80vh]">
-        <div class="h-[600px] w-[500px] flex flex-col gap-4 align-center overflow-y-scroll">
-          <div v-for="pic in pics" :key="pic.name" class="h-[600px] w-[475px]">
-            <img class="object-cover object-center rounded h-[600px] w-[600px]" :src="pic.file.url" alt="subscribe-violin"/>
+    <div v-else class="w-[90vw] m-auto pt-16 pb-16">
+      <div class="sticky top-28 mb-20 w-full flex justify-end">
+        <InstrumentCard
+            :name="`${instrument.name}`"
+            :owner="`${instrument.owner}`"
+            :type="`${instrument.type.name}`"
+            :description="`${instrument.description}`"
+            :yearOfConstruction=instrument.yearOfConstruction
+            :varnish="`${instrument.varnish}`"
+            :bottom="`${instrument.bottom}`"
+            :strips="`${instrument.strips}`"
+            :board="`${instrument.board}`"
+            :topWidth="`${instrument.topWidth}`"
+            :centralWidth="`${instrument.centralWidth}`"
+            :bottomWidth="`${instrument.bottomWidth}`"
+            :tag="`${instrument.tag}`"
+            :fork="`${instrument.fork}`"
+            :bridge="`${instrument.bridge}`"
+            :color="`${role === 'constructors' ? 'h-orange' : 'braun'}`"
+            :measurements="`${instrument.measurements['width']}cm x ${instrument.measurements['height']}cm x ${instrument.measurements['depth']}cm`"/>
+      </div>
+        <div class="w-[50vw] flex flex-col gap-4 align-center overflow-y-scroll mb-[-37.5%]" style="transform: translateY(-17%)">
+          <div v-for="pic in pics" :key="pic.name" class="h-[50vw] w-[50vw]">
+            <img class="object-cover object-center rounded h-[50vw] w-[50vw]" :src="pic.file.url" alt="subscribe-violin"/>
           </div>
         </div>
-      <InstrumentCard
-                    :name="`${instrument.name}`"
-                    :owner="`${instrument.owner}`"
-                    :type="`${instrument.type.name}`"
-                    :description="`${instrument.description}`"
-                    :yearOfConstruction=instrument.yearOfConstruction
-                    :varnish="`${instrument.varnish}`"
-                    :bottom="`${instrument.bottom}`"
-                    :strips="`${instrument.strips}`"
-                    :board="`${instrument.board}`"
-                    :topWidth="`${instrument.topWidth}`"
-                    :centralWidth="`${instrument.centralWidth}`"
-                    :bottomWidth="`${instrument.bottomWidth}`"
-                    :tag="`${instrument.tag}`"
-                    :fork="`${instrument.fork}`"
-                    :bridge="`${instrument.bridge}`"
-                    :color="`${role === 'constructors' ? 'h-orange' : 'braun'}`"
-                    :measurements="`${instrument.measurements['width']}cm x ${instrument.measurements['height']}cm x ${instrument.measurements['depth']}cm`"/>
-      </div>
 
       <div class="flex gap-5 flex-wrap align-center pb-16" style="border-bottom: #61524C solid 1px">
       </div>
@@ -102,19 +102,19 @@ console.log(pics)
 <style scoped lang="scss">
 /* width */
 ::-webkit-scrollbar {
-  height: 5px;
-  width: 5px;
+  height: 0;
+  width: 0;
 }
 
 /* Track */
 ::-webkit-scrollbar-track {
-  border-radius: 10px;
+  border-radius: 0;
 }
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
-  border-radius: 10px;
+  border-radius: 0;
 }
 
 /* Handle on hover */

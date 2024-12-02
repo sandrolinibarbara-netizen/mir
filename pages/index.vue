@@ -20,7 +20,7 @@
         <p class="text-2.5xl font-regular text-braun">Start by publishing your instruments
           to create a
           globally-tiered archive of tools under the guidance of industry experts to create the largest digital archive from past to future</p>
-        <ButtonCta content="Subscribe now &rarr;" color="braun"/>
+        <ButtonCta to="/signup" content="Sign up now &rarr;" color="braun"/>
       </div>
       <div class="w-3/5 h-full flex gap-12 align-center">
         <InstrumentCard />

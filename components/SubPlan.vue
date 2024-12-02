@@ -79,7 +79,7 @@ const link = computed(() => {
         </li>
       </ul>
       <div v-if="!selectable" class="text-end w-full">
-        <NuxtLink :to="`${link}`"><button class="text-braun rounded px-4 py-2" style="border: #61524C solid 1px">{{buttonText}} &rarr;</button></NuxtLink>
+        <ButtonCta :to="`${link}`" class="text-small" :content="buttonText" color="braun" :border="true"/>
       </div>
     </div>
   </div>

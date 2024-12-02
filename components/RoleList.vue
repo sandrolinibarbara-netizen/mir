@@ -61,7 +61,7 @@ const range = ref();
           </div>
         </div>
       </div>
-      <button class="text-h-orange mr-20 py-2 px-4 mt-8 rounded" style="border: #D4712F solid 1px" @click="rolesStore.resetFilter">Reset filters</button>
+      <ButtonCta content="Reset filters" color="h-orange" :border="true" :onclick="rolesStore.resetFilter" :click="true"/>
     </div>
   </ListPage>
 </template>

@@ -122,10 +122,8 @@ function closeModal() {
     <div class="w-[90vw] m-auto pb-16" style="border-bottom: #61524C solid 1px">
       <div class="flex w-full gap-[10vw]">
         <H2 title-italic="Link" title-reg="Video" class="pb-12" color-italic="h-orange" color-reg="h-orange"/>
-        <div class="flex flex-col">
-          <NuxtLink v-for="link in links" :key="link.name" :to="link.name">
-            {{link.name}}
-          </NuxtLink>
+        <div class="flex flex-col gap-2">
+          <ButtonCta v-for="link in links" :key="link.name" :to="link.name" color="h-orange" content="CONCERTO DEL 26/10/2014" :border="true"/>
         </div>
       </div>
     </div>

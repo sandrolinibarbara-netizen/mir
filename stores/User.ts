@@ -254,8 +254,13 @@ export const useUserStore = defineStore('userStore', {
                 return;
             }
 
-            if((infos.name === '' && infos.surname === '' && infos.company === '') || infos.birthday === '' || infos.vat === '' || infos.phone === '' || infos.city === '' || infos.country === '') {
+            if((infos.name === '' && infos.surname === '' && infos.company === '') || infos.birthday === '' || infos.phone === '' || infos.city === '' || infos.country === '') {
                 this.errorMessage = 'Please fill in all the required fields';
+                return;
+            }
+
+            if(!infos.userPics.avatar || !infos.userPics["id-front"] || !infos.userPics["id-back"] ) {
+                this.errorMessage = 'Please choose an avatar image and the pictures of your ID';
                 return;
             }
 

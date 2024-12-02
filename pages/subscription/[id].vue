@@ -82,8 +82,10 @@
 
   async function log() {
     disableButton.value = true;
+    const birthday = userInfo.value.birthday;
     userInfo.value.birthday = new Date(userInfo.value.birthday)
     await userStore.subscribe(userInfo.value);
+    userInfo.value.birthday = birthday;
     disableButton.value = false;
   }
 
@@ -109,6 +111,7 @@
     const linkPosition = Number(e.currentTarget.value.split('-')[1]);
     userInfo.value['social-media'].splice(linkPosition, 1);
   }
+
 </script>
 
 <template>
@@ -147,7 +150,7 @@
 
         <div class="w-[50%] text-start">
           <div class="mb-4 mt-12">
-            <h3 class="font-medium text-lg">Profile picture</h3>
+            <h3 class="font-medium text-lg">Profile picture (*)</h3>
           </div>
           <div class="flex gap-4">
             <div>
@@ -155,14 +158,14 @@
                 <Upload width="48px" height="48px"/>
                 Choose your profile picture
               </label>
-              <input id="avatar" type="file" @change="generateNewInput"/>
+              <input id="avatar" type="file" @change="generateNewInput" accept="image/*"/>
             </div>
           </div>
         </div>
 
         <div class="w-[50%] text-start">
           <div class="mb-4 mt-12">
-            <h3 class="font-medium text-lg">ID</h3>
+            <h3 class="font-medium text-lg">ID (*)</h3>
           </div>
           <div class="flex gap-4">
             <div>
@@ -171,7 +174,7 @@
                 <Upload width="48px" height="48px"/>
                 ID Front
               </label>
-              <input id="id-front" type="file" @change="generateNewInput"/>
+              <input id="id-front" type="file" @change="generateNewInput" accept="image/*"/>
             </div>
             <div>
               <img class="d-none rounded w-[200px] h-[200px] object-cover" alt="instrument-pic" id="preview-id-back" src="#"/>
@@ -179,7 +182,7 @@
                 <Upload width="48px" height="48px"/>
                 ID Back
               </label>
-              <input id="id-back" type="file" @change="generateNewInput"/>
+              <input id="id-back" type="file" @change="generateNewInput" accept="image/*"/>
             </div>
           </div>
         </div>

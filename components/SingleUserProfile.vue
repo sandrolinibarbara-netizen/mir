@@ -95,7 +95,7 @@
 
         <v-tabs-window v-model="tab" class="w-2/3">
           <v-tabs-window-item :value=1>
-            <v-card title="Info" class="relative z-50">
+            <v-card title="Info" class="relative" style="z-index: 50">
               <table class="w-full">
                 <tbody class="text-sm">
                 <tr>

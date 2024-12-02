@@ -148,7 +148,7 @@ function closeModal() {
               <p>{{instrument.type.name}}</p>
             </div>
           </v-card>
-          <v-card class="mb-4 relative z-50">
+          <v-card class="mb-4 relative" style="z-index: 50">
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Instrument info</v-card-title>
             <table class="w-full">
               <tbody class="text-sm">
@@ -268,7 +268,7 @@ function closeModal() {
             </table>
           </v-card>
           <v-card class="mb-4">
-            <v-card-title class="px-4 py-4 relative z-0" style="border-bottom: #0f172a solid 1px">Video links</v-card-title>
+            <v-card-title class="px-4 py-4 relative" style="border-bottom: #0f172a solid 1px">Video links</v-card-title>
             <v-card-item>
               <div v-if="mediaStatus === 'pending'">Loading...</div>
               <ul v-else>

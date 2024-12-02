@@ -132,7 +132,7 @@ function closeModal() {
             </div>
           </v-card>
 
-          <v-card class="mb-4">
+          <v-card class="mb-4" style="z-index: 50">
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Instrument info</v-card-title>
             <table class="w-full">
               <tbody class="text-sm">

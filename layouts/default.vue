@@ -3,7 +3,7 @@ import {useUserStore} from "@/stores/User";
 
 const userStore = useUserStore();
 userStore.restoreSession()
-const {currentUser, fullName, isLogged} = storeToRefs(userStore);
+const {currentUser, fullName, isLogged, isLoading} = storeToRefs(userStore);
 const route = useRoute();
 
 const link = computed({
@@ -20,6 +20,28 @@ const link = computed({
     return newValue
   }
 })
+const archiveLink = computed({
+  get(){
+    if (!currentUser.value.role) {
+      return {
+        conP: '/archive-denied',
+        conC: '/archive-denied',
+        colP: '/archive-denied',
+        colC: '/archive-denied'
+      }
+    } else {
+      return {
+        conP: '/constructors/persona',
+        conC: '/constructors/company',
+        colP: '/collectors/persona',
+        colC: '/collectors/company'
+      }
+    }
+  },
+  set(newValue) {
+    return newValue
+  }
+})
 
 watch(currentUser, async (currentUser) => {
   if(currentUser.id){
@@ -28,6 +50,14 @@ watch(currentUser, async (currentUser) => {
     // MIDDLEWARE STUFF
     if(route.path === '/login/success') {
       await navigateTo('/');
+    }
+  }
+  if(currentUser.role) {
+    archiveLink.value = {
+      conP: '/constructors/persona',
+      conC: '/constructors/company',
+      colP: '/collectors/persona',
+      colC: '/collectors/company'
     }
   }
   if(currentUser.role && currentUser.role !== 'Admin') {
@@ -47,31 +77,38 @@ watch(currentUser, async (currentUser) => {
     <NuxtLink to="/who" class="pb-1 text-slate-950">Who we are</NuxtLink>
     <div class="pb-1 relative show-menu">Constructors
       <div class="absolute text-sm w-[100px] menu">
-        <NuxtLink to="/constructors/persona" class="p-2 hover rounded-t" style="border-bottom: #F8F2EF solid 1px">Persona</NuxtLink>
-        <NuxtLink to="/constructors/company" class="p-2 hover rounded-b">Company</NuxtLink>
+        <NuxtLink :to="archiveLink.conP" class="p-2 hover rounded-t" style="border-bottom: #F8F2EF solid 1px">Persona</NuxtLink>
+        <NuxtLink :to="archiveLink.conC" class="p-2 hover rounded-b">Company</NuxtLink>
       </div>
     </div>
     <div class="pb-1 relative show-menu">Collectors
       <div class="absolute text-sm w-[100px] menu">
-        <NuxtLink to="/collectors/persona" class="p-2 hover rounded-t" style="border-bottom: #F8F2EF solid 1px">Persona</NuxtLink>
-        <NuxtLink to="/collectors/company" class="p-2 hover rounded-b">Company</NuxtLink>
+        <NuxtLink :to="archiveLink.colP" class="p-2 hover rounded-t" style="border-bottom: #F8F2EF solid 1px">Persona</NuxtLink>
+        <NuxtLink :to="archiveLink.colC" class="p-2 hover rounded-b">Company</NuxtLink>
       </div>
     </div>
     <NuxtLink to="/pricing" class="pb-1 text-slate-950">Pricing</NuxtLink>
     <NuxtLink to="/guide" class="pb-1 text-slate-950">Guide & Rules</NuxtLink>
     <NuxtLink to="/contacts" class="pb-1 text-slate-950">Contacts</NuxtLink>
     <ClientOnly>
-    <div v-if="isLogged" class="flex align-center gap-2">
-      <LinkWeb :content="`${fullName}`" color="grei" :to="`/personal-area/${link}`">
-        <User width="20px" height="20px"/>
-      </LinkWeb>
-      <ButtonWeb content="Logout" color="grei" :click=userStore.logout />
-    </div>
-    <div v-else class="flex align-center gap-2">
-      <LinkWeb content="Login" color="grei" to="/login"/>
-      <LinkWeb content="Sign up" color="grei" to="/signup"/>
-    </div>
-  </ClientOnly>
+      <div v-if="isLoading === true">
+        <button type="button" class="rounded px-4 py-2 bg-gray-200" disabled>
+          <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
+        </button>
+      </div>
+      <div v-else>
+        <div v-if="isLogged" class="flex align-center gap-2">
+          <LinkWeb :content="`${fullName}`" color="grei" :to="`/personal-area/${link}`">
+            <User width="20px" height="20px"/>
+          </LinkWeb>
+          <ButtonWeb content="Logout" color="grei" :click=userStore.logout />
+        </div>
+        <div v-else class="flex align-center gap-2">
+          <LinkWeb content="Login" color="grei" to="/login"/>
+          <LinkWeb content="Sign up" color="grei" to="/signup"/>
+        </div>
+      </div>
+    </ClientOnly>
   </nav>
 </header>
   <main class="bg-web-back">

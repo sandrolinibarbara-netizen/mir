@@ -166,27 +166,34 @@ export const useUserStore = defineStore('userStore', {
             const user = Parse.User.current();
 
             if(user) {
+                this.isLoading = true;
                 const token = user.getSessionToken();
                 const roleQuery = new Parse.Query(Parse.Role);
                 roleQuery.equalTo('users', user);
-                const userRole = await roleQuery.find({sessionToken: token});
-                let role;
-                if(userRole.length > 0) {
-                    role = userRole[0].get('name')
-                } else {
-                    role = undefined;
+                try {
+                    const userRole = await roleQuery.find({sessionToken: token});
+                    let role;
+                    if(userRole.length > 0) {
+                        role = userRole[0].get('name')
+                    } else {
+                        role = undefined;
+                    }
+                    this.currentUser.id = user.id;
+                    this.currentUser.token = token;
+                    this.currentUser.role = role;
+                    if(user.get('name') !== undefined) {
+                        this.fullName = user.get('name') + " " + user.get('lastname');
+                    } else if(user.get('company') !== undefined) {
+                        this.fullName = user.get('company')
+                    } else {
+                        this.fullName = user.get('username')
+                    }
+                    this.isLogged = true;
+                    this.isLoading = false;
+                } catch(error) {
+                    this.errorMessage = error.message;
+                    this.isLoading = false;
                 }
-                this.currentUser.id = user.id;
-                this.currentUser.token = token;
-                this.currentUser.role = role;
-                if(user.get('name') !== undefined) {
-                    this.fullName = user.get('name') + " " + user.get('lastname');
-                } else if(user.get('company') !== undefined) {
-                    this.fullName = user.get('company')
-                } else {
-                    this.fullName = user.get('username')
-                }
-                this.isLogged = true;
             }
         },
         async getAllUserInfo(id:string) {

@@ -1,0 +1,9 @@
+<template>
+  <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"></circle><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M12 7v6"></path><circle cx="12" cy="16" r="1" fill="currentColor"></circle></g></svg>
+</template>
+
+<script lang="ts">
+export default {
+  name: 'SolarDangerCircleLinear'
+}
+</script>

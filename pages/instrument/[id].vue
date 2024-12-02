@@ -43,7 +43,7 @@ console.log(pics)
 <template>
   <section>
     <div v-if="instrument === null" class="text-9xl h-screen text-slate-950 flex align-center justify-center pt-32 font-regular">No instrument was found.</div>
-    <div v-else class="w-[90vw] m-auto pt-16 pb-16">
+    <div v-else class="w-[85vw] m-auto pt-16 pb-16">
       <div class="sticky top-28 mb-20 w-full flex justify-end">
         <InstrumentCard
             :name="`${instrument.name}`"
@@ -64,7 +64,7 @@ console.log(pics)
             :color="`${role === 'constructors' ? 'h-orange' : 'braun'}`"
             :measurements="`${instrument.measurements['width']}cm x ${instrument.measurements['height']}cm x ${instrument.measurements['depth']}cm`"/>
       </div>
-        <div class="w-[50vw] flex flex-col gap-4 align-center overflow-y-scroll mb-[-37.5%]" style="transform: translateY(-17%)">
+        <div class="w-[50vw] flex flex-col gap-4 align-center overflow-y-scroll mb-[-41.5%]" style="transform: translateY(-17.5%)">
           <div v-for="pic in pics" :key="pic.name" class="h-[50vw] w-[50vw]">
             <img class="object-cover object-center rounded h-[50vw] w-[50vw]" :src="pic.file.url" alt="subscribe-violin"/>
           </div>

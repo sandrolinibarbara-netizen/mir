@@ -1,9 +1,9 @@
 <script setup lang="ts">
 type Instrument = {
-  owner: string,
-  type: string,
-  name: string,
-  yearOfConstruction: number,
+  owner?: string,
+  type?: string,
+  name?: string,
+  yearOfConstruction?: number,
   bottom?: string,
   strips?: string,
   board?: string,
@@ -25,7 +25,7 @@ type Instrument = {
   pickUp?: string,
   tastiera?: string,
   description?: string,
-  color: 'braun' | 'h-orange'
+  color?: 'braun' | 'h-orange'
 }
 
 const props = defineProps<Instrument>()

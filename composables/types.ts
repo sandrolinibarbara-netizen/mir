@@ -11,6 +11,7 @@ export type UpdatedLinks = {
     update: string,
     newLink: string,
     newFile: boolean,
+    newDisplay: string,
     actionType: '0Y8M2n8Y1O'
 }
 

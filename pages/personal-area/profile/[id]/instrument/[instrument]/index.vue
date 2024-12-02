@@ -274,7 +274,7 @@ function closeModal() {
               <ul v-else>
                 <li v-if="links.length === 0">No links were uploaded for this instrument</li>
                 <li v-else v-for="link in links" :key="link.name" class="flex gap-8 py-2">
-                  <NuxtLink :to="link.name">{{link.name}}</NuxtLink>
+                  <NuxtLink :to="link.name">{{link.display}} <span class="text-sm">({{link.name}})</span></NuxtLink>
                 </li>
               </ul>
             </v-card-item>
@@ -287,6 +287,7 @@ function closeModal() {
                   <li v-if="audios.length === 0">No audio files were uploaded for this instrument</li>
                   <li v-else v-for="audio in audios" :key="audio.file.name" class="flex gap-8 py-2 align-center">
                       <audio controls :src="audio.file.url"></audio>
+                      <p class="text-sm">({{audio.name}})</p>
                   </li>
               </ul>
             </v-card-item>

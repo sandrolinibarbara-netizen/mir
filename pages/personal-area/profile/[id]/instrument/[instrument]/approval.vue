@@ -2,6 +2,7 @@
 
 
 import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request, DeletedMedia} from "@/composables/types";
+import {Trash} from "#components";
 
 definePageMeta({
   layout: 'backoffice',
@@ -50,10 +51,9 @@ const electricGuitar = ref({
   description: instrument.description,
 });
 
-const links:any[] = [[], []];
+const links = [];
 instrument.media.links.forEach(el => {
-  links[0].push({objectId: el.objectId, oldName:el.name, newFile: false});
-  links[1].push(el.name);
+  links.push({objectId: el.objectId, oldName:el.name, name:el.name, display: el.display, newFile: false});
 })
 
 const media = ref({
@@ -152,21 +152,19 @@ function updateAudio(e) {
 
 function removeLink(e) {
   const linkPosition = Number(e.currentTarget.value.split('-')[1]);
-  if(!media.value.instrumentLinks[0][linkPosition].newFile) {
+  if(!media.value.instrumentLinks[linkPosition].newFile) {
     deletedMedia.value.push({
-      oldObjectId: media.value.instrumentLinks[0][linkPosition].objectId,
+      oldObjectId: media.value.instrumentLinks[linkPosition].objectId,
       type: 'link',
-      update: media.value.instrumentLinks[0][linkPosition].oldName + ' has been deleted',
+      update: media.value.instrumentLinks[linkPosition].oldName + ' has been deleted',
       actionType: '0Y8M2n8Y1O'
     });
   }
-  media.value.instrumentLinks[0].splice(linkPosition, 1);
-  media.value.instrumentLinks[1].splice(linkPosition, 1);
+  media.value.instrumentLinks.splice(linkPosition, 1);
 }
 
 function addLink() {
-  media.value.instrumentLinks[0].push({objectId: undefined, oldName:'', newFile: true});
-  media.value.instrumentLinks[1].push('');
+  media.value.instrumentLinks.push({objectId: undefined, oldName:'', name: '', display: '', newFile: true});
   console.log(media.value.instrumentLinks)
 }
 
@@ -203,13 +201,14 @@ function toggleModal() {
     console.log(instrumentId, updatedData.value);
 
     for(let i = 0; i < media.value.instrumentLinks.length; i++) {
-      if(media.value.instrumentLinks[1][i] !== media.value.instrumentLinks[0][i].oldName || media.value.instrumentLinks[0][i].newFile) {
+      if(media.value.instrumentLinks[i].name !== media.value.instrumentLinks[i].oldName || media.value.instrumentLinks[i].newFile) {
         updatedLinks.value.push({
-          oldObjectId: media.value.instrumentLinks[0][i].objectId,
-          oldObjectName: media.value.instrumentLinks[0][i].oldName,
-          update: media.value.instrumentLinks[0][i].newFile ? media.value.instrumentLinks[1][i] + ' was added' : media.value.instrumentLinks[0][i].oldName + ' was replaced with ' + media.value.instrumentLinks[1][i],
-          newLink: media.value.instrumentLinks[1][i],
-          newFile: media.value.instrumentLinks[0][i].newFile,
+          oldObjectId: media.value.instrumentLinks[i].objectId,
+          oldObjectName: media.value.instrumentLinks[i].oldName,
+          update: media.value.instrumentLinks[i].newFile ? media.value.instrumentLinks[i].name + ' was added' : media.value.instrumentLinks[i].oldName + ' was replaced with ' + media.value.instrumentLinks[i].name,
+          newLink: media.value.instrumentLinks[i].name,
+          newFile: media.value.instrumentLinks[i].newFile,
+          newDisplay: media.value.instrumentLinks[i].display,
           actionType: '0Y8M2n8Y1O'
         })
       }
@@ -480,11 +479,22 @@ function closeModal() {
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <ul class="flex flex-col w-full gap-2">
-          <li v-if="media.instrumentLinks[1].length > 0" v-for="(link, i) in media.instrumentLinks[1]" :key="`input-link-${i}`" class="flex align-center justify-between">
-            <input :id="`link-${i}`" class="py-1 px-4 bg-slate-50 rounded-l w-full" v-model="media.instrumentLinks[1][i]" :disabled="submittingUpdates === 'sent' || !processTurn"/>
-            <button class="rounded-r bg-slate-50 py-2 px-5" :value="`link-${i}`" @click="removeLink">
-              <Trash/>
-            </button>
+          <li v-if="media.instrumentLinks.length > 0" v-for="(link, i) in media.instrumentLinks" :key="`input-link-${i}`" class="flex align-center justify-between">
+              <div class="flex gap-2 w-full">
+                <div class="w-2/4">
+                  <label :for="`link-display-${i}`">Name to display</label>
+                  <input placeholder="ex.: J.S. Bach: Partita for Violin Solo No. 1 in B Minor, BWV 1002 (@Barbican Centre, London - 26/10/2014)" class="rounded bg-white p-2 w-full" type="text" :id="`link-display-${i}`" v-model="media.instrumentLinks[i].display" :disabled="submittingUpdates === 'sent' || !processTurn"/>
+                </div>
+                <div class="w-2/4 flex flex-col">
+                  <label :for="`link-name-${i}`">Link</label>
+                  <div class="w-full flex">
+                    <input placeholder="ex.: https://www.google.com" class="rounded-l bg-white p-2 w-full" type="text" :id="`link-name-${i}`" v-model="media.instrumentLinks[i].name" :disabled="submittingUpdates === 'sent' || !processTurn"/>
+                    <button class="rounded-r bg-white py-2 px-4" :value="`link-${i}`" @click="removeLink">
+                      <Trash/>
+                    </button>
+                  </div>
+                </div>
+              </div>
           </li>
           <li v-else>No links were provided</li>
         </ul>

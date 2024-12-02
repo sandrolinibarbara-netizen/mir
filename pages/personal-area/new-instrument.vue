@@ -13,6 +13,11 @@
     src: string
   }
 
+  type Link = {
+    name: string,
+    display: string
+  }
+
   const userStore = useUserStore();
   const {userData} = storeToRefs(userStore)
   const { data:types, status } = useLazyFetch('/api/instruments/categoriesTypes', {
@@ -42,7 +47,7 @@
 
   const picsFiles = ref([]);
   const audioFiles = ref([]);
-  const links = ref<string[]>([]);
+  const links = ref<Link[]>([]);
 
   // instruments data refs
   const electricGuitar = ref({
@@ -199,7 +204,7 @@
   }
 
   function addLink() {
-    links.value.push('');
+    links.value.push({name: '', display: ''});
     console.log(links.value)
   }
 
@@ -419,10 +424,21 @@
           Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
         <ul class="flex flex-col gap-2 w-[80%]">
           <li v-for="(link, n) in links" class="flex" :key="`link-${n}`">
-            <input placeholder="ex.: https://www.google.com" class="rounded-l bg-white p-2 w-full" type="text" :id="`link-${n}`" v-model="links[n]"/>
-            <button class="rounded-r bg-white py-2 px-4" :value="`link-${n}`" @click="removeLink">
-              <Trash/>
-            </button>
+            <div class="flex gap-2 w-full">
+              <div class="w-2/4">
+                <label :for="`link-display-${n}`">Name to display</label>
+                <input placeholder="ex.: J.S. Bach: Partita for Violin Solo No. 1 in B Minor, BWV 1002 (@Barbican Centre, London - 26/10/2014)" class="rounded bg-white p-2 w-full" type="text" :id="`link-display-${n}`" v-model="links[n].display"/>
+              </div>
+              <div class="w-2/4 flex flex-col">
+                <label :for="`link-name-${n}`">Link</label>
+                <div class="w-full flex">
+                  <input placeholder="ex.: https://www.google.com" class="rounded-l bg-white p-2 w-full" type="text" :id="`link-name-${n}`" v-model="links[n].name"/>
+                  <button class="rounded-r bg-white py-2 px-4" :value="`link-${n}`" @click="removeLink">
+                    <Trash/>
+                  </button>
+                </div>
+              </div>
+            </div>
           </li>
           <li class="flex align-center justify-between py-2 px-4 rounded bg-stone-400 text-white" @click="addLink">Add new link <AddIcon/></li>
         </ul>
@@ -508,8 +524,8 @@
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Video links</v-card-title>
             <v-card-item>
             <ul>
-              <li v-if="links.length > 0" v-for="link in links" :key="link" class="flex gap-8 py-2" style="border-bottom: #94a3b8 solid 1px">
-                <NuxtLink :to="link">{{link}}</NuxtLink>
+              <li v-if="links.length > 0" v-for="link in links" :key="link.name" class="flex gap-8 py-2" style="border-bottom: #94a3b8 solid 1px">
+                <NuxtLink :to="link.name">{{link.display}} <span class="text-sm">({{link.name}})</span></NuxtLink>
               </li>
               <li v-else>No links were provided</li>
             </ul>
@@ -520,8 +536,8 @@
             <v-card-item>
             <ul>
               <li v-if="audioFiles.length > 0" v-for="audio in audioFiles" :key="audio.file.name" style="border-bottom: #94a3b8 solid 1px" class="flex gap-8 py-2 align-center">
-                <p>{{audio.file.name}}</p>
                 <audio controls :src="audio.url"></audio>
+                <p class="text-sm">({{audio.file.name}})</p>
               </li>
               <li v-else>No audio files were provided</li>
             </ul>

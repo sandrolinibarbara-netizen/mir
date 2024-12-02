@@ -502,7 +502,8 @@ export const useUserStore = defineStore('userStore', {
                 if(infos.instrumentLinks) {
                     infos.instrumentLinks.forEach(el => {
                         const link = new Media();
-                        link.set('name', el);
+                        link.set('name', el.name);
+                        link.set('display', el.display);
                         link.set('type', 'link')
                         link.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
                         mediaArr.push(link);
@@ -590,6 +591,7 @@ export const useUserStore = defineStore('userStore', {
                 updatedLinks.forEach(el => {
                     const link = new Media();
                     link.set('name', el.newLink);
+                    link.set('display', el.newDisplay);
                     link.set('type', 'link')
                     link.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
                     mediaArr.push(link);

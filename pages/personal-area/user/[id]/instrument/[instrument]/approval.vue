@@ -253,14 +253,15 @@ function closeModal() {
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <div class="flex flex-col gap-2">
-          <NuxtLink v-if="instrument.media.links.length > 0" v-for="link in instrument.media.links" :key="link.name" :to="link.name">{{link.name}}</NuxtLink>
+          <NuxtLink v-if="instrument.media.links.length > 0" v-for="link in instrument.media.links" :key="link.name" :to="link.name">
+            {{link.display}}
+          </NuxtLink>
           <p v-else>No links were provided</p>
         </div>
       </Accordion>
       <Accordion question="Audio files" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <div class="flex gap-4 align-center" v-if="instrument.media.audios.length > 0" v-for="audio in instrument.media.audios" :key="audio.name">
           <audio controls :src="audio.file.url"></audio>
-          <p>{{ audio.name }}</p>
         </div>
         <p v-else>No audio files were provided</p>
       </Accordion>

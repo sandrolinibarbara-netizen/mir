@@ -14,10 +14,12 @@ const instrument = computed(() => {
   }
   return null;
 })
-console.log(instrument)
 const links = ref([]);
 const pics = ref([]);
 const audios = ref([]);
+const showFullPicModal = ref(false);
+const carouselIndex = ref(0);
+const carouselImage = ref({src:'/', alt:''})
 const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/${id}`, {
   transform: (data) => {
     data.forEach(el => {
@@ -36,7 +38,32 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
 
   }
 })
-console.log(pics)
+console.log(pics.value)
+
+function toggleModal(i:number) {
+  carouselIndex.value = i;
+  carouselImage.value.alt = pics.value[carouselIndex.value].name;
+  carouselImage.value.src = pics.value[carouselIndex.value].file.url;
+  showFullPicModal.value = true;
+}
+function changeIndex(step:'previous'|'next') {
+  if(step === 'previous') {
+    carouselIndex.value--;
+    if(carouselIndex.value < 0) {
+      carouselIndex.value = pics.value.length - 1
+    }
+  } else {
+    carouselIndex.value++;
+    if(carouselIndex.value > pics.value.length - 1) {
+      carouselIndex.value = 0
+    }
+  }
+  carouselImage.value.alt = pics.value[carouselIndex.value].name;
+  carouselImage.value.src = pics.value[carouselIndex.value].file.url;
+}
+function closeModal() {
+  showFullPicModal.value = false;
+}
 
 </script>
 
@@ -64,16 +91,33 @@ console.log(pics)
             :color="`${role === 'constructors' ? 'h-orange' : 'braun'}`"
             :measurements="`${instrument.measurements['width']}cm x ${instrument.measurements['height']}cm x ${instrument.measurements['depth']}cm`"/>
       </div>
-        <div class="w-[50vw] flex flex-col gap-4 align-center overflow-y-scroll mb-[-41.5%]" style="transform: translateY(-17.5%)">
-          <div v-for="pic in pics" :key="pic.name" class="h-[50vw] w-[50vw]">
-            <img class="object-cover object-center rounded h-[50vw] w-[50vw]" :src="pic.file.url" alt="subscribe-violin"/>
+        <div class="w-[50vw] flex flex-col gap-4 align-center overflow-y-scroll mb-[-41.5%] invisible-bars" style="transform: translateY(-17.5%)">
+          <div v-for="(pic, i) in pics" :key="pic.name" class="h-[50vw] w-[50vw]">
+            <button @click="toggleModal(i)">
+              <img class="object-cover object-center rounded h-[50vw] w-[50vw]" :src="pic.file.url" alt="subscribe-violin"/>
+            </button>
           </div>
         </div>
-
       <div class="flex gap-5 flex-wrap align-center pb-16" style="border-bottom: #61524C solid 1px">
       </div>
     </div>
   </section>
+  <div id="modal-request" :class="`${showFullPicModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50 z-50`">
+    <div class="rounded bg-white shadow-lg max-w-[80vw] max-h-[80vh] overflow-auto relative stylish-bars" id="div-img" style="border: solid 12px #FFFFFF; border-radius: 8px">
+      <div class="fixed top-10 right-[8.5vw] rounded-full bg-slate-50 p-1 cursor-pointer" @click="closeModal">
+        <Close class="w-6 h-6"/>
+      </div>
+      <div class="fixed w-[90vw] flex justify-between align-center" style="transform: translate(-50%, -50%); top: 50%; left: 50%">
+        <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('previous')">
+          <Left class="w-6 h-6"/>
+        </div>
+        <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('next')">
+          <Right class="w-6 h-6"/>
+        </div>
+      </div>
+      <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" class="rounded"/>
+    </div>
+  </div>
   <section>
     <div class="w-[90vw] m-auto pb-16" style="border-bottom: #61524C solid 1px">
       <div class="flex w-full gap-[10vw]">
@@ -86,7 +130,7 @@ console.log(pics)
       </div>
     </div>
   </section>
-  <section>
+  <section class="z-0">
     <div class="w-[90vw] m-auto py-16">
       <div class="flex w-full gap-[15vw] flex-row-reverse">
         <H2 title-italic="File" title-reg="Audio" class="pb-12" color-italic="braun" color-reg="braun"/>
@@ -100,25 +144,53 @@ console.log(pics)
 </template>
 
 <style scoped lang="scss">
-/* width */
-::-webkit-scrollbar {
+/* Width */
+.invisible-bars::-webkit-scrollbar {
   height: 0;
   width: 0;
 }
 
 /* Track */
-::-webkit-scrollbar-track {
+.invisible-bars::-webkit-scrollbar-track {
   border-radius: 0;
 }
 
 /* Handle */
-::-webkit-scrollbar-thumb {
+.invisible-bars::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 0;
 }
 
 /* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
+.invisible-bars::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+#div-img img {
+  width: auto;
+  height: auto;
+  max-width: fit-content;
+}
+
+/* Width */
+.stylish-bars::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+
+/* Track */
+.stylish-bars::-webkit-scrollbar-track {
+  border-radius: 10px;
+}
+
+/* Handle */
+.stylish-bars::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+.stylish-bars::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 </style>

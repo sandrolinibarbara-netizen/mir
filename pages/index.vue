@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const {data: instruments, status} = useLazyFetch('/api/instruments/top');
-console.log(instruments)
+
 </script>
 <template>
   <section class="h-screen w-screen relative text-center">

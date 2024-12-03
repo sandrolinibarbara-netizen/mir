@@ -30,6 +30,7 @@ const carouselIndex = ref(0);
 const carouselImage = ref({src:'/', alt:''})
 
 const headers = [
+  {title: '', key: 'preview'},
   {title: 'Name', key: 'name', value: 'name'},
   {title: 'Year', key:'year', value: 'yearOfConstruction'},
   {title: 'Created', key: 'createdAt', value: (data:any) => {
@@ -222,7 +223,6 @@ function closeModal() {
             </div>
           </v-card>
         </v-tabs-window-item>
-
         <v-tabs-window-item :value=2>
           <v-card>
             <v-card-title class="w-full d-flex justify-between align-center px-6 py-6">
@@ -230,6 +230,11 @@ function closeModal() {
             </v-card-title>
             <v-card-item>
               <v-data-table :items="singleUser.instruments" :headers="headers">
+                <template v-slot:item.preview="{item}">
+                  <div class="w-[50px] h-[50px] my-2">
+                    <img class="w-[50px] h-[50px] rounded object-cover" :src="item.previewImage.url" alt="instrument-preview"/>
+                  </div>
+                </template>
                 <template v-slot:item.status="{item}">
                   <div>
                     <v-chip
@@ -251,13 +256,11 @@ function closeModal() {
             </v-card-item>
           </v-card>
         </v-tabs-window-item>
-
         <v-tabs-window-item :value=3>
           <v-card title="Settings" >
 
           </v-card>
         </v-tabs-window-item>
-
         <v-tabs-window-item :value=4>
           <v-card title="Subscription">
 

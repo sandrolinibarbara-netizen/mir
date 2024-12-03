@@ -24,6 +24,7 @@ if(!userStore.currentUser.id) {
 }
 
 const headers = [
+  {title: '', key: 'avatar'},
   {title: 'Name', key: 'fullName', value: (data:any) => {
     if(data.user.company) {
       return `${data.user.company}`
@@ -64,6 +65,11 @@ function status(data:any) {
           :items-per-page="itemsPerPage"
           :headers="headers"
           :items="users">
+        <template v-slot:item.avatar="{item}">
+          <div class="w-[50px] h-[50px] my-2">
+            <img class="w-[50px] h-[50px] rounded object-cover" :src="item.user.avatar.url" :alt="item.user.avatar.name"/>
+          </div>
+        </template>
         <template v-slot:item.status="{item}">
           <div>
             <v-chip

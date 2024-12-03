@@ -27,7 +27,7 @@
         <MenuLink to="/" content="Tutorial" :color=currentUser.role />
         <MenuLink to="/personal-area/users" content="Users" :color=currentUser.role />
         <MenuLink to="/" content="Instrument requests" :color=currentUser.role />
-        <MenuLink to="/" content="Top instruments" :color=currentUser.role />
+        <MenuLink to="/personal-area/top-instruments" content="Top instruments" :color=currentUser.role />
       </div>
       <div v-else-if="currentUser.role === 'Constructor' || currentUser.role === 'Collector'" class="flex flex-col">
         <MenuLink to="/" content="Tutorial" :color=currentUser.role />

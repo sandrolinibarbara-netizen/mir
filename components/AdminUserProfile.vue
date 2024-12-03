@@ -39,7 +39,6 @@ const headers = [
     }},
   {title: 'Instruments status', key: 'status'},
   {title: 'Actions', key:'actions'}
-
 ]
 
 function changeSelect(reset = false) {

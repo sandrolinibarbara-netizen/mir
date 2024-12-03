@@ -808,5 +808,24 @@ export const useUserStore = defineStore('userStore', {
             const indexInstrument = this.userData.instruments.indexOf(singleInstrument);
             return this.userData.instruments[indexInstrument];
         },
+        async updateTopInstruments(top:{objectId:string, top:boolean}[]) {
+            const Instrument = Parse.Object.extend('Instrument');
+            const queryInstrument = new Parse.Query(Instrument);
+            queryInstrument.containedIn("objectId", top.map(el => el.objectId));
+            try {
+                const instruments = await queryInstrument.find();
+                top.forEach(el => {
+                    for(let i = 0; i < instruments.length; i++) {
+                        if(el.objectId === instruments[i].id) {
+                            instruments[i].set("topInstrument", el.top)
+                        }
+                    }
+                })
+
+                await Parse.Object.saveAll(instruments);
+            } catch(error) {
+                this.errorMessage = error.message
+            }
+        }
     }
 })

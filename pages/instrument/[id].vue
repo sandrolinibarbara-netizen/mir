@@ -38,7 +38,6 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
 
   }
 })
-console.log(pics.value)
 
 function toggleModal(i:number) {
   carouselIndex.value = i;

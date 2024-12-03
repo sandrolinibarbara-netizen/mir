@@ -1,5 +1,6 @@
 <script setup lang="ts">
 type Instrument = {
+  width: string,
   owner?: string,
   type?: string,
   name?: string,
@@ -32,21 +33,21 @@ const props = defineProps<Instrument>()
 </script>
 
 <template>
-  <div class="w-1/3">
+  <div :class="`w-[${width}]`">
     <H3 :title-italic="`${name}`" :title-reg="`${yearOfConstruction}`" class="pt-2 pb-4" :color-italic="`${color}`" :color-reg="`${color}`"/>
-    <div class="flex gap-6 text-xs border-slate-950 py-2" style="border-bottom-width: 1px">
+    <div class="flex gap-6 text-xs border-slate-950 py-2 w-full" style="border-bottom-width: 1px">
       <p class="w-[5%]">Owner</p>
       <p class="w-[95%] text-justify">
         {{owner}}
       </p>
     </div>
-    <div class="flex gap-6 text-xs border-slate-950 py-2" style="border-bottom-width: 1px">
+    <div class="flex gap-6 text-xs border-slate-950 py-2 w-full" style="border-bottom-width: 1px">
       <p class="w-[5%]">Bio</p>
       <p class="w-[95%] text-justify">
         {{description}}
       </p>
     </div>
-    <table class="text-xs w-100">
+    <table class="text-xs w-full">
       <tbody v-if="type === 'Violin'">
         <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
           <td class="w-[72px]">Name</td>

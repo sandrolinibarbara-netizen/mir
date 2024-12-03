@@ -1,5 +1,6 @@
 <script setup lang="ts">
-
+const {data: instruments, status} = useLazyFetch('/api/instruments/top');
+console.log(instruments)
 </script>
 <template>
   <section class="h-screen w-screen relative text-center">
@@ -15,7 +16,7 @@
   </section>
 
   <section class="bg-web-back py-16">
-    <div class="h-[70vh] w-[90vw] flex m-auto gap-2 justify-between align-center">
+    <div class="h-[70vh] w-[90vw] flex m-auto gap-20 align-center">
       <div class="w-1/5 ml-24 flex flex-col gap-24">
         <p class="text-2.5xl font-regular text-braun">Start by publishing your instruments
           to create a
@@ -23,7 +24,25 @@
         <ButtonCta to="/signup" content="Sign up now &rarr;" color="braun"/>
       </div>
       <div class="w-3/5 h-full flex gap-12 align-center">
-        <InstrumentCard />
+        <img class="h-full w-2/5 object-cover rounded" :src="instruments[0].previewImage.url" :alt="instruments[0].previewImage.name"/>
+        <InstrumentCard
+            width="100%"
+            :name="`${instruments[0].name}`"
+            :owner="`${instruments[0].owner.company ?? instruments[0].owner.name + ' ' + instruments[0].owner.lastname}`"
+            :type="`${instruments[0].type.name}`"
+            :description="`${instruments[0].description}`"
+            :yearOfConstruction=instruments[0].yearOfConstruction
+            :varnish="`${instruments[0].varnish}`"
+            :bottom="`${instruments[0].bottom}`"
+            :strips="`${instruments[0].strips}`"
+            :board="`${instruments[0].board}`"
+            :topWidth="`${instruments[0].topWidth}`"
+            :centralWidth="`${instruments[0].centralWidth}`"
+            :bottomWidth="`${instruments[0].bottomWidth}`"
+            :tag="`${instruments[0].tag}`"
+            :fork="`${instruments[0].fork}`"
+            :bridge="`${instruments[0].bridge}`"
+            :measurements="`${instruments[0].measurements['width']} x ${instruments[0].measurements['height']} x ${instruments[0].measurements['depth']}`"/>
       </div>
     </div>
   </section>
@@ -32,11 +51,12 @@
     <div class="h-[80vh] w-[90vw] m-auto flex flex-col align-center justify-center">
       <H2 title-italic="Top" title-reg="Instruments" class="pt-8 pb-12" color-italic="h-orange" color-reg="h-orange" :thin='true'/>
       <div>
-        <ul class="flex gap-4 mt-16">
-          <SliderItem instrument="Spruce Violin" author="Anthony Edwards"/>
-          <SliderItem instrument="Ebony Viola" author="Rudy Gobert"/>
-          <SliderItem instrument="Willow Cello" author="Mike Conley"/>
-          <SliderItem instrument="Maple Double Bass" author="Naz Reid"/>
+        <div v-if="status === 'pending'">Loading...</div>
+        <ul v-else class="flex gap-4 mt-16">
+          <SliderItem :url="instruments[0].previewImage.url" :instrument="instruments[0].name" :author="instruments[0].owner.company ?? instruments[0].owner.name + ' ' + instruments[0].owner.lastname"/>
+          <SliderItem :url="instruments[1].previewImage.url" :instrument="instruments[1].name" :author="instruments[1].owner.company ?? instruments[1].owner.name + ' ' + instruments[1].owner.lastname"/>
+          <SliderItem :url="instruments[2].previewImage.url" :instrument="instruments[2].name" :author="instruments[2].owner.company ?? instruments[2].owner.name + ' ' + instruments[2].owner.lastname"/>
+          <SliderItem :url="instruments[3].previewImage.url" :instrument="instruments[3].name" :author="instruments[3].owner.company ?? instruments[3].owner.name + ' ' + instruments[3].owner.lastname"/>
         </ul>
       </div>
     </div>

@@ -73,6 +73,7 @@ function closeModal() {
     <div v-else class="w-[85vw] m-auto pt-16 pb-16">
       <div class="sticky top-28 mb-20 w-full flex justify-end">
         <InstrumentCard
+            width="35%"
             :name="`${instrument.name}`"
             :owner="`${instrument.owner}`"
             :type="`${instrument.type.name}`"
@@ -89,7 +90,7 @@ function closeModal() {
             :fork="`${instrument.fork}`"
             :bridge="`${instrument.bridge}`"
             :color="`${role === 'constructors' ? 'h-orange' : 'braun'}`"
-            :measurements="`${instrument.measurements['width']}cm x ${instrument.measurements['height']}cm x ${instrument.measurements['depth']}cm`"/>
+            :measurements="`${instrument.measurements['width']} x ${instrument.measurements['height']} x ${instrument.measurements['depth']}`"/>
       </div>
         <div class="w-[50vw] flex flex-col gap-4 align-center overflow-y-scroll mb-[-41.5%] invisible-bars" style="transform: translateY(-17.5%)">
           <div v-for="(pic, i) in pics" :key="pic.name" class="h-[50vw] w-[50vw]">

@@ -11,7 +11,7 @@
     } else if(currentUser.value.role === 'Constructor') {
       return 'bg-h-orange'
     } else if(currentUser.value.role === 'Collector') {
-      return 'bg-h-orange'
+      return 'bg-braun'
     } else {
       return 'bg-visitor'
     }
@@ -29,7 +29,7 @@
         <MenuLink to="/personal-area/instruments-requests" content="Instrument requests" :color=currentUser.role />
         <MenuLink to="/personal-area/top-instruments" content="Top instruments" :color=currentUser.role />
       </div>
-      <div v-else-if="currentUser.role === 'Constructor' || currentUser.role === 'Collector'" class="flex flex-col">
+      <div v-else-if="currentUser.role === 'Constructor' || currentUser.role === 'Collector' || currentUser.role === 'Visitor'" class="flex flex-col">
         <MenuLink to="/" content="Tutorial" :color=currentUser.role />
         <MenuLink :to="`/personal-area/profile/${currentUser.id}`" content="Profile" :color=currentUser.role />
       </div>

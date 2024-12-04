@@ -23,7 +23,8 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
           globally-tiered archive of tools under the guidance of industry experts to create the largest digital archive from past to future</p>
         <ButtonCta to="/signup" content="Sign up now &rarr;" color="braun"/>
       </div>
-      <div class="w-3/5 h-full flex gap-12 align-center">
+      <div v-if="status === 'pending'" class="w-3/5 h-full flex gap-12 align-center">Loading...</div>
+      <div v-else class="w-3/5 h-full flex gap-12 align-center">
         <img class="h-full w-2/5 object-cover rounded" :src="instruments[0].previewImage.url" :alt="instruments[0].previewImage.name"/>
         <InstrumentCard
             width="100%"

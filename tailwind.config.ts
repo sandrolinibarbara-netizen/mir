@@ -20,8 +20,8 @@ module.exports = {
                 'backoffice-admin': '#060922',
                 'active-menu-admin': '#242742',
                 'active-menu-constructor': '#be6427',
-                'active-menu-collector': '#242742',
-                'active-menu-visitor': '#242742',
+                'active-menu-collector': '#816d65',
+                'active-menu-visitor': '#ff881a',
                 'grei': '#3F4254',
                 'web-back' : '#F8F2EF',
             }

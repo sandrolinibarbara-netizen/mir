@@ -12,6 +12,7 @@
   const showArrows = ref(false);
   const carouselIndex = ref(0);
   const carouselImage = ref({src:'/', alt:''})
+  console.log(userData)
 
   const headers = [
     {title: '', key: 'preview'},

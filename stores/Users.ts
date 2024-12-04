@@ -75,6 +75,24 @@ export const useAllUsersStore = defineStore('allUserStore', {
             const singleInstrument = this.users[index].instruments.filter(el => el.objectId === instrumentId)[0];
             const indexInstrument = this.users[index].instruments.indexOf(singleInstrument);
             this.users[index].instruments[indexInstrument].process = process;
+        },
+        async getOldSubs(id:string) {
+            this.isLoading = true;
+            try {
+                const oldSubs = await $fetch(`/api/user/oldSubs/${id}`);
+                oldSubs.forEach(el => {
+                    el.status = 'Expired'
+                });
+                console.log(oldSubs)
+                const singleUser = this.users.filter(el => el.user.objectId === id)[0];
+                const index = this.users.indexOf(singleUser);
+                this.users[index].subs = [{startDate: singleUser.startDate, endDate: singleUser.endDate, type: singleUser.type, status: singleUser.userStatus.name}, ...oldSubs ]
+                console.log(this.users[index].subs)
+                this.isLoading = false;
+            } catch(error) {
+                this.errorMessage = error.message;
+                console.log(error.message)
+            }
         }
     }
 })

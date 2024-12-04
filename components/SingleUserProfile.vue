@@ -6,13 +6,12 @@
   userStore.getAllUserInfo(id);
   const {userData, isLoading} = storeToRefs(userStore)
   const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
-  const userStatus = {status: ['Active', 'Disabled'], user: 'subbed'}
+  const userStatus = {status: ['Active', 'Expired', 'Disabled'], user: 'subbed'}
   const tab = ref();
   const showFullPicModal = ref(false);
   const showArrows = ref(false);
   const carouselIndex = ref(0);
-  const carouselImage = ref({src:'/', alt:''})
-  console.log(userData)
+  const carouselImage = ref({src:'/', alt:''});
 
   const headers = [
     {title: '', key: 'preview'},

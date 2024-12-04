@@ -11,7 +11,6 @@ const allUsersStore = useAllUsersStore();
 const userStore = useUserStore();
 
 const {isLoading, users, errorMessage} = storeToRefs(allUsersStore);
-const {currentUser} = storeToRefs(userStore)
 const itemsPerPage = ref(10);
 console.log(users)
 

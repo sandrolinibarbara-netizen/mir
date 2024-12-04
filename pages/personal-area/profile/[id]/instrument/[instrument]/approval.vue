@@ -276,17 +276,17 @@ function closeModal() {
 
             <p v-if="lastAction.actions[0].action.name === 'Creation'">
                         {{lastAction.actions[0].action.name === 'Creation' && lastAction.agent.objectId !== currentUser.id
-                ? lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has ' + lastAction.actions[0].action.description
-                : lastAction.actions[0].action.name === 'Creation' && lastAction.agent.objectId === currentUser.id
-                    ? 'You have ' + lastAction.actions[0].action.description
-                    : 'The instrument has been submitted'}}
+                            ? `${lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname} has ${lastAction.actions[0].action.description}`
+                            : lastAction.actions[0].action.name === 'Creation' && lastAction.agent.objectId === currentUser.id
+                                ? 'You have ' + lastAction.actions[0].action.description
+                                : 'The instrument has been submitted'}}
                       </p>
             <p v-else-if="lastAction.actions[0].action.name === 'Approval'">
                         {{lastAction.actions[0].action.name === 'Approval' && lastAction.agent.objectId !== currentUser.id
-                ? lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has ' + lastAction.actions[0].action.description
-                : lastAction.actions[0].action.name === 'Approval' && lastAction.agent.objectId === currentUser.id
-                    ? 'You have ' + lastAction.actions[0].action.description
-                    : 'The instrument has been approved'}}
+                            ? `${lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname} has ${lastAction.actions[0].action.description}`
+                            : lastAction.actions[0].action.name === 'Approval' && lastAction.agent.objectId === currentUser.id
+                                ? 'You have ' + lastAction.actions[0].action.description
+                                : 'The instrument has been approved'}}
                       </p>
             <p v-else class="mb-4">
                         {{lastAction.agent.objectId === currentUser.id ? 'You have ' : lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has '}}{{operationSummary(lastAction.actions)}}

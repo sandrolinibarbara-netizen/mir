@@ -57,46 +57,48 @@ function status(data:any) {
 
 <template>
 
-    <h3 class="font-regular text-3xl pt-16 pb-4 pl-2">USERS LIST</h3>
-  <div v-if="isLoading === true">Loading...</div>
+  <div class="flex flex-col gap-4 py-16">
+    <h3 class="font-regular text-3xl pb-4 pl-2">USERS LIST</h3>
+    <div v-if="isLoading === true">Loading...</div>
     <div v-else class="rounded pb-16">
-      <v-data-table
-          width="100%"
-          :items-per-page="itemsPerPage"
-          :headers="headers"
-          :items="users">
-        <template v-slot:item.avatar="{item}">
-          <div class="w-[50px] h-[50px] my-2">
-            <img class="w-[50px] h-[50px] rounded object-cover" :src="item.user.avatar.url" :alt="item.user.avatar.name"/>
-          </div>
-        </template>
-        <template v-slot:item.status="{item}">
-          <div>
-            <v-chip
-                :text="status(item)"
-                :color="status(item) === '-' ? '#38bdf8' : '#f87171'"
-            ></v-chip>
-          </div>
-        </template>
-        <template v-slot:item.subStatus="{item}">
-          <div>
+        <v-data-table
+            width="100%"
+            :items-per-page="itemsPerPage"
+            :headers="headers"
+            :items="users">
+          <template v-slot:item.avatar="{item}">
+            <div class="w-[50px] h-[50px] my-2">
+              <img class="w-[50px] h-[50px] rounded object-cover" :src="item.user.avatar.url" :alt="item.user.avatar.name"/>
+            </div>
+          </template>
+          <template v-slot:item.status="{item}">
+            <div>
               <v-chip
-                  :text="item.isActive ? '&or;' : '&times;'"
-                  :color="item.isActive ? '#4ade80' : '#f87171'"
+                  :text="status(item)"
+                  :color="status(item) === '-' ? '#38bdf8' : '#f87171'"
               ></v-chip>
-          </div>
+            </div>
+          </template>
+          <template v-slot:item.subStatus="{item}">
+            <div>
+                <v-chip
+                    :text="item.isActive ? '&or;' : '&times;'"
+                    :color="item.isActive ? '#4ade80' : '#f87171'"
+                ></v-chip>
+            </div>
+          </template>
+        <template v-slot:item.actions="{item}">
+            <div>
+              <NuxtLink :to="`/personal-area/user/${item.user.objectId}`">
+                <v-chip>
+                  &rarr;
+                </v-chip>
+              </NuxtLink>
+            </div>
         </template>
-      <template v-slot:item.actions="{item}">
-          <div>
-            <NuxtLink :to="`/personal-area/user/${item.user.objectId}`">
-              <v-chip>
-                &rarr;
-              </v-chip>
-            </NuxtLink>
-          </div>
-      </template>
-      </v-data-table>
-    </div>
+        </v-data-table>
+      </div>
+  </div>
 </template>
 
 <style scoped lang="scss">

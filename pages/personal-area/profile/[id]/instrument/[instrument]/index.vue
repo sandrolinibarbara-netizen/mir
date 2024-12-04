@@ -304,7 +304,7 @@ function closeModal() {
                     <div class="flex align-center justify-between">
                       <span v-if="step.actions[0].action.name === 'Creation'">
                         {{step.actions[0].action.name === 'Creation' && step.agent.objectId !== currentUser.id
-                          ? step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has ' + step.actions[0].action.description
+                          ? `${step.agent.company ?? step.agent.name + " " + step.agent.lastname} has ${step.actions[0].action.description}`
                           : step.actions[0].action.name === 'Creation' && step.agent.objectId === currentUser.id
                               ? 'You have ' + step.actions[0].action.description
                               : 'The instrument has been submitted'}}
@@ -312,14 +312,14 @@ function closeModal() {
                       </span>
                       <span v-else-if="step.actions[0].action.name === 'Approval'">
                         {{step.actions[0].action.name === 'Approval' && step.agent.objectId !== currentUser.id
-                          ? step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has ' + step.actions[0].action.description
+                          ? `${step.agent.company ?? step.agent.name + " " + step.agent.lastname} has ${step.actions[0].action.description}`
                           : step.actions[0].action.name === 'Approval' && step.agent.objectId === currentUser.id
                               ? 'You have ' + step.actions[0].action.description
                               : 'The instrument has been approved'}}
                         <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
                       </span>
                       <span v-else>
-                        {{step.agent.objectId === currentUser.id ? 'You have ' : step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has '}}{{operationSummary(step.actions)}}
+                        {{step.agent.objectId === currentUser.id ? 'You have ' : step.agent.company ?? `${step.agent.company ?? step.agent.name + " " + step.agent.lastname} has `}}{{operationSummary(step.actions)}}
                         <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
                       </span>
                       <div v-if="i === approval.length - 1 && step.actions[0].action.name !== 'Approval'">

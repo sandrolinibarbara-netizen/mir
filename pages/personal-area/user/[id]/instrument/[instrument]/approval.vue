@@ -76,6 +76,21 @@ function closeModal() {
   showFullPicModal.value = false;
 }
 
+function downloadPic(picName:string, url:string) {
+  fetch(url)
+      .then(res => res.blob())
+      .then(blob => {
+        const file = new File([blob], picName, {type: blob.type});
+        const fileUrl = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = fileUrl;
+        link.setAttribute('download', 'download');
+        link.download = picName;
+        link.click();
+        link.remove();
+      })
+}
+
 </script>
 
 <template>
@@ -91,14 +106,14 @@ function closeModal() {
 
             <p v-if="lastAction.actions[0].action.name === 'Creation'">
               {{lastAction.actions[0].action.name === 'Creation' && lastAction.agent.objectId !== currentUser.id
-                ? lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has ' + lastAction.actions[0].action.description
+                ? `${lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname} has ${lastAction.actions[0].action.description}`
                 : lastAction.actions[0].action.name === 'Creation' && lastAction.agent.objectId === currentUser.id
                     ? 'You have ' + lastAction.actions[0].action.description
                     : 'The instrument has been submitted'}}
             </p>
             <p v-else-if="lastAction.actions[0].action.name === 'Approval'">
               {{lastAction.actions[0].action.name === 'Approval' && lastAction.agent.objectId !== currentUser.id
-                ? lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname + ' has ' + lastAction.actions[0].action.description
+                ? `${lastAction.agent.company ?? lastAction.agent.name + " " + lastAction.agent.lastname} has ${lastAction.actions[0].action.description}`
                 : lastAction.actions[0].action.name === 'Approval' && lastAction.agent.objectId === currentUser.id
                     ? 'You have ' + lastAction.actions[0].action.description
                     : 'The instrument has been approved'}}
@@ -223,9 +238,12 @@ function closeModal() {
         <div class="flex flex-wrap gap-4">
           <div class="flex flex-col gap-2" v-if="instrument.media.pics.length > 0" v-for="(pic, i) in instrument.media.pics" :key="pic.name">
             <div class="relative">
-              <span class="absolute top-0 right-0 mt-2 mr-2">
+              <span class="absolute top-0 right-0 mt-2 mr-2 flex gap-2">
                 <button class="bg-slate-50 rounded p-1" :value="`pic-${i}`" @click="toggleModalPic(i)">
                   <View/>
+                </button>
+                <button class="bg-slate-50 rounded p-1" @click="downloadPic(pic.name, pic.file.url)">
+                  <Download/>
                 </button>
               </span>
               <img  class="h-[200px] w-[200px] object-cover rounded" :src="pic.file.url" alt="instrument-pic"/>

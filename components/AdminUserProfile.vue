@@ -272,6 +272,9 @@ function closeModal() {
         </v-tabs-window-item>
       </v-tabs-window>
     </div>
+    <div class="w-full mt-12">
+      <BackButton content="Back to the full list" background="bg-transparent" :back="true"/>
+    </div>
   </div>
 </template>
 

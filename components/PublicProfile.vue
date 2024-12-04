@@ -70,6 +70,9 @@
         </li>
       </ul>
     </div>
+    <div class="w-full mt-16">
+      <BackButton content="Back to the full list" background="bg-transparent" :back="true"/>
+    </div>
   </div>
 </template>
 

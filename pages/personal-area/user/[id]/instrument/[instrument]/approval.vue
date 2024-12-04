@@ -358,6 +358,9 @@ function downloadPic(picName:string, url:string) {
       </Accordion>
 
     </div>
+    <div class="w-full mt-12">
+      <BackButton content="Back to the instrument profile" background="bg-transparent" :back="true"/>
+    </div>
   </div>
 </template>
 

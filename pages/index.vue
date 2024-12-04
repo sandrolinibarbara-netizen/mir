@@ -27,7 +27,7 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
       <div v-else class="w-3/5 h-full flex gap-12 align-center">
         <img class="h-full w-2/5 object-cover rounded" :src="instruments[0].previewImage.url" :alt="instruments[0].previewImage.name"/>
         <InstrumentCard
-            width="100%"
+            width="w-full"
             :name="`${instruments[0].name}`"
             :owner="`${instruments[0].owner.company ?? instruments[0].owner.name + ' ' + instruments[0].owner.lastname}`"
             :type="`${instruments[0].type.name}`"

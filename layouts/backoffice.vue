@@ -1,5 +1,6 @@
 <script lang="ts" setup>
   import {useUserStore} from "@/stores/User";
+  import BackButton from "@/components/BackButton.vue";
 
   const userStore = useUserStore();
 
@@ -33,9 +34,12 @@
         <MenuLink to="/" content="Tutorial" :color=currentUser.role />
         <MenuLink :to="`/personal-area/profile/${currentUser.id}`" content="Profile" :color=currentUser.role />
       </div>
+      <div class="w-full pl-1 mt-8">
+        <BackButton to="/" content="Back to the website" :background="colorMenu"/>
+      </div>
     </aside>
   </div>
-  <section class="min-h-[100vh] w-[80vw] relative left-[19vw] bg-menu m-0">
+  <section class="min-h-[100vh] w-[80vw] relative left-[20vw] bg-menu m-0">
     <div class="w-[90%] mx-auto">
       <slot/>
     </div>

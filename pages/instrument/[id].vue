@@ -72,7 +72,7 @@ function closeModal() {
     <div v-else class="w-[85vw] m-auto pt-16 pb-16">
       <div class="sticky top-28 mb-20 w-full flex justify-end">
         <InstrumentCard
-            width="35%"
+            width="w-[35%]"
             :name="`${instrument.name}`"
             :owner="`${instrument.owner}`"
             :type="`${instrument.type.name}`"
@@ -136,6 +136,9 @@ function closeModal() {
           <audio v-for="audio in audios" :key="audio.name" :src="audio.file.url" controls>
           </audio>
         </div>
+      </div>
+      <div class="w-full mt-16">
+        <BackButton content="Back to the owner profile" background="bg-transparent" :back="true"/>
       </div>
     </div>
   </section>

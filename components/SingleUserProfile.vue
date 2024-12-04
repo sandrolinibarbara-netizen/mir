@@ -23,8 +23,27 @@
       }},
     {title: 'Instruments status', key: 'status'},
     {title: 'Actions', key:'actions'}
-
   ]
+  const headersSub = [
+    {title: 'Name', key:'subType', value: (data:any) => {
+        return data.type
+      }},
+    {title: 'Start', key: 'start'},
+    {title: 'End', key: 'end'},
+    {title: 'Status', key: 'status', value: 'status'}
+  ]
+  function selectStatusColor(status:string, index:number) {
+    switch(index) {
+      case 0:
+        if(status === 'Expired') {
+          return '#f87171'
+        } else {
+          return '#38bdf8'
+        }
+      default:
+        return '#cbd5e1'
+    }
+  }
 
   function toggleModal(i:number) {
     carouselIndex.value = i;
@@ -82,9 +101,8 @@
         >
           <v-tab :value="1">Profile</v-tab>
           <v-tab :value="2">Instruments list</v-tab>
-          <v-tab :value="3">Settings</v-tab>
-          <v-tab :value="4">Subscription</v-tab>
-          <v-tab :value="5">Download</v-tab>
+          <v-tab :value="3">Subscription</v-tab>
+          <v-tab :value="4">Settings</v-tab>
         </v-tabs>
       </v-card>
       <div class="flex gap-4">
@@ -211,17 +229,41 @@
             </v-card>
           </v-tabs-window-item>
           <v-tabs-window-item :value=3>
-            <v-card title="Settings" >
-
+            <v-card title="Subscription">
+              <div v-if="isLoading === true">Loading...</div>
+              <v-data-table v-else
+                            width="100%"
+                            :items-per-page=10
+                            :headers="headersSub"
+                            :items="userData.subs">
+                <template v-slot:item.subType="{item, index}">
+                  <div>
+                    <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">{{ item.type }}</p>
+                  </div>
+                </template>
+                <template v-slot:item.start="{item, index}">
+                  <div>
+                    <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">{{ useDateFormat(item.startDate.iso, 'DD/MM/YYYY').value }}</p>
+                  </div>
+                </template>
+                <template v-slot:item.end="{item, index}">
+                  <div>
+                    <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">{{ useDateFormat(item.endDate.iso, 'DD/MM/YYYY').value }}</p>
+                  </div>
+                </template>
+                <template v-slot:item.status="{item, index}">
+                  <div>
+                    <v-chip
+                        :text="item.status"
+                        :color="selectStatusColor(item.status, index)"
+                    ></v-chip>
+                  </div>
+                </template>
+              </v-data-table>
             </v-card>
           </v-tabs-window-item>
           <v-tabs-window-item :value=4>
-            <v-card title="Subscription">
-
-            </v-card>
-          </v-tabs-window-item>
-          <v-tabs-window-item :value=5>
-            <v-card title="Download">
+            <v-card title="Settings" >
 
             </v-card>
           </v-tabs-window-item>

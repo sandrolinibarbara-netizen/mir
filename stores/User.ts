@@ -212,6 +212,7 @@ export const useUserStore = defineStore('userStore', {
                     user.socialMedia.push(socialMedia[j]);
                 }
                 this.userData = user;
+                await this.getOldSubs(id);
                 this.isLoading = false;
             } catch(error) {
                 console.log(error.message)
@@ -825,6 +826,18 @@ export const useUserStore = defineStore('userStore', {
                 await Parse.Object.saveAll(instruments);
             } catch(error) {
                 this.errorMessage = error.message
+            }
+        },
+        async getOldSubs(id:string) {
+            try {
+                const oldSubs = await $fetch(`/api/user/oldSubs/${id}`);
+                oldSubs.forEach(el => {
+                    el.status = 'Expired'
+                });
+                this.userData.subs = [{startDate: this.userData.startDate, endDate: this.userData.endDate, type: this.userData.type, status: this.userData.userStatus.name}, ...oldSubs ]
+            } catch(error) {
+                this.errorMessage = error.message;
+                console.log(error.message)
             }
         }
     }

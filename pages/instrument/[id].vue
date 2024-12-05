@@ -72,7 +72,7 @@ function closeModal() {
     <div v-else class="w-[85vw] m-auto pt-16 pb-16">
       <div class="sticky top-28 mb-20 w-full flex justify-end">
         <InstrumentCard
-            width="w-[35%]"
+            width="w-[40%]"
             :name="`${instrument.name}`"
             :owner="`${instrument.owner}`"
             :type="`${instrument.type.name}`"
@@ -92,9 +92,9 @@ function closeModal() {
             :measurements="`${instrument.measurements['width']} x ${instrument.measurements['height']} x ${instrument.measurements['depth']}`"/>
       </div>
         <div class="w-[50vw] flex flex-col gap-4 align-center overflow-y-scroll mb-[-41.5%] invisible-bars" style="transform: translateY(-17.5%)">
-          <div v-for="(pic, i) in pics" :key="pic.name" class="h-[50vw] w-[50vw]">
+          <div v-for="(pic, i) in pics" :key="pic.name" class="h-[50vw] w-[30vw]">
             <button @click="toggleModal(i)">
-              <img class="object-cover object-center rounded h-[50vw] w-[50vw]" :src="pic.file.url" alt="subscribe-violin"/>
+              <img class="object-cover object-center rounded h-[50vw] w-[30vw]" :src="pic.file.url" alt="subscribe-violin"/>
             </button>
           </div>
         </div>

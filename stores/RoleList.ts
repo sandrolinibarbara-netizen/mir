@@ -50,6 +50,34 @@ export const useRoleListStore = defineStore('usersStore', {
             this.isLoading = false
             console.log(users, years)
         },
+        async getAllInstrumentsPics(id:string) {
+            this.isLoading = true;
+            const instrumentsIds = [];
+            for(let i = 0; i < this.users.length; i++) {
+                if(this.users[i].objectId === id) {
+                    this.users[i].instruments.forEach(el => instrumentsIds.push(el.objectId));
+                }
+            }
+            try {
+                const pics = await $fetch('/api/instruments/media/pics', {
+                    method: 'post',
+                    body: {instrumentsIds}
+                })
+                const singleUser = this.users.filter(el => el.objectId === id)[0];
+                const index = this.users.indexOf(singleUser);
+                this.users[index].instruments.forEach(el => {
+                    el.pics = [];
+                    for(let i = 0; i < pics.length; i++) {
+                        if(el.objectId === pics[i].instrument.objectId) {
+                            el.pics.push(pics[i])
+                        }
+                    }
+                })
+                this.isLoading = false;
+            } catch(error) {
+                console.log(error.message)
+            }
+        },
         startsWith(letter:string, type:'persona'|'company') {
             this.displayed = [];
             for(let i= 0; i < this.users.length; i++) {

@@ -3,12 +3,12 @@
     user: any,
     instruments: unknown[],
     role: 'constructors' | 'collectors' | undefined,
-    type: 'persona' | 'company'
+    type: 'persona' | 'company',
+    isLoading: boolean
   }
 
   const props = defineProps<Response>();
   const {data:socialMedia, status} = useLazyFetch(`/api/user/socialMedia/${props.user.objectId}`)
-  console.log(socialMedia)
   const color = computed(() => {
     return props.role === 'constructors'
         ? 'h-orange'
@@ -65,8 +65,9 @@
     <div v-if="instruments.length > 0">
       <H2 title-italic="Instruments" title-reg="" class="pb-12" :color-italic="`${color}`" :color-reg="`${color}`"/>
       <ul class="flex gap-4 w-full flex-wrap">
-        <li class="w-[32%]" v-for="(item, index) in instruments" :key="index">
-          <InstrumentItem :instrument=item />
+        <li class="w-full" v-for="(item, index) in instruments" :key="index">
+          <p v-if="isLoading === true">Loading...</p>
+          <InstrumentItem v-else :instrument=item />
         </li>
       </ul>
     </div>

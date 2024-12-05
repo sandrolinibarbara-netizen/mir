@@ -91,6 +91,7 @@ export const useUserStore = defineStore('userStore', {
                 await Parse.User.logIn(username, password);
                 const user = Parse.User.current();
                 const token = user.getSessionToken();
+
                 const roleQuery = new Parse.Query(Parse.Role);
                 roleQuery.equalTo('users', user);
                 const userRole = await roleQuery.find({sessionToken: token});
@@ -99,6 +100,22 @@ export const useUserStore = defineStore('userStore', {
                     role = userRole[0].get('name')
                 } else {
                     role = undefined;
+                }
+
+                const Sub = Parse.Object.extend('Subscription');
+                const querySub = new Parse.Query(Sub)
+                querySub.include("user");
+                querySub.include("userStatus");
+                querySub.equalTo('user', {className: "_User", objectId: user.id, __type: "Pointer"})
+                const sub = await querySub.find();
+                if(sub.length > 0) {
+                    const now = new Date();
+                    if(sub[0].get('endDate') <= now && sub[0].get('isActive') === true) {
+                        sub[0].set("isActive", false);
+                        sub[0].set("userStatus", {className: "UserStatus", objectId: '8iPJOBYPfY', __type: "Pointer"})
+                        await sub[0].save();
+                        this.currentUser.sub = sub[0];
+                    }
                 }
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
@@ -376,7 +393,7 @@ export const useUserStore = defineStore('userStore', {
             try {
 
                 if(!this.currentUser.sub) {
-                    await this.getSub(this.currentUser.id)
+                    this.currentUser.sub = await this.getSub(this.currentUser.id)
                 }
                 const user = Parse.User.current();
 
@@ -403,12 +420,59 @@ export const useUserStore = defineStore('userStore', {
                 sub.set('startDate', startDate);
                 sub.set('endDate', endDate)
                 await sub.save();
+                this.currentUser.sub = sub;
                 this.currentUser.role = this.currentUser.sub.type;
                 this.isLoading = false;
             } catch(error) {
                 console.log(error.message)
             }
 
+        },
+        async renewSub() {
+            if(!this.currentUser.id) return;
+            Parse.enableEncryptedUser();
+            Parse.secret = 'QUASO';
+            const user = Parse.User.current();
+            this.isLoading = true;
+            try {
+                const startDate = new Date();
+                const now = new Date();
+                const endDate = new Date(now.setMonth(now.getMonth() + 1));
+
+                const Sub = Parse.Object.extend('Subscription');
+                const querySub = new Parse.Query(Sub)
+                querySub.equalTo("objectId", this.userData.objectId);
+                const sub = await querySub.first();
+
+                const OldSub = Parse.Object.extend('OldSubscriptions');
+                const oldSub = new OldSub();
+                oldSub.set('type', this.currentUser.role);
+                oldSub.set('user', user);
+                oldSub.set('startDate', sub.get('startDate'));
+                oldSub.set('endDate', sub.get('endDate'));
+                await oldSub.save();
+                this.userData.subs.shift();
+                this.userData.subs.unshift({startDate: {iso: sub.get('startDate').toISOString()}, endDate: {iso: sub.get('endDate').toISOString()}, type: this.userData.type, status: 'Expired'})
+
+                sub.set('isActive', true);
+                sub.set('userStatus', {className: "UserStatus", objectId: 'vhMxzir5Xu', __type: "Pointer"});
+                sub.set('startDate', startDate);
+                sub.set('endDate', endDate)
+                await sub.save();
+
+                this.currentUser.sub = sub;
+                this.userData.userStatus.name = 'Active';
+                this.userData.startDate.iso = startDate.toISOString();
+                this.userData.endDate.iso = endDate.toISOString();
+                this.userData.isActive = true;
+
+                this.userData.subs.unshift({startDate: this.userData.startDate, endDate: this.userData.endDate, type: this.userData.type, status: this.userData.userStatus.name});
+                console.log('halo', this.userData.subs)
+                this.isLoading = false;
+            } catch(error) {
+                this.errorMessage = error.message;
+                console.log(error.message);
+            }
         },
         async createInstrument(infos:Instrument) {
             Parse.enableEncryptedUser();
@@ -830,6 +894,7 @@ export const useUserStore = defineStore('userStore', {
         },
         async getOldSubs(id:string) {
             try {
+                console.log('quaso')
                 const oldSubs = await $fetch(`/api/user/oldSubs/${id}`);
                 oldSubs.forEach(el => {
                     el.status = 'Expired'

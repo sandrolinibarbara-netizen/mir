@@ -5,6 +5,7 @@
   const userStore = useUserStore();
   userStore.getAllUserInfo(id);
   const {userData, isLoading} = storeToRefs(userStore)
+  console.log('halo from the wrong place', userData)
   const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
   const userStatus = {status: ['Active', 'Expired', 'Disabled'], user: 'subbed'}
   const tab = ref();
@@ -30,7 +31,8 @@
       }},
     {title: 'Start', key: 'start'},
     {title: 'End', key: 'end'},
-    {title: 'Status', key: 'status', value: 'status'}
+    {title: 'Status', key: 'status', value: 'status'},
+    {title: 'Actions', key:'actions'}
   ]
   function selectStatusColor(status:string, index:number) {
     switch(index) {
@@ -79,6 +81,7 @@
   function closeModal() {
     showFullPicModal.value = false;
   }
+
 </script>
 
 <template>
@@ -195,10 +198,14 @@
             <v-card>
               <v-card-title class="w-full d-flex justify-between align-center px-6 py-6">
                 <p class="inline-block">Instrument List</p>
-                <NuxtLink to="/personal-area/new-instrument" class="flex gap-2 align-center rounded text-white text-sm px-3 bg-sky-600 inline-block py-2 font-regular w-fit">
+                <NuxtLink v-if="userData.userStatus.name === 'Active'" to="/personal-area/new-instrument" class="flex gap-2 align-center rounded text-white text-sm px-3 bg-sky-600 inline-block py-2 font-regular w-fit">
                   <AddIcon/>
                   Add an instrument
                 </NuxtLink>
+                <button v-else class="flex gap-2 align-center rounded text-slate-300 text-sm px-3 bg-slate-100 inline-block py-2 font-regular w-fit" disabled>
+                  <AddIcon class="text-slate-300"/>
+                  Add an instrument
+                </button>
               </v-card-title>
               <v-card-item>
                 <v-data-table :items="userData.instruments" :headers="headers">
@@ -257,6 +264,14 @@
                         :text="item.status"
                         :color="selectStatusColor(item.status, index)"
                     ></v-chip>
+                  </div>
+                </template>
+                <template v-slot:item.actions="{item, index}">
+                  <div v-if="index === 0 && item.status === 'Expired'">
+                    <div v-if="isLoading === true">
+                      <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
+                    </div>
+                    <button v-else @click="userStore.renewSub" class="bg-sky-600 text-white text-sm px-2 py-1 rounded">Update</button>
                   </div>
                 </template>
               </v-data-table>

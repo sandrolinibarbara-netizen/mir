@@ -70,7 +70,10 @@ function closeModal() {
   <section>
     <div v-if="instrument === null" class="text-9xl h-screen text-slate-950 flex align-center justify-center pt-32 font-regular">No instrument was found.</div>
     <div v-else class="w-[85vw] m-auto pt-16 pb-16">
-      <div class="sticky top-28 mb-20 w-full flex justify-end">
+      <div class="w-full mt-8 relative z-50">
+        <BackButton content="Back" background="bg-transparent" :back="true"/>
+      </div>
+      <div class="sticky top-28 w-full flex justify-end">
         <InstrumentCard
             width="w-[40%]"
             :name="`${instrument.name}`"
@@ -91,14 +94,15 @@ function closeModal() {
             :color="`${role === 'constructors' ? 'h-orange' : 'braun'}`"
             :measurements="`${instrument.measurements['width']} x ${instrument.measurements['height']} x ${instrument.measurements['depth']}`"/>
       </div>
-        <div class="w-[50vw] flex flex-col gap-4 align-center overflow-y-scroll mb-[-41.5%] invisible-bars" style="transform: translateY(-17.5%)">
-          <div v-for="(pic, i) in pics" :key="pic.name" class="h-[50vw] w-[30vw]">
-            <button @click="toggleModal(i)">
-              <img class="object-cover object-center rounded h-[50vw] w-[30vw]" :src="pic.file.url" alt="subscribe-violin"/>
-            </button>
-          </div>
+      <div class="w-[50vw] flex flex-col gap-4 align-center overflow-y-scroll mb-[-35em] invisible-bars" style="transform: translateY(-35em)">
+        <div v-if="pics.length > 0" v-for="(pic, i) in pics" :key="pic.name" class="h-[50vw] w-[30vw]">
+          <button @click="toggleModal(i)">
+            <img class="object-cover object-center rounded h-[50vw] w-[30vw]" :src="pic.file.url" alt="subscribe-violin"/>
+          </button>
         </div>
-      <div class="flex gap-5 flex-wrap align-center pb-16" style="border-bottom: #61524C solid 1px">
+        <div v-else>
+          <img class="object-cover object-center rounded h-[50vw] w-[30vw]" :src="instrument.previewImage.url" alt="subscribe-violin"/>
+        </div>
       </div>
     </div>
   </section>
@@ -119,7 +123,7 @@ function closeModal() {
     </div>
   </div>
   <section>
-    <div class="w-[90vw] m-auto pb-16" style="border-bottom: #61524C solid 1px">
+    <div class="w-[90vw] m-auto mt-20 py-16" style="border-bottom: #61524C solid 1px; border-top: #61524C solid 1px">
       <div class="flex w-full gap-[10vw]">
         <H2 title-italic="Link" title-reg="Video" class="pb-12" color-italic="h-orange" color-reg="h-orange"/>
         <div class="flex flex-col gap-2">
@@ -136,9 +140,6 @@ function closeModal() {
           <audio v-for="audio in audios" :key="audio.name" :src="audio.file.url" controls>
           </audio>
         </div>
-      </div>
-      <div class="w-full mt-16">
-        <BackButton content="Back to the owner profile" background="bg-transparent" :back="true"/>
       </div>
     </div>
   </section>

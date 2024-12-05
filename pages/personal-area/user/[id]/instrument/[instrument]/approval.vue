@@ -97,6 +97,9 @@ function downloadPic(picName:string, url:string) {
   <div class="flex flex-col gap-4 py-16 relative">
     <div v-if="isLoading === true">Loading...</div>
     <div v-else>
+      <div class="w-full mb-4">
+        <BackButton content="Back" background="bg-transparent" :back="true"/>
+      </div>
       <div class="w-full bg-white rounded shadow-md p-4 font-regular flex flex-col gap-4">
         <div class="order-1">
           <div class="pt-2 pb-4 px-4 font-medium">
@@ -357,9 +360,6 @@ function downloadPic(picName:string, url:string) {
         </div>
       </Accordion>
 
-    </div>
-    <div class="w-full mt-12">
-      <BackButton content="Back to the instrument profile" background="bg-transparent" :back="true"/>
     </div>
   </div>
 </template>

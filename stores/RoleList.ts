@@ -63,13 +63,16 @@ export const useRoleListStore = defineStore('usersStore', {
                     method: 'post',
                     body: {instrumentsIds}
                 })
+
                 const singleUser = this.users.filter(el => el.objectId === id)[0];
                 const index = this.users.indexOf(singleUser);
                 this.users[index].instruments.forEach(el => {
                     el.pics = [];
-                    for(let i = 0; i < pics.length; i++) {
-                        if(el.objectId === pics[i].instrument.objectId) {
-                            el.pics.push(pics[i])
+                    if(pics.length > 0) {
+                        for (let i = 0; i < pics.length; i++) {
+                            if (el.objectId === pics[i].instrument.objectId) {
+                                el.pics.push(pics[i])
+                            }
                         }
                     }
                 })

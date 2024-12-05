@@ -18,7 +18,7 @@
   });
   const companyName = computed(() => {
     if(props.type === 'company') {
-      const arr = props.user[0].company.split(' ');
+      const arr = props.user.company.split(' ');
       if(arr.length === 2) {
         return arr;
       } else if(arr.length === 1) {
@@ -36,27 +36,30 @@
 <template>
   <div v-if="status === 'pending'">Loading...</div>
   <div v-else class="w-[90vw] m-auto pb-16 flex flex-col gap-8">
-    <div class="w-full h-[90vh] pt-32 mb-20 flex gap-12">
-      <div>
-        <img class="w-[350px] h-[500px] rounded object-cover" :src="user.avatar.url" alt="public-profile-image"/>
+    <div class="w-full pt-32 mb-20">
+      <div class="w-full">
+        <BackButton content="Back" background="bg-transparent" :back="true"/>
       </div>
-      <div class="w-2/3">
-        <H2 v-if="props.type === 'persona'" :title-italic="`${user.name}`" :title-reg="`${user.lastname}`" class="pt-8 pb-12" :color-italic="`${color}`" :color-reg="`${color}`"/>
-        <H2 v-else :title-italic="`${companyName}`" :title-reg="`${companyName[1]}`" class="pt-4 pb-12" :color-italic="`${color}`" :color-reg="`${color}`" />
-        <div>
-          <p>{{user.bio}}</p>
-        </div>
-        <div class="mt-12 flex gap-12">
+      <div class="flex gap-12">
+        <img class="w-[350px] h-[500px] rounded object-cover" :src="user.avatar.url" alt="public-profile-image"/>
+        <div class="w-2/3">
+          <H2 v-if="props.type === 'persona'" :title-italic="`${user.name}`" :title-reg="`${user.lastname}`" class="pt-8 pb-12" :color-italic="`${color}`" :color-reg="`${color}`"/>
+          <H2 v-else :title-italic="`${companyName[0]}`" :title-reg="`${companyName[1]}`" class="pt-4 pb-12" :color-italic="`${color}`" :color-reg="`${color}`" />
           <div>
-            <h3 :class="`font-italic text-${color} text-0.5lg font-medium mb-2`">Contacts</h3>
-            <p class="font-regular"><span>Where to find:</span> {{user.city}}, {{user.country}}</p>
-            <p class="font-regular"><span>Phone:</span> {{user.phone}}</p>
-            <p class="font-regular"><span>Email:</span> {{user.contactMail}}</p>
+            <p>{{user.bio}}</p>
           </div>
-          <div>
-            <h3 :class="`font-italic text-${color} text-0.5lg font-medium mb-2`">Social media</h3>
-            <div class="flex flex-col">
-              <NuxtLink v-for="social in socialMedia" :key="social.link" :to="social.link" class="font-regular">{{social.link}}</NuxtLink>
+          <div class="mt-12 flex gap-12">
+            <div>
+              <h3 :class="`font-italic text-${color} text-0.5lg font-medium mb-2`">Contacts</h3>
+              <p class="font-regular"><span>Where to find:</span> {{user.city}}, {{user.country}}</p>
+              <p class="font-regular"><span>Phone:</span> {{user.phone}}</p>
+              <p class="font-regular"><span>Email:</span> {{user.contactMail}}</p>
+            </div>
+            <div>
+              <h3 :class="`font-italic text-${color} text-0.5lg font-medium mb-2`">Social media</h3>
+              <div class="flex flex-col">
+                <NuxtLink v-for="social in socialMedia" :key="social.link" :to="social.link" class="font-regular">{{social.link}}</NuxtLink>
+              </div>
             </div>
           </div>
         </div>
@@ -70,9 +73,6 @@
           <InstrumentItem v-else :instrument=item />
         </li>
       </ul>
-    </div>
-    <div class="w-full mt-16">
-      <BackButton content="Back to the full list" background="bg-transparent" :back="true"/>
     </div>
   </div>
 </template>

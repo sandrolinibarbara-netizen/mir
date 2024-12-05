@@ -127,7 +127,12 @@ function closeModal() {
 
 <template>
   <div class="flex flex-col gap-4 py-16">
-    <h3 class="font-regular text-3xl pb-4 pl-2">&lt; {{singleUser.type.toUpperCase()}} LIST / {{companyName ?? fullName}}</h3>
+    <h3 class="font-regular text-3xl pb-4 pl-2">
+      <button @click="$router.back()">&lt;</button>
+      {{singleUser.type.toUpperCase()}} LIST / {{companyName ?? fullName}}</h3>
+    <div class="w-full">
+      <BackButton content="Back" background="bg-transparent" :back="true"/>
+    </div>
     <v-card class="w-full px-8 py-8 font-regular">
       <div class="flex gap-4">
         <img class="h-24 w-24 object-cover rounded" :src="singleUser.user.avatar?.url ? singleUser.user.avatar.url : defaultPic" alt="user-avatar"/>
@@ -315,9 +320,6 @@ function closeModal() {
           </v-card>
         </v-tabs-window-item>
       </v-tabs-window>
-    </div>
-    <div class="w-full mt-12">
-      <BackButton content="Back to the full list" background="bg-transparent" :back="true"/>
     </div>
   </div>
 </template>

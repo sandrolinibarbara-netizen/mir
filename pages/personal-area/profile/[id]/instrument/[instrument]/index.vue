@@ -108,6 +108,9 @@ function closeModal() {
 
 <template>
   <div class="flex flex-col gap-4 py-16">
+    <div class="w-full">
+      <BackButton content="Back" background="bg-transparent" :back="true"/>
+    </div>
     <h3 class="font-regular text-3xl pb-4 pl-2">INSTRUMENT PROFILE</h3>
     <v-card class="w-full px-8 py-8 font-regular">
       <div class="flex gap-4">
@@ -344,9 +347,6 @@ function closeModal() {
         </v-tabs-window-item>
       </v-tabs-window>
     </div>
-      <div class="w-full mt-12">
-        <BackButton content="Back to the instruments list" background="bg-transparent" :back="true"/>
-      </div>
   </div>
 </template>
 

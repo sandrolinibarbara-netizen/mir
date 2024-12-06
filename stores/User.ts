@@ -230,6 +230,20 @@ export const useUserStore = defineStore('userStore', {
                 }
                 this.userData = user;
                 await this.getOldSubs(id);
+                this.userData.updatedInfo = {
+                    name: this.userData.user.name,
+                    lastname: this.userData.user.lastname,
+                    company: this.userData.user.company,
+                    birthday: useDateFormat(this.userData.user.birthday.iso, 'YYYY-MM-DD').value,
+                    vat: this.userData.user.vat,
+                    fiscalCode: this.userData.user.fiscalCode,
+                    phone: this.userData.user.phone,
+                    contactMail: this.userData.user.contactMail,
+                    city: this.userData.user.city,
+                    country: this.userData.user.country,
+                    bio: this.userData.user.bio,
+                    notifications: this.userData.user.notifications
+                }
                 this.isLoading = false;
             } catch(error) {
                 console.log(error.message)

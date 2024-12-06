@@ -4,8 +4,10 @@
 
   const userStore = useUserStore();
   userStore.getAllUserInfo(id);
-  const {userData, isLoading} = storeToRefs(userStore)
-  console.log('halo from the wrong place', userData)
+  const {userData, isLoading} = storeToRefs(userStore);
+  const saveInfoDisabled = ref(true);
+  const saveNotificationsDisabled = ref(true);
+
   const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
   const userStatus = {status: ['Active', 'Expired', 'Disabled'], user: 'subbed'}
   const tab = ref();
@@ -80,6 +82,39 @@
 
   function closeModal() {
     showFullPicModal.value = false;
+  }
+
+  function submit(data: 'info' | 'notifications') {
+    switch(data) {
+      case 'info':
+        const infosMap = new Map(Object.entries(userData.value.updatedInfo));
+        for (let [key, value] of infosMap.entries()) {
+          if(value === "") {
+            infosMap.set(key, undefined);
+          }
+        }
+        console.log(infosMap, userData.value)
+        break;
+      case 'notifications':
+        break;
+    }
+  }
+
+  function reset() {
+    userData.value.updatedInfo = {
+      name: userData.value.user.name,
+      lastname: userData.value.user.lastname,
+      company: userData.value.user.company,
+      birthday: useDateFormat(userData.value.user.birthday.iso, 'YYYY-MM-DD').value,
+      vat: userData.value.user.vat,
+      fiscalCode: userData.value.user.fiscalCode,
+      phone: userData.value.user.phone,
+      contactMail: userData.value.user.contactMail,
+      city: userData.value.user.city,
+      country: userData.value.user.country,
+      bio: userData.value.user.bio,
+    }
+    saveInfoDisabled.value = false;
   }
 
 </script>
@@ -279,7 +314,83 @@
           </v-tabs-window-item>
           <v-tabs-window-item :value=4>
             <v-card title="Settings" >
-
+              <div class="flex flex-col gap-2 mb-4">
+                <Accordion question="Personal info" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
+                  <table class="w-full">
+                    <tbody class="text-sm">
+                    <tr>
+                      <td class="px-6">Name</td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.name" @input="saveInfoDisabled = false"/></td>
+                    </tr>
+                    <tr>
+                      <td class="px-6">Last name</td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.lastname" @input="saveInfoDisabled = false"/></td>
+                    </tr>
+                    <tr>
+                      <td class="px-6">Company</td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.company" @input="saveInfoDisabled = false"/></td>
+                    </tr>
+                    <tr>
+                      <td class="px-6">Birthday</td>
+                      <td class="py-3"><input type="date" class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.birthday" @input="saveInfoDisabled = false"/></td>
+                    </tr>
+                    <tr>
+                      <td class="px-6">VAT</td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.vat" @input="saveInfoDisabled = false"/></td>
+                    </tr>
+                    <tr>
+                      <td class="px-6">Fiscal code</td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.fiscalCode" @input="saveInfoDisabled = false"/></td>
+                    </tr>
+                    <tr>
+                      <td class="px-6">Phone</td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.phone" @input="saveInfoDisabled = false"/></td>
+                    </tr>
+                    <tr>
+                      <td class="px-6">Contact mail</td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.contactMail" @input="saveInfoDisabled = false"/></td>
+                    </tr>
+                    <tr>
+                      <td class="px-6">City</td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.city" @input="saveInfoDisabled = false"/></td>
+                    </tr>
+                    <tr>
+                      <td class="px-6">Country</td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.country" @input="saveInfoDisabled = false"/></td>
+                    </tr>
+                    <tr>
+                      <td class="px-6">Bio</td>
+                      <td class="py-3 pr-6"><textarea class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.bio" @input="saveInfoDisabled = false"/></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                  <div class="w-full flex gap-2 justify-end">
+                    <button :class="`${saveInfoDisabled ? 'bg-slate-100 text-slate-300' : 'bg-slate-300 text-slate-950'} rounded px-2 py-1 text-sm`" @click="reset" :disabled="saveInfoDisabled">Reset</button>
+                    <button :class="`${saveInfoDisabled ? 'bg-slate-100 text-slate-300' : 'bg-sky-600 text-white'} rounded px-2 py-1 text-sm`" @click="submit('info')" :disabled="saveInfoDisabled">Save changes</button>
+                  </div>
+                </Accordion>
+                <Accordion question="Notifications" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
+                  <table class="w-full">
+                    <tbody class="text-sm">
+                    <tr>
+                      <td class="px-6">Receive an email every time MIR updates the approval process of one of your instruments</td>
+                      <td class="py-3"><input type="checkbox" class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.notifications" :checked="userData.updatedInfo.notifications" @input="saveNotificationsDisabled = !saveNotificationsDisabled"/></td>
+                    </tr>
+                    </tbody>
+                  </table>
+                  <div class="w-full flex gap-2 justify-end pt-3">
+                    <button :class="`${saveNotificationsDisabled ? 'bg-slate-100 text-slate-300' : 'bg-sky-600 text-white'} rounded px-2 py-1 text-sm`" @click="submit('notifications')" :disabled="saveNotificationsDisabled">Save changes</button>
+                  </div>
+                </Accordion>
+                <Accordion question="Reset password" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
+                <div class="w-full flex justify-between align-center gap-4 text-sm">
+                  <p>
+                    If you want to reset your password, click on the button. An email will be sent to you with the instructions.
+                  </p>
+                  <button class="bg-sky-600 text-white rounded px-2 py-1 whitespace-nowrap">Reset password</button>
+                </div>
+              </Accordion>
+              </div>
             </v-card>
           </v-tabs-window-item>
         </v-tabs-window>

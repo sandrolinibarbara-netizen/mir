@@ -39,13 +39,13 @@ function toggleModal(modal:string) {
 
 async function sendRequest() {
   sendingRequest.value = 'sending';
-  await userStore.editRequest(instrumentId, request.value)
+  await userStore.editRequest(instrumentId, instrument.name, request.value, userId)
   sendingRequest.value = 'sent';
 }
 
 async function sendApproval() {
   sendingApproval.value = 'sending';
-  await userStore.approveInstrument(userId, instrumentId)
+  await userStore.approveInstrument(userId, instrumentId, instrument.name)
   sendingApproval.value = 'sent';
 }
 

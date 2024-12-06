@@ -787,7 +787,8 @@ export const useUserStore = defineStore('userStore', {
                 console.log(error.message)
             }
         },
-        async editRequest(instrumentId:string, request:string) {
+        async editRequest(instrumentId:string, instrumentName:string, request:string, userId:string) {
+            const allUserStore = useAllUsersStore();
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
             const user = Parse.User.current();
@@ -802,12 +803,25 @@ export const useUserStore = defineStore('userStore', {
 
             try {
                 await action.save();
+                if(allUserStore.users.filter(el => el.user.objectId === userId)[0].user.notifications) {
+                    await $fetch('/api/users/approvalNewStep', {
+                        method: 'post',
+                        body: {
+                            userId: userId,
+                            sessionToken: this.currentUser.token,
+                            action: 'Request',
+                            instrument: instrumentName,
+                            request: request
+                        }
+                    })
+                }
+
             } catch(error) {
                 this.errorMessage = error.message;
                 console.log(error.message)
             }
         },
-        async approveInstrument(userId:string, instrumentId:string) {
+        async approveInstrument(userId:string, instrumentId:string, instrumentName:string) {
             const allUserStore = useAllUsersStore();
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
@@ -831,6 +845,18 @@ export const useUserStore = defineStore('userStore', {
                     }
 
                 })
+                if(allUserStore.users.filter(el => el.user.objectId === userId)[0].user.notifications) {
+                    await $fetch('/api/users/approvalNewStep', {
+                        method: 'post',
+                        body: {
+                            userId: userId,
+                            sessionToken: this.currentUser.token,
+                            action: 'Approval',
+                            instrument: instrumentName,
+                            request: ''
+                        }
+                    })
+                }
                 allUserStore.updateInstrumentStatus(userId, instrumentId, 'Approved')
             } catch(error) {
                 this.errorMessage = error.message;

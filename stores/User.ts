@@ -918,6 +918,30 @@ export const useUserStore = defineStore('userStore', {
                 this.errorMessage = error.message;
                 console.log(error.message)
             }
+        },
+        async updateUserData(arrayMap) {
+            Parse.enableEncryptedUser();
+            Parse.secret = 'QUASO';
+            const user = Parse.User.current();
+
+            for (let [key, value] of arrayMap.entries()) {
+                user.set(key, value);
+                if(key !== 'birthday') {
+                    this.userData.user[key] = this.userData.updatedInfo[key]
+                } else {
+                    this.userData.user.birthday.iso = new Date(this.userData.updatedInfo.birthday).toISOString()
+                }
+            }
+            await user.save();
+
+        },
+        async updateUserNotifications(notifications:boolean) {
+            Parse.enableEncryptedUser();
+            Parse.secret = 'QUASO';
+            const user = Parse.User.current();
+            user.set('notifications', notifications)
+            await user.save();
+            this.userData.user.notifications = this.userData.updatedInfo.notifications
         }
     }
 })

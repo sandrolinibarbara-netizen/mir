@@ -7,6 +7,7 @@
   const {userData, isLoading} = storeToRefs(userStore);
   const saveInfoDisabled = ref(true);
   const saveNotificationsDisabled = ref(true);
+  const isSubmitting = ref(false);
 
   const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
   const userStatus = {status: ['Active', 'Expired', 'Disabled'], user: 'subbed'}
@@ -85,6 +86,7 @@
   }
 
   function submit(data: 'info' | 'notifications') {
+    isSubmitting.value = true;
     switch(data) {
       case 'info':
         const infosMap = new Map(Object.entries(userData.value.updatedInfo));
@@ -92,10 +94,22 @@
           if(value === "") {
             infosMap.set(key, undefined);
           }
+          if(value === userData.value.user[key] || (key === 'birthday' && new Date(value).toISOString() === userData.value.user.birthday.iso)) {
+            infosMap.delete(key)
+          }
+          if(key === 'birthday' && new Date(value).toISOString() !== userData.value.user.birthday.iso) {
+            infosMap.set(key, new Date(value))
+          }
         }
-        console.log(infosMap, userData.value)
+        userStore.updateUserData(infosMap);
+        saveInfoDisabled.value = true;
+        isSubmitting.value = false;
         break;
       case 'notifications':
+        isSubmitting.value = true;
+        userStore.updateUserNotifications(userData.value.updatedInfo.notifications)
+        saveNotificationsDisabled.value = true;
+        isSubmitting.value = false;
         break;
     }
   }
@@ -320,51 +334,56 @@
                     <tbody class="text-sm">
                     <tr>
                       <td class="px-6">Name</td>
-                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.name" @input="saveInfoDisabled = false"/></td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.name" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
                     <tr>
                       <td class="px-6">Last name</td>
-                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.lastname" @input="saveInfoDisabled = false"/></td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.lastname" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
                     <tr>
                       <td class="px-6">Company</td>
-                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.company" @input="saveInfoDisabled = false"/></td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.company" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
                     <tr>
                       <td class="px-6">Birthday</td>
-                      <td class="py-3"><input type="date" class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.birthday" @input="saveInfoDisabled = false"/></td>
+                      <td class="py-3"><input type="date" class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.birthday" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
                     <tr>
                       <td class="px-6">VAT</td>
-                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.vat" @input="saveInfoDisabled = false"/></td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.vat" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
                     <tr>
                       <td class="px-6">Fiscal code</td>
-                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.fiscalCode" @input="saveInfoDisabled = false"/></td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.fiscalCode" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
                     <tr>
                       <td class="px-6">Phone</td>
-                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.phone" @input="saveInfoDisabled = false"/></td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.phone" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
                     <tr>
                       <td class="px-6">Contact mail</td>
-                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.contactMail" @input="saveInfoDisabled = false"/></td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.contactMail" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
                     <tr>
                       <td class="px-6">City</td>
-                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.city" @input="saveInfoDisabled = false"/></td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.city" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
                     <tr>
                       <td class="px-6">Country</td>
-                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.country" @input="saveInfoDisabled = false"/></td>
+                      <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.country" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
                     <tr>
                       <td class="px-6">Bio</td>
-                      <td class="py-3 pr-6"><textarea class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.bio" @input="saveInfoDisabled = false"/></td>
+                      <td class="py-3 pr-6"><textarea class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.bio" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
                     </tbody>
                   </table>
-                  <div class="w-full flex gap-2 justify-end">
+                  <div v-if="isSubmitting" class="w-full flex gap-2 justify-end">
+                    <div class="rounded px-2 py-1 bg-gray-200">
+                      <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
+                    </div>
+                  </div>
+                  <div v-else class="w-full flex gap-2 justify-end">
                     <button :class="`${saveInfoDisabled ? 'bg-slate-100 text-slate-300' : 'bg-slate-300 text-slate-950'} rounded px-2 py-1 text-sm`" @click="reset" :disabled="saveInfoDisabled">Reset</button>
                     <button :class="`${saveInfoDisabled ? 'bg-slate-100 text-slate-300' : 'bg-sky-600 text-white'} rounded px-2 py-1 text-sm`" @click="submit('info')" :disabled="saveInfoDisabled">Save changes</button>
                   </div>
@@ -378,7 +397,12 @@
                     </tr>
                     </tbody>
                   </table>
-                  <div class="w-full flex gap-2 justify-end pt-3">
+                  <div v-if="isSubmitting" class="w-full flex gap-2 justify-end">
+                    <div class="rounded px-2 py-1 bg-gray-200">
+                      <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
+                    </div>
+                  </div>
+                  <div v-else class="w-full flex gap-2 justify-end pt-3">
                     <button :class="`${saveNotificationsDisabled ? 'bg-slate-100 text-slate-300' : 'bg-sky-600 text-white'} rounded px-2 py-1 text-sm`" @click="submit('notifications')" :disabled="saveNotificationsDisabled">Save changes</button>
                   </div>
                 </Accordion>

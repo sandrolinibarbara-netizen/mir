@@ -1,5 +1,6 @@
 <script setup lang="ts">
-
+  const userStore = useUserStore();
+  const {currentUser} = storeToRefs(userStore);
 </script>
 
 <template>
@@ -9,7 +10,7 @@
     </div>
 
     <div class="text-sm w-full flex flex-col align-center justify-center">
-      <NuxtLink to="/" class="text-braun">Go to your personal area</NuxtLink>
+      <NuxtLink :to='`/personal-area/temporary/${currentUser.id}`' class="text-braun">Go to your personal area</NuxtLink>
       <div class="my-4 w-[200px]" style="border-bottom: #0f172a solid 1px"></div>
       <p>Go back to <NuxtLink to="/" class="text-braun">home</NuxtLink></p>
     </div>

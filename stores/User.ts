@@ -172,11 +172,14 @@ export const useUserStore = defineStore('userStore', {
         },
         async destroyUser() {
             try {
+                await Parse.User.logOut();
                 await $fetch('/api/user/destroy', {
                     method: 'post',
                     body: {sessionToken: this.currentUser.token, userId: this.currentUser.id}
                 });
-                await navigateTo('/');
+                await navigateTo('/account-deleted');
+                this.$reset();
+                localStorage.clear();
             } catch(error) {
                 this.errorMessage = error.message;
                 console.log(error.message)

@@ -5,6 +5,11 @@ const userStore = useUserStore();
 const router = useRoute();
 const id = router.params.id;
 const [user, sub] = await userStore.getUser(id);
+
+function deleteAccount() {
+  // modal
+  userStore.destroyUser();
+}
 </script>
 
 <template>
@@ -33,7 +38,7 @@ const [user, sub] = await userStore.getUser(id);
           <td></td>
           <td></td>
           <td class="py-4 text-end">
-            <v-chip color="#F44336" variant="flat"><button>Delete user</button></v-chip>
+            <button @click="deleteAccount" class="rounded px-2 py-1 whitespace-nowrap text-white bg-red-600">Delete account</button>
           </td>
         </tr>
         </tbody>

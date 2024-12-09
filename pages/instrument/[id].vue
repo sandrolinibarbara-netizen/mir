@@ -127,7 +127,7 @@ function closeModal() {
       <div class="flex w-full gap-[10vw]">
         <H2 title-italic="Link" title-reg="Video" class="pb-12" color-italic="h-orange" color-reg="h-orange"/>
         <div class="flex flex-col gap-2">
-          <ButtonCta v-for="link in links" :key="link.name" :to="link.name" color="h-orange" :content="link.display" :border="true"/>
+          <ButtonCta v-for="link in links" :key="link.name" :to="link.name" color="h-orange" :content="link.display" :border="true" class="max-w-[90%]"/>
         </div>
       </div>
     </div>

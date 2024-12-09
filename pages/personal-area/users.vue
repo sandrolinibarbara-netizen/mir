@@ -16,7 +16,7 @@ console.log(users)
 
 //not working
 if(!userStore.currentUser.id) {
-  userStore.restoreSession();
+  userStore.getSession();
   allUsersStore.fetchAllUsers()
 } else {
   allUsersStore.fetchAllUsers()

@@ -9,6 +9,7 @@ type UserStore = {
     errorMessage: string,
     fullName: string,
     isLogged: boolean,
+    isLoadingUser: boolean,
     isLoading: boolean,
     processTurn?: boolean
 }
@@ -78,6 +79,7 @@ export const useUserStore = defineStore('userStore', {
         errorMessage: '',
         fullName: '',
         isLogged: false,
+        isLoadingUser: false,
         isLoading: false,
         processTurn: false
     }),
@@ -114,8 +116,8 @@ export const useUserStore = defineStore('userStore', {
                         sub[0].set("isActive", false);
                         sub[0].set("userStatus", {className: "UserStatus", objectId: '8iPJOBYPfY', __type: "Pointer"})
                         await sub[0].save();
-                        this.currentUser.sub = sub[0];
                     }
+                    this.currentUser.sub = {isActive: sub[0].get("isActive"), endDate: sub[0].get('endDate')};
                 }
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
@@ -200,13 +202,13 @@ export const useUserStore = defineStore('userStore', {
                 this.errorMessage = "";
             }
         },
-        async restoreSession() {
+        async getSession() {
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
             const user = Parse.User.current();
 
             if(user) {
-                this.isLoading = true;
+                this.isLoadingUser = true;
                 const token = user.getSessionToken();
                 const roleQuery = new Parse.Query(Parse.Role);
                 roleQuery.equalTo('users', user);
@@ -229,9 +231,11 @@ export const useUserStore = defineStore('userStore', {
                         this.fullName = user.get('username')
                     }
                     this.isLogged = true;
-                    this.isLoading = false;
+                    this.isLoadingUser = false;
                 } catch(error) {
                     this.errorMessage = error.message;
+                    this.isLoadingUser = false;
+                } finally {
                     this.isLoading = false;
                 }
             }

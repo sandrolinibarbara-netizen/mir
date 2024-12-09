@@ -1,14 +1,26 @@
 <script setup lang="ts">
-
 import {useRoleListStore} from "@/stores/RoleList";
 
 type Type = {
   role: 'constructors' | 'collectors',
   type: 'persona' | 'company'
 }
-const props = defineProps<Type>()
+const route = useRoute();
+const props = defineProps<Type>();
+const userStore = useUserStore();
 const rolesStore = useRoleListStore();
-rolesStore.fetch(props.role, props.type);
+const {currentUser} = storeToRefs(userStore);
+const isLoadingUser = ref(false);
+
+if(!currentUser.value.id) {
+  console.log('quaso')
+  isLoadingUser.value = true
+  await userStore.getSession();
+  setTimeout(runMiddleware, 400)
+} else if(currentUser.value.id && currentUser.value.role) {
+  rolesStore.fetch(props.role, props.type);
+}
+
 const {role, displayed, isLoading, min, max, types} = storeToRefs(rolesStore);
 const color = computed(() => {
   return role.value === 'constructors'
@@ -27,11 +39,26 @@ const title = computed(() => {
 })
 const range = ref();
 
+async function runMiddleware() {
+  if(!currentUser.value.role && (
+      route.path === '/constructors/persona'
+      || route.path === '/constructors/company'
+      || route.path === '/collectors/persona'
+      || route.path === '/collectors/company')) {
+    await navigateTo('/archive-denied');
+  } else if(currentUser.value.role) {
+    rolesStore.fetch(props.role, props.type);
+  }
+  isLoadingUser.value = false;
+}
+
 </script>
 
 <template>
-  <div v-if="isLoading === true" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
-  <ListPage v-else :title="title" :data=displayed :color="`${color}`" :type-user="`${type}`" :user="props.role">
+  <div v-if="isLoadingUser" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
+  <div v-else>
+    <div v-if="isLoading === true" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
+    <ListPage v-else :title="title" :data=displayed :color="`${color}`" :type-user="`${type}`" :user="props.role">
     <div class="w-1/3 font-regular text-lg mt-8">
       <h4 class="text-slate-950 mr-20 pb-2" style="border-bottom: #0a0a0a solid 1px">Starts with</h4>
       <div class="flex flex-wrap gap-1 w-2/4 pt-2 text-slate-400">
@@ -64,6 +91,7 @@ const range = ref();
       <ButtonCta content="Reset filters" color="h-orange" :border="true" :onclick="rolesStore.resetFilter" :click="true"/>
     </div>
   </ListPage>
+  </div>
 </template>
 
 <style scoped lang="scss">

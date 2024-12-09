@@ -162,6 +162,14 @@ export const useUserStore = defineStore('userStore', {
                 this.errorMessage = "Privacy policy has to be accepted before proceeding."
             }
         },
+        async resetPassword(email:string) {
+            try {
+                await Parse.User.requestPasswordReset(email);
+            } catch(error) {
+                this.errorMessage = error.message;
+                console.log(error.message)
+            }
+        },
         async logout() {
             try {
                 await Parse.User.logOut();
@@ -934,7 +942,6 @@ export const useUserStore = defineStore('userStore', {
         },
         async getOldSubs(id:string) {
             try {
-                console.log('quaso')
                 const oldSubs = await $fetch(`/api/user/oldSubs/${id}`);
                 oldSubs.forEach(el => {
                     el.status = 'Expired'

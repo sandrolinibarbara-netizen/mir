@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import PwResetButton from "@/components/PwResetButton.vue";
+
 const userStore = useUserStore();
 const router = useRoute();
 const id = router.params.id;
 const [user, sub] = await userStore.getUser(id);
-console.log(user, sub)
 </script>
 
 <template>
@@ -16,9 +17,6 @@ console.log(user, sub)
         <tr class="w-full" style="border-bottom: #020617 solid 1px">
           <td class="py-4 w-[25%]">Username</td>
           <td class="w-[45%]">{{user.username}}</td>
-          <td class="w-[30%] text-end">
-            <v-chip color="primary"><button>Change username</button></v-chip>
-          </td>
         </tr>
         <tr style="border-bottom: #020617 solid 1px">
           <td class="py-4">Email</td>
@@ -28,7 +26,7 @@ console.log(user, sub)
           <td class="py-4">Password</td>
           <td>********</td>
           <td class="text-end">
-            <v-chip color="primary"><button>Change password</button></v-chip>
+            <PwResetButton :email="user.email"/>
           </td>
         </tr>
         <tr>

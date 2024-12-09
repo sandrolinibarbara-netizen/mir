@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import PwResetButton from "@/components/PwResetButton.vue";
+
   const router = useRoute();
   const id = router.params.id;
 
@@ -333,6 +335,14 @@
                   <table class="w-full">
                     <tbody class="text-sm">
                     <tr>
+                      <td class="px-6">Username</td>
+                      <td class="py-3">{{userData.user.username}}</td>
+                    </tr>
+                    <tr>
+                      <td class="px-6">Email</td>
+                      <td class="py-3">{{userData.user.email}}</td>
+                    </tr>
+                    <tr>
                       <td class="px-6">Name</td>
                       <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.name" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
@@ -411,7 +421,7 @@
                   <p>
                     If you want to reset your password, click on the button. An email will be sent to you with the instructions.
                   </p>
-                  <button class="bg-sky-600 text-white rounded px-2 py-1 whitespace-nowrap">Reset password</button>
+                  <PwResetButton :email="userData.user.email" />
                 </div>
               </Accordion>
               </div>

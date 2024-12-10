@@ -1,4 +1,4 @@
-import {  defineStore } from 'pinia';
+import { defineStore } from "pinia";
 import Parse from "~/parseClient"
 import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request, DeletedMedia} from "@/composables/types";
 
@@ -239,10 +239,20 @@ export const useUserStore = defineStore('userStore', {
             }
         },
         async getUser(id:string) {
-            return await $fetch(`/api/users/${id}`, {
-                method: 'post',
-                body: {sessionToken: this.currentUser.token}
-            });
+            this.isLoading = true;
+            try {
+                const [user, sub] = await $fetch(`/api/users/${id}`, {
+                    method: 'post',
+                    body: {sessionToken: this.currentUser.token}
+                });
+                this.userData = user;
+                this.currentUser.sub = sub;
+                this.isLoading = false;
+
+            } catch(error) {
+                this.errorMessage = error.message;
+                this.isLoading = false;
+            }
         },
         async getSub(id:string) {
             this.isLoading = true;
@@ -250,6 +260,8 @@ export const useUserStore = defineStore('userStore', {
             this.isLoading = false;
         },
         getUserFullname() {
+            Parse.enableEncryptedUser();
+            Parse.secret = 'QUASO';
             const user = Parse.User.current();
             if(user.get('name') !== undefined) {
                 this.fullName = user.get('name') + " " + user.get('lastname');

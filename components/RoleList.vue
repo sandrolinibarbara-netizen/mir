@@ -6,13 +6,13 @@ type Type = {
   role: 'constructors' | 'collectors',
   type: 'persona' | 'company'
 }
-const route = useRoute();
+
 const props = defineProps<Type>();
 const userStore = useUserStore();
 const rolesStore = useRoleListStore();
 const {currentUser} = storeToRefs(userStore);
 
-if(!currentUser.value.id) {
+if(!currentUser.value.id || !currentUser.value.role) {
   runMiddleware();
 } else if(currentUser.value.id && currentUser.value.role) {
   rolesStore.fetch(props.role, props.type);
@@ -37,14 +37,10 @@ const title = computed(() => {
 const range = ref();
 
 async function runMiddleware() {
-  if(!currentUser.value.role && (
-      route.path === '/constructors/persona'
-      || route.path === '/constructors/company'
-      || route.path === '/collectors/persona'
-      || route.path === '/collectors/company')) {
+  if(!currentUser.value.role) {
     await navigate('/archive-denied');
   } else if(currentUser.value.role) {
-    rolesStore.fetch(props.role, props.type);
+    await rolesStore.fetch(props.role, props.type);
   }
 }
 

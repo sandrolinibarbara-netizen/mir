@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {useRoleListStore} from "@/stores/RoleList";
+import {navigate} from "@/composables/navigate";
 
 type Type = {
   role: 'constructors' | 'collectors',
@@ -12,7 +13,7 @@ const rolesStore = useRoleListStore();
 const {currentUser} = storeToRefs(userStore);
 
 if(!currentUser.value.id) {
-  await runMiddleware();
+  runMiddleware();
 } else if(currentUser.value.id && currentUser.value.role) {
   rolesStore.fetch(props.role, props.type);
 }
@@ -41,7 +42,7 @@ async function runMiddleware() {
       || route.path === '/constructors/company'
       || route.path === '/collectors/persona'
       || route.path === '/collectors/company')) {
-    await navigateTo('/archive-denied')
+    await navigate('/archive-denied');
   } else if(currentUser.value.role) {
     rolesStore.fetch(props.role, props.type);
   }

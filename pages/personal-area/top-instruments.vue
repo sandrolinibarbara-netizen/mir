@@ -1,9 +1,14 @@
 <script setup lang="ts">
+import {navigate} from "@/composables/navigate";
+
 definePageMeta({
   layout: 'backoffice',
-  middleware: ['backoffice']
 });
   const userStore = useUserStore();
+  const {currentUser} = storeToRefs(userStore);
+  if(currentUser.value.role !== 'Admin') {
+    navigate('/permission-denied');
+  }
   const topInstrumentsChecks = ref([]);
   const displayed = ref([]);
   const types = ref([]);

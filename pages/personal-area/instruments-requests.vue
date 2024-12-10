@@ -1,11 +1,15 @@
 <script setup lang="ts">
+import {navigate} from "@/composables/navigate";
+
 definePageMeta({
   layout: 'backoffice',
-  middleware: ['backoffice']
 });
-
-  const {data: instruments, status} = useLazyFetch('/api/instruments/pending');
-  console.log(instruments)
+const userStore = useUserStore();
+const {currentUser} = storeToRefs(userStore);
+if(currentUser.value.role !== 'Admin') {
+  navigate('/permission-denied');
+}
+const {data: instruments, status} = useLazyFetch('/api/instruments/pending');
 const headers = [
   {title: '', key: 'preview'},
   {title: 'Name', key: 'name', value: 'name'},

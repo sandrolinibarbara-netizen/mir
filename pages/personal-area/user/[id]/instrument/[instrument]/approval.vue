@@ -1,21 +1,28 @@
 <script setup lang="ts">
 
+import {navigate} from "@/composables/navigate";
+
 definePageMeta({
   layout: 'backoffice',
-  middleware: ['backoffice']
 })
 
 const router = useRoute();
 const userId = router.params.id;
 const instrumentId = router.params.instrument;
+
 const allUsersStore = useAllUsersStore();
-const userStore = useUserStore();
 const {users} = storeToRefs(allUsersStore);
+const userStore = useUserStore();
+const {currentUser, processTurn, isLoading} = storeToRefs(userStore);
+
+if(currentUser.value.role !== 'Admin') {
+  navigate('/permission-denied');
+}
+
 const singleUser = users.value.filter(el => el.user.objectId === userId)[0];
 const instrument = singleUser.instruments.filter(el => el.objectId === instrumentId)[0];
 const lastAction = instrument.process[instrument.process.length - 1];
 userStore.isYourTurn(instrument.process[instrument.process.length - 1].agent.objectId)
-const {currentUser, processTurn, isLoading} = storeToRefs(userStore);
 const showFullPicModal = ref(false);
 const carouselIndex = ref(0);
 const carouselImage = ref({src:'/', alt:''})

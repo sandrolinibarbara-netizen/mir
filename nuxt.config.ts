@@ -133,12 +133,14 @@ export default defineNuxtConfig({
   build: {
     transpile: ['vuetify'],
   },
+
   postcss: {
     plugins: {
       tailwindcss: {},
       autoprefixer: {},
     },
   },
+
   tailwindcss: {
     cssPath: ['~/assets/css/tailwind.css', { injectPosition: "first" }],
     configPath: 'tailwind.config',
@@ -148,7 +150,9 @@ export default defineNuxtConfig({
     config: {},
     viewer: true,
   },
+
   modules: ['@vueuse/nuxt', '@nuxtjs/i18n', '@nuxtjs/device', '@pinia/nuxt', 'pinia-plugin-persistedstate/nuxt', '@nuxtjs/tailwindcss', 'nuxt-nodemailer'],
+
   nodemailer: {
     from: '"MIR" <hello@kapeeto.com>',
     host: 'mail.kapeeto.com',
@@ -162,9 +166,12 @@ export default defineNuxtConfig({
       ciphers:'SSLv3'
     }
   },
+
   runtimeConfig: {
     appId: process.env.APP_ID,
     jsKey: process.env.JS_KEY
   },
-  ssr: true
+
+  ssr: true,
+  compatibilityDate: '2024-12-10'
 })

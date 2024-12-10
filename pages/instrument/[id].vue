@@ -1,7 +1,16 @@
 <script setup lang="ts">
 
+import {navigate} from "@/composables/navigate";
+
 const router = useRoute();
 const id = router.params.id;
+const userStore = useUserStore();
+const {currentUser} = storeToRefs(userStore);
+
+if(!currentUser.value.role) {
+  await navigate('/archive-denied');
+}
+
 const roleStore = useRoleListStore();
 const {role, users} = storeToRefs(roleStore);
 const instrument = computed(() => {

@@ -2,8 +2,10 @@ import { defineStore } from 'pinia';
 
 type RoleList = {
     users: any,
+    displayedUser: any,
+    displayedInstrument: any,
     displayed: any,
-    role: 'collectors' | 'constructors' | undefined,
+    role: string,
     min: number,
     max: number
     types: string[],
@@ -12,7 +14,9 @@ type RoleList = {
 export const useRoleListStore = defineStore('usersStore', {
     state: ():RoleList => ({
         users: [],
-        role: undefined,
+        displayedUser: {},
+        displayedInstrument: {},
+        role: '',
         displayed: [],
         min: 0,
         max: 0,
@@ -48,11 +52,10 @@ export const useRoleListStore = defineStore('usersStore', {
             this.users = users;
             this.displayed = users;
             this.isLoading = false
-            console.log(users, years)
         },
-        async getAllInstrumentsPics(id:string) {
+        async getAllInstrumentsInfos(id:string) {
             this.isLoading = true;
-            const instrumentsIds = [];
+            const instrumentsIds:any[] = [];
             for(let i = 0; i < this.users.length; i++) {
                 if(this.users[i].objectId === id) {
                     this.users[i].instruments.forEach(el => instrumentsIds.push(el.objectId));
@@ -76,9 +79,12 @@ export const useRoleListStore = defineStore('usersStore', {
                         }
                     }
                 })
+                this.users[index].socialMedia = await $fetch(`/api/user/socialMedia/${this.users[index].objectId}`);
+                this.displayedUser = this.users[index];
                 this.isLoading = false;
             } catch(error) {
                 console.log(error.message)
+                await navigateTo('/');
             }
         },
         startsWith(letter:string, type:'persona'|'company') {
@@ -135,5 +141,8 @@ export const useRoleListStore = defineStore('usersStore', {
         resetFilter() {
             this.displayed = this.users;
         }
+    },
+    persist: {
+        storage: piniaPluginPersistedstate.cookies(),
     }
 })

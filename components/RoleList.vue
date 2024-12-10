@@ -12,13 +12,14 @@ const userStore = useUserStore();
 const rolesStore = useRoleListStore();
 const {currentUser} = storeToRefs(userStore);
 
-if(!currentUser.value.id || !currentUser.value.role) {
-  runMiddleware();
-} else if(currentUser.value.id && currentUser.value.role) {
+if(!currentUser.value.role) {
+  await navigate('/archive-denied');
+} else {
   rolesStore.fetch(props.role, props.type);
 }
 
-const {role, displayed, isLoading, min, max, types} = storeToRefs(rolesStore);
+const {role, displayed, isLoading, min, max, types, users} = storeToRefs(rolesStore);
+  console.log(currentUser.value.id, users.value)
 const color = computed(() => {
   return role.value === 'constructors'
       ? 'h-orange'
@@ -36,13 +37,6 @@ const title = computed(() => {
 })
 const range = ref();
 
-async function runMiddleware() {
-  if(!currentUser.value.role) {
-    await navigate('/archive-denied');
-  } else if(currentUser.value.role) {
-    await rolesStore.fetch(props.role, props.type);
-  }
-}
 
 </script>
 

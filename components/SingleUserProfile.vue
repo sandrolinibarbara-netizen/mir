@@ -6,7 +6,10 @@
 
   const userStore = useUserStore();
   userStore.getAllUserInfo(id);
-  const {userData, isLoading} = storeToRefs(userStore);
+  const {currentUser, userData, isLoading} = storeToRefs(userStore);
+  if(currentUser.value.id !== id) {
+    await navigateTo('/permission-denied')
+  }
   const saveInfoDisabled = ref(true);
   const saveNotificationsDisabled = ref(true);
   const isSubmitting = ref(false);

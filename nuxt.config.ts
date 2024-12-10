@@ -148,7 +148,7 @@ export default defineNuxtConfig({
     config: {},
     viewer: true,
   },
-  modules: ['@vueuse/nuxt', '@nuxtjs/i18n', '@nuxtjs/device', '@pinia/nuxt', '@nuxtjs/tailwindcss', 'nuxt-nodemailer'],
+  modules: ['@vueuse/nuxt', '@nuxtjs/i18n', '@nuxtjs/device', '@pinia/nuxt', 'pinia-plugin-persistedstate/nuxt', '@nuxtjs/tailwindcss', 'nuxt-nodemailer'],
   nodemailer: {
     from: '"MIR" <hello@kapeeto.com>',
     host: 'mail.kapeeto.com',

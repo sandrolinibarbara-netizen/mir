@@ -10,13 +10,9 @@ const props = defineProps<Type>();
 const userStore = useUserStore();
 const rolesStore = useRoleListStore();
 const {currentUser} = storeToRefs(userStore);
-const isLoadingUser = ref(false);
 
 if(!currentUser.value.id) {
-  console.log('quaso')
-  isLoadingUser.value = true
-  await userStore.getSession();
-  setTimeout(runMiddleware, 400)
+  await runMiddleware();
 } else if(currentUser.value.id && currentUser.value.role) {
   rolesStore.fetch(props.role, props.type);
 }
@@ -45,18 +41,15 @@ async function runMiddleware() {
       || route.path === '/constructors/company'
       || route.path === '/collectors/persona'
       || route.path === '/collectors/company')) {
-    await navigateTo('/archive-denied');
+    await navigateTo('/archive-denied')
   } else if(currentUser.value.role) {
     rolesStore.fetch(props.role, props.type);
   }
-  isLoadingUser.value = false;
 }
 
 </script>
 
 <template>
-  <div v-if="isLoadingUser" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
-  <div v-else>
     <div v-if="isLoading === true" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
     <ListPage v-else :title="title" :data=displayed :color="`${color}`" :type-user="`${type}`" :user="props.role">
     <div class="w-1/3 font-regular text-lg mt-8">
@@ -91,7 +84,6 @@ async function runMiddleware() {
       <ButtonCta content="Reset filters" color="h-orange" :border="true" :onclick="rolesStore.resetFilter" :click="true"/>
     </div>
   </ListPage>
-  </div>
 </template>
 
 <style scoped lang="scss">

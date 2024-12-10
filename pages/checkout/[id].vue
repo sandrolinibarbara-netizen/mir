@@ -1,9 +1,15 @@
 <script setup lang="ts">
+import {navigate} from "@/composables/navigate";
+
 const router = useRoute();
 const id = router.params.id;
 const userStore = useUserStore();
-userStore.getSub(id);
 const {isLoading, currentUser} = storeToRefs(userStore);
+
+if(currentUser.value.id !== id) {
+  navigate('/permission-denied');
+}
+userStore.getSub(id);
 const disableButton = ref(false)
   const subPrice = computed(() => {
     if(currentUser.value.sub.type === 'SimpleUser') {

@@ -3,15 +3,15 @@ definePageMeta({
   layout: 'backoffice',
   middleware: 'admin'
 });
-const userStore = useUserStore();
 
 const {data: instruments, status} = useLazyFetch('/api/instruments/pending');
+
 const headers = [
   {title: '', key: 'preview'},
   {title: 'Name', key: 'name', value: 'name'},
   {title: 'Year', key:'year', value: 'yearOfConstruction'},
   {title: 'Owner', key: 'fullName', value: (data:any) => {
-      if(data.owner.company) {
+      if(data.owner.collectionType || data.owner.collectionType === false) {
         return `${data.owner.company}`
       } else {
         return `${data.owner.name + " " + data.owner.lastname}`

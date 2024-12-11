@@ -16,7 +16,7 @@ allUsersStore.fetchAllUsers()
 const headers = [
   {title: '', key: 'avatar'},
   {title: 'Name', key: 'fullName', value: (data:any) => {
-    if(data.user.company) {
+    if(data.type === 'Collector') {
       return `${data.user.company}`
     } else {
       return `${data.user.name + " " + data.user.lastname}`

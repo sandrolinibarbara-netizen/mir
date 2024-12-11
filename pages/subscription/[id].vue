@@ -83,7 +83,7 @@ definePageMeta({
     }
   }
 
-  async function log() {
+  async function submit() {
     disableButton.value = true;
     const birthday = userInfo.value.birthday;
     userInfo.value.birthday = new Date(userInfo.value.birthday)
@@ -136,7 +136,7 @@ definePageMeta({
       </div>
     </template>
     <template v-slot:item.2>
-      <form id="personal-data" class="mb-8" @submit.prevent="log">
+      <form id="personal-data" class="mb-8" @submit.prevent="submit">
         <div class="flex flex-col align-center justify-start">
         <div class="w-[50%] text-start font-regular">
           <div class="mb-4">

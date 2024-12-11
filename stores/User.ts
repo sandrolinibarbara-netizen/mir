@@ -299,7 +299,7 @@ export const useUserStore = defineStore('userStore', {
 
             switch(infos.plan) {
                 case 1:
-                    roleName = 'SimpleUser';
+                    roleName = 'Visitor';
                     break;
                 case 2:
                     roleName = 'Constructor';

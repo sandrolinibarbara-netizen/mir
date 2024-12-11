@@ -1,4 +1,7 @@
 <script setup lang="ts">
+definePageMeta({
+  middleware: 'user'
+})
   const userStore = useUserStore();
   const {errorMessage} = storeToRefs(userStore)
   const plans = [

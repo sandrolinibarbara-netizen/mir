@@ -1,19 +1,13 @@
 <script setup lang="ts">
 import {useAllUsersStore} from "@/stores/Users";
 import {useUserStore} from "@/stores/User";
-import {navigate} from "@/composables/navigate";
 
 definePageMeta({
-    layout: 'backoffice'
+    layout: 'backoffice',
+    middleware: 'admin'
 })
 const allUsersStore = useAllUsersStore();
 const {isLoading, users, errorMessage} = storeToRefs(allUsersStore);
-const userStore = useUserStore();
-const {currentUser} = storeToRefs(userStore);
-
-if(currentUser.value.role !== 'Admin') {
-  navigate('/permission-denied');
-}
 
 const itemsPerPage = ref(10);
 

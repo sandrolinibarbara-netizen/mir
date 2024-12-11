@@ -6,10 +6,6 @@ const router = useRoute();
 const id = router.params.id;
 
 const userStore = useUserStore();
-const {currentUser} = storeToRefs(userStore);
-if(currentUser.value.role !== 'Admin') {
-  navigate('/permission-denied');
-}
 const allUsersStore = useAllUsersStore();
 allUsersStore.getOldSubs(id);
 const {users, isLoading} = storeToRefs(allUsersStore);

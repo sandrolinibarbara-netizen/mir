@@ -1,6 +1,10 @@
 <script setup lang="ts">
+definePageMeta({
+  middleware: "auth"
+})
 const userStore = useUserStore();
-const {currentUser} = storeToRefs(userStore)
+const {currentUser} = storeToRefs(userStore);
+
 const link = computed(() => {
   if(!currentUser.value.role) {
     return '/personal-area/temporary/' + currentUser.value.id

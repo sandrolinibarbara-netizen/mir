@@ -1,12 +1,10 @@
 <script setup lang="ts">
-
-
 import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request, DeletedMedia} from "@/composables/types";
 import {Trash} from "#components";
 
 definePageMeta({
   layout: 'backoffice',
-  middleware: ['backoffice']
+  middleware: 'user'
 })
 
 const router = useRoute();

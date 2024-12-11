@@ -1,16 +1,13 @@
 <script setup lang="ts">
   import PwResetButton from "@/components/PwResetButton.vue";
-  import {navigate} from "@/composables/navigate";
 
   const router = useRoute();
   const id = router.params.id;
 
   const userStore = useUserStore();
+  const {userData, isLoading} = storeToRefs(userStore);
+
   userStore.getAllUserInfo(id);
-  const {currentUser, userData, isLoading} = storeToRefs(userStore);
-  if(currentUser.value.id !== id) {
-    navigate('/permission-denied');
-  }
   const saveInfoDisabled = ref(true);
   const saveNotificationsDisabled = ref(true);
   const isSubmitting = ref(false);

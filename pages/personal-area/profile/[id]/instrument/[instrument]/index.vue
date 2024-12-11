@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({
   layout: 'backoffice',
-  middleware: ['backoffice']
+  middleware: "user"
 })
 
 const router = useRoute();

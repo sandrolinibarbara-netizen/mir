@@ -1,11 +1,10 @@
 <script setup lang="ts">
-
   import {useUserStore} from "@/stores/User";
   import {Trash} from "#components";
 
   definePageMeta({
     layout: 'backoffice',
-    middleware: ['backoffice']
+    middleware: 'constructor-collector'
   });
 
   type Category = {
@@ -19,7 +18,12 @@
   }
 
   const userStore = useUserStore();
-  const {userData} = storeToRefs(userStore)
+  const {currentUser} = storeToRefs(userStore);
+
+  if(currentUser.value.role !== 'Constructor' && currentUser.value.role !== 'Collector') {
+    navigate('/permission-denied');
+  }
+
   const { data:types, status } = useLazyFetch('/api/instruments/categoriesTypes', {
     transform: (data) => {
       const categoriesArr:Category[] = [];

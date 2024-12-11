@@ -1,14 +1,13 @@
 <script setup lang="ts">
-import {navigate} from "@/composables/navigate";
+definePageMeta({
+  middleware: "auth"
+})
 
 const router = useRoute();
 const id = router.params.id;
 const userStore = useUserStore();
 const {isLoading, currentUser} = storeToRefs(userStore);
 
-if(currentUser.value.id !== id) {
-  navigate('/permission-denied');
-}
 userStore.getSub(id);
 const disableButton = ref(false)
   const subPrice = computed(() => {

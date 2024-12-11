@@ -4,6 +4,7 @@ import {navigate} from "@/composables/navigate";
 
 definePageMeta({
   layout: 'backoffice',
+  middleware: 'admin'
 })
 
 const router = useRoute();
@@ -14,10 +15,6 @@ const allUsersStore = useAllUsersStore();
 const {users} = storeToRefs(allUsersStore);
 const userStore = useUserStore();
 const {currentUser, processTurn, isLoading} = storeToRefs(userStore);
-
-if(currentUser.value.role !== 'Admin') {
-  navigate('/permission-denied');
-}
 
 const singleUser = users.value.filter(el => el.user.objectId === userId)[0];
 const instrument = singleUser.instruments.filter(el => el.objectId === instrumentId)[0];

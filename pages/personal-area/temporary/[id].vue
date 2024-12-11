@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import PwResetButton from "@/components/PwResetButton.vue";
-import {navigate} from "@/composables/navigate";
+definePageMeta({
+  middleware: 'user'
+})
 
 const router = useRoute();
 const id = router.params.id;
 
 const userStore = useUserStore();
 const {currentUser, userData, isLoading} = storeToRefs(userStore);
-if(currentUser.value.id !== id) {
-  navigate('/permission-denied');
-}
 
 userStore.getUser(id);
 const showModal = ref(false)

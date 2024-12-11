@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {useRoleListStore} from "@/stores/RoleList";
-import {navigate} from "@/composables/navigate";
 
 type Type = {
   role: 'constructors' | 'collectors',
@@ -13,13 +12,12 @@ const rolesStore = useRoleListStore();
 const {currentUser} = storeToRefs(userStore);
 
 if(!currentUser.value.role) {
-  await navigate('/archive-denied');
+  await navigateTo('/archive-denied');
 } else {
   rolesStore.fetch(props.role, props.type);
 }
 
 const {role, displayed, isLoading, min, max, types, users} = storeToRefs(rolesStore);
-  console.log(currentUser.value.id, users.value)
 const color = computed(() => {
   return role.value === 'constructors'
       ? 'h-orange'

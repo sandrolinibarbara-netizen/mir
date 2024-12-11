@@ -1,18 +1,15 @@
 <script setup lang="ts">
 
-import {navigate} from "@/composables/navigate";
+definePageMeta({
+  middleware: 'public-instrument'
+})
 
 const router = useRoute();
 const id = router.params.id;
 const userStore = useUserStore();
-const {currentUser} = storeToRefs(userStore);
-
-if(!currentUser.value.role) {
-  await navigate('/archive-denied');
-}
-
 const roleStore = useRoleListStore();
 const {role, users} = storeToRefs(roleStore);
+
 const instrument = computed(() => {
   for(let i = 0; i < users.value.length; i++) {
     for(let j = 0; j < users.value[i].instruments.length; j++)

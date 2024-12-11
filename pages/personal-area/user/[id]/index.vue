@@ -1,6 +1,7 @@
 <script setup lang="ts">
 definePageMeta({
-  layout: 'backoffice'
+  layout: 'backoffice',
+  middleware: 'admin'
 })
 </script>
 

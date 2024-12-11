@@ -1,4 +1,7 @@
 <script setup lang="ts">
+definePageMeta({
+  middleware: 'user'
+})
 const userStore = useUserStore();
 const {currentUser, isLoading} = storeToRefs(userStore);
 userStore.updateSub();

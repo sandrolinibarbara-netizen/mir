@@ -1,6 +1,4 @@
 <script setup lang="ts">
-  import {navigate} from "@/composables/navigate";
-
   type Profile = {
     type: 'persona' | 'company'
   }
@@ -10,15 +8,14 @@
   const id = router.params.id;
 
   const roleStore = useRoleListStore();
+  const {role, displayedUser, isLoading} = storeToRefs(roleStore);
   const userStore = useUserStore();
   const {currentUser} = storeToRefs(userStore);
-  const {role, displayedUser, isLoading} = storeToRefs(roleStore);
-
-  if(!currentUser.value.role) {
-    await navigate('/archive-denied');
-  } else {
+   if(!currentUser.value.role) {
+     await navigateTo('/archive-denied')
+   } else {
     roleStore.getAllInstrumentsInfos(id);
-  }
+   }
 
   const companyName = computed(() => {
     if(props.type === 'company') {

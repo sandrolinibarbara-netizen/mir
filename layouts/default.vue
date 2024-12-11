@@ -23,17 +23,13 @@ const archiveLink = computed({
   get(){
     if (!currentUser.value.role) {
       return {
-        conP: '/archive-denied',
-        conC: '/archive-denied',
-        colP: '/archive-denied',
-        colC: '/archive-denied'
+        cons: '/archive-denied',
+        cols: '/archive-denied',
       }
     } else {
       return {
-        conP: '/constructors/persona',
-        conC: '/constructors/company',
-        colP: '/collectors/persona',
-        colC: '/collectors/company'
+        cons: '/constructors',
+        cols: '/collectors',
       }
     }
   },
@@ -52,10 +48,9 @@ watch(currentUser, async (currentUser) => {
   }
   if(currentUser.role) {
     archiveLink.value = {
-      conP: '/constructors/persona',
-      conC: '/constructors/company',
-      colP: '/collectors/persona',
-      colC: '/collectors/company'
+      cons: '/constructors',
+      cols: '/collectors',
+
     }
   }
   if(currentUser.role && currentUser.role !== 'Admin') {
@@ -66,25 +61,12 @@ watch(currentUser, async (currentUser) => {
 </script>
 
 <template>
-<!-- dal momento che Parse salva le informazioni dell'utente corrente nel localStorage, e che il localStorage non e' accessibile server-side,  -->
-<!-- bisogna rendere il menu client-side only -->
-
   <header class="relative z-20">
   <nav class="text-regular fixed top-0 bg-menu/50 backdrop-blur-sm flex gap-4 align-center justify-evenly w-100 text-slate-950">
     <NuxtLink to="/"><Logo class="h-16"/></NuxtLink>
     <NuxtLink to="/who" class="pb-1 text-slate-950">Who we are</NuxtLink>
-    <div class="pb-1 relative show-menu">Constructors
-      <div class="absolute text-sm w-[100px] menu">
-        <NuxtLink :to="archiveLink.conP" class="p-2 hover rounded-t" style="border-bottom: #F8F2EF solid 1px">Persona</NuxtLink>
-        <NuxtLink :to="archiveLink.conC" class="p-2 hover rounded-b">Company</NuxtLink>
-      </div>
-    </div>
-    <div class="pb-1 relative show-menu">Collectors
-      <div class="absolute text-sm w-[100px] menu">
-        <NuxtLink :to="archiveLink.colP" class="p-2 hover rounded-t" style="border-bottom: #F8F2EF solid 1px">Persona</NuxtLink>
-        <NuxtLink :to="archiveLink.colC" class="p-2 hover rounded-b">Company</NuxtLink>
-      </div>
-    </div>
+    <NuxtLink :to="archiveLink.cons" class="pb-1 text-slate-950">Constructors</NuxtLink>
+    <NuxtLink :to="archiveLink.cols" class="pb-1 text-slate-950">Collectors</NuxtLink>
     <NuxtLink to="/pricing" class="pb-1 text-slate-950">Pricing</NuxtLink>
     <NuxtLink to="/guide" class="pb-1 text-slate-950">Guide & Rules</NuxtLink>
     <NuxtLink to="/contacts" class="pb-1 text-slate-950">Contacts</NuxtLink>

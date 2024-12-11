@@ -124,8 +124,6 @@ export const useUserStore = defineStore('userStore', {
                 this.currentUser.role = role;
                 if(user.get('name') !== undefined) {
                     this.fullName = user.get('name') + " " + user.get('lastname');
-                } else if(user.get('company') !== undefined) {
-                    this.fullName = user.get('company')
                 } else {
                     this.fullName = user.get('username')
                 }

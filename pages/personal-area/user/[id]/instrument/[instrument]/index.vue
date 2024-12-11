@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {useAllUsersStore} from "@/stores/Users";
-import {navigate} from "@/composables/navigate";
 
 definePageMeta({
   layout: 'backoffice',

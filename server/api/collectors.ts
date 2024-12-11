@@ -2,10 +2,9 @@ import Parse from "~/parseServer";
 
 export default defineEventHandler(async (event) => {
 
-    const typeConstructor = getRouterParam(event, 'constructors')
     const Role = Parse.Object.extend('_Role');
     const query = new Parse.Query(Role);
-    query.equalTo("name", "Constructor");
+    query.equalTo("name", "Collector");
 
     const Instrument = Parse.Object.extend('Instrument');
     const queryInstrument = new Parse.Query(Instrument);
@@ -14,18 +13,10 @@ export default defineEventHandler(async (event) => {
     queryInstrument.equalTo("status", {className: "InstrumentStatus", objectId: 'zpgMOJ8CXD', __type: "Pointer"})
     try {
         const roles = await query.find();
-        let constructorsRole = roles[0].relation('users');
-        const data = await constructorsRole.query().select(['name', 'lastname', 'company', 'avatar', 'bio', 'phone', 'city', 'contactMail', 'country']).find();
-        let users;
-
-        if(typeConstructor === 'persona') {
-            users = data.filter(el => el.has("name"));
-        } else if (typeConstructor === 'company') {
-            users = data.filter(el => el.has("company"));
-        }
-
-        const constructorsIds = users.map(el => el.id);
-        queryInstrument.containedIn("owner", constructorsIds.map(id => {
+        let collectorsRole = roles[0].relation('users');
+        const users = await collectorsRole.query().select(['name', 'lastname', 'company', 'avatar', 'bio', 'phone', 'city', 'contactMail', 'country']).find();
+        const collectorsIds = users.map(el => el.id);
+        queryInstrument.containedIn("owner", collectorsIds.map(id => {
             return {className: "_User", objectId: id, __type: "Pointer"}
         }));
         const instruments = await queryInstrument.find()

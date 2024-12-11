@@ -25,9 +25,9 @@ export const useRoleListStore = defineStore('usersStore', {
     }),
 
     actions: {
-        async fetch(role:'collectors' | 'constructors' | undefined, typeUser:string) {
+        async fetch(role:'collectors' | 'constructors' | undefined) {
             this.isLoading = true
-            const [users, instruments] = await $fetch(`/api/${role}/${typeUser}`);
+            const [users, instruments] = await $fetch(`/api/${role}`);
             this.role = role;
             this.types = [];
             this.min = 0;
@@ -87,32 +87,21 @@ export const useRoleListStore = defineStore('usersStore', {
                 await navigateTo('/');
             }
         },
-        startsWith(letter:string, type:'persona'|'company') {
+        startsWith(letter:string) {
             this.displayed = [];
             for(let i= 0; i < this.users.length; i++) {
-                if(type === 'persona') {
-                    if(this.users[i].lastname.slice(0, 1) === letter) {
-                        this.displayed.push(this.users[i])
-                    }
-                } else {
-                    if(this.users[i].company.slice(0, 1) === letter) {
-                        this.displayed.push(this.users[i])
-                    }
+                if(this.users[i].lastname.slice(0, 1) === letter || this.users[i].company.slice(0, 1) === letter) {
+                    this.displayed.push(this.users[i])
                 }
             }
         },
-        contains(search:string, type:'persona'|'company') {
+        contains(search:string) {
             this.displayed = [];
             for(let i= 0; i < this.users.length; i++) {
-                if(type === 'persona') {
-                    if(this.users[i].lastname.toLowerCase().includes(search)) {
-                        this.displayed.push(this.users[i])
-                    }
-                } else {
-                    if(this.users[i].company.contains(search)) {
-                        this.displayed.push(this.users[i])
-                    }
+                if(this.users[i].lastname.toLowerCase().includes(search) || this.users[i].company.toLowerCase().includes(search)) {
+                    this.displayed.push(this.users[i])
                 }
+
             }
         },
         findType(e:any) {

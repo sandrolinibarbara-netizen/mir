@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import {useAllUsersStore} from "@/stores/Users";
-import {navigate} from "@/composables/navigate";
-
 const router = useRoute();
 const id = router.params.id;
 

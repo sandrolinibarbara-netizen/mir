@@ -3,7 +3,6 @@ import {useRoleListStore} from "@/stores/RoleList";
 
 type Type = {
   role: 'constructors' | 'collectors',
-  type: 'persona' | 'company'
 }
 
 const props = defineProps<Type>();
@@ -14,10 +13,10 @@ const {currentUser} = storeToRefs(userStore);
 if(!currentUser.value.role) {
   await navigateTo('/archive-denied');
 } else {
-  rolesStore.fetch(props.role, props.type);
+  rolesStore.fetch(props.role);
 }
 
-const {role, displayed, isLoading, min, max, types, users} = storeToRefs(rolesStore);
+const {role, displayed, isLoading, min, max, types} = storeToRefs(rolesStore);
 const color = computed(() => {
   return role.value === 'constructors'
       ? 'h-orange'
@@ -40,11 +39,11 @@ const range = ref();
 
 <template>
     <div v-if="isLoading === true" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
-    <ListPage v-else :title="title" :data=displayed :color="`${color}`" :type-user="`${type}`" :user="props.role">
+    <ListPage v-else :title="title" :data=displayed :color="`${color}`" :user="props.role">
     <div class="w-1/3 font-regular text-lg mt-8">
       <h4 class="text-slate-950 mr-20 pb-2" style="border-bottom: #0a0a0a solid 1px">Starts with</h4>
       <div class="flex flex-wrap gap-1 w-2/4 pt-2 text-slate-400">
-        <button @click="rolesStore.startsWith(String.fromCharCode(64+n), type)" v-for="n in 26" :key="n" class="-pb-1">
+        <button @click="rolesStore.startsWith(String.fromCharCode(64+n))" v-for="n in 26" :key="n" class="-pb-1">
           {{String.fromCharCode(64+n)}}
         </button>
       </div>

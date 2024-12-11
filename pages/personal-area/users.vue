@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {useAllUsersStore} from "@/stores/Users";
-import {useUserStore} from "@/stores/User";
 
 definePageMeta({
     layout: 'backoffice',

@@ -109,7 +109,7 @@ function closeModal() {
 <template>
   <div class="flex flex-col gap-4 py-16">
     <div class="w-full">
-      <BackButton content="Back" background="bg-transparent" :back="true"/>
+      <BackButton content="Back" :back="true"/>
     </div>
     <h3 class="font-regular text-3xl pb-4 pl-2">INSTRUMENT PROFILE</h3>
     <v-card class="w-full px-8 py-8 font-regular">

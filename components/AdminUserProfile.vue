@@ -130,7 +130,7 @@ function closeModal() {
       <button @click="$router.back()">&lt;</button>
       {{singleUser.type.toUpperCase()}} LIST / {{companyName ?? fullName}}</h3>
     <div class="w-full">
-      <BackButton content="Back" background="bg-transparent" :back="true"/>
+      <BackButton content="Back" :back="true"/>
     </div>
     <v-card class="w-full px-8 py-8 font-regular">
       <div class="flex gap-4">

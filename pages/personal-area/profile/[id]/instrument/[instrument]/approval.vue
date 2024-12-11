@@ -266,7 +266,7 @@ function closeModal() {
     <div v-if="isLoading === true">Loading...</div>
     <div v-else>
       <div class="w-full mb-4">
-        <BackButton content="Back" background="bg-transparent" :back="true"/>
+        <BackButton content="Back" :back="true"/>
       </div>
       <div class="w-full bg-white rounded shadow-md p-4 font-regular flex flex-col gap-4">
         <div class="order-1">

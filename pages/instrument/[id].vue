@@ -77,7 +77,7 @@ function closeModal() {
     <div v-if="instrument === null" class="text-9xl h-screen text-slate-950 flex align-center justify-center pt-32 font-regular">No instrument was found.</div>
     <div v-else class="w-[85vw] m-auto pt-16 pb-16">
       <div class="w-full mt-8 relative z-50">
-        <BackButton content="Back" background="bg-transparent" :back="true"/>
+        <BackButton content="Back" :back="true"/>
       </div>
       <div class="sticky top-28 w-full flex justify-end">
         <InstrumentCard

@@ -1,6 +1,6 @@
 <script setup lang="ts">
   type BackButton = {
-    background: string,
+    background?: string,
     content: string,
     to?: string,
     back?: boolean
@@ -9,7 +9,7 @@
   const props = defineProps<BackButton>();
 
   const colorText = computed(() => {
-    if(props.background === 'bg-menu' || props.background === 'bg-transparent') {
+    if(!props.background || props.background === 'bg-menu') {
       return 'text-slate-950'
     } else {
       return 'text-white'

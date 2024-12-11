@@ -3,7 +3,7 @@ import RoleProfile from "@/components/RoleProfile.vue";
 </script>
 
 <template>
-  <RoleProfile type="company"/>
+  <RoleProfile/>
 </template>
 
 <style scoped lang="scss">

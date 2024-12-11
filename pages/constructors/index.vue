@@ -4,7 +4,7 @@ import RoleList from "@/components/RoleList.vue";
 </script>
 
 <template>
-  <RoleList role="constructors" type="company" />
+  <RoleList role="constructors"/>
 </template>
 
 <style scoped lang="scss">

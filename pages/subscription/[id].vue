@@ -41,6 +41,7 @@ definePageMeta({
     name: '',
     surname: '',
     company: '',
+    collectionType: undefined,
     birthday: '',
     vat: '',
     fiscalCode: '',
@@ -54,11 +55,12 @@ definePageMeta({
     userPics: {
       avatar: '',
       'id-front': '',
-      'id-back': ''
+      'id-back': '',
+      logo: ''
     }
   })
   const next = () => {
-    if (selectedStepper.value < 2) {
+    if (selectedStepper.value < 2 && selectedPlan.value.value !== 0) {
       selectedStepper.value += 1;
     }
   }
@@ -106,6 +108,7 @@ definePageMeta({
     const [file] = e.target.files;
     userInfo.value.userPics[e.target.id] = file;
     imagePreview?.setAttribute('src', URL.createObjectURL(file));
+    console.log(userInfo.value)
   }
   function addLink() {
     userInfo.value['social-media'].push('');
@@ -118,7 +121,7 @@ definePageMeta({
 </script>
 
 <template>
-  <v-stepper editable v-model="selectedStepper" :items="['Choose you subscription', 'Your data']" bg-color="#F8F2EF" class="w-[70vw] m-auto py-24">
+  <v-stepper v-model="selectedStepper" :items="['Choose you subscription', 'Your data']" bg-color="#F8F2EF" class="w-[70vw] m-auto py-24">
     <template v-slot:item.1>
       <div class="flex flex-col align-center justify-center gap-8">
         <H2 title-italic="Choose your" title-reg="subscription" class="pt-8 pb-12" color-italic="slate-950" color-reg="slate-950" :thin='true'/>
@@ -152,8 +155,11 @@ definePageMeta({
         </div>
 
         <div class="w-[50%] text-start">
-          <div class="mb-4 mt-12">
+          <div class="mb-4 mt-12 w-[216px] inline-block">
             <h3 class="font-medium text-lg">Profile picture (*)</h3>
+          </div>
+          <div v-if="selectedPlan.value !== 1" class="mb-4 mt-12 inline-block">
+            <h3 class="font-medium text-lg">{{selectedPlan.value === 2 ? 'Workshop' : 'Collection'}} logo</h3>
           </div>
           <div class="flex gap-4">
             <div>
@@ -162,6 +168,13 @@ definePageMeta({
                 Choose your profile picture
               </label>
               <input id="avatar" type="file" @change="generateNewInput" accept="image/*"/>
+            </div>
+            <div v-if="selectedPlan.value !== 1">
+              <label for="logo" id="label-logo" class="w-[200px] h-[200px] flex flex-col align-center justify-center text-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
+                <Upload width="48px" height="48px"/>
+                Choose your {{selectedPlan.value === 2 ? 'workshop' : 'collection'}} logo
+              </label>
+              <input id="logo" type="file" @change="generateNewInput" accept="image/*"/>
             </div>
           </div>
         </div>
@@ -194,24 +207,61 @@ definePageMeta({
           <div class="mb-4 mt-12">
             <h3 class="font-medium text-lg">Personal information</h3>
           </div>
-          <div class="flex justify-between gap-4 mt-2 w-full">
-            <label for="name" class="flex flex-col gap-1 w-[50%]">Name (*)
-              <input @input="userStore.clearError" id="name" type="text" class="rounded bg-white p-2" v-model="userInfo.name"/>
-            </label>
-            <label for="surname" class="flex flex-col gap-1 w-[50%]">Surname (*)
-              <input @input="userStore.clearError" id="surname" type="text" class="rounded bg-white p-2" v-model="userInfo.surname"/>
-            </label>
+          <div v-if="selectedPlan.value === 1">
+            <div class="flex justify-between gap-4 mt-2 w-full">
+              <label for="name" class="flex flex-col gap-1 w-[50%]">Name (*)
+                <input @input="userStore.clearError" id="name" type="text" class="rounded bg-white p-2" v-model="userInfo.name"/>
+              </label>
+              <label for="surname" class="flex flex-col gap-1 w-[50%]">Surname (*)
+                <input @input="userStore.clearError" id="surname" type="text" class="rounded bg-white p-2" v-model="userInfo.surname"/>
+              </label>
+            </div>
           </div>
-          <div class="flex align-center gap-2 rounded w-full mt-4">
-            <div class="bg-braun h-[1px] w-[50%]"></div>
-            <p>or</p>
-            <div class="bg-braun h-[1px] w-[50%]"></div>
+
+          <div v-if="selectedPlan.value === 2">
+            <div class="flex justify-between gap-4 mt-2 w-full">
+              <label for="name" class="flex flex-col gap-1 w-[50%]">Name (*)
+                <input @input="userStore.clearError" id="name" type="text" class="rounded bg-white p-2" v-model="userInfo.name"/>
+              </label>
+              <label for="surname" class="flex flex-col gap-1 w-[50%]">Surname (*)
+                <input @input="userStore.clearError" id="surname" type="text" class="rounded bg-white p-2" v-model="userInfo.surname"/>
+              </label>
+            </div>
+            <div class="mt-2">
+              <label for="company" class="flex flex-col gap-1">Workshop
+                <input @input="userStore.clearError" id="company" type="text" class="rounded bg-white p-2" v-model="userInfo.company"/>
+              </label>
+            </div>
           </div>
-          <div class="mt-2">
-            <label for="company" class="flex flex-col gap-1">Company (*)
-              <input @input="userStore.clearError" id="company" type="text" class="rounded bg-white p-2" v-model="userInfo.company"/>
-            </label>
+
+          <div v-if="selectedPlan.value === 3">
+            <div class="mt-2">
+              <label for="company" class="flex flex-col gap-1">Collection name (*)
+                <input @input="userStore.clearError" id="company" type="text" class="rounded bg-white p-2" v-model="userInfo.company"/>
+              </label>
+            </div>
+            <div class="flex justify-between gap-4 mt-2 w-full">
+              <label for="name" class="flex flex-col gap-1 w-[50%]">Representative name (*)
+                <input @input="userStore.clearError" id="name" type="text" class="rounded bg-white p-2" v-model="userInfo.name"/>
+              </label>
+              <label for="surname" class="flex flex-col gap-1 w-[50%]">Representative lastname (*)
+                <input @input="userStore.clearError" id="surname" type="text" class="rounded bg-white p-2" v-model="userInfo.surname"/>
+              </label>
+            </div>
+            <div class="w-full mt-8">
+              <div><p class="mb-1">Is the collection public or private? (*)</p>
+                <div class="flex gap-4">
+                  <label class="flex align-center gap-2">Public
+                    <input v-model="userInfo.collectionType" @input="userStore.clearError" name="collectionType" value="public" id="public" type="radio" class="rounded bg-white p-2"/>
+                  </label>
+                  <label class="flex align-center gap-2">Private
+                    <input v-model="userInfo.collectionType" @input="userStore.clearError" name="collectionType" value="private" id="private" type="radio" class="rounded bg-white p-2"/>
+                  </label>
+                </div>
+              </div>
+            </div>
           </div>
+
           <div class="w-full mt-8">
             <label for="birthday" class="flex flex-col gap-1">Birthday (*)
               <input @input="userStore.clearError" id="birthday" type="date" class="rounded bg-white p-2" v-model="userInfo.birthday"/>

@@ -107,7 +107,7 @@ function closeModal() {
         <img class="w-24 h-24 rounded" :src="instrument.previewImage ? instrument.previewImage.url : defaultPic" alt="instrument-preview"/>
         <div>
           <h4 class="font-bold pt-2">{{instrument.name}}</h4>
-          <p class="text-sm">{{singleUser.user.company ?? singleUser.user.name + " " + singleUser.user.lastname}}</p>
+          <p class="text-sm">{{singleUser.type === 'Collector' ? singleUser.user.company : singleUser.user.name + " " + singleUser.user.lastname}}</p>
         </div>
       </div>
       <v-tabs
@@ -171,87 +171,91 @@ function closeModal() {
 
               <tr v-if="instrument.type.name === 'Violin'">
                 <td class="px-6">Size</td>
-                <td class="py-4">{{instrument.measurements.width}} x {{instrument.measurements.height}} x {{instrument.measurements.depth}}</td>
+                <td class="py-4">{{
+                    instrument.measurements.width
+                        ? instrument.measurements.width + ' x ' + instrument.measurements.height + ' x ' + instrument.measurements.depth
+                        : '-'
+                  }}</td>
               </tr>
               <tr>
                 <td class="px-6">Varnish</td>
-                <td class="py-4">{{instrument.varnish}}</td>
+                <td class="py-4">{{instrument.varnish ?? '-' ?? '-'}}</td>
               </tr>
               <tr>
                 <td class="px-6">Board</td>
-                <td class="py-4">{{instrument.board}}</td>
+                <td class="py-4">{{instrument.board ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Electric Guitar'">
                 <td class="px-6">Paletta</td>
-                <td class="py-4">{{instrument.paletta}}</td>
+                <td class="py-4">{{instrument.paletta ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Electric Guitar'">
                 <td class="px-6">Manico</td>
-                <td class="py-4">{{instrument.manico}}</td>
+                <td class="py-4">{{instrument.manico ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Electric Guitar'">
                 <td class="px-6">Meccaniche</td>
-                <td class="py-4">{{instrument.mech}}</td>
+                <td class="py-4">{{instrument.mech ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Electric Guitar'">
                 <td class="px-6">Binding</td>
-                <td class="py-4">{{instrument.binding}}</td>
+                <td class="py-4">{{instrument.binding ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Electric Guitar'">
                 <td class="px-6">Battipenna</td>
-                <td class="py-4">{{instrument.battipenna}}</td>
+                <td class="py-4">{{instrument.battipenna ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Electric Guitar'">
                 <td class="px-6">Cordiera</td>
-                <td class="py-4">{{instrument.cordiera}}</td>
+                <td class="py-4">{{instrument.cordiera ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Electric Guitar'">
                 <td class="px-6">Corde</td>
-                <td class="py-4">{{instrument.corde}}</td>
+                <td class="py-4">{{instrument.corde ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Electric Guitar'">
                 <td class="px-6">Pick up</td>
-                <td class="py-4">{{instrument.pickUp}}</td>
+                <td class="py-4">{{instrument.pickUp ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Electric Guitar'">
                 <td class="px-6">Tastiera</td>
-                <td class="py-4">{{instrument.tastiera}}</td>
+                <td class="py-4">{{instrument.tastiera ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Violin'">
                 <td class="px-6">Bottom</td>
-                <td class="py-4">{{instrument.bottom}}</td>
+                <td class="py-4">{{instrument.bottom ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Violin'">
                 <td class="px-6">Strips</td>
-                <td class="py-4">{{instrument.strips}}</td>
+                <td class="py-4">{{instrument.strips ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Violin'">
                 <td class="px-6">Top width</td>
-                <td class="py-4">{{instrument.topWidth}}</td>
+                <td class="py-4">{{instrument.topWidth ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Violin'">
                 <td class="px-6">Central width</td>
-                <td class="py-4">{{instrument.centralWidth}}</td>
+                <td class="py-4">{{instrument.centralWidth ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Violin'">
                 <td class="px-6">Bottom width</td>
-                <td class="py-4">{{instrument.bottomWidth}}</td>
+                <td class="py-4">{{instrument.bottomWidth ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Violin'">
                 <td class="px-6">Tag</td>
-                <td class="py-4">{{instrument.tag}}</td>
+                <td class="py-4">{{instrument.tag ?? '-'}}</td>
               </tr>
               <tr>
                 <td class="px-6">Fork</td>
-                <td class="py-4">{{instrument.fork}}</td>
+                <td class="py-4">{{instrument.fork ?? '-'}}</td>
               </tr>
               <tr v-if="instrument.type.name === 'Violin'">
                 <td class="px-6">Bridge</td>
-                <td class="py-4">{{instrument.bridge}}</td>
+                <td class="py-4">{{instrument.bridge ?? '-'}}</td>
               </tr>
               <tr>
                 <td class="px-6">Bio</td>
-                <td class="py-4 pr-6">{{instrument.description}}</td>
+                <td class="py-4 pr-6">{{instrument.description ?? '-'}}</td>
               </tr>
               </tbody>
             </table>
@@ -292,23 +296,23 @@ function closeModal() {
                     <div class="flex align-center justify-between">
                       <span v-if="step.actions[0].action.name === 'Creation'">
                         {{step.actions[0].action.name === 'Creation' && step.agent.objectId !== currentUser.id
-                          ? `${step.agent.company ?? step.agent.name + " " + step.agent.lastname} has ${step.actions[0].action.description}`
+                          ? `${step.agent.name + " " + step.agent.lastname} has ${step.actions[0].action.description}`
                           : step.actions[0].action.name === 'Creation' && step.agent.objectId === currentUser.id
                               ? 'You have ' + step.actions[0].action.description
                               : 'The instrument has been submitted'}}
-                        <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
+                        <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.name + " " + step.agent.lastname}}</span>
                       </span>
                       <span v-else-if="step.actions[0].action.name === 'Approval'">
                         {{step.actions[0].action.name === 'Approval' && step.agent.objectId !== currentUser.id
-                          ? `${step.agent.company ?? step.agent.name + " " + step.agent.lastname} has ${step.actions[0].action.description}`
+                          ? `${step.agent.name + " " + step.agent.lastname} has ${step.actions[0].action.description}`
                           : step.actions[0].action.name === 'Approval' && step.agent.objectId === currentUser.id
                               ? 'You have ' + step.actions[0].action.description
                               : 'The instrument has been approved'}}
-                        <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
+                        <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.name + " " + step.agent.lastname}}</span>
                       </span>
                       <span v-else>
-                        {{step.agent.objectId === currentUser.id ? 'You have ' : step.agent.company ?? step.agent.name + " " + step.agent.lastname + ' has '}}{{operationSummary(step.actions)}}
-                        <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.company ?? step.agent.name + " " + step.agent.lastname}}</span>
+                        {{step.agent.objectId === currentUser.id ? 'You have ' : step.agent.name + " " + step.agent.lastname + ' has '}}{{operationSummary(step.actions)}}
+                        <span class="text-sm block">{{useDateFormat(step.date, 'DD/MM/YYYY').value}}, {{useDateFormat(step.date, 'HH:mm').value}} by {{step.agent.name + " " + step.agent.lastname}}</span>
                       </span>
                       <div v-if="i === approval.length - 1 && step.actions[0].action.name !== 'Approval'">
                         <NuxtLink :to="`/personal-area/user/${userId}/instrument/${instrumentId}/approval`" class="px-3 py-2 rounded bg-sky-600 text-white">View</NuxtLink>

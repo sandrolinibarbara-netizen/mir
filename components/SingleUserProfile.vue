@@ -145,7 +145,7 @@
         <div class="flex gap-4">
           <img class="h-24 w-24 object-cover rounded" :src="userData.user.avatar?.url ? userData.user.avatar.url : defaultPic" alt="user-avatar"/>
           <div>
-            <h4 class="font-bold pt-2">{{userData.user.company ?? userData.user.name + " " + userData.user.lastname}}</h4>
+            <h4 class="font-bold pt-2">{{userData.type === 'Constructor' ? userData.user.name + " " + userData.user.lastname : userData.user.company}}</h4>
             <p class="text-sm">{{userData.type}}</p>
           </div>
         </div>
@@ -155,7 +155,7 @@
             class="mt-4"
         >
           <v-tab :value="1">Profile</v-tab>
-          <v-tab :value="2">Instruments list</v-tab>
+          <v-tab v-if="userData.type !== 'Visitor'" :value="2">Instruments list</v-tab>
           <v-tab :value="3">Subscription</v-tab>
           <v-tab :value="4">Settings</v-tab>
         </v-tabs>
@@ -287,7 +287,7 @@
               </v-card-item>
             </v-card>
           </v-tabs-window-item>
-          <v-tabs-window-item :value=3>
+          <v-tabs-window-item v-if="userData.type !== 'Visitor'" :value=3>
             <v-card title="Subscription">
               <div v-if="isLoading === true">Loading...</div>
               <v-data-table v-else

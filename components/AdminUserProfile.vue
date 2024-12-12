@@ -10,7 +10,7 @@ const {users, isLoading} = storeToRefs(allUsersStore);
 
 const singleUser = users.value.filter(el => el.user.objectId === id)[0];
 const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
-
+console.log(singleUser)
 const userStatus = ref(singleUser.userStatus.name === 'Pending'
     ? {status: ['Approved', 'Rejected', 'Pending'], user: 'temporary'}
     : singleUser.userStatus.name === 'Approved' || singleUser.userStatus.name === 'Rejected'
@@ -21,6 +21,22 @@ const accountStatus = ref(singleUser.userStatus.name);
 
 const companyName = computed(() => singleUser.user.company ? singleUser.user.company.toUpperCase() : null)
 const fullName = computed(() => singleUser.user.name ? singleUser.user.name.toUpperCase() + " " + singleUser.user.lastname.toUpperCase() : null);
+const workshopRep = computed(() => {
+  switch(singleUser.type) {
+    case 'Constructor':
+      return {
+        secondaryTitle: 'Workshop',
+        secondaryData: singleUser.user.company ? singleUser.user.company : '-'
+      }
+    case 'Collector' :
+      return {
+        secondaryTitle: 'Representative',
+        secondaryData: singleUser.user.name + " " + singleUser.user.lastname
+      }
+    default:
+      return undefined;
+  }
+})
 const tab = ref();
 const updateMessage = ref(false);
 const disableButton = ref(false);
@@ -126,17 +142,17 @@ function closeModal() {
 
 <template>
   <div class="flex flex-col gap-4 py-16">
-    <h3 class="font-regular text-3xl pb-4 pl-2">
-      <button @click="$router.back()">&lt;</button>
-      {{singleUser.type.toUpperCase()}} LIST / {{companyName ?? fullName}}</h3>
     <div class="w-full">
       <BackButton content="Back" :back="true"/>
     </div>
+    <h3 class="font-regular text-3xl pb-4 pl-2">
+      <button @click="$router.back()">&lt;</button>
+      {{singleUser.type.toUpperCase()}} LIST / {{singleUser.type === 'Collector' ? companyName : fullName}}</h3>
     <v-card class="w-full px-8 py-8 font-regular">
       <div class="flex gap-4">
         <img class="h-24 w-24 object-cover rounded" :src="singleUser.user.avatar?.url ? singleUser.user.avatar.url : defaultPic" alt="user-avatar"/>
         <div>
-          <h4 class="font-bold pt-2">{{singleUser.user.company ?? singleUser.user.name + " " + singleUser.user.lastname}}</h4>
+          <h4 class="font-bold pt-2">{{singleUser.type === 'Collector' ? singleUser.user.company : singleUser.user.name + " " + singleUser.user.lastname}}</h4>
           <p class="text-sm">{{singleUser.type}}</p>
         </div>
       </div>
@@ -146,9 +162,8 @@ function closeModal() {
           class="mt-4"
       >
         <v-tab :value="1">Profile</v-tab>
-        <v-tab :value="2">Instruments list</v-tab>
+        <v-tab v-if="singleUser.type !== 'Visitor'" :value="2">Instruments list</v-tab>
         <v-tab :value="3">Subscription</v-tab>
-        <v-tab :value="4">Settings</v-tab>
       </v-tabs>
     </v-card>
 
@@ -212,12 +227,20 @@ function closeModal() {
                 </td>
               </tr>
               <tr>
-                <td class="px-6">Subscription</td>
-                <td class="py-4">{{singleUser.type}}</td>
+                <td class="px-6">Name</td>
+                <td class="py-4">{{
+                    singleUser.type === 'Constructor' || singleUser.type === 'Visitor'
+                        ?  singleUser.user.name + " " + singleUser.user.lastname
+                        : singleUser.user.company
+                  }}</td>
+              </tr>
+              <tr v-if="workshopRep">
+                <td class="px-6">{{workshopRep.secondaryTitle}}</td>
+                <td class="py-4">{{workshopRep.secondaryData}}</td>
               </tr>
               <tr>
-                <td class="px-6">Name</td>
-                <td class="py-4">{{singleUser.user.company ?? singleUser.user.name + " " + singleUser.user.lastname}}</td>
+                <td class="px-6">Subscription</td>
+                <td class="py-4">{{singleUser.type}}</td>
               </tr>
               <tr>
                 <td class="px-6">Contact email</td>
@@ -246,7 +269,7 @@ function closeModal() {
             </div>
           </v-card>
         </v-tabs-window-item>
-        <v-tabs-window-item :value=2>
+        <v-tabs-window-item v-if="singleUser.type !== 'Visitor'" :value=2>
           <v-card>
             <v-card-title class="w-full d-flex justify-between align-center px-6 py-6">
               <p class="inline-block">Instrument List</p>
@@ -311,11 +334,6 @@ function closeModal() {
                 </div>
               </template>
             </v-data-table>
-          </v-card>
-        </v-tabs-window-item>
-        <v-tabs-window-item :value=4>
-          <v-card title="Settings">
-
           </v-card>
         </v-tabs-window-item>
       </v-tabs-window>

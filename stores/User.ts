@@ -18,6 +18,7 @@ type Subscription = {
     name?: string,
     surname?: string,
     company?: string,
+    collectionType?: string | undefined,
     birthday: Date | string,
     vat: string,
     fiscalCode?: string,
@@ -29,7 +30,8 @@ type Subscription = {
     userPics: {
         avatar: File,
         'id-front': File,
-        'id-back': File
+        'id-back': File,
+        logo?: File
     }
 }
 
@@ -275,17 +277,17 @@ export const useUserStore = defineStore('userStore', {
                 return;
             }
 
-            if((infos.name !== '' && infos.company !== '') || (infos.surname !== '' && infos.company !== '')) {
-                this.errorMessage = 'Please choose either an individual person name/surname or a company name';
+            if(infos.plan === 3 && (infos.company === '' || !infos.collectionType)) {
+                this.errorMessage = 'Please fill in the collection required fields';
                 return;
             }
 
             if((infos.name !== '' && infos.surname === '') || (infos.surname !== '' && infos.name === '')) {
-                this.errorMessage = 'If you are subscribing as an individual, both name and surname are required';
+                this.errorMessage = 'Both name and lastname are required';
                 return;
             }
 
-            if((infos.name === '' && infos.surname === '' && infos.company === '') || infos.birthday === '' || infos.phone === '' || infos.city === '' || infos.country === '') {
+            if(infos.birthday === '' || infos.phone === '' || infos.city === '' || infos.country === '') {
                 this.errorMessage = 'Please fill in all the required fields';
                 return;
             }
@@ -339,9 +341,22 @@ export const useUserStore = defineStore('userStore', {
                     user.set('company', infos.company)
                 }
 
+                if(!infos.collectionType) {
+                    if(infos.collectionType === 'public') {
+                        user.set('collectionType', true);
+                    } else {
+                        user.set('collectionType', false)
+                    }
+                }
+
                 const avatarFile = new Parse.File(infos.userPics.avatar.name, infos.userPics.avatar)
                 const idFrontFile = new Parse.File(infos.userPics["id-front"].name, infos.userPics["id-front"])
                 const idBackFile = new Parse.File(infos.userPics["id-back"].name, infos.userPics["id-back"])
+
+                if(infos.userPics.logo !== '') {
+                    const logoFile = new Parse.File(infos.userPics.logo.name, infos.userPics.logo)
+                    user.set('logo', logoFile);
+                }
 
                 user.set('avatar', avatarFile);
                 user.set('idFront', idFrontFile);

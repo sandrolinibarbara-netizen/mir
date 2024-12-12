@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
     try {
         const roles = await query.find();
         let collectorsRole = roles[0].relation('users');
-        const users = await collectorsRole.query().select(['name', 'lastname', 'company', 'avatar', 'bio', 'phone', 'city', 'contactMail', 'country']).find();
+        const users = await collectorsRole.query().select(['name', 'lastname', 'company', 'avatar', 'logo', 'bio', 'phone', 'city', 'contactMail', 'country']).find();
         const collectorsIds = users.map(el => el.id);
         queryInstrument.containedIn("owner", collectorsIds.map(id => {
             return {className: "_User", objectId: id, __type: "Pointer"}

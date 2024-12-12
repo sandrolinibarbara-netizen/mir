@@ -58,17 +58,17 @@
             <p>{{displayedUser.bio}}</p>
           </div>
           <div class="mt-12 flex gap-12 w-full">
-            <div class="max-w-[33%] h-[120px]">
-              <img class="rounded h-full" alt='logo' src="https://img.freepik.com/vettori-gratuito/gradiente-di-illustrazione-di-uccelli-colorati_343694-1741.jpg?t=st=1733933660~exp=1733937260~hmac=c4d98ca6768c0b4aa26b43d4cc0b94e57882da42bba348c5f6895e9dc1459cb8&w=1380"/>
+            <div v-if="displayedUser.logo" class="max-w-[33%] h-[120px]">
+              <img class="rounded h-full" alt='logo' :src="displayedUser.logo.url"/>
             </div>
             <div>
               <h3 :class="`font-italic text-${color} text-0.5lg font-medium mb-2`">Contacts</h3>
               <p v-if="role === 'collectors'" class="font-regular">Representative: {{displayedUser.name + " " + displayedUser.lastname}}</p>
               <p class="font-regular"><span>Where to find:</span> {{displayedUser.city}}, {{displayedUser.country}}</p>
-              <p class="font-regular"><span>Phone:</span> {{displayedUser.phone}}</p>
-              <p class="font-regular"><span>Email:</span> {{displayedUser.contactMail}}</p>
+              <p v-if="displayedUser.phone" class="font-regular"><span>Phone:</span> {{displayedUser.phone}}</p>
+              <p v-if="displayedUser.contactMail" class="font-regular"><span>Email:</span> {{displayedUser.contactMail}}</p>
             </div>
-            <div>
+            <div v-if="displayedUser.socialMedia.length > 0">
               <h3 :class="`font-italic text-${color} text-0.5lg font-medium mb-2`">Social media</h3>
               <div class="flex flex-col">
                 <NuxtLink v-for="social in displayedUser.socialMedia" :key="social.link" :to="social.link" class="font-regular">{{social.link}}</NuxtLink>

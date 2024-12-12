@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
     try {
         const roles = await query.find();
         let constructorsRole = roles[0].relation('users');
-        const users = await constructorsRole.query().select(['name', 'lastname', 'company', 'avatar', 'bio', 'phone', 'city', 'contactMail', 'country']).find();
+        const users = await constructorsRole.query().select(['name', 'lastname', 'company', 'avatar', 'logo', 'bio', 'phone', 'city', 'contactMail', 'country']).find();
 
         const constructorsIds = users.map(el => el.id);
         queryInstrument.containedIn("owner", constructorsIds.map(id => {

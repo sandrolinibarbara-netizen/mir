@@ -44,3 +44,46 @@ export type DeletedMedia = {
     update: string,
     actionType: 'gDh7uY9Edh'
 }
+
+export type Violin = {
+    name: string,
+    year: string,
+    bottom: string,
+    strips: string,
+    board: string,
+    measurements: string,
+    'top-width': string,
+    'central-width': string,
+    'bottom-width': string,
+    tag: string,
+    fork: string,
+    bridge: string,
+    varnish: string,
+    bio: string,
+    instrumentPics: any[],
+    instrumentLinks: any[],
+    instrumentAudios: any[],
+    type: string
+}
+
+export type ElectricGuitar = {
+    name: string,
+    year: string,
+    paletta: string,
+    manico: string,
+    board: string,
+    mech: string,
+    binding: string,
+    battipenna: string,
+    cordiera: string,
+    corde: string,
+    fork: string,
+    pickup: string,
+    tastiera: string,
+    varnish: string,
+    bio: string,
+    instrumentPics: any[],
+    instrumentLinks: any[],
+    instrumentAudios: any[],
+    type: string
+}

@@ -28,7 +28,7 @@
     transform: (data) => {
       const categoriesArr:Category[] = [];
       data.forEach(el => {
-        if(!categoriesArr.includes(el.category.name)) {
+        if(categoriesArr.filter(sel => sel.name === el.category.name).length === 0) {
           if(el.category.name === 'Plucked Instrument') {
             categoriesArr.push({name: el.category.name, src : new URL(`@/assets/images/pc_main_acoustic_guitars_na_sp.jpg`, import.meta.url).href})
           } else if(el.category.name === 'Bowed String Instrument') {
@@ -60,13 +60,33 @@
     paletta: '',
     manico: '',
     board: '',
-    mech: '',
+    mechanics: '',
     binding: '',
     battipenna: '',
     cordiera: '',
     corde: '',
     fork: '',
     pickup: '',
+    tastiera: '',
+    varnish: '',
+    bio: '',
+    instrumentPics: [],
+    instrumentLinks: [],
+    instrumentAudios: [],
+    type: ''
+  });
+  const acousticGuitar = ref<AcousticGuitar>({
+    name: '',
+    year: '',
+    paletta: '',
+    manico: '',
+    board: '',
+    bottom: '',
+    strips: '',
+    bridge: '',
+    rosone: '',
+    mechanics: '',
+    fork: '',
     tastiera: '',
     varnish: '',
     bio: '',
@@ -95,6 +115,78 @@
     instrumentAudios: [],
     type: ''
   });
+  const viola = ref<Violin>({
+    name: '',
+    year: '',
+    bottom: '',
+    strips: '',
+    board: '',
+    measurements: '',
+    'top-width': '',
+    'central-width': '',
+    'bottom-width': '',
+    tag: '',
+    fork: '',
+    bridge: '',
+    varnish: '',
+    bio: '',
+    instrumentPics: [],
+    instrumentLinks: [],
+    instrumentAudios: [],
+    type: ''
+  });
+  const cello = ref<Violin>({
+    name: '',
+    year: '',
+    bottom: '',
+    strips: '',
+    board: '',
+    measurements: '',
+    'top-width': '',
+    'central-width': '',
+    'bottom-width': '',
+    tag: '',
+    fork: '',
+    bridge: '',
+    varnish: '',
+    bio: '',
+    instrumentPics: [],
+    instrumentLinks: [],
+    instrumentAudios: [],
+    type: ''
+  });
+  const doubleBass = ref<Violin>({
+    name: '',
+    year: '',
+    bottom: '',
+    strips: '',
+    board: '',
+    measurements: '',
+    'top-width': '',
+    'central-width': '',
+    'bottom-width': '',
+    tag: '',
+    fork: '',
+    bridge: '',
+    varnish: '',
+    bio: '',
+    instrumentPics: [],
+    instrumentLinks: [],
+    instrumentAudios: [],
+    type: ''
+  });
+  const bow = ref<Bow>({
+    wood: '',
+    button: '',
+    montatura: '',
+    model: '',
+    other: '',
+    bio: '',
+    instrumentPics: [],
+    instrumentLinks: [],
+    instrumentAudios: [],
+    type: ''
+  })
   let instrumentMap;
 
   const disableButton = ref(false);
@@ -129,10 +221,26 @@
         break;
       case 'Electric Guitar':
         electricGuitar.value.type = type.objectId;
+        break;
+      case 'Viola':
+        viola.value.type = type.objectId;
+        break;
+      case 'Acoustic Guitar':
+        acousticGuitar.value.type = type.objectId;
+        break;
+      case 'Cello':
+        cello.value.type = type.objectId;
+        break;
+      case 'Double Bass':
+        doubleBass.value.type = type.objectId;
+        break;
+      case 'Bow':
+        bow.value.type = type.objectId;
+        break;
     }
   }
 
-  const next = () => {
+  function next() {
     if(selectedStepper.value === 1 && (selectedCategory.value === '' || !selectedType.value)) {
       errorMessage.value = 'Please choose both the category and the type of the instrument you want to add.';
       return;
@@ -141,8 +249,7 @@
       selectedStepper.value += 1;
     }
     if(selectedStepper.value === 5) {
-      const chosenType = chosenType();
-      instrumentMap = mapInstrument(chosenType)
+      instrumentMap = mapInstrument(chosenType())
     }
   }
 
@@ -154,6 +261,21 @@
         break;
       case 'Electric Guitar':
         chosenType = electricGuitar.value;
+        break;
+      case 'Viola':
+        chosenType = viola.value;
+        break;
+      case 'Acoustic Guitar':
+        chosenType = acousticGuitar.value;
+        break;
+      case 'Cello':
+        chosenType = cello.value;
+        break;
+      case 'Double Bass':
+        chosenType = doubleBass.value;
+        break;
+      case 'Bow':
+        chosenType = bow.value;
         break;
     }
     return chosenType;
@@ -300,9 +422,12 @@
 
           <div v-if="selectedType" class="flex gap-[4%] w-full flex-wrap">
             <label v-for="key in mapInstrument(chosenType(), true)" :key="key[0]" :for="key" class="flex flex-col gap-1 w-[48%] mt-4">{{propertyName(key[0])}}
-              <input @input="console.log(chosenType())" :id="key" type="text" class="rounded bg-white p-2" v-model="chosenType()[key[0]]"/>
+              <input :id="key" type="text" class="rounded bg-white p-2" v-model="chosenType()[key[0]]"/>
             </label>
           </div>
+            <label for="bio" class="flex flex-col gap-1 w-full">Info
+              <textarea @input="console.log(chosenType())" id="bio" type="text" class="rounded bg-white p-2 h-[200px]" v-model="chosenType()['bio']"/>
+            </label>
         </form>
       </div>
     </template>

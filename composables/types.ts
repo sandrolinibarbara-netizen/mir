@@ -72,7 +72,7 @@ export type ElectricGuitar = {
     paletta: string,
     manico: string,
     board: string,
-    mech: string,
+    mechanics: string,
     binding: string,
     battipenna: string,
     cordiera: string,
@@ -81,6 +81,40 @@ export type ElectricGuitar = {
     pickup: string,
     tastiera: string,
     varnish: string,
+    bio: string,
+    instrumentPics: any[],
+    instrumentLinks: any[],
+    instrumentAudios: any[],
+    type: string
+}
+
+export type AcousticGuitar = {
+    name: string,
+    year: string,
+    paletta: string,
+    manico: string,
+    board: string,
+    bottom: string,
+    strips: string,
+    bridge: string,
+    mechanics: string,
+    rosone: string,
+    fork: string,
+    tastiera: string,
+    varnish: string,
+    bio: string,
+    instrumentPics: any[],
+    instrumentLinks: any[],
+    instrumentAudios: any[],
+    type: string
+}
+
+export type Bow = {
+    wood: string,
+    button: string,
+    montatura: string,
+    model: string,
+    other: string,
     bio: string,
     instrumentPics: any[],
     instrumentLinks: any[],

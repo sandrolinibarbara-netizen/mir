@@ -115,10 +115,14 @@ function toggleModal(i:number) {
 
     carouselImage.value.alt = 'user-idBack';
     carouselImage.value.src = singleUser.user.idBack?.url ? singleUser.user.idBack.url : defaultPic;
-  } else {
+  } else if(i === 2) {
     showArrows.value = false;
     carouselImage.value.alt = 'user-avatar';
     carouselImage.value.src = singleUser.user.avatar?.url ? singleUser.user.avatar.url : defaultPic;
+  } else {
+    showArrows.value = false;
+    carouselImage.value.alt = 'user-logo';
+    carouselImage.value.src = singleUser.user.logo.url;
   }
   showFullPicModal.value = true;
 }
@@ -199,6 +203,14 @@ function closeModal() {
                   </button>
                 </td>
               </tr>
+              <tr v-if="singleUser.user.logo">
+                <td class="px-6">Logo</td>
+                <td>
+                  <button @click="toggleModal(3)">
+                    <img class="h-12 w-12 object-cover rounded" :src="singleUser.user.logo.url" alt="company-logo"/>
+                  </button>
+                </td>
+              </tr>
               <tr>
                 <td class="px-6">ID Card</td>
                 <td class="flex gap-2 py-4">
@@ -234,6 +246,10 @@ function closeModal() {
                         : singleUser.user.company
                   }}</td>
               </tr>
+              <tr v-if="singleUser.type === 'Collector'">
+                <td class="px-6">Collection type</td>
+                <td class="py-4">{{singleUser.user.collectionType === false ? 'Private' : 'Public'}}</td>
+              </tr>
               <tr v-if="workshopRep">
                 <td class="px-6">{{workshopRep.secondaryTitle}}</td>
                 <td class="py-4">{{workshopRep.secondaryData}}</td>
@@ -244,24 +260,28 @@ function closeModal() {
               </tr>
               <tr>
                 <td class="px-6">Contact email</td>
-                <td class="py-4">{{singleUser.user.contactMail}}</td>
+                <td class="py-4">{{singleUser.user.contactMail ?? '-'}}</td>
               </tr>
               <tr>
                 <td class="px-6">City</td>
-                <td class="py-4">{{singleUser.user.city}}</td>
+                <td class="py-4">{{singleUser.user.city ?? '-'}}</td>
               </tr>
               <tr>
                 <td class="px-6">Country</td>
-                <td class="py-4">{{singleUser.user.country}}</td>
+                <td class="py-4">{{singleUser.user.country ?? '-'}}</td>
               </tr>
               <tr>
                 <td class="px-6">Phone</td>
-                <td class="py-4">{{singleUser.user.phone}}</td>
+                <td class="py-4">{{singleUser.user.phone ?? '-'}}</td>
+              </tr>
+              <tr>
+                <td class="px-6">Bio</td>
+                <td class="py-4 pr-6">{{singleUser.user.bio ?? '-'}}</td>
               </tr>
               </tbody>
             </table>
           </v-card>
-          <v-card title="Social media" class="mt-4">
+          <v-card v-if="singleUser.socialMedia.length > 0" title="Social media" class="mt-4">
             <div class="flex flex-col px-6 pb-6">
               <NuxtLink v-for="socialMedia in singleUser.socialMedia" :key="socialMedia.link" :to="socialMedia.link" class="">
                 {{socialMedia.link}}

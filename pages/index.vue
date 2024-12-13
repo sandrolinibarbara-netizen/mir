@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const {data: instruments, status} = useLazyFetch('/api/instruments/top');
-
 </script>
 <template>
   <section class="h-screen w-screen relative text-center">
@@ -29,21 +28,10 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
         <InstrumentCard
             width="w-full"
             :name="`${instruments[0].name}`"
-            :owner="`${instruments[0].owner.company ?? instruments[0].owner.name + ' ' + instruments[0].owner.lastname}`"
+            :owner="`${instruments[0].owner.collectionType ? instruments[0].owner.company : instruments[0].owner.name + ' ' + instruments[0].owner.lastname}`"
             :type="`${instruments[0].type.name}`"
-            :description="`${instruments[0].description}`"
-            :yearOfConstruction=instruments[0].yearOfConstruction
-            :varnish="`${instruments[0].varnish}`"
-            :bottom="`${instruments[0].bottom}`"
-            :strips="`${instruments[0].strips}`"
-            :board="`${instruments[0].board}`"
-            :topWidth="`${instruments[0].topWidth}`"
-            :centralWidth="`${instruments[0].centralWidth}`"
-            :bottomWidth="`${instruments[0].bottomWidth}`"
-            :tag="`${instruments[0].tag}`"
-            :fork="`${instruments[0].fork}`"
-            :bridge="`${instruments[0].bridge}`"
-            :measurements="`${instruments[0].measurements['width']} x ${instruments[0].measurements['height']} x ${instruments[0].measurements['depth']}`"/>
+            :instrument="instruments[0]"
+            />
       </div>
     </div>
   </section>
@@ -54,10 +42,10 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
       <div>
         <div v-if="status === 'pending'">Loading...</div>
         <ul v-else class="flex gap-4 mt-16">
-          <SliderItem :url="instruments[0].previewImage.url" :instrument="instruments[0].name" :author="instruments[0].owner.company ?? instruments[0].owner.name + ' ' + instruments[0].owner.lastname"/>
-          <SliderItem :url="instruments[1].previewImage.url" :instrument="instruments[1].name" :author="instruments[1].owner.company ?? instruments[1].owner.name + ' ' + instruments[1].owner.lastname"/>
-          <SliderItem :url="instruments[2].previewImage.url" :instrument="instruments[2].name" :author="instruments[2].owner.company ?? instruments[2].owner.name + ' ' + instruments[2].owner.lastname"/>
-          <SliderItem :url="instruments[3].previewImage.url" :instrument="instruments[3].name" :author="instruments[3].owner.company ?? instruments[3].owner.name + ' ' + instruments[3].owner.lastname"/>
+          <SliderItem :url="instruments[0].previewImage.url" :instrument="instruments[0].name" :author="instruments[0].owner.collectionType ? instruments[0].owner.company : instruments[0].owner.name + ' ' + instruments[0].owner.lastname"/>
+          <SliderItem :url="instruments[1].previewImage.url" :instrument="instruments[1].name" :author="instruments[1].owner.collectionType ? instruments[1].owner.company : instruments[1].owner.name + ' ' + instruments[1].owner.lastname"/>
+          <SliderItem :url="instruments[2].previewImage.url" :instrument="instruments[2].name" :author="instruments[2].owner.collectionType ? instruments[2].owner.company : instruments[2].owner.name + ' ' + instruments[2].owner.lastname"/>
+          <SliderItem :url="instruments[3].previewImage.url" :instrument="instruments[3].name" :author="instruments[3].owner.collectionType ? instruments[3].owner.company : instruments[3].owner.name + ' ' + instruments[3].owner.lastname"/>
         </ul>
       </div>
     </div>

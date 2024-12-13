@@ -6,7 +6,6 @@ definePageMeta({
 
 const router = useRoute();
 const id = router.params.id;
-const userStore = useUserStore();
 const roleStore = useRoleListStore();
 const {role, users} = storeToRefs(roleStore);
 
@@ -85,20 +84,9 @@ function closeModal() {
             :name="`${instrument.name}`"
             :owner="`${instrument.owner}`"
             :type="`${instrument.type.name}`"
-            :description="`${instrument.description}`"
-            :yearOfConstruction=instrument.yearOfConstruction
-            :varnish="`${instrument.varnish}`"
-            :bottom="`${instrument.bottom}`"
-            :strips="`${instrument.strips}`"
-            :board="`${instrument.board}`"
-            :topWidth="`${instrument.topWidth}`"
-            :centralWidth="`${instrument.centralWidth}`"
-            :bottomWidth="`${instrument.bottomWidth}`"
-            :tag="`${instrument.tag}`"
-            :fork="`${instrument.fork}`"
-            :bridge="`${instrument.bridge}`"
+            :instrument="instrument"
             :color="`${role === 'constructors' ? 'h-orange' : 'braun'}`"
-            :measurements="`${instrument.measurements['width']} x ${instrument.measurements['height']} x ${instrument.measurements['depth']}`"/>
+            />
       </div>
       <div class="w-[50vw] flex flex-col gap-4 align-center overflow-y-scroll mb-[-35em] invisible-bars" style="transform: translateY(-35em)">
         <div v-if="pics.length > 0" v-for="(pic, i) in pics" :key="pic.name" class="h-[50vw] w-[30vw]">

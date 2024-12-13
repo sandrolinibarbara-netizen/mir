@@ -511,7 +511,7 @@ export const useUserStore = defineStore('userStore', {
             const instrument = new Instrument();
             instrument.set('owner', user);
             instrument.set('name', infos.name);
-            instrument.set('yearOfConstruction', Number(infos.year));
+            instrument.set('year', Number(infos.year));
             const parseFile = new Parse.File(infos.instrumentPics[0].name, infos.instrumentPics[0]);
             instrument.set('previewImage', parseFile);
 
@@ -664,12 +664,7 @@ export const useUserStore = defineStore('userStore', {
                 try {
                     const instrument = await queryInstrument.first();
                     updatedData.forEach(el => {
-                        if(el.column === 'size') {
-                            const sizes = el.value.split('x');
-                            instrument.set('size', {"width": sizes[0], "height": sizes[1], "depth": sizes[2]})
-                        } else {
-                            instrument.set(el.column, el.value);
-                        }
+                        instrument.set(el.column, el.value);
                         addAction(el);
                     })
                     await instrument.save();

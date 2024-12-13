@@ -12,10 +12,9 @@ const instrumentId = router.params.instrument;
 const userStore = useUserStore();
 const {currentUser, userData, processTurn, isLoading} = storeToRefs(userStore);
 const instrument = userData.value.instruments.filter(el => el.objectId === instrumentId)[0];
-
 const instrumentMap = new Map(Object.entries(instrument));
 if(instrument.size) {
-  instrumentMap.set('size', instrument.size.width + ' x ' + instrument.size.height + ' x ' + instrument.size.depth)
+  instrumentMap.set('size', instrument.size.width + 'x' + instrument.size.height + 'x' + instrument.size.depth)
 }
 // DA CANCELLARE
 if(instrument.type.name !== 'Violin') {
@@ -25,7 +24,7 @@ if(instrument.type.name !== 'Violin') {
   instrumentMap.delete('bottom_width');
 }
 instrumentMap.delete('name');
-instrumentMap.delete('yearOfConstruction');
+instrumentMap.delete('year');
 instrumentMap.delete('createdAt');
 instrumentMap.delete('updatedAt');
 instrumentMap.delete('type');
@@ -38,25 +37,16 @@ instrumentMap.delete('status');
 instrumentMap.delete('description');
 instrumentMap.delete('topInstrument');
 
+const instrumentObj = {};
+instrumentMap.forEach((value, key) => {
+  instrumentObj[key] = value;
+})
+instrumentObj.name = instrument.name;
+instrumentObj.year = instrument.year;
+const instrumentRef = ref(instrumentObj);
+
 const lastAction = instrument.process[instrument.process.length - 1];
 userStore.isYourTurn(lastAction.agent.objectId);
-
-const violin = ref({
-  name: instrument.name,
-  yearOfConstruction: instrument.yearOfConstruction,
-  bottom: instrument.bottom,
-  strips: instrument.strips,
-  board: instrument.board,
-  measurements: instrument.measurements.width + 'x' + instrument.measurements.height + 'x' + instrument.measurements.depth,
-  topWidth: instrument.topWidth,
-  centralWidth: instrument.centralWidth,
-  bottomWidth: instrument.bottomWidth,
-  tag: instrument.tag,
-  fork: instrument.fork,
-  bridge: instrument.bridge,
-  varnish: instrument.varnish,
-  description: instrument.description,
-});
 
 const links = [];
 instrument.media.links.forEach(el => {
@@ -89,6 +79,14 @@ const operationId = ref('');
 
 async function submitUpdates() {
   submittingUpdates.value = 'sending';
+
+  updatedData.value.forEach(el => {
+    if(el.column === 'size') {
+      const sizesArr = el.value.split("x");
+      el.value = {width: sizesArr[0], height: sizesArr[1], depth: sizesArr[2]}
+    }
+  })
+
   await userStore.updateInstrument(
       instrumentId,
       updatedData.value,
@@ -181,19 +179,18 @@ function toggleModal() {
   if(showRequestModal.value) {
     requestMessage.value.request = request.value
 
-    const violinMap = new Map(Object.entries(violin.value));
-    for (let [key, value] of violinMap.entries()) {
+    const finalMap = new Map(Object.entries(instrumentRef.value));
+    for (let [key, value] of finalMap.entries()) {
       let originalValue;
-      if(key === 'measurements'){
+      if(key === 'size'){
         originalValue = instrument[key].width + 'x' + instrument[key].height + 'x' + instrument[key].depth
       } else {
         originalValue = instrument[key]
       }
       if(originalValue !== value) {
         let updatedValue;
-        if(key === 'measurements'){
-          const sizesArr = value.split("x");
-          updatedValue = {width: sizesArr[0], height: sizesArr[1], depth: sizesArr[2]}
+        if(key === 'year') {
+          updatedValue = Number(value)
         } else {
           updatedValue = value;
         }
@@ -322,11 +319,18 @@ function closeModal() {
       <Accordion question="Data" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <table class="w-full">
           <tbody class="text-sm">
+          <tr>
+            <td class="px-6 w-[200px]">Name</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="instrumentRef.name" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
+          </tr>
+          <tr>
+            <td class="px-6 w-[200px]">Year</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="instrumentRef.year" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
+          </tr>
             <tr v-for="key in instrumentMap" :key="key[0]">
               <td class="px-6 w-[200px]">{{propertyName(key[0], '_')}}</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.name" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="instrumentRef[key[0]]" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
-
           </tbody>
         </table>
       </Accordion>
@@ -522,7 +526,6 @@ function closeModal() {
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </template>

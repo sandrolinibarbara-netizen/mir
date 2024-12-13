@@ -21,8 +21,8 @@ if(props.instrument.type.name !== 'Violin') {
   instrumentMap.delete('bottom_width');
 }
 instrumentMap.delete('name');
+instrumentMap.delete('year');
 instrumentMap.delete('className');
-instrumentMap.delete('yearOfConstruction');
 instrumentMap.delete('createdAt');
 instrumentMap.delete('updatedAt');
 instrumentMap.delete('type');
@@ -39,7 +39,7 @@ instrumentMap.delete('pics');
 
 <template>
   <div :class="`${width}`">
-    <H3 :title-italic="`${instrument.name}`" :title-reg="`${instrument.yearOfConstruction}`" class="pt-2 pb-4" :color-italic="`${color}`" :color-reg="`${color}`"/>
+    <H3 :title-italic="`${instrument.name}`" :title-reg="`${instrument.year}`" class="pt-2 pb-4" :color-italic="`${color}`" :color-reg="`${color}`"/>
       <p class="w-full border-slate-950 text-xs py-2 flex" style="border-bottom-width: 1px">
         <span class="inline-block min-w-[72px]">Owner</span>
         <span class="ml-4 inline-block">{{instrument.owner}}</span>
@@ -55,7 +55,7 @@ instrumentMap.delete('pics');
           </p>
         <p class="w-[50%] border-slate-950 text-xs py-2" style="border-bottom-width: 1px">
           <span class="ml-4 inline-block w-[72px]">Year</span>
-          <span class="ml-4 inline-block">{{instrument.yearOfConstruction}}</span>
+          <span class="ml-4 inline-block">{{instrument.year}}</span>
         </p>
         <p  v-for="(key, i) in instrumentMap" :key="key[0]" :class="`${key[0] === 'size' ? 'w-full' : 'w-[50%]'} border-slate-950 text-xs py-2 flex`" style="border-bottom-width: 1px">
           <span :class="`inline-block min-w-[72px] ${i === 0 || i%2 === 0 ? '' : 'ml-4'}`">{{propertyName(key[0], '_')}}</span>

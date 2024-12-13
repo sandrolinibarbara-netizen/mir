@@ -23,7 +23,7 @@
   const headers = [
     {title: '', key: 'preview'},
     {title: 'Name', key: 'name', value: 'name'},
-    {title: 'Year', key:'year', value: 'yearOfConstruction'},
+    {title: 'Year', key:'year', value: 'year'},
     {title: 'Created', key: 'createdAt', value: (data:any) => {
         const date = useDateFormat(data.createdAt, 'DD/MM/YYYY');
         return date.value

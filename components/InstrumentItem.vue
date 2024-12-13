@@ -15,7 +15,7 @@ type Instrument = {
         <div v-else>
           <img :key="props.instrument.previewImage.name" class="h-32 w-24 object-cover rounded" :src="props.instrument.previewImage.url" alt="instrument-pic"/>
         </div>
-        <p class="text-center text-medium text-lg">{{props.instrument.name}} ({{props.instrument.yearOfConstruction}})</p>
+        <p class="text-center text-medium text-lg">{{props.instrument.name}} ({{props.instrument.year}})</p>
       </div>
       <div class="pr-4 text-center text-lg">SEE MORE &rarr;</div>
     </div>

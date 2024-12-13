@@ -26,7 +26,7 @@ const headers = [
   {title: 'Top', key: 'top'},
   {title: '', key: 'preview'},
   {title: 'Name', key: 'name', value: 'name'},
-  {title: 'Year', key:'year', value: 'yearOfConstruction'},
+  {title: 'Year', key:'year', value: 'year'},
   {title: 'Owner', key: 'fullName', value: (data:any) => {
       if(data.owner.collectionType || data.owner.collectionType === false) {
         return `${data.owner.company}`

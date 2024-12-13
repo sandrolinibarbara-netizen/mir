@@ -34,7 +34,7 @@ if(instrument.type.name !== 'Violin') {
   instrumentMap.delete('bottom_width');
 }
 instrumentMap.delete('name');
-instrumentMap.delete('yearOfConstruction');
+instrumentMap.delete('year');
 instrumentMap.delete('createdAt');
 instrumentMap.delete('updatedAt');
 instrumentMap.delete('type');
@@ -215,7 +215,7 @@ function closeModal() {
               </tr>
               <tr>
                 <td class="px-6">Year</td>
-                <td class="py-4">{{instrument.yearOfConstruction}}</td>
+                <td class="py-4">{{instrument.year}}</td>
               </tr>
               <tr v-for="key in instrumentMap" :key="key[0]">
                 <td class="px-6">{{ propertyName(key[0], '_') }}</td>

@@ -17,6 +17,32 @@ const {currentUser, processTurn, isLoading} = storeToRefs(userStore);
 
 const singleUser = users.value.filter(el => el.user.objectId === userId)[0];
 const instrument = singleUser.instruments.filter(el => el.objectId === instrumentId)[0];
+
+const instrumentMap = new Map(Object.entries(instrument));
+if(instrument.size) {
+  instrumentMap.set('size', instrument.size.width + ' x ' + instrument.size.height + ' x ' + instrument.size.depth)
+}
+// DA CANCELLARE
+if(instrument.type.name !== 'Violin') {
+  instrumentMap.delete('size');
+  instrumentMap.delete('top_width');
+  instrumentMap.delete('central_width');
+  instrumentMap.delete('bottom_width');
+}
+instrumentMap.delete('name');
+instrumentMap.delete('yearOfConstruction');
+instrumentMap.delete('createdAt');
+instrumentMap.delete('updatedAt');
+instrumentMap.delete('type');
+instrumentMap.delete('owner');
+instrumentMap.delete('media');
+instrumentMap.delete('objectId');
+instrumentMap.delete('process');
+instrumentMap.delete('previewImage');
+instrumentMap.delete('status');
+instrumentMap.delete('description');
+instrumentMap.delete('topInstrument');
+
 const lastAction = instrument.process[instrument.process.length - 1];
 userStore.isYourTurn(instrument.process[instrument.process.length - 1].agent.objectId)
 const showFullPicModal = ref(false);
@@ -147,96 +173,10 @@ function downloadPic(picName:string, url:string) {
       <Accordion question="Data" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <table class="w-full">
           <tbody class="text-sm">
-
-          <tr>
-            <td class="px-6 w-[200px]">Name</td>
-            <td class="py-4">{{instrument.name}}</td>
-          </tr>
-
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Size</td>
-            <td class="py-4">{{instrument.measurements.width}} x {{instrument.measurements.height}} x {{instrument.measurements.depth}}</td>
-          </tr>
-          <tr>
-            <td class="px-6">Varnish</td>
-            <td class="py-4">{{instrument.varnish}}</td>
-          </tr>
-          <tr>
-            <td class="px-6">Board</td>
-            <td class="py-4">{{instrument.board}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Paletta</td>
-            <td class="py-4">{{instrument.paletta}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Manico</td>
-            <td class="py-4">{{instrument.manico}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Meccaniche</td>
-            <td class="py-4">{{instrument.mech}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Binding</td>
-            <td class="py-4">{{instrument.binding}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Battipenna</td>
-            <td class="py-4">{{instrument.battipenna}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Cordiera</td>
-            <td class="py-4">{{instrument.cordiera}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Corde</td>
-            <td class="py-4">{{instrument.corde}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Pick up</td>
-            <td class="py-4">{{instrument.pickUp}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Tastiera</td>
-            <td class="py-4">{{instrument.tastiera}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Bottom</td>
-            <td class="py-4">{{instrument.bottom}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Strips</td>
-            <td class="py-4">{{instrument.strips}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Top width</td>
-            <td class="py-4">{{instrument.topWidth}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Central width</td>
-            <td class="py-4">{{instrument.centralWidth}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Bottom width</td>
-            <td class="py-4">{{instrument.bottomWidth}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Tag</td>
-            <td class="py-4">{{instrument.tag}}</td>
-          </tr>
-          <tr>
-            <td class="px-6">Fork</td>
-            <td class="py-4">{{instrument.fork}}</td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Violin'">
-            <td class="px-6">Bridge</td>
-            <td class="py-4">{{instrument.bridge}}</td>
-          </tr>
-          <tr>
-            <td class="px-6">Info</td>
-            <td class="py-4 pr-6">{{instrument.description}}</td>
-          </tr>
+            <tr v-for="key in instrumentMap" :key="key[0]">
+              <td class="px-6 w-[200px]">{{propertyName(key[0], '_')}}</td>
+              <td class="py-4">{{key[1]}}</td>
+            </tr>
           </tbody>
         </table>
       </Accordion>

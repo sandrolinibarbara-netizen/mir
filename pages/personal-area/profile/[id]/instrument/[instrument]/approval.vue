@@ -12,6 +12,32 @@ const instrumentId = router.params.instrument;
 const userStore = useUserStore();
 const {currentUser, userData, processTurn, isLoading} = storeToRefs(userStore);
 const instrument = userData.value.instruments.filter(el => el.objectId === instrumentId)[0];
+
+const instrumentMap = new Map(Object.entries(instrument));
+if(instrument.size) {
+  instrumentMap.set('size', instrument.size.width + ' x ' + instrument.size.height + ' x ' + instrument.size.depth)
+}
+// DA CANCELLARE
+if(instrument.type.name !== 'Violin') {
+  instrumentMap.delete('size');
+  instrumentMap.delete('top_width');
+  instrumentMap.delete('central_width');
+  instrumentMap.delete('bottom_width');
+}
+instrumentMap.delete('name');
+instrumentMap.delete('yearOfConstruction');
+instrumentMap.delete('createdAt');
+instrumentMap.delete('updatedAt');
+instrumentMap.delete('type');
+instrumentMap.delete('owner');
+instrumentMap.delete('media');
+instrumentMap.delete('objectId');
+instrumentMap.delete('process');
+instrumentMap.delete('previewImage');
+instrumentMap.delete('status');
+instrumentMap.delete('description');
+instrumentMap.delete('topInstrument');
+
 const lastAction = instrument.process[instrument.process.length - 1];
 userStore.isYourTurn(lastAction.agent.objectId);
 
@@ -28,23 +54,6 @@ const violin = ref({
   tag: instrument.tag,
   fork: instrument.fork,
   bridge: instrument.bridge,
-  varnish: instrument.varnish,
-  description: instrument.description,
-});
-const electricGuitar = ref({
-  name: instrument.name,
-  yearOfConstruction: instrument.yearOfConstruction,
-  paletta: instrument.paletta,
-  manico: instrument.manico,
-  board: instrument.board,
-  mech: instrument.mech,
-  binding: instrument.binding,
-  battipenna: instrument.battipenna,
-  cordiera: instrument.cordiera,
-  corde: instrument.corde,
-  fork: instrument.fork,
-  pickup: instrument.pickUp,
-  tastiera: instrument.tastiera,
   varnish: instrument.varnish,
   description: instrument.description,
 });
@@ -312,126 +321,12 @@ function closeModal() {
       </div>
       <Accordion question="Data" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <table class="w-full">
-          <tbody v-if="instrument.type.name === 'Violin'" class="text-sm">
-            <tr>
-              <td class="px-6 w-[200px]">Name</td>
+          <tbody class="text-sm">
+            <tr v-for="key in instrumentMap" :key="key[0]">
+              <td class="px-6 w-[200px]">{{propertyName(key[0], '_')}}</td>
               <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.name" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
-            <tr>
-              <td class="px-6">Year</td>
-              <td class="py-3"><input type="number" class="bg-slate-50 p-1 rounded w-full" v-model="violin.yearOfConstruction" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-            </tr>
 
-            <tr>
-              <td class="px-6">Size</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.measurements" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-            </tr>
-            <tr>
-              <td class="px-6">Varnish</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.varnish" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-            </tr>
-            <tr>
-              <td class="px-6">Board</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.board" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-            </tr>
-            <tr>
-              <td class="px-6">Bottom</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bottom" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-            </tr>
-            <tr>
-              <td class="px-6">Strips</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.strips" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-            </tr>
-            <tr>
-              <td class="px-6">Top width</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.topWidth" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-            </tr>
-            <tr>
-              <td class="px-6">Central width</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.centralWidth" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-            </tr>
-            <tr>
-              <td class="px-6">Bottom width</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bottomWidth" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-            </tr>
-            <tr>
-              <td class="px-6">Tag</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.tag" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-            </tr>
-            <tr>
-              <td class="px-6">Fork</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.fork" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-            </tr>
-            <tr>
-              <td class="px-6">Bridge</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="violin.bridge" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-            </tr>
-            <tr>
-              <td class="px-6">Info</td>
-              <td class="py-3 pr-6"><textarea class="bg-slate-50 p-1 rounded w-full" v-model="violin.description" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-            </tr>
-          </tbody>
-          <tbody v-if="instrument.type.name === 'Electric Guitar'" class="text-sm">
-          <tr>
-            <td class="px-6 w-[200px]">Name</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.name" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr>
-            <td class="px-6">Year</td>
-            <td class="py-3"><input type="number" class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.yearOfConstruction" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr>
-            <td class="px-6">Varnish</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.varnish" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr>
-            <td class="px-6">Board</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.board" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Paletta</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.paletta" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Manico</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.manico" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Meccaniche</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.mech" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Binding</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.binding" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Battipenna</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.battipenna" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Cordiera</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.cordiera" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Corde</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.corde" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Pick up</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.pickup" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr v-if="instrument.type.name === 'Electric Guitar'">
-            <td class="px-6">Tastiera</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.tastiera" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr>
-            <td class="px-6">Fork</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.fork" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
-          <tr>
-            <td class="px-6">Info</td>
-            <td class="py-3 pr-6"><input class="bg-slate-50 p-1 rounded w-full" :value="electricGuitar.description" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
-          </tr>
           </tbody>
         </table>
       </Accordion>

@@ -101,7 +101,7 @@
     bottom: '',
     strips: '',
     board: '',
-    measurements: '',
+    size: '',
     'top-width': '',
     'central-width': '',
     'bottom-width': '',
@@ -121,7 +121,7 @@
     bottom: '',
     strips: '',
     board: '',
-    measurements: '',
+    size: '',
     'top-width': '',
     'central-width': '',
     'bottom-width': '',
@@ -141,7 +141,7 @@
     bottom: '',
     strips: '',
     board: '',
-    measurements: '',
+    size: '',
     'top-width': '',
     'central-width': '',
     'bottom-width': '',
@@ -161,7 +161,7 @@
     bottom: '',
     strips: '',
     board: '',
-    measurements: '',
+    size: '',
     'top-width': '',
     'central-width': '',
     'bottom-width': '',
@@ -289,22 +289,6 @@
     instrumentMap.delete('type');
     return instrumentMap;
   }
-  function capitalFirst(str:string) {
-    const arr = str.split('');
-    const capital = arr[0].toUpperCase();
-    arr.shift();
-    return capital + arr.join('');
-  }
-
-  function propertyName(str:string) {
-    const arr = str.split('-');
-    const first = capitalFirst(arr[0]);
-    if(arr[1]) {
-      const second = capitalFirst(arr[1]);
-      return first + ' ' + second
-    }
-    return first;
-  }
 
   function addPic(e) {
     const picsFilesPosition = Number(e.target.id.split('-')[1]);
@@ -348,22 +332,12 @@
     console.log(links.value)
   }
 
-  async function submit(type:string) {
+  async function submit() {
     disableButton.value = true;
-    switch(type) {
-      case 'violin':
-        violin.value.instrumentPics = picsFiles.value.map(el => el.file);
-        violin.value.instrumentAudios = audioFiles.value.map(el => el.file);
-        violin.value.instrumentLinks = links.value;
-        await userStore.createInstrument(violin.value);
-        break;
-      case 'electricGuitar':
-        electricGuitar.value.instrumentPics = picsFiles.value.map(el => el.file);
-        electricGuitar.value.instrumentAudios = audioFiles.value.map(el => el.file);
-        electricGuitar.value.instrumentLinks = links.value;
-        await userStore.createInstrument(electricGuitar.value);
-        break;
-    }
+    chosenType().instrumentPics = picsFiles.value.map(el => el.file);
+    chosenType().instrumentAudios = audioFiles.value.map(el => el.file);
+    chosenType().instrumentLinks = links.value;
+    await userStore.createInstrument(chosenType());
     disableButton.value = false;
   }
 </script>

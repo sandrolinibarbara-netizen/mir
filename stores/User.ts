@@ -515,18 +515,18 @@ export const useUserStore = defineStore('userStore', {
             const parseFile = new Parse.File(infos.instrumentPics[0].name, infos.instrumentPics[0]);
             instrument.set('previewImage', parseFile);
 
-            if(infos.measurements) {
-                const sizes = infos.measurements.split('x');
-                instrument.set('measurements', {"width": sizes[0], "height": sizes[1], "depth": sizes[2]})
+            if(infos.size) {
+                const sizes = infos.size.split('x');
+                instrument.set('size', {"width": sizes[0], "height": sizes[1], "depth": sizes[2]})
             }
             if(infos["top-width"]) {
-                instrument.set('topWidth', infos["top-width"])
+                instrument.set('top_width', infos["top-width"])
             }
             if(infos["central-width"]) {
-                instrument.set('centralWidth', infos["central-width"])
+                instrument.set('central_width', infos["central-width"])
             }
             if(infos["bottom-width"]) {
-                instrument.set('bottomWidth', infos["bottom-width"])
+                instrument.set('bottom_width', infos["bottom-width"])
             }
             if(infos.varnish) {
                 instrument.set('varnish', infos.varnish)
@@ -664,7 +664,12 @@ export const useUserStore = defineStore('userStore', {
                 try {
                     const instrument = await queryInstrument.first();
                     updatedData.forEach(el => {
-                        instrument.set(el.column, el.value);
+                        if(el.column === 'size') {
+                            const sizes = el.value.split('x');
+                            instrument.set('size', {"width": sizes[0], "height": sizes[1], "depth": sizes[2]})
+                        } else {
+                            instrument.set(el.column, el.value);
+                        }
                         addAction(el);
                     })
                     await instrument.save();

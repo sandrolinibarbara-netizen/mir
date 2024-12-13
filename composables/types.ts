@@ -51,7 +51,7 @@ export type Violin = {
     bottom: string,
     strips: string,
     board: string,
-    measurements: string,
+    size: string,
     'top-width': string,
     'central-width': string,
     'bottom-width': string,

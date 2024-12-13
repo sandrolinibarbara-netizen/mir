@@ -949,10 +949,16 @@ export const useUserStore = defineStore('userStore', {
         async getOldSubs(id:string) {
             try {
                 const oldSubs = await $fetch(`/api/user/oldSubs/${id}`);
-                oldSubs.forEach(el => {
-                    el.status = 'Expired'
-                });
-                this.userData.subs = [{startDate: this.userData.startDate, endDate: this.userData.endDate, type: this.userData.type, status: this.userData.userStatus.name}, ...oldSubs ]
+                if(oldSubs.length > 0) {
+                    oldSubs.forEach(el => {
+                        el.status = 'Expired'
+                    });
+                }
+                this.userData.subs = [{startDate: this.userData.startDate, endDate: this.userData.endDate, type: this.userData.type, status: this.userData.userStatus.name}]
+                if(oldSubs.length > 0) {
+                    this.userData.subs.push(...oldSubs);
+                }
+
             } catch(error) {
                 this.errorMessage = error.message;
                 console.log(error.message)

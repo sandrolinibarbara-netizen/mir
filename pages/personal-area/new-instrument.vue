@@ -421,7 +421,7 @@
             Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
 
           <div v-if="selectedType" class="flex gap-[4%] w-full flex-wrap">
-            <label v-for="key in mapInstrument(chosenType(), true)" :key="key[0]" :for="key" class="flex flex-col gap-1 w-[48%] mt-4">{{propertyName(key[0])}}
+            <label v-for="key in mapInstrument(chosenType(), true)" :key="key[0]" :for="key" class="flex flex-col gap-1 w-[48%] mt-4">{{propertyName(key[0], '-')}}
               <input :id="key" type="text" class="rounded bg-white p-2" v-model="chosenType()[key[0]]"/>
             </label>
           </div>
@@ -517,7 +517,7 @@
                   </div>
                 </li>
                 <li v-for="(value, key) in instrumentMap" :key="key" style="border-bottom: #94a3b8 solid 1px" class="py-2">
-                  <p class="w-[175px] inline-block">{{propertyName(value[0])}}</p>
+                  <p class="w-[175px] inline-block">{{propertyName(value[0], '-')}}</p>
                   <p class="inline-block">{{value[1]}}</p>
                 </li>
               </ul>

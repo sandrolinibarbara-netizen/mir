@@ -33,7 +33,12 @@ const title = computed(() => {
   }
 })
 const range = ref();
+const collectionType = ref("2");
 
+function reset() {
+  collectionType.value = '2';
+  rolesStore.resetFilter();
+}
 
 </script>
 
@@ -46,6 +51,18 @@ const range = ref();
         <button @click="rolesStore.startsWith(String.fromCharCode(64+n))" v-for="n in 26" :key="n" class="-pb-1">
           {{String.fromCharCode(64+n)}}
         </button>
+      </div>
+
+      <div v-if="props.role === 'collectors'">
+        <h4 class="text-slate-950 mr-20 pb-2 mt-8" style="border-bottom: #0a0a0a solid 1px">Collection type</h4>
+        <div class="flex flex-wrap gap-4 w-2/4 pt-4 text-slate-400">
+          <label class="flex align-center gap-2">Public
+            <input @input="rolesStore.chooseCollectionType($event)" name="collectionType" v-model="collectionType" type="radio" class="pt-2 rounded px-2 py-1 bg-white" value="1" />
+          </label>
+          <label class="flex align-center gap-2">Private
+            <input @input="rolesStore.chooseCollectionType($event)" name="collectionType" v-model="collectionType" type="radio" class="pt-2 rounded px-2 py-1 bg-white" value="0" />
+          </label>
+        </div>
       </div>
 
       <div v-if="types.length > 0">
@@ -69,7 +86,7 @@ const range = ref();
           </div>
         </div>
       </div>
-      <ButtonCta content="Reset filters" color="h-orange" :border="true" :onclick="rolesStore.resetFilter" :click="true"/>
+      <ButtonCta content="Reset filters" color="h-orange" :border="true" :onclick="reset" :click="true"/>
     </div>
   </ListPage>
 </template>

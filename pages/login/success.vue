@@ -23,9 +23,9 @@ const link = computed(() => {
     </div>
 
     <div class="text-sm w-full flex flex-col align-center justify-center">
-      <NuxtLink :to=link class="text-braun">Go to your personal area</NuxtLink>
+      <NuxtLink :to=link class="text-braun">Go to your <span class="underline">personal area</span></NuxtLink>
       <div class="my-4 w-[200px]" style="border-bottom: #0f172a solid 1px"></div>
-      <p>Go back to <NuxtLink to="/" class="text-braun">home</NuxtLink></p>
+      <NuxtLink to="/" class="text-braun">Go back to <span class="underline">home</span></NuxtLink>
     </div>
   </section>
 </template>

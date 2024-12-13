@@ -23,17 +23,22 @@
 <template>
   <div class="relative">
     <aside :class="`w-[20vw] h-screen fixed ${colorMenu}`">
-      <Logo class="mb-32"/>
+      <NuxtLink to="/">
+        <Logo class="mb-32"/>
+      </NuxtLink>
       <div v-if="currentUser.role === 'Admin'" class="flex flex-col">
         <MenuLink to="/" content="Tutorial" :color=currentUser.role />
         <MenuLink to="/personal-area/users" content="Users" :color=currentUser.role />
         <MenuLink to="/personal-area/instruments-requests" content="Instrument requests" :color=currentUser.role />
         <MenuLink to="/personal-area/top-instruments" content="Top instruments" :color=currentUser.role />
+        <MenuLink :onclick="userStore.logout" content="Logout" :color=currentUser.role />
       </div>
       <div v-else-if="currentUser.role === 'Constructor' || currentUser.role === 'Collector' || currentUser.role === 'Visitor'" class="flex flex-col">
         <MenuLink to="/" content="Tutorial" :color=currentUser.role />
         <MenuLink :to="`/personal-area/profile/${currentUser.id}`" content="Profile" :color=currentUser.role />
+        <MenuLink :onclick="userStore.logout" content="Logout" :color=currentUser.role />
       </div>
+
       <div class="w-full pl-1 mt-8">
         <BackButton to="/" content="Back to the website" :background="colorMenu"/>
       </div>

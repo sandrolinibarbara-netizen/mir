@@ -116,6 +116,15 @@ export const useRoleListStore = defineStore('usersStore', {
                 }
             }
         },
+        chooseCollectionType(e:any) {
+            this.displayed = [];
+            const type = Boolean(Number(e.target.value))
+            for(let i= 0; i < this.users.length; i++) {
+                if(this.users[i].collectionType === type) {
+                    this.displayed.push(this.users[i])
+                }
+            }
+        },
         maxRange(year:number) {
             this.displayed = []
             for(let i= 0; i < this.users.length; i++) {

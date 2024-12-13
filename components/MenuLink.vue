@@ -1,9 +1,11 @@
 <script setup lang="ts">
-  const props = defineProps({
-    to: String,
-    content: String,
-    color: String
-  })
+type MenuLink = {
+  to?: string,
+  onclick?: () => void
+  content: string,
+  color: string
+}
+  const props = defineProps<MenuLink>()
 
   const router = useRoute();
   const active = computed(() => router.path === props.to);
@@ -23,7 +25,8 @@
 </script>
 
 <template>
-  <NuxtLink :to="`${to}`" :class="`mx-2 my-1 rounded ${active?`font-bold ${color}`:''} text-white px-4 py-2 text-sm font-regular hover:font-bold hover:${color}`">{{upperContent}}</NuxtLink>
+  <NuxtLink v-if="to" :to="`${to}`" :class="`mx-2 my-1 rounded ${active?`font-bold ${color}`:''} text-white px-4 py-2 text-sm font-regular hover:font-bold hover:${color}`">{{upperContent}}</NuxtLink>
+  <button v-else @click="onclick" :class="`mx-2 my-1 rounded ${active?`font-bold ${color}`:''} text-white text-left px-4 py-2 text-sm font-regular hover:font-bold hover:${color}`">{{upperContent}}</button>
 </template>
 
 <style scoped lang="scss">

@@ -42,7 +42,7 @@ instrumentMap.delete('pics');
     <H3 :title-italic="`${instrument.name}`" :title-reg="`${instrument.year}`" class="pt-2 pb-4" :color-italic="`${color}`" :color-reg="`${color}`"/>
       <p class="w-full border-slate-950 text-xs py-2 flex" style="border-bottom-width: 1px">
         <span class="inline-block min-w-[72px]">Owner</span>
-        <span class="ml-4 inline-block">{{instrument.owner}}</span>
+        <span class="ml-4 inline-block">{{owner}}</span>
       </p>
       <p class="w-full border-slate-950 text-xs py-2 flex" style="border-bottom-width: 1px">
         <span class="inline-block min-w-[72px]">Info</span>

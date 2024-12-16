@@ -6,15 +6,15 @@ import vuetify from 'vite-plugin-vuetify'
 export default defineNuxtConfig({
   app: {
     head: {
-      titleTemplate: '%s - NuxtJS Admin Template',
-      title: 'Vuexy',
+      titleTemplate: '%s - Musical Instruments Register',
+      title: 'MIR',
 
-      link: [{
-        rel: 'icon',
-        type: 'image/x-icon',
-        href: `${process.env.NUXT_APP_BASE_URL}/favicon.ico`,
-      }
-      ],
+      // link: [{
+      //   rel: 'icon',
+      //   type: 'image/x-icon',
+      //   href: `${process.env.NUXT_APP_BASE_URL}/favicon.ico`,
+      // }
+      // ],
       script: [
         {
           src: 'https://npmcdn.com/parse/dist/parse.min.js',

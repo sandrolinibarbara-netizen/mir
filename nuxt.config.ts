@@ -151,7 +151,20 @@ export default defineNuxtConfig({
     viewer: true,
   },
 
-  modules: ['@vueuse/nuxt', '@nuxtjs/i18n', '@nuxtjs/device', '@pinia/nuxt', 'pinia-plugin-persistedstate/nuxt', '@nuxtjs/tailwindcss', 'nuxt-nodemailer'],
+  modules: [
+    '@vueuse/nuxt',
+    '@nuxtjs/i18n',
+    '@nuxtjs/device',
+    '@pinia/nuxt',
+    'pinia-plugin-persistedstate/nuxt',
+    '@nuxtjs/tailwindcss',
+    'nuxt-nodemailer',
+    '@unlok-co/nuxt-stripe'
+  ],
+
+  stripe: {
+    key: process.env.NUXT_ENV_STRIPE_SECRET_KEY
+  },
 
   nodemailer: {
     from: '"MIR" <hello@kapeeto.com>',

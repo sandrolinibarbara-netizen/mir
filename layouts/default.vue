@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import {useUserStore} from "@/stores/User";
+import MenuLinkFront from "@/components/MenuLinkFront.vue";
 
 const userStore = useUserStore();
 const {currentUser, fullName, isLogged} = storeToRefs(userStore);
@@ -18,7 +19,7 @@ const link = computed({
   set(newValue) {
     return newValue
   }
-})
+});
 const archiveLink = computed({
   get(){
     if (!currentUser.value.role) {
@@ -36,7 +37,15 @@ const archiveLink = computed({
   set(newValue) {
     return newValue
   }
-})
+});
+const showMenu = ref(false)
+
+const windowWidth = ref(window?.innerWidth);
+onMounted(() => {
+  window.addEventListener('resize', () => {
+    windowWidth.value = window.innerWidth;
+  });
+});
 
 watch(currentUser, async (currentUser) => {
   if(currentUser.id){
@@ -62,24 +71,31 @@ watch(currentUser, async (currentUser) => {
 
 <template>
   <header class="relative z-20">
-  <nav class="text-regular fixed top-0 bg-menu/50 backdrop-blur-sm flex gap-4 align-center justify-evenly w-100 text-slate-950">
-    <NuxtLink to="/"><Logo class="h-16"/></NuxtLink>
-    <NuxtLink to="/who" class="pb-1 text-slate-950">Who we are</NuxtLink>
-    <NuxtLink :to="archiveLink.cons" class="pb-1 text-slate-950">Constructors</NuxtLink>
-    <NuxtLink :to="archiveLink.cols" class="pb-1 text-slate-950">Collectors</NuxtLink>
-    <NuxtLink to="/pricing" class="pb-1 text-slate-950">Pricing</NuxtLink>
-    <NuxtLink to="/guide" class="pb-1 text-slate-950">Guide & Rules</NuxtLink>
-    <NuxtLink to="/contacts" class="pb-1 text-slate-950">Contacts</NuxtLink>
-        <div v-if="isLogged" class="flex align-center gap-2">
-          <LinkWeb :content="`${fullName}`" color="grei" :to="`/personal-area/${link}`">
-            <User width="20px" height="20px"/>
-          </LinkWeb>
-          <ButtonWeb content="Logout" color="grei" :click=userStore.logout />
-        </div>
-        <div v-else class="flex align-center gap-2">
-          <LinkWeb content="Login" color="grei" to="/login"/>
-          <LinkWeb content="Sign up" color="grei" to="/signup"/>
-        </div>
+  <nav class="text-regular fixed top-0 bg-menu/50 w-full flex align-center justify-between blurred-menu">
+    <NuxtLink to="/"><Logo class="h-16 w-[164px]"/></NuxtLink>
+    <div v-if="(showMenu && windowWidth < 940) || windowWidth >= 940" class="mr-4 rounded-b p-4 min-[940px]:p-0 flex flex-col-reverse min-[940px]:flex-row fixed min-[940px]:static align-center justify-between min-[940px]:w-[calc(100%-180px)] text-slate-950 top-16 right-0 min-[940px]:top-0 bg-menu/50 backdrop-blur-sm min-[940px]:bg-transparent min-[940px]:backdrop-blur-none">
+      <div class="menu-links flex flex-col min-[940px]:flex-row justify-center gap-4 min-[940px]:w-[calc(100%-200px)]">
+        <MenuLinkFront content="Who we are" to="/who"/>
+        <MenuLinkFront content="Constructors" :to="archiveLink.cons"/>
+        <MenuLinkFront content="Collectors" :to="archiveLink.cols"/>
+        <MenuLinkFront content="Pricing" to="/pricing"/>
+        <MenuLinkFront content="Guide & Rules" to="/guide"/>
+        <MenuLinkFront content="Contacts" to="/contacts"/>
+      </div>
+      <div v-if="isLogged" class="user flex align-center gap-2 w-[200px] mb-4">
+        <LinkWeb :content="`${fullName}`" color="grei" :to="`/personal-area/${link}`">
+          <User width="20px" height="20px"/>
+        </LinkWeb>
+        <ButtonWeb content="Logout" color="grei" :click=userStore.logout />
+      </div>
+      <div v-else class="flex align-center gap-2">
+        <LinkWeb content="Login" color="grei" to="/login"/>
+        <LinkWeb content="Sign up" color="grei" to="/signup"/>
+      </div>
+    </div>
+    <button @click="showMenu = !showMenu">
+      <Hamburger class="mr-4 min-[940px]:hidden" width="32px" height="32px"/>
+    </button>
   </nav>
 </header>
   <main class="bg-web-back">
@@ -111,6 +127,30 @@ watch(currentUser, async (currentUser) => {
   .show-menu:hover .menu {
     display: flex;
     flex-direction: column;
+  }
+
+  .blurred-menu:before {
+    backdrop-filter: blur(4px);
+    content: "";
+    display: block;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -1;
+  }
+
+  @media all and (min-width: 1040px){
+    .menu-links {
+      gap: 2rem
+    }
+  }
+
+  @media all and (min-width: 940px){
+    .user {
+      margin-bottom: 0 !important
+    }
   }
 </style>
 

@@ -15,16 +15,18 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
   </section>
 
   <section class="bg-web-back py-16">
-    <div class="h-[70vh] w-[90vw] flex m-auto gap-20 align-center">
-      <div class="w-1/5 ml-24 flex flex-col gap-24">
+    <div class="h-[50vh] min-[940px]:h-[70vh] w-[90vw] flex m-auto gap-20 align-center">
+      <div class="button-gap min-[1200px]:w-1/5 min-[940px]:w-2/4 w-full mx-12 flex flex-col gap-8">
         <p class="text-2.5xl font-regular text-braun">Start by publishing your instruments
           to create a
           globally-tiered archive of tools under the guidance of industry experts to create the largest digital archive from past to future</p>
-        <ButtonCta to="/signup" content="Sign up now &rarr;" color="braun"/>
+        <div class="w-full min-[940px]:w-fit text-end">
+          <ButtonCta to="/signup" content="Sign up now &rarr;" color="braun"/>
+        </div>
       </div>
       <div v-if="status === 'pending'" class="w-3/5 h-full flex gap-12 align-center">Loading...</div>
-      <div v-else class="w-3/5 h-full flex gap-12 align-center">
-        <img class="h-full w-2/5 object-cover rounded" :src="instruments[0].previewImage.url" :alt="instruments[0].previewImage.name"/>
+      <div v-else class="min-[1200px]:w-3/5 w-2/4 min-[1200px]:flex min-[940px]:inline-block hidden h-full gap-12 align-center">
+        <img class="hidden min-[1200px]:inline-block h-full w-2/5 object-cover rounded" :src="instruments[0].previewImage.url" :alt="instruments[0].previewImage.name"/>
         <InstrumentCard
             width="w-full"
             :name="`${instruments[0].name}`"
@@ -37,11 +39,11 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
   </section>
 
   <section class="bg-web-back py-16 text-center">
-    <div class="h-[80vh] w-[90vw] m-auto flex flex-col align-center justify-center">
+    <div class="min-[800px]:h-[80vh] w-[90vw] m-auto flex flex-col align-center justify-center">
       <H2 title-italic="Top" title-reg="Instruments" class="pt-8 pb-12" color-italic="h-orange" color-reg="h-orange" :thin='true'/>
       <div>
         <div v-if="status === 'pending'">Loading...</div>
-        <ul v-else class="flex gap-4 mt-16">
+        <ul v-else class="flex gap-4 mt-16 w-full justify-start flex-wrap align-center">
           <SliderItem :url="instruments[0].previewImage.url" :instrument="instruments[0].name" :author="instruments[0].owner.collectionType ? instruments[0].owner.company : instruments[0].owner.name + ' ' + instruments[0].owner.lastname"/>
           <SliderItem :url="instruments[1].previewImage.url" :instrument="instruments[1].name" :author="instruments[1].owner.collectionType ? instruments[1].owner.company : instruments[1].owner.name + ' ' + instruments[1].owner.lastname"/>
           <SliderItem :url="instruments[2].previewImage.url" :instrument="instruments[2].name" :author="instruments[2].owner.collectionType ? instruments[2].owner.company : instruments[2].owner.name + ' ' + instruments[2].owner.lastname"/>
@@ -97,3 +99,18 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
   </section>
 
 </template>
+
+<style>
+@media all and (min-width: 1200px){
+  .button-gap {
+    gap: 6rem
+  }
+}
+
+@media all and (min-width: 940px){
+  .button-gap {
+    margin-right: 0;
+    margin-left: 6rem;
+  }
+}
+</style>

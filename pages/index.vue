@@ -4,10 +4,10 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
 <template>
   <section class="h-screen w-screen relative text-center">
     <img class="absolute z-0 object-cover object-center h-screen w-screen" src="@/assets/images/da465aa15acdd84de8687aa450df1300.jpeg" alt="hero-violin"/>
-    <div class="relative z-10" style="top:55%; transform:translateY(-55%);">
-    <h1>
-      <span class="font-italic text-h-orange text-9xlb font-extralight"><em>Welcome</em></span><br/>
-      <span class="font-regular text-menu text-8xl">in the world of MIR</span>
+    <div class="relative z-10 w-full" style="top:55%; transform:translateY(-55%);">
+    <h1 class="flex flex-col justify-center align-center">
+      <span class="inline-block font-italic text-h-orange text-9xlb font-extralight"><em>Welcome</em></span>
+      <span class="inline-block font-regular text-menu text-8xl w-[75%] sm:w-full">in the world of MIR</span>
     </h1>
       <p class="font-italic text-menu text-3xl font-extralight opacity-50 mt-2">Lorem ipsum</p>
     </div>

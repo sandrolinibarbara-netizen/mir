@@ -62,7 +62,7 @@ const link = computed(() => {
 </script>
 
 <template>
-  <div :class="`rounded ${selectable ? 'w-full' : 'w-1/3'} bg-white`" style="border: #61524C solid 1px">
+  <div :class="`rounded ${selectable ? 'w-full' : 'min-[940px]:w-[calc(33%-1rem)] w-[75%]'} bg-white`" style="border: #61524C solid 1px">
     <div :class="`${color} rounded-t-[5px] p-4`">
       <h4 class="text-0.5xl text-menu font-italic">{{name}}</h4>
     </div>

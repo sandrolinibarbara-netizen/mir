@@ -101,9 +101,9 @@ watch(currentUser, async (currentUser) => {
   <main class="bg-web-back">
   <slot />
   </main>
-  <footer class="h-[40vh] m-auto bg-web-back flex gap-12 px-12" style="border-top: #61524C solid 1px">
-    <NuxtLink to="/" class="pt-12"><Logo class="h-16"/></NuxtLink>
-    <div class="flex flex-col font-regular font-light pt-12">
+  <footer class="footer min-[450px]:h-[40vh] m-auto bg-web-back w-full flex align-center flex-col min-[450px]:flex-row gap-4 px-12" style="border-top: #61524C solid 1px">
+    <NuxtLink to="/" class="pt-12 w-[200px]"><Logo class="h-16"/></NuxtLink>
+    <div class="footer-menu flex align-center flex-col font-regular font-light w-[calc(100%-200px)] pb-8">
       <NuxtLink to="/who" class="pb-3 pt-1 text-braun">Who we are</NuxtLink>
       <NuxtLink to="/constructors/persona" class="pb-3 text-braun">Constructors</NuxtLink>
       <NuxtLink to="/collectors/persona" class="pb-3 text-braun">Collectors</NuxtLink>
@@ -143,13 +143,26 @@ watch(currentUser, async (currentUser) => {
 
   @media all and (min-width: 1040px){
     .menu-links {
-      gap: 2rem
+      gap: 1rem
     }
   }
 
   @media all and (min-width: 940px){
     .user {
       margin-bottom: 0 !important
+    }
+  }
+
+  @media all and (min-width: 450px){
+    .footer-menu {
+      padding-top: 3rem;
+      padding-bottom: 0;
+      align-items: start !important;
+    }
+
+    .footer {
+      align-items: flex-start !important;
+      gap: 3rem;
     }
   }
 </style>

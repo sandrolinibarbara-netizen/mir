@@ -8,7 +8,7 @@
     },
     class: {
       type: String,
-      default: 'w-2/4 rounded'
+      default: 'rounded'
     },
     order: {
       type: String,
@@ -25,12 +25,23 @@
 </script>
 
 <template>
-  <div :class="`flex w-full h-full align-center justify-center gap-20 ${props.order}`">
+  <div :class="`flex min-[1200px]:flex-row flex-col w-full h-full align-center justify-center gap-20 ${props.order}`">
    <slot/>
-    <img :class="`${props.class}`" :src="images[`${imageName}`]" alt="violin-lab"/>
+    <img :class="`pic ${props.class}`" :src="images[`${imageName}`]" alt="violin-lab"/>
   </div>
 </template>
 
 <style scoped lang="scss">
-
+.pic {
+  width: 100%;
+  height: 40vh;
+  object-fit: cover;
+  object-position: center;
+}
+@media all and (min-width:1200px) {
+  .pic {
+    width: 50%;
+    height: auto;
+  }
+}
 </style>

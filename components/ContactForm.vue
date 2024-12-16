@@ -9,10 +9,10 @@
 </script>
 
 <template>
-  <div :class="`w-[50%] text-${props.titleAlign}`">
+  <div :class="`min-[710px]:w-[50%] w-full text-${props.titleAlign}`">
     <H2 :title-italic="`${titleItalic}`" :title-reg="`${titleReg ?? ''}`" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
   </div>
-  <form class="w-[50%]">
+  <form class="min-[710px]:w-[50%] w-full">
     <div class="flex flex-col gap-4">
       <div class="flex gap-4 w-full">
         <div class="flex flex-col w-2/4">

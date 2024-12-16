@@ -61,10 +61,10 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
     </div>
   </section>
 
-  <section class="bg-chocolate py-16">
-    <div class="w-[90vw] h-[70vh] m-auto align-center justify-center">
+  <section class="bg-chocolate pt-32 pb-16 slide">
+    <div class="w-[90vw] min-[1200px]:h-[70vh] m-auto align-center justify-center">
       <Slide>
-        <p class="w-2/4 font-regular text-menu text-1.5xl">
+        <p class="min-[1200px]:w-2/4 w-full font-regular text-menu text-1.5xl">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit.
           Suspendisse est purus, eleifend nec porttitor in, consequat ut nisl.
           Nullam augue dolor, efficitur vel mi in, elementum commodo nisi.
@@ -78,13 +78,13 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
   </section>
 
   <section class="bg-web-back pb-16 pt-20">
-    <div class="w-[80vw] m-auto align-center justify-center">
+    <div class="w-[80vw] m-auto justify-center">
       <H2 title-italic="Subscription" title-reg="Plans" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
       <p class="text-slate-950 w-full text-0.5xl font-light">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce a consequat sapien, at sodales augue. Nullam pellentesque non elit quis lobortis.
         Praesent rhoncus metus porta sagittis lacinia. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
       </p>
-      <div class="flex w-full gap-4 pt-16">
+      <div class="flex w-full justify-center gap-4 pt-16 flex-wrap">
         <SubPlan name="Visitor" :price=199 :checked=4 />
         <SubPlan name="Instrument Maker" :price=299 :checked=8 />
         <SubPlan name="Collector" :price=399 :checked=10 />
@@ -111,6 +111,12 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
   .button-gap {
     margin-right: 0;
     margin-left: 6rem;
+  }
+}
+
+@media all and (min-width: 1200px){
+  .slide {
+    padding-top: 4rem;
   }
 }
 </style>

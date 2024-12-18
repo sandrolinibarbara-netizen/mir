@@ -74,7 +74,7 @@ watch(currentUser, async (currentUser) => {
   <nav class="text-regular fixed top-0 bg-menu/50 w-full flex align-center justify-between blurred-menu">
     <NuxtLink to="/"><Logo class="h-16 w-[164px]"/></NuxtLink>
     <div v-if="(showMenu && windowWidth < 940) || windowWidth >= 940" class="mr-4 rounded-b p-4 min-[940px]:p-0 flex flex-col-reverse min-[940px]:flex-row fixed min-[940px]:static align-center justify-between min-[940px]:w-[calc(100%-180px)] text-slate-950 top-16 right-0 min-[940px]:top-0 bg-menu/50 backdrop-blur-sm min-[940px]:bg-transparent min-[940px]:backdrop-blur-none">
-      <div class="menu-links flex flex-col min-[940px]:flex-row justify-center gap-4 min-[940px]:w-[calc(100%-200px)]">
+      <div class="menu-links flex flex-col min-[940px]:flex-row justify-evenly gap-4 min-[940px]:w-[calc(100%-200px)]">
         <MenuLinkFront content="Who we are" to="/who"/>
         <MenuLinkFront content="Constructors" :to="archiveLink.cons"/>
         <MenuLinkFront content="Collectors" :to="archiveLink.cols"/>
@@ -82,7 +82,7 @@ watch(currentUser, async (currentUser) => {
         <MenuLinkFront content="Guide & Rules" to="/guide"/>
         <MenuLinkFront content="Contacts" to="/contacts"/>
       </div>
-      <div v-if="isLogged" class="user flex align-center gap-2 w-[200px] mb-4">
+      <div v-if="isLogged" class="user flex align-center gap-2 w-[200px] mb-4 ml-4">
         <LinkWeb :content="`${fullName}`" color="grei" :to="`/personal-area/${link}`">
           <User width="20px" height="20px"/>
         </LinkWeb>
@@ -141,11 +141,13 @@ watch(currentUser, async (currentUser) => {
     z-index: -1;
   }
 
-  @media all and (min-width: 1040px){
-    .menu-links {
-      gap: 1rem
-    }
-  }
+  //@media all and (min-width: 1200px){
+  //  .menu-links {
+  //    margin-right: 3rem !important;
+  //    margin-left: 3rem !important;
+  //
+  //  }
+  //}
 
   @media all and (min-width: 940px){
     .user {

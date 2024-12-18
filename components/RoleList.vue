@@ -35,6 +35,13 @@ const title = computed(() => {
 const range = ref();
 const collectionType = ref("2");
 
+const windowWidth = ref(window?.innerWidth);
+onMounted(() => {
+  window.addEventListener('resize', () => {
+    windowWidth.value = window.innerWidth;
+  });
+});
+
 function reset() {
   collectionType.value = '2';
   rolesStore.resetFilter();
@@ -45,52 +52,149 @@ function reset() {
 <template>
     <div v-if="isLoading === true" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
     <ListPage v-else :title="title" :data=displayed :color="`${color}`" :user="props.role">
-    <div class="w-1/3 font-regular text-lg mt-8">
-      <h4 class="text-slate-950 mr-20 pb-2" style="border-bottom: #0a0a0a solid 1px">Starts with</h4>
-      <div class="flex flex-wrap gap-1 w-2/4 pt-2 text-slate-400">
-        <button @click="rolesStore.startsWith(String.fromCharCode(64+n))" v-for="n in 26" :key="n" class="-pb-1">
-          {{String.fromCharCode(64+n)}}
-        </button>
-      </div>
+      <div v-if="!windowWidth">Loading...</div>
+      <div v-else>
+        <Accordion v-if="windowWidth < 1000" question="Filters" item-classes="bg-white min-[1000px]:bg-transparent text-md mb-12 rounded bg-white text-gray-400">
+          <div class="filters-box w-full rounded p-4">
+            <div class="filters font-regular text-lg flex flex-col gap-4">
+              <div class="filter w-full">
+                <h4 class="filter-first-title text-slate-950 pb-2" style="border-bottom: #0a0a0a solid 1px">Starts with</h4>
+                <div class="flex flex-wrap gap-1 w-4/5 pt-2 text-slate-400">
+                  <button @click="rolesStore.startsWith(String.fromCharCode(64+n))" v-for="n in 26" :key="n" class="-pb-1">
+                    {{String.fromCharCode(64+n)}}
+                  </button>
+                </div>
+              </div>
 
-      <div v-if="props.role === 'collectors'">
-        <h4 class="text-slate-950 mr-20 pb-2 mt-8" style="border-bottom: #0a0a0a solid 1px">Collection type</h4>
-        <div class="flex flex-wrap gap-4 w-2/4 pt-4 text-slate-400">
-          <label class="flex align-center gap-2">Public
-            <input @input="rolesStore.chooseCollectionType($event)" name="collectionType" v-model="collectionType" type="radio" class="pt-2 rounded px-2 py-1 bg-white" value="1" />
-          </label>
-          <label class="flex align-center gap-2">Private
-            <input @input="rolesStore.chooseCollectionType($event)" name="collectionType" v-model="collectionType" type="radio" class="pt-2 rounded px-2 py-1 bg-white" value="0" />
-          </label>
-        </div>
-      </div>
+              <div v-if="props.role === 'collectors'" class="filter w-full">
+                <h4 class="filter-title text-slate-950 pb-2" style="border-bottom: #0a0a0a solid 1px">Collection type</h4>
+                <div class="flex flex-wrap gap-4 w-4/5 pt-4 text-slate-400">
+                  <label class="flex align-center gap-2">Public
+                    <input @input="rolesStore.chooseCollectionType($event)" name="collectionType" v-model="collectionType" type="radio" class="pt-2 rounded px-2 py-1 bg-white" value="1" />
+                  </label>
+                  <label class="flex align-center gap-2">Private
+                    <input @input="rolesStore.chooseCollectionType($event)" name="collectionType" v-model="collectionType" type="radio" class="pt-2 rounded px-2 py-1 bg-white" value="0" />
+                  </label>
+                </div>
+              </div>
 
-      <div v-if="types.length > 0">
-        <h4 class="text-slate-950 mr-20 pb-2 mt-8" style="border-bottom: #0a0a0a solid 1px">Instrument type</h4>
-        <div class="flex flex-wrap gap-1 w-2/4 pt-4 text-slate-400">
-          <button @click="rolesStore.findType($event)" v-for="(instrument, index) in types" :key="index" class="pt-2 rounded px-2 py-1 bg-white" :value="`${instrument}`">
-            {{instrument}}
-          </button>
-        </div>
-      </div>
+              <div v-if="types.length > 0" class="filter w-full">
+                <h4 class="filter-title text-slate-950 pb-2" style="border-bottom: #0a0a0a solid 1px">Instrument type</h4>
+                <div class="flex flex-wrap gap-1 w-4/5 pt-4 text-slate-400">
+                  <button @click="rolesStore.findType($event)" v-for="(instrument, index) in types" :key="index" class="pt-2 rounded px-2 py-1 bg-white" :value="`${instrument}`">
+                    {{instrument}}
+                  </button>
+                </div>
+              </div>
 
-      <div v-if="min !== 0">
-        <h4 class="text-slate-950 mr-20 pb-2 mt-8" style="border-bottom: #0a0a0a solid 1px">Instrument date</h4>
-        <div class="flex flex-wrap gap-1 w-2/4 pt-4 text-slate-400">
-          <input @mouseup="rolesStore.maxRange(range)" class="w-[200px]" type="range" id="years" name="years" :min="`${min}`" :max="`${max}`" v-model="range"/>
+              <div v-if="min !== 0" class="filter w-full">
+                <h4 class="filter-title text-slate-950 pb-2" style="border-bottom: #0a0a0a solid 1px">Instrument date</h4>
+                <div class="flex flex-wrap gap-1 w-4/5 pt-4 text-slate-400">
+                  <input @mouseup="rolesStore.maxRange(range)" class="w-full" type="range" id="years" name="years" :min="`${min}`" :max="`${max}`" v-model="range"/>
 
-          <div class="flex justify-between align-center w-[200px] text-slate-400">
-            <p>{{min}}</p>
-            <p class="text-sm">{{range}}</p>
-            <p>{{max}}</p>
+                  <div class="flex justify-between align-center w-full text-slate-400">
+                    <p>{{min}}</p>
+                    <p class="text-sm">{{range}}</p>
+                    <p>{{max}}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="filters-reset w-full mt-4 text-end">
+              <ButtonCta content="Reset filters" color="h-orange" :border="true" :onclick="reset" :click="true"/>
+            </div>
+          </div>
+        </Accordion>
+        <div v-else>
+          <div class="filters-box w-full rounded p-4">
+            <div class="filters font-regular text-lg flex flex-col gap-4">
+              <div class="filter w-full">
+                <h4 class="filter-first-title text-slate-950 pb-2" style="border-bottom: #0a0a0a solid 1px">Starts with</h4>
+                <div class="flex flex-wrap gap-1 w-4/5 pt-2 text-slate-400">
+                  <button @click="rolesStore.startsWith(String.fromCharCode(64+n))" v-for="n in 26" :key="n" class="-pb-1">
+                    {{String.fromCharCode(64+n)}}
+                  </button>
+                </div>
+              </div>
+
+              <div v-if="props.role === 'collectors'" class="filter w-full">
+                <h4 class="filter-title text-slate-950 pb-2" style="border-bottom: #0a0a0a solid 1px">Collection type</h4>
+                <div class="flex flex-wrap gap-4 w-4/5 pt-4 text-slate-400">
+                  <label class="flex align-center gap-2">Public
+                    <input @input="rolesStore.chooseCollectionType($event)" name="collectionType" v-model="collectionType" type="radio" class="pt-2 rounded px-2 py-1 bg-white" value="1" />
+                  </label>
+                  <label class="flex align-center gap-2">Private
+                    <input @input="rolesStore.chooseCollectionType($event)" name="collectionType" v-model="collectionType" type="radio" class="pt-2 rounded px-2 py-1 bg-white" value="0" />
+                  </label>
+                </div>
+              </div>
+
+              <div v-if="types.length > 0" class="filter w-full">
+                <h4 class="filter-title text-slate-950 pb-2" style="border-bottom: #0a0a0a solid 1px">Instrument type</h4>
+                <div class="flex flex-wrap gap-1 w-4/5 pt-4 text-slate-400">
+                  <button @click="rolesStore.findType($event)" v-for="(instrument, index) in types" :key="index" class="pt-2 rounded px-2 py-1 bg-white" :value="`${instrument}`">
+                    {{instrument}}
+                  </button>
+                </div>
+              </div>
+
+              <div v-if="min !== 0" class="filter w-full">
+                <h4 class="filter-title text-slate-950 pb-2" style="border-bottom: #0a0a0a solid 1px">Instrument date</h4>
+                <div class="flex flex-wrap gap-1 w-4/5 pt-4 text-slate-400">
+                  <input @mouseup="rolesStore.maxRange(range)" class="w-full" type="range" id="years" name="years" :min="`${min}`" :max="`${max}`" v-model="range"/>
+
+                  <div class="flex justify-between align-center w-full text-slate-400">
+                    <p>{{min}}</p>
+                    <p class="text-sm">{{range}}</p>
+                    <p>{{max}}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="filters-reset w-full mt-4 text-end">
+              <ButtonCta content="Reset filters" color="h-orange" :border="true" :onclick="reset" :click="true"/>
+            </div>
           </div>
         </div>
       </div>
-      <ButtonCta content="Reset filters" color="h-orange" :border="true" :onclick="reset" :click="true"/>
-    </div>
-  </ListPage>
+    </ListPage>
 </template>
 
 <style scoped lang="scss">
+
+@media all and (min-width: 1000px){
+  .filter-title {
+    margin-right: 5rem;
+    margin-top: 2rem;
+  }
+}
+
+@media all and (min-width: 1000px){
+  .filter-first-title {
+    margin-right: 5rem;
+  }
+}
+
+@media all and (min-width: 1000px){
+  .filter {
+    width: auto;
+  }
+
+  .filter > div {
+    width: 70%;
+  }
+}
+
+@media all and (min-width: 1000px){
+  .filters-box {
+    padding: 0;
+  }
+}
+
+@media all and (min-width: 1000px){
+  .filters-reset {
+    text-align: start !important;
+  }
+}
 
 </style>

@@ -1,10 +1,12 @@
 <script setup lang="ts">
-  const props = defineProps({
-    question: String,
-    itemClasses: String,
-    bodyClasses: String,
-    borderBottom: Boolean
-  })
+  type Accordion = {
+    question: string,
+    itemClasses?: string,
+    bodyClasses?: string,
+    borderBottom?: boolean,
+  }
+
+  const prop = defineProps<Accordion>()
 
   const toggled = ref(false)
   const classes = computed(() => toggled.value ? "max-h-[500px] py-6 overflow-y-auto" : "max-h-0 overflow-hidden")
@@ -27,5 +29,26 @@
 </template>
 
 <style scoped lang="scss">
+/* width */
+::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  border-radius: 10px;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
 
 </style>

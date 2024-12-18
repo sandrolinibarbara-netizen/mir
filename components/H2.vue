@@ -13,10 +13,10 @@ const props = defineProps<H2>();
 
 <template>
   <h2 :class="`${props.class}`">
-    <em :class="`font-italic ${thin? 'font-extralight' : 'font-light'} ${smaller? 'text-7xl' : 'text-9xlb'} text-${colorItalic}`">
+    <em :class="`font-italic ${thin? 'font-extralight' : 'font-light'} ${smaller? 'text-7xl' : 'text-6xl min-[350px]:text-7xl min-[500px]:text-9xlb'} text-${colorItalic}`">
       {{titleItalic}}
     </em>
-    <span v-if="titleReg" :class="`inline-block font-regular font-light ${smaller? 'text-7xl ml-2' : 'text-9xlb ml-4'} text-${colorReg}`">
+    <span v-if="titleReg" :class="`text-center inline-block font-regular font-light ${smaller? 'text-7xl ml-2' : 'text-6xl min-[350px]:text-7xl min-[500px]:text-9xlb ml-1 min-[500px]:ml-4 min-[350px]:ml-2'} text-${colorReg}`">
       {{titleReg}}
     </span>
   </h2>

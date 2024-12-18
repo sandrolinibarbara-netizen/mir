@@ -15,7 +15,7 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
   </section>
 
   <section class="bg-web-back py-16">
-    <div class="h-[50vh] min-[940px]:h-[70vh] w-[90vw] flex m-auto gap-20 align-center justify-center">
+    <div class="min-h-[30vh] min-[940px]:h-[70vh] w-[90vw] flex m-auto gap-20 align-center justify-center">
       <div class="button-gap min-[1200px]:w-1/5 min-[940px]:w-2/4 w-full mx-12 flex flex-col gap-8">
         <p class="text-2.5xl font-regular text-braun">Start by publishing your instruments
           to create a
@@ -54,7 +54,7 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
   </section>
 
   <section class="bg-chocolate py-8">
-    <div class="w-[90vw] h-[50vh] flex flex-col align-center justify-center m-auto">
+    <div class="w-[90vw] min-h-[40vh] flex flex-col align-center justify-center m-auto">
       <HomeNav section="Archive" subSection="Instrument Makers"/>
       <HomeNav section="Archive" subSection="Collectors"/>
       <HomeNav section="Guide &" subSection="Rules"/>

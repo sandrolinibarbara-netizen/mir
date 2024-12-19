@@ -78,9 +78,9 @@ function closeModal() {
       <div class="w-full mt-8 relative z-50">
         <BackButton content="Back" :back="true"/>
       </div>
-      <div class="sticky top-28 w-full flex justify-end">
+      <div class="static min-[1000px]:sticky top-28 w-full flex justify-end">
         <InstrumentCard
-            width="w-[40%]"
+            width="w-full min-[1000px]:w-[40%]"
             :name="`${instrument.name}`"
             :owner="`${instrument.owner}`"
             :type="`${instrument.type.name}`"
@@ -88,10 +88,10 @@ function closeModal() {
             :color="`${role === 'constructors' ? 'h-orange' : 'braun'}`"
             />
       </div>
-      <div class="w-[50vw] flex flex-col gap-4 align-center overflow-y-scroll mb-[-35em] invisible-bars" style="transform: translateY(-35em)">
-        <div v-if="pics.length > 0" v-for="(pic, i) in pics" :key="pic.name" class="h-[50vw] w-[30vw]">
+      <div class="w-full flex flex-wrap gap-4 align-center justify-center overflow-y-scroll invisible-bars gallery mt-8">
+        <div v-if="pics.length > 0" v-for="(pic, i) in pics" :key="pic.name" class="h-[100vw] min-[600px]:h-[50vw] w-screen min-[600px]:w-[40vw] min-[1000px]:w-[30vw]">
           <button @click="toggleModal(i)">
-            <img class="object-cover object-center rounded h-[50vw] w-[30vw]" :src="pic.file.url" alt="subscribe-violin"/>
+            <img class="object-cover object-center rounded h-[100vw] min-[600px]:h-[50vw] w-screen min-[600px]:w-[40vw] min-[1000px]:w-[30vw]" :src="pic.file.url" alt="subscribe-violin"/>
           </button>
         </div>
         <div v-else>
@@ -118,22 +118,23 @@ function closeModal() {
   </div>
   <section>
     <div class="w-[90vw] m-auto mt-20 py-16" style="border-bottom: #61524C solid 1px; border-top: #61524C solid 1px">
-      <div class="flex w-full gap-[10vw]">
-        <H2 title-italic="Link" title-reg="Video" class="pb-12" color-italic="h-orange" color-reg="h-orange"/>
-        <div class="flex flex-col gap-2">
+      <div class="flex w-full gap-8 flex-col min-[800px]:flex-row">
+        <H2 title-italic="Link" title-reg="Video" class="pb-6 less-padding w-full min-[800px]:w-1/4 min-[800px]:text-left text-center" color-italic="h-orange" color-reg="h-orange"/>
+        <div class="flex flex-col gap-2 min-[1000px]:w-2/4 min-[800px]:w-3/4 w-full align-center">
           <ButtonCta v-for="link in links" :key="link.name" :to="link.name" color="h-orange" :content="link.display" :border="true" class="max-w-[90%]"/>
         </div>
+        <div class="w-1/4 hidden min-[1000px]:block" aria-hidden="true"></div>
       </div>
     </div>
   </section>
   <section class="z-0">
     <div class="w-[90vw] m-auto py-16">
-      <div class="flex w-full gap-[15vw] flex-row-reverse">
-        <H2 title-italic="File" title-reg="Audio" class="pb-12" color-italic="braun" color-reg="braun"/>
-        <div class="flex flex-col gap-2">
-          <audio v-for="audio in audios" :key="audio.name" :src="audio.file.url" controls>
-          </audio>
+      <div class="flex flex-col min-[800px]:flex-row-reverse w-full gap-8">
+        <H2 title-italic="File" title-reg="Audio" class="pb-6 less-padding min-[800px]:text-right text-center w-full min-[800px]:w-1/4" color-italic="braun" color-reg="braun"/>
+        <div class="flex flex-col gap-2 min-[800px]:w-3/4 min-[1000px]:w-2/4 w-full align-center">
+          <audio v-for="audio in audios" :key="audio.name" :src="audio.file.url" controls></audio>
         </div>
+        <div class="w-1/4 hidden min-[1000px]:block" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -188,5 +189,16 @@ function closeModal() {
 /* Handle on hover */
 .stylish-bars::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+@media all and (min-width:1000px) {
+  .gallery {
+    transform: translateY(-35em);
+    margin-bottom: -35em;
+    width: 50vw;
+    flex-direction: column;
+    padding-top: 4rem;
+    margin-top: 0
+  }
 }
 </style>

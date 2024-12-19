@@ -42,4 +42,10 @@ const props = defineProps<H2>();
       margin-left: 1rem
     }
   }
+
+  @media all and (min-width:800px) {
+    .less-padding {
+      padding-bottom: 3rem
+    }
+  }
 </style>

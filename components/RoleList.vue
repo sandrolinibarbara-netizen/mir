@@ -53,8 +53,8 @@ function reset() {
     <div v-if="isLoading === true" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
     <ListPage v-else :title="title" :data=displayed :color="`${color}`" :user="props.role">
       <div v-if="!windowWidth">Loading...</div>
-      <div v-else>
-        <Accordion v-if="windowWidth < 1000" question="Filters" item-classes="bg-white min-[1000px]:bg-transparent text-md mb-12 rounded bg-white text-gray-400">
+      <div v-else class="w-[98%] min-[1000px]:w-1/3">
+        <Accordion v-if="windowWidth < 1000" question="Filters" icon="filter" item-classes="bg-white min-[1000px]:bg-transparent text-md mb-12 rounded bg-white text-gray-400">
           <div class="filters-box w-full rounded p-4">
             <div class="filters font-regular text-lg flex flex-col gap-4">
               <div class="filter w-full">

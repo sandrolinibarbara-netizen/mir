@@ -13,15 +13,33 @@ const props = defineProps<H2>();
 
 <template>
   <h2 :class="`${props.class}`">
-    <em :class="`font-italic ${thin? 'font-extralight' : 'font-light'} ${smaller? 'text-7xl' : 'text-6xl min-[350px]:text-7xl min-[500px]:text-9xlb'} text-${colorItalic}`">
+    <em :class="`font-italic ${thin? 'font-extralight' : 'font-light'} ${smaller? 'text-7xl' : 'text-6xl title-italic'} text-${colorItalic}`">
       {{titleItalic}}
     </em>
-    <span v-if="titleReg" :class="`text-center inline-block font-regular font-light ${smaller? 'text-7xl ml-2' : 'text-6xl min-[350px]:text-7xl min-[500px]:text-9xlb ml-1 min-[500px]:ml-4 min-[350px]:ml-2'} text-${colorReg}`">
+    <span v-if="titleReg" :class="`text-center inline-block font-regular font-light ${smaller? 'text-7xl ml-2' : 'text-6xl ml-1 title-regular'} text-${colorReg}`">
       {{titleReg}}
     </span>
   </h2>
 </template>
-
+<!--min-[350px]:text-7xl min-[500px]:text-9xlb -->
 <style scoped lang="scss">
+  @media all and (min-width:400px) {
+    .title-italic, .title-regular {
+      font-size: 4.5rem;
+      line-height: 1;
+    }
+    .title-regular {
+      margin-left: 0.5rem
+    }
+  }
 
+  @media all and (min-width:500px) {
+    .title-italic, .title-regular {
+      font-size: 5.25rem;
+      line-height: 3rem;
+    }
+    .title-regular {
+      margin-left: 1rem
+    }
+  }
 </style>

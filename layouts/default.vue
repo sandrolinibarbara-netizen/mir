@@ -105,7 +105,7 @@ watch(currentUser, async (currentUser) => {
   </main>
   <footer class="footer min-[450px]:h-[40vh] m-auto bg-web-back w-full flex align-center flex-col min-[450px]:flex-row gap-4 px-12" style="border-top: #61524C solid 1px">
     <NuxtLink to="/" class="pt-12 w-[200px]"><Logo class="h-16"/></NuxtLink>
-    <div class="footer-menu flex align-center flex-col font-regular font-light w-[calc(100%-200px)] pb-8">
+    <div class="footer-menu flex align-center flex-col font-regular font-light w-[calc(100%-200px)] pb-8 text-center">
       <NuxtLink to="/who" class="pb-3 pt-1 text-braun">Who we are</NuxtLink>
       <NuxtLink to="/constructors/persona" class="pb-3 text-braun">Constructors</NuxtLink>
       <NuxtLink to="/collectors/persona" class="pb-3 text-braun">Collectors</NuxtLink>

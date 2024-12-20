@@ -74,7 +74,7 @@ watch(currentUser, async (currentUser) => {
 </script>
 
 <template>
-  <header class="relative z-20">
+  <header class="relative z-20 w-screen">
   <nav class="text-regular fixed top-0 bg-menu/50 w-full flex align-center justify-between blurred-menu">
     <NuxtLink to="/"><Logo class="h-16 w-[164px]"/></NuxtLink>
     <ClientOnly>

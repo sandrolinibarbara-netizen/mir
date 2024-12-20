@@ -25,7 +25,7 @@
 </script>
 
 <template>
-  <div :class="`flex min-[1200px]:flex-row flex-col w-full h-full align-center justify-center gap-20 ${props.order}`">
+  <div :class="`flex flex-col w-full h-full align-center justify-center gap-20 ${props.order}`">
    <slot/>
     <img :class="`pic ${props.class}`" :src="images[`${imageName}`]" alt="violin-lab"/>
   </div>

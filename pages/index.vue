@@ -63,7 +63,7 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
 
   <section class="bg-chocolate pt-32 pb-16 slide">
     <div class="w-[90vw] min-[1200px]:h-[70vh] m-auto align-center justify-center">
-      <Slide>
+      <Slide order="min-[1200px]:flex-row">
         <p class="min-[1200px]:w-2/4 w-[90%] font-regular text-menu text-1.5xl">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit.
           Suspendisse est purus, eleifend nec porttitor in, consequat ut nisl.

@@ -39,7 +39,7 @@
       <PricingDescription title="Collector" :description="`${subPlans.collector}`"/>
     </div>
     <div class="w-[80vw] m-auto align-center justify-center">
-      <div class="flex w-full gap-4 pt-16">
+      <div class="flex flex-wrap w-full gap-4 pt-16">
         <SubPlan name="Visitor" :price=199 :checked=4 />
         <SubPlan name="Instrument Maker" :price=299 :checked=8 />
         <SubPlan name="Collector" :price=399 :checked=10 />

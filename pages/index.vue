@@ -10,6 +10,9 @@ const sectionThreeSlide = ref(false);
 const sectionFour = ref(null);
 const sectionFourSlide = ref(false);
 
+const sectionFive = ref(null);
+const sectionFiveSlide = ref(false);
+
 useIntersectionObserver(
     sectionTwo,
     ([entry], observerElement) => {
@@ -39,6 +42,17 @@ useIntersectionObserver(
         return;
       } else {
         sectionFourSlide.value = entry?.isIntersecting || false;
+      }
+    },
+)
+
+useIntersectionObserver(
+    sectionFive,
+    ([entry], observerElement) => {
+      if(sectionFiveSlide.value) {
+        return;
+      } else {
+        sectionFiveSlide.value = entry?.isIntersecting || false;
       }
     },
 )
@@ -109,10 +123,10 @@ function removeClass(event) {
     </div>
   </section>
 
-  <section class="bg-chocolate pt-32 pb-16 slide">
+  <section ref="sectionFive" class="bg-chocolate pt-32 pb-16 slide">
     <div class="w-[90vw] min-[1200px]:h-[70vh] m-auto align-center justify-center">
-      <Slide order="min-[1200px]:flex-row">
-        <p class="min-[1200px]:w-2/4 w-[90%] font-regular text-menu text-1.5xl">
+      <Slide order="min-[1200px]:flex-row" :section="sectionFiveSlide">
+        <p v-on:animationend="removeClass($event)" :class="`${sectionFiveSlide ? 'animate-slideIn' : ''} opacity-nope min-[1200px]:w-2/4 w-[90%] font-regular text-menu text-1.5xl`">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit.
           Suspendisse est purus, eleifend nec porttitor in, consequat ut nisl.
           Nullam augue dolor, efficitur vel mi in, elementum commodo nisi.

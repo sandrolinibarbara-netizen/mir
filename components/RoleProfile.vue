@@ -39,7 +39,7 @@
 
 <template>
   <div v-if="isLoading === true" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-16 font-regular">Loading...</div>
-  <div v-else :class="`w-[90vw] min-[1720px]:w-[80vw] m-auto pb-16 flex flex-col gap-8 ${displayedUser.instruments.length === 0 ? 'h-screen' : ''}`">
+  <div v-else :class="`w-[90vw] min-[1720px]:w-[80vw] m-auto pb-16 flex flex-col gap-8 ${displayedUser.instruments.length === 0 ? 'min-h-screen' : ''}`">
     <div class="w-full pt-20 mb-20 profile">
       <div class="w-full">
         <BackButton content="Back" :back="true"/>

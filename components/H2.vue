@@ -6,7 +6,8 @@ type H2 = {
   colorReg: string,
   class: string,
   thin?: boolean,
-  smaller?: boolean
+  smaller?: boolean,
+  centered?: boolean
 }
 const props = defineProps<H2>();
 </script>
@@ -16,7 +17,7 @@ const props = defineProps<H2>();
     <em :class="`font-italic ${thin? 'font-extralight' : 'font-light'} ${smaller? 'text-7xl' : 'text-6xl title-italic'} text-${colorItalic}`">
       {{titleItalic}}
     </em>
-    <span v-if="titleReg" :class="`text-center inline-block font-regular font-light ${smaller? 'text-7xl ml-2' : 'text-6xl ml-1 title-regular'} text-${colorReg}`">
+    <span v-if="titleReg" :class="`${centered ? 'text-center' : ''} inline-block font-regular font-light ${smaller? 'text-7xl ml-2' : 'text-6xl ml-1 title-regular'} text-${colorReg}`">
       {{titleReg}}
     </span>
   </h2>

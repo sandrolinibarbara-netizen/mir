@@ -47,6 +47,10 @@ onMounted(() => {
   });
 });
 
+watch(() => route.fullPath, () => {
+  showMenu.value = false
+})
+
 watch(currentUser, async (currentUser) => {
   if(currentUser.id){
     userStore.getUserFullname();

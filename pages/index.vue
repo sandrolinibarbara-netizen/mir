@@ -1,5 +1,24 @@
 <script setup lang="ts">
 const {data: instruments, status} = useLazyFetch('/api/instruments/top');
+const sectionTwo = ref(null);
+const sectionTwoSlide = ref(false);
+
+useIntersectionObserver(
+    sectionTwo,
+    ([entry], observerElement) => {
+      if(sectionTwoSlide.value) {
+        return;
+      } else {
+        sectionTwoSlide.value = entry?.isIntersecting || false;
+      }
+    },
+)
+
+function removeClass(event) {
+  const element = event.target;
+  element.classList.remove('opacity-nope')
+}
+
 </script>
 <template>
   <section class="h-screen w-screen relative text-center">
@@ -14,9 +33,9 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
     <p class="relative z-10 font-italic text-menu text-3xl font-extralight opacity-50" style="bottom:-70%;">Scroll</p>
   </section>
 
-  <section class="bg-web-back py-16">
+  <section ref="sectionTwo" class="bg-web-back py-16">
     <div class="min-h-[30vh] min-[940px]:h-[70vh] w-[90vw] flex m-auto gap-20 align-center justify-center">
-      <div class="button-gap min-[1200px]:w-1/5 min-[940px]:w-2/4 w-full mx-12 flex flex-col gap-8">
+      <div v-on:animationend="removeClass($event)" :class="`${sectionTwoSlide ? 'animate-slideIn animation-delay-500' : ''} opacity-nope button-gap min-[1200px]:w-1/5 min-[940px]:w-2/4 w-full mx-12 flex flex-col gap-8`">
         <p class="text-2.5xl font-regular text-braun">Start by publishing your instruments
           to create a
           globally-tiered archive of tools under the guidance of industry experts to create the largest digital archive from past to future</p>
@@ -25,7 +44,7 @@ const {data: instruments, status} = useLazyFetch('/api/instruments/top');
         </div>
       </div>
       <div v-if="status === 'pending'" class="w-3/5 h-full flex gap-12 align-center">Loading...</div>
-      <div v-else class="min-[1200px]:w-3/5 w-2/4 min-[940px]:flex inline-block hidden h-full gap-12 align-center">
+      <div v-else v-on:animationend="removeClass($event)" :class="`${sectionTwoSlide ? 'animate-slideInRev animation-delay-500' : ''} opacity-nope min-[1200px]:w-3/5 w-2/4 min-[940px]:flex inline-block hidden h-full gap-12 align-center`">
         <img class="hidden min-[1200px]:inline-block h-full w-2/5 object-cover rounded" :src="instruments[0].previewImage.url" :alt="instruments[0].previewImage.name"/>
         <InstrumentCard
             width="w-full"

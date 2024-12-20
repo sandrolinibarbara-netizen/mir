@@ -102,3 +102,11 @@ input[type="file"] {
 .label:focus-within {
     outline: 2px solid #0ea5e9;
 }
+
+.animation-delay-500 {
+    animation-delay: 500ms;
+}
+
+.opacity-nope {
+    opacity: 0;
+}

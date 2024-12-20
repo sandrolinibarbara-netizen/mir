@@ -24,6 +24,20 @@ module.exports = {
                 'active-menu-visitor': '#ff881a',
                 'grei': '#3F4254',
                 'web-back' : '#F8F2EF',
+            },
+            animation: {
+                slideIn: 'slideIn 0.5s ease-out',
+                slideInRev: 'slideInRev 0.5s ease-out',
+            },
+            keyframes: {
+                slideIn: {
+                   '0%': {  transform: 'translateX(-100%)', opacity: 1 },
+                   '100%': { transform: 'translateX(0%)', opacity: 1 }
+                },
+                slideInRev: {
+                    '0%': {  transform: 'translateX(100%)', opacity: 1 },
+                    '100%': { transform: 'translateX(0%)', opacity: 1 }
+                }
             }
         },
             fontFamily: {

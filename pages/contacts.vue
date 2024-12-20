@@ -4,14 +4,14 @@
 
 <template>
   <section class="bg-web-back pt-16">
-    <div class="w-[80vw] h-[90vh] m-auto flex flex-col align-center justify-center">
+    <div class="w-[80vw] min-h-[90vh] m-auto flex flex-col align-center justify-center">
       <ContactForm title="Write us" title-align="start"/>
     </div>
   </section>
 
   <section>
-    <div class="w-[80vw] h-[70vh] m-auto flex flex-col align-center justify-start">
-      <div class="w-[50%]">
+    <div class="w-[80vw] min-h-[70vh] m-auto flex flex-col align-center justify-start">
+      <div class="min-[874px]:w-[50%] min-[874px]:min-w-[640px] w-full">
         <H2 title-italic="General" title-reg="Contacts" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
         <p class="font-regular pl-4">Cremona workshop via Ceresole 16 <br/>
           phone +39 0372 801706 <br/>

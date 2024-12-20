@@ -38,8 +38,8 @@
         fermentum velit posuere at. Donec pulvinar lectus in magna tempor dignissim. Duis urna dolor, ultricies vel iaculis at, tristique nec dolor.
       </p>
     </div>
-    <div class="flex gap-4">
-      <div class="w-2/4">
+    <div class="flex min-[840px]:flex-row flex-col double-accordion">
+      <div class="min-[840px]:w-2/4 w-full">
         <Accordion question="How do I subscribe?" item-classes="pt-4 w-full" body-classes="pt-6" :border-bottom="true">
           <p>Duis congue enim vel sapien sagittis, quis ultricies sapien sagittis. Praesent eget eros eget massa blandit euismod nec sit amet libero. Pellentesque auctor vehicula turpis.
             Phasellus scelerisque turpis quis posuere ultrices. Sed accumsan, leo sit amet aliquam egestas, nisi lorem pulvinar turpis, in tempus tellus enim at sapien. Donec varius libero
@@ -54,7 +54,7 @@
         </Accordion>
       </div>
 
-      <Accordion question="How do I pay?" item-classes="pt-4 w-2/4" body-classes="pt-6" :border-bottom="true">
+      <Accordion question="How do I pay?" item-classes="pt-4 min-[840px]:w-2/4 w-full" body-classes="pt-6" :border-bottom="true">
         <p>Phasellus ut mattis nibh. Maecenas vel massa neque. Proin varius augue et mattis mollis. Morbi mi ex, aliquet et risus ac, finibus rutrum metus. Praesent elementum quam sed leo sodales,
           id ultrices augue sodales. Sed a nibh ut nibh volutpat fringilla. Ut commodo turpis sed augue tempus, eu egestas purus molestie. Ut malesuada magna a malesuada congue. Nunc sit amet pulvinar risus.
         </p>
@@ -65,5 +65,9 @@
 </template>
 
 <style scoped lang="scss">
-
+  @media all and (min-width:840px) {
+    .double-accordion {
+      gap: 1rem;
+    }
+  }
 </style>

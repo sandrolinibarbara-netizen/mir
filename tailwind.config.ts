@@ -26,16 +26,31 @@ module.exports = {
                 'web-back' : '#F8F2EF',
             },
             animation: {
-                slideIn: 'slideIn 0.5s ease-out',
-                slideInRev: 'slideInRev 0.5s ease-out',
+                slideIn: '1.25s ease-out slideIn',
+                slideInSlow: '1.50s ease-out slideIn',
+                slideInRev: '1.25s ease-out slideInRev',
+                slideInMoreDelay: '1.50s ease-out slideInMoreDelay',
+                slideInMoreMoreDelay: '1.75s ease-out slideInMoreMoreDelay',
             },
             keyframes: {
                 slideIn: {
-                   '0%': {  transform: 'translateX(-100%)', opacity: 1 },
+                   '0%': { transform: 'translateX(-100%)', opacity: 0 },
+                    '50%': { transform: 'translateX(-100%)', opacity: 0 },
                    '100%': { transform: 'translateX(0%)', opacity: 1 }
                 },
+                slideInMoreDelay: {
+                    '0%': { transform: 'translateX(-100%)', opacity: 0 },
+                    '50%': { transform: 'translateX(-100%)', opacity: 0 },
+                    '100%': { transform: 'translateX(0%)', opacity: 1 }
+                },
+                slideInMoreMoreDelay: {
+                    '0%': { transform: 'translateX(-100%)', opacity: 0 },
+                    '50%': { transform: 'translateX(-100%)', opacity: 0 },
+                    '100%': { transform: 'translateX(0%)', opacity: 1 }
+                },
                 slideInRev: {
-                    '0%': {  transform: 'translateX(100%)', opacity: 1 },
+                    '0%': {  transform: 'translateX(100%)', opacity: 0 },
+                    '50%': { transform: 'translateX(100%)', opacity: 0 },
                     '100%': { transform: 'translateX(0%)', opacity: 1 }
                 }
             }

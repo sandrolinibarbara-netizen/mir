@@ -1,7 +1,14 @@
 <script setup lang="ts">
 const {data: instruments, status} = useLazyFetch('/api/instruments/top');
+
 const sectionTwo = ref(null);
 const sectionTwoSlide = ref(false);
+
+const sectionThree = ref(null);
+const sectionThreeSlide = ref(false);
+
+const sectionFour = ref(null);
+const sectionFourSlide = ref(false);
 
 useIntersectionObserver(
     sectionTwo,
@@ -10,6 +17,28 @@ useIntersectionObserver(
         return;
       } else {
         sectionTwoSlide.value = entry?.isIntersecting || false;
+      }
+    },
+)
+
+useIntersectionObserver(
+    sectionThree,
+    ([entry], observerElement) => {
+      if(sectionThreeSlide.value) {
+        return;
+      } else {
+        sectionThreeSlide.value = entry?.isIntersecting || false;
+      }
+    },
+)
+
+useIntersectionObserver(
+    sectionFour,
+    ([entry], observerElement) => {
+      if(sectionFourSlide.value) {
+        return;
+      } else {
+        sectionFourSlide.value = entry?.isIntersecting || false;
       }
     },
 )
@@ -35,7 +64,7 @@ function removeClass(event) {
 
   <section ref="sectionTwo" class="bg-web-back py-16">
     <div class="min-h-[30vh] min-[940px]:h-[70vh] w-[90vw] flex m-auto gap-20 align-center justify-center">
-      <div v-on:animationend="removeClass($event)" :class="`${sectionTwoSlide ? 'animate-slideIn animation-delay-500' : ''} opacity-nope button-gap min-[1200px]:w-1/5 min-[940px]:w-2/4 w-full mx-12 flex flex-col gap-8`">
+      <div v-on:animationend="removeClass($event)" :class="`${sectionTwoSlide ? 'animate-slideIn' : ''} opacity-nope button-gap min-[1200px]:w-1/5 min-[940px]:w-2/4 w-full mx-12 flex flex-col gap-8`">
         <p class="text-2.5xl font-regular text-braun">Start by publishing your instruments
           to create a
           globally-tiered archive of tools under the guidance of industry experts to create the largest digital archive from past to future</p>
@@ -44,7 +73,7 @@ function removeClass(event) {
         </div>
       </div>
       <div v-if="status === 'pending'" class="w-3/5 h-full flex gap-12 align-center">Loading...</div>
-      <div v-else v-on:animationend="removeClass($event)" :class="`${sectionTwoSlide ? 'animate-slideInRev animation-delay-500' : ''} opacity-nope min-[1200px]:w-3/5 w-2/4 min-[940px]:flex inline-block hidden h-full gap-12 align-center`">
+      <div v-else v-on:animationend="removeClass($event)" :class="`${sectionTwoSlide ? 'animate-slideInRev' : ''} opacity-nope min-[1200px]:w-3/5 w-2/4 min-[940px]:flex inline-block hidden h-full gap-12 align-center`">
         <img class="hidden min-[1200px]:inline-block h-full w-2/5 object-cover rounded" :src="instruments[0].previewImage.url" :alt="instruments[0].previewImage.name"/>
         <InstrumentCard
             width="w-full"
@@ -59,10 +88,10 @@ function removeClass(event) {
 
   <section class="bg-web-back py-16 text-center">
     <div class="min-[800px]:h-[80vh] w-[90vw] m-auto flex flex-col align-center justify-center">
-      <H2 title-italic="Top" title-reg="Instruments" class="pt-8 pb-12" color-italic="h-orange" color-reg="h-orange" :thin='true'/>
+      <H2 ref="sectionThree" title-italic="Top" title-reg="Instruments" v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope pt-8 pb-12`" color-italic="h-orange" color-reg="h-orange" :thin='true'/>
       <div>
         <div v-if="status === 'pending'">Loading...</div>
-        <ul v-else class="flex gap-4 mt-16 w-full justify-start flex-wrap align-center">
+        <ul v-else v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope flex gap-4 mt-16 w-full justify-start flex-wrap align-center`">
           <SliderItem :url="instruments[0].previewImage.url" :instrument="instruments[0].name" :author="instruments[0].owner.collectionType ? instruments[0].owner.company : instruments[0].owner.name + ' ' + instruments[0].owner.lastname"/>
           <SliderItem :url="instruments[1].previewImage.url" :instrument="instruments[1].name" :author="instruments[1].owner.collectionType ? instruments[1].owner.company : instruments[1].owner.name + ' ' + instruments[1].owner.lastname"/>
           <SliderItem :url="instruments[2].previewImage.url" :instrument="instruments[2].name" :author="instruments[2].owner.collectionType ? instruments[2].owner.company : instruments[2].owner.name + ' ' + instruments[2].owner.lastname"/>
@@ -73,10 +102,10 @@ function removeClass(event) {
   </section>
 
   <section class="bg-chocolate py-8">
-    <div class="w-[90vw] min-h-[40vh] flex flex-col align-center justify-center m-auto">
-      <HomeNav section="Archive" subSection="Instrument Makers"/>
-      <HomeNav section="Archive" subSection="Collectors"/>
-      <HomeNav section="Guide &" subSection="Rules"/>
+    <div ref="sectionFour" class="w-[90vw] min-h-[40vh] flex flex-col align-center justify-center m-auto">
+      <HomeNav section="Archive" subSection="Instrument Makers" :classes="`${sectionFourSlide ? 'animate-slideIn' : ''} opacity-nope`"/>
+      <HomeNav section="Archive" subSection="Collectors" :classes="`${sectionFourSlide ? 'animate-slideInMoreDelay' : ''} opacity-nope`"/>
+      <HomeNav section="Guide &" subSection="Rules" :classes="`${sectionFourSlide ? 'animate-slideInMoreMoreDelay' : ''} opacity-nope`"/>
     </div>
   </section>
 

@@ -9,17 +9,17 @@
 </script>
 
 <template>
-  <div :class="`min-[710px]:w-[50%] w-full text-${props.titleAlign}`">
+  <div :class="`min-[1000px]:w-[50%] w-[80%] text-${props.titleAlign}`">
     <H2 :title-italic="`${titleItalic}`" :title-reg="`${titleReg ?? ''}`" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
   </div>
-  <form class="min-[710px]:w-[50%] w-full">
+  <form class="min-[1000px]:w-[50%] w-[80%]">
     <div class="flex flex-col gap-4">
-      <div class="flex gap-4 w-full">
-        <div class="flex flex-col w-2/4">
+      <div class="flex gap-4 w-full min-[1000px]:flex-row flex-col">
+        <div class="flex flex-col min-[1000px]:w-2/4 w-full">
           <label for="name-surname" class="text-slate-950 font-light pl-1">Name and Surname</label>
           <input type="text" id="name-surname" class="p-2 rounded bg-white" placeholder="es.: Mario Rossi"/>
         </div>
-        <div class="flex flex-col w-2/4">
+        <div class="flex flex-col min-[1000px]:w-2/4 w-full">
           <label for="email" class="text-slate-950 font-light pl-1">Email</label>
           <input type="text" id="email" class="p-2 rounded bg-white" placeholder="es.: test@gmail.com"/>
         </div>

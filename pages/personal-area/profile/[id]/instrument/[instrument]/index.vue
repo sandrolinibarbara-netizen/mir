@@ -182,7 +182,7 @@ function closeModal() {
             <table class="w-full">
               <tbody class="text-sm">
               <tr>
-                <td class="px-6 w-[240px]">Images</td>
+                <td class="px-6 w-[150px] min-[600px]:w-[240px]">Images</td>
                 <td class="flex gap-2 py-4">
                   <p v-if="mediaStatus === 'pending'">Loading...</p>
                   <div v-else class="flex gap-2 relative">
@@ -246,7 +246,7 @@ function closeModal() {
               <div v-if="mediaStatus === 'pending'">Loading...</div>
               <ul v-else>
                   <li v-if="audios.length === 0">No audio files were uploaded for this instrument</li>
-                  <li v-else v-for="audio in audios" :key="audio.file.name" class="flex gap-8 py-2 align-center">
+                  <li v-else v-for="audio in audios" :key="audio.file.name" class="audios flex flex-col min-[640px]:flex-row gap-4 py-2 align-start">
                       <audio controls :src="audio.file.url"></audio>
                       <p class="text-sm">({{audio.name}})</p>
                   </li>
@@ -336,6 +336,13 @@ function closeModal() {
   /* Handle on hover */
   ::-webkit-scrollbar-thumb:hover {
     background: #94a3b8;
+  }
+
+  @media all and (min-width:640px){
+    .audios {
+      gap: 2rem !important;
+      align-items: center !important;
+    }
   }
 
 </style>

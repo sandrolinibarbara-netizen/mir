@@ -319,17 +319,17 @@ function closeModal() {
       <Accordion question="Data" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <table class="w-full">
           <tbody class="text-sm">
-          <tr>
-            <td class="px-6 w-[100px] min-[600px]:w-[200px]">Name</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="instrumentRef.name" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
+          <tr class="row flex flex-col min-[600px]:flex-row align-start">
+            <td class="row-name px-3 w-[200px]">Name</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef.name" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
-          <tr>
-            <td class="px-6 w-[100px] min-[600px]:w-[200px]">Year</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="instrumentRef.year" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
+          <tr class="row flex flex-col min-[600px]:flex-row align-start">
+            <td class="row-name px-3 w-[200px]">Year</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef.year" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
-            <tr v-for="key in instrumentMap" :key="key[0]">
-              <td class="px-6 w-[100px] min-[600px]:w-[200px]">{{propertyName(key[0], '_')}}</td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="instrumentRef[key[0]]" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
+            <tr v-for="key in instrumentMap" :key="key[0]" class="row flex flex-col min-[600px]:flex-row align-start">
+              <td class="row-name px-3 w-[200px]">{{propertyName(key[0], '_')}}</td>
+              <td class="py-3"><input class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef[key[0]]" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
           </tbody>
         </table>
@@ -378,14 +378,14 @@ function closeModal() {
         </div>
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
-        <ul class="flex flex-col w-full gap-2">
+        <ul class="flex flex-col w-full gap-8 list">
           <li v-if="media.instrumentLinks.length > 0" v-for="(link, i) in media.instrumentLinks" :key="`input-link-${i}`" class="flex align-center justify-between">
-              <div class="flex gap-2 w-full">
-                <div class="w-2/4">
+              <div class="flex flex-col min-[640px]:flex-row gap-2 w-full">
+                <div class="w-full min-[640px]:w-2/4">
                   <label :for="`link-display-${i}`">Name to display</label>
                   <input placeholder="ex.: J.S. Bach: Partita for Violin Solo No. 1 in B Minor, BWV 1002 (@Barbican Centre, London - 26/10/2014)" class="rounded bg-white p-2 w-full" type="text" :id="`link-display-${i}`" v-model="media.instrumentLinks[i].display" :disabled="submittingUpdates === 'sent' || !processTurn"/>
                 </div>
-                <div class="w-2/4 flex flex-col">
+                <div class="w-full min-[640px]:w-2/4 flex flex-col">
                   <label :for="`link-name-${i}`">Link</label>
                   <div class="w-full flex">
                     <input placeholder="ex.: https://www.google.com" class="rounded-l bg-white p-2 w-full" type="text" :id="`link-name-${i}`" v-model="media.instrumentLinks[i].name" :disabled="submittingUpdates === 'sent' || !processTurn"/>
@@ -410,7 +410,7 @@ function closeModal() {
       <Accordion question="Audio files" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <ul class="flex flex-col gap-4">
           <li class="flex align-center justify-between" v-if="media.instrumentAudios.length > 0" v-for="(audio, i) in media.instrumentAudios" :key="audio.name">
-            <div class="flex gap-4 align-center ">
+            <div class="audios flex flex-col min-[640px]:flex-row gap-4 align-start">
               <audio controls :src="audio.file?.url ?? blobAudioUrls[i]"></audio>
               <p>{{ audio.name ?? audio.file.name}}</p>
             </div>
@@ -557,5 +557,28 @@ function closeModal() {
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+@media all and (min-width:640px){
+  .audios {
+    gap: 2rem !important;
+    align-items: center !important;
+  }
+}
+
+@media all and (min-width:640px){
+  .list {
+    gap: 0.5rem !important;
+  }
+}
+
+@media all and (min-width:600px){
+  .row-name {
+    padding-right: 1.75rem !important;
+    padding-left: 1.75rem !important;
+  }
+  .row {
+    align-items: center !important;
+  }
 }
 </style>

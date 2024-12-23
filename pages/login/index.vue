@@ -17,11 +17,11 @@
 </script>
 
 <template>
-  <section class="w-[90vw] m-auto h-screen flex flex-col align-center pt-44">
+  <section class="w-[90vw] m-auto h-screen flex flex-col align-center justify-center">
     <div>
       <H2 title-italic="Login" title-reg="" class="pt-8 pb-12" color-italic="slate-950" color-reg="slate-950"/>
     </div>
-    <form class="w-[40%] flex flex-col justify-center align-center mb-4" @submit.prevent="login(username, password)">
+    <form class=" w-[80%] min-[500px]:w-[40%] flex flex-col justify-center align-center mb-4" @submit.prevent="login(username, password)">
       <div class="flex flex-col gap-4 w-full">
         <div class="flex flex-col">
           <label for="username" class="text-slate-950 font-light pl-1">Username</label>

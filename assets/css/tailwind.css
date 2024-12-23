@@ -5,6 +5,10 @@
 @tailwind components;
 @tailwind utilities;
 
+body {
+    background-color: #EFEFEF;
+}
+
 input[type="range"] {
     /* removing default appearance */
     -webkit-appearance: none;

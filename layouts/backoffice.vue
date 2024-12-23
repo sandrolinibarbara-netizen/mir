@@ -41,7 +41,7 @@
         <div v-else-if="currentUser.role === 'Constructor' || currentUser.role === 'Collector' || currentUser.role === 'Visitor'" class="flex flex-col">
           <MenuLinkBack to="/" content="Tutorial" :color=currentUser.role />
           <MenuLinkBack :to="`/personal-area/profile/${currentUser.id}`" content="Profile" :color=currentUser.role />
-          <MenuLinkBack :onclick="userStore.logout" content="Logout" :color=currentUser.role />
+          <MenuLinkBack :onclick=userStore.logout content="Logout" :color=currentUser.role />
         </div>
 
         <div class="w-full pl-1 mt-8">
@@ -53,7 +53,7 @@
       </button>
     </nav>
   </header>
-  <section class="menu-space mt-16 w-full min-[1160px]:w-[80vw] relative min-[1160px]:left-[20vw] bg-menu m-0">
+  <section class="menu-space mt-16 min-h-[100vh] w-full min-[1160px]:w-[80vw] relative min-[1160px]:left-[20vw] bg-menu m-0">
     <div class="w-[90%] mx-auto">
       <slot/>
     </div>

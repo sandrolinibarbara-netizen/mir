@@ -93,7 +93,7 @@ watch(currentUser, async (currentUser) => {
           </LinkWeb>
           <ButtonWeb content="Logout" color="grei" :click=userStore.logout />
         </div>
-        <div v-else class="flex align-center gap-2">
+        <div v-else class="no-user mb-3 flex align-center gap-2">
           <LinkWeb content="Login" color="grei" to="/login"/>
           <LinkWeb content="Sign up" color="grei" to="/signup"/>
         </div>
@@ -158,6 +158,10 @@ watch(currentUser, async (currentUser) => {
   @media all and (min-width: 940px){
     .user {
       margin-bottom: 0 !important
+    }
+
+    .no-user {
+      margin-bottom: 0;
     }
   }
 

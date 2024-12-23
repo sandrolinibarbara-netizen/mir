@@ -12,12 +12,8 @@ type MenuLink = {
   const color = computed(() => {
     if(props.color === 'Admin') {
       return 'bg-active-menu-admin'
-    } else if(props.color === 'Constructor') {
-      return 'bg-active-menu-constructor'
-    } else if(props.color === 'Collector') {
-      return 'bg-active-menu-collector'
     } else {
-      return 'bg-active-menu-visitor'
+      return 'bg-active-menu-collector'
     }
   })
 

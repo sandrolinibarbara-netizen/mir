@@ -14,7 +14,7 @@ function resetPassword() {
 </script>
 
 <template>
-  <button @click="resetPassword" :disabled="resetPwSent" :class="`rounded px-2 py-1 whitespace-nowrap ${resetPwSent ? 'text-sky-600 bg-sky-200 font-semibold' : 'text-white bg-sky-600'}`">{{resetPwSent ? 'Email sent!' : 'Change password'}}</button>
+  <button @click="resetPassword" :disabled="resetPwSent" :class="`rounded px-2 py-1 min-[460px]:whitespace-nowrap ${resetPwSent ? 'text-sky-600 bg-sky-200 font-semibold' : 'text-white bg-sky-600'}`">{{resetPwSent ? 'Email sent!' : 'Change password'}}</button>
 </template>
 
 <style scoped lang="scss">

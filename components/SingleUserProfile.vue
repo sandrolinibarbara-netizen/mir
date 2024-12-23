@@ -20,6 +20,13 @@
   const carouselIndex = ref(0);
   const carouselImage = ref({src:'/', alt:''});
 
+  const windowWidth = ref(window?.innerWidth);
+  onMounted(() => {
+    window.addEventListener('resize', () => {
+      windowWidth.value = window.innerWidth;
+    });
+  });
+
   const headers = [
     {title: '', key: 'preview'},
     {title: 'Name', key: 'name', value: 'name'},
@@ -164,14 +171,14 @@
           <v-tab :value="4">Settings</v-tab>
         </v-tabs>
       </v-card>
-      <div class="flex gap-4">
+      <div class="flex flex-col-reverse gap-4 min-[840px]:flex-row">
 
-        <v-card title="Status" class="w-1/3 h-[150px]">
+        <v-card title="Status" class="min-[840px]:w-1/3 w-full h-[150px]">
           <v-select :items="userStatus.status" v-model="userData.userStatus.name" class="w-[90%] mx-auto" :disabled=true>
           </v-select>
         </v-card>
 
-        <v-tabs-window v-model="tab" class="w-2/3">
+        <v-tabs-window v-model="tab" class="min-[840px]:w-2/3 w-full">
           <v-tabs-window-item :value=1>
             <v-card title="Info" class="relative" style="z-index: 50">
               <table class="w-full">
@@ -264,15 +271,15 @@
           </v-tabs-window-item>
           <v-tabs-window-item :value=2>
             <v-card>
-              <v-card-title class="w-full d-flex justify-between align-center px-6 py-6">
+              <v-card-title class="add-instrument w-full d-flex justify-between align-center px-6 py-6">
                 <p class="inline-block">Instrument List</p>
-                <NuxtLink v-if="userData.userStatus.name === 'Active'" to="/personal-area/new-instrument" class="flex gap-2 align-center rounded text-white text-sm px-3 bg-sky-600 inline-block py-2 font-regular w-fit">
+                <NuxtLink v-if="userData.userStatus.name === 'Active'" to="/personal-area/new-instrument" class="mini-padding flex gap-2 align-center rounded text-white text-sm px-2 bg-sky-600 inline-block py-2 font-regular w-fit">
                   <AddIcon/>
-                  Add an instrument
+                  {{ windowWidth > 460 ? 'Add an instrument' : '' }}
                 </NuxtLink>
-                <button v-else class="flex gap-2 align-center rounded text-slate-300 text-sm px-3 bg-slate-100 inline-block py-2 font-regular w-fit" disabled>
+                <button v-else class="mini-padding flex gap-2 align-center rounded text-slate-300 text-sm px-2 bg-slate-100 inline-block py-2 font-regular w-fit" disabled>
                   <AddIcon class="text-slate-300"/>
-                  Add an instrument
+                  {{ windowWidth > 460 ? 'Add an instrument' : '' }}
                 </button>
               </v-card-title>
               <v-card-item>
@@ -477,5 +484,12 @@
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+@media all and (min-width:460px) {
+  .mini-padding {
+    padding-right: 0.75rem !important;
+    padding-left: 0.75rem !important;
+  }
 }
 </style>

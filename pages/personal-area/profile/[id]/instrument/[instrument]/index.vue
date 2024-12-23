@@ -155,9 +155,9 @@ function closeModal() {
         <v-tab :value="2">Approval</v-tab>
       </v-tabs>
     </v-card>
-    <div class="flex gap-4">
+    <div class="flex flex-col-reverse gap-4 min-[840px]:flex-row">
 
-      <v-card title="Status" :class="`w-1/3 ${instrumentStatus === 'Approved' ? 'h-[300px]' : 'h-[150px]'}`">
+      <v-card title="Status" :class="`w-full min-[840px]:w-1/3 ${instrumentStatus === 'Approved' ? 'h-[300px]' : 'h-[150px]'}`">
         <v-select :items="status" v-model="instrumentStatus" class="w-[90%] mx-auto" :disabled="true">
         </v-select>
         <div v-if="instrumentStatus === 'Approved'" class="px-8 py-4 my-4 bg-green-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
@@ -168,7 +168,7 @@ function closeModal() {
         </div>
       </v-card>
 
-      <v-tabs-window v-model="tab" class="w-2/3">
+      <v-tabs-window v-model="tab" class="w-full min-[840px]:w-2/3">
         <v-tabs-window-item :value=1>
           <v-card class="mb-4">
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Instrument type</v-card-title>

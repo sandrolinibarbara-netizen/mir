@@ -320,15 +320,15 @@ function closeModal() {
         <table class="w-full">
           <tbody class="text-sm">
           <tr>
-            <td class="px-6 w-[200px]">Name</td>
+            <td class="px-6 w-[100px] min-[600px]:w-[200px]">Name</td>
             <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="instrumentRef.name" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr>
-            <td class="px-6 w-[200px]">Year</td>
+            <td class="px-6 w-[100px] min-[600px]:w-[200px]">Year</td>
             <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="instrumentRef.year" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
             <tr v-for="key in instrumentMap" :key="key[0]">
-              <td class="px-6 w-[200px]">{{propertyName(key[0], '_')}}</td>
+              <td class="px-6 w-[100px] min-[600px]:w-[200px]">{{propertyName(key[0], '_')}}</td>
               <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="instrumentRef[key[0]]" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
           </tbody>

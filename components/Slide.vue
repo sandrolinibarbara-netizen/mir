@@ -17,6 +17,10 @@
     section: {
       type: Boolean,
       default: false
+    },
+    animation: {
+      type: String,
+      default: undefined
     }
 
   })
@@ -28,16 +32,12 @@
 
   const imageName = computed(() => props.image.split('.')[0]);
 
-  function removeClass(event) {
-    const element = event.target;
-    element.classList.remove('opacity-nope')
-  }
 </script>
 
 <template>
   <div :class="`flex flex-col w-full h-full align-center justify-center gap-20 ${props.order}`">
    <slot/>
-    <img v-on:animationend="removeClass($event)" :class="`${section ? 'animate-slideInRev' : ''} opacity-nope pic ${props.class}`" :src="images[`${imageName}`]" alt="violin-lab"/>
+    <img v-on:animationend="removeClass($event)" :class="`${section ? animation : ''} opacity-nope pic ${props.class}`" :src="images[`${imageName}`]" alt="violin-lab"/>
   </div>
 </template>
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+
 const {data: instruments, status} = useLazyFetch('/api/instruments/top');
 
 const sectionTwo = ref(null);
@@ -56,11 +57,6 @@ useIntersectionObserver(
       }
     },
 )
-
-function removeClass(event) {
-  const element = event.target;
-  element.classList.remove('opacity-nope')
-}
 
 </script>
 <template>
@@ -125,7 +121,7 @@ function removeClass(event) {
 
   <section ref="sectionFive" class="bg-chocolate pt-32 pb-16 slide">
     <div class="w-[90vw] min-[1200px]:h-[70vh] m-auto align-center justify-center">
-      <Slide order="min-[1200px]:flex-row" :section="sectionFiveSlide">
+      <Slide order="min-[1200px]:flex-row" :section="sectionFiveSlide" animation="animate-slideInRev">
         <p v-on:animationend="removeClass($event)" :class="`${sectionFiveSlide ? 'animate-slideIn' : ''} opacity-nope min-[1200px]:w-2/4 w-[90%] font-regular text-menu text-1.5xl`">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit.
           Suspendisse est purus, eleifend nec porttitor in, consequat ut nisl.

@@ -174,15 +174,15 @@ function downloadPic(picName:string, url:string) {
         <table class="w-full">
           <tbody class="text-sm">
           <tr>
-            <td class="px-6 w-[200px]">Name</td>
+            <td class="px-6 w-[124px] min-[600px]:w-[200px]">Name</td>
             <td class="py-4">{{instrument.name}}</td>
           </tr>
           <tr>
-            <td class="px-6 w-[200px]">Year</td>
+            <td class="px-6 w-[124px] min-[600px]:w-[200px]">Year</td>
             <td class="py-4">{{instrument.year}}</td>
           </tr>
             <tr v-for="key in instrumentMap" :key="key[0]">
-              <td class="px-6 w-[200px]">{{propertyName(key[0], '_')}}</td>
+              <td class="px-6 w-[124px] min-[600px]:w-[200px]">{{propertyName(key[0], '_')}}</td>
               <td class="py-4">{{key[1]}}</td>
             </tr>
           </tbody>

@@ -65,6 +65,13 @@ const headersSub = [
   {title: 'Status', key: 'status', value: 'status'}
 ]
 
+const windowWidth = ref(window?.innerWidth);
+onMounted(() => {
+  window.addEventListener('resize', () => {
+    windowWidth.value = window.innerWidth;
+  });
+});
+
 function selectStatusColor(status:string, index:number) {
   switch(index) {
     case 0:
@@ -171,9 +178,9 @@ function closeModal() {
       </v-tabs>
     </v-card>
 
-    <div class="flex gap-4">
+    <div class="flex flex-col-reverse gap-4 min-[840px]:flex-row">
 
-      <v-card title="Status" :class="`w-1/3 ${updateMessage ? 'h-[275px]' : 'h-[150px]'}`">
+      <v-card title="Status" :class="`min-[840px]:w-1/3 w-full ${updateMessage ? 'h-[275px]' : 'h-[150px]'}`">
         <v-select :disabled="userStatus.user === 'subbed' || userStatus.user === 'deliberated'" :items="userStatus.status" v-model="accountStatus" @update:modelValue="changeSelect(false)" class="w-[90%] mx-auto">
         </v-select>
         <div v-if="updateMessage" class="px-8 py-4 my-4 bg-red-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
@@ -190,7 +197,7 @@ function closeModal() {
         </div>
       </v-card>
 
-      <v-tabs-window v-model="tab" class="w-2/3">
+      <v-tabs-window v-model="tab" class="min-[840px]:w-2/3 w-full">
         <v-tabs-window-item :value=1>
           <v-card title="Info" style="z-index: 50">
             <table class="w-full">

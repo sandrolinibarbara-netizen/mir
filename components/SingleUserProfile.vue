@@ -448,6 +448,14 @@
                   <PwResetButton :email="userData.user.email" />
                 </div>
               </Accordion>
+                <Accordion question="Delete account" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
+                  <div class="w-full flex justify-between align-center gap-4 text-sm">
+                    <p>
+                      Deleting your account will result in the immediate termination of your subscription. You will not be able to access to your personal area and all the instruments you have previously registered will be deleted and removed from MIR platform.
+                    </p>
+                    <DeleteButton :email="userData.user.email" />
+                  </div>
+                </Accordion>
               </div>
             </v-card>
           </v-tabs-window-item>

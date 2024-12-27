@@ -161,7 +161,7 @@ watch(currentUser, async (currentUser) => {
     }
 
     .no-user {
-      margin-bottom: 0;
+      margin-bottom: 0 !important;
     }
   }
 

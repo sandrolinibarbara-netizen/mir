@@ -1,6 +1,7 @@
 <script setup lang="ts">
 
 const {data: instruments, status} = useLazyFetch('/api/instruments/top');
+console.log(instruments.value)
 
 const sectionTwo = ref(null);
 const sectionTwoSlide = ref(false);
@@ -101,12 +102,11 @@ useIntersectionObserver(
       <H2 ref="sectionThree" title-italic="Top" title-reg="Instruments" v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope pt-8 pb-12`" color-italic="h-orange" color-reg="h-orange" :thin='true'/>
       <div>
         <div v-if="status === 'pending'">Loading...</div>
-        <ul v-else v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope flex gap-4 mt-16 w-full justify-start flex-wrap align-center`">
-          <SliderItem :url="instruments[0].previewImage.url" :instrument="instruments[0].name" :author="instruments[0].owner.collectionType ? instruments[0].owner.company : instruments[0].owner.name + ' ' + instruments[0].owner.lastname"/>
-          <SliderItem :url="instruments[1].previewImage.url" :instrument="instruments[1].name" :author="instruments[1].owner.collectionType ? instruments[1].owner.company : instruments[1].owner.name + ' ' + instruments[1].owner.lastname"/>
-          <SliderItem :url="instruments[2].previewImage.url" :instrument="instruments[2].name" :author="instruments[2].owner.collectionType ? instruments[2].owner.company : instruments[2].owner.name + ' ' + instruments[2].owner.lastname"/>
-          <SliderItem :url="instruments[3].previewImage.url" :instrument="instruments[3].name" :author="instruments[3].owner.collectionType ? instruments[3].owner.company : instruments[3].owner.name + ' ' + instruments[3].owner.lastname"/>
-        </ul>
+        <div v-else v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope`">
+          <ul v-for="n in Math.ceil(instruments.length/4)" :key="n" :id="n.toString()" class="flex gap-4 mt-16 w-full justify-start flex-wrap align-center">
+            <SliderItem v-for="instrument in instruments.slice((n-1)*4,(n-1)*3+4)" :id="instrument.owner.collectionType === true || instrument.owner.collectionType === false ? `/instrument/public/${instrument.objectId}?type=collectors` : `/instrument/public/${instrument.objectId}?type=constructors` " :url="instrument.previewImage.url" :instrument="instrument.name" :author="instrument.owner.collectionType === true || instrument.owner.collectionType === false ? instrument.owner.company : instrument.owner.name + ' ' + instrument.owner.lastname"/>
+          </ul>
+        </div>
       </div>
     </div>
   </section>

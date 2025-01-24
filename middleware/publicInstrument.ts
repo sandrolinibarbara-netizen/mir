@@ -6,7 +6,7 @@ export default defineNuxtRouteMiddleware((to, from) => {
     if(!currentUser.value.role) {
         return navigateTo('/archive-denied');
     } else {
-        if(users.value.length === 0) {
+        if(users.value.length === 0 && (to.query.type !== 'collectors' && to.query.type !== 'constructors')) {
             return navigateTo('/');
         }
     }

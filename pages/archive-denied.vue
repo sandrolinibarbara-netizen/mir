@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <div class="h-screen w-screen flex flex-col align-center justify-center bg-[url('/assets/images/2d5ca0c0467c033d141ad9d33b071e21.jpeg')]">
+  <div class="h-screen w-screen flex flex-col align-center justify-center bg-[url('/assets/images/2d5ca0c0467c033d141ad9d33b071e21.jpeg')] bg-cover">
     <div class="w-full h-full flex flex-col align-center justify-center gap-6" style="background: radial-gradient(#EFEFEF, #EFEFEFBF)">
       <Warning width="36px" height="36px"/>
       <div class="w-full text-center flex flex-col gap-4 align-center justify-center">

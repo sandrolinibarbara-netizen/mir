@@ -10,6 +10,7 @@ const carouselIndex = ref(0);
 const carouselImage = ref({src:'/', alt:''});
 const showFullPicModal = ref(false);
 const showArrows = ref(false);
+const zoom = ref(false)
 
 const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
 
@@ -73,6 +74,11 @@ function changeIndex(step:'previous'|'next'|undefined) {
 
 function closeModal() {
   showFullPicModal.value = false;
+  zoom.value = false;
+}
+
+function toggleZoom() {
+  zoom.value = !zoom.value
 }
 
 defineExpose({
@@ -94,7 +100,13 @@ defineExpose({
           <Right class="w-6 h-6"/>
         </div>
       </div>
-      <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" class="rounded"/>
+      <div>
+        <div class="fixed mt-2 ml-2 rounded-full bg-slate-50 p-2 cursor-pointer" @click="toggleZoom">
+          <ZoomIn v-if="!zoom" class="w-6 h-6" />
+          <ZoomOut v-else class="w-6 h-6" />
+        </div>
+        <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" :class="`rounded ${zoom ? 'less-fit' : 'super-fit'}`"/>
+      </div>
     </div>
   </div>
 
@@ -102,10 +114,16 @@ defineExpose({
 
 <style scoped lang="scss">
 
-#div-img img {
+.less-fit {
   width: auto;
   height: auto;
   max-width: fit-content;
+}
+
+.super-fit {
+  max-width: calc(80vw - 24px);
+  max-height: calc(80vh - 24px);
+  object-fit: contain;
 }
 
 /* Width */

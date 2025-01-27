@@ -35,6 +35,7 @@ instrumentMap.delete('status');
 instrumentMap.delete('description');
 instrumentMap.delete('topInstrument');
 instrumentMap.delete('pics');
+
 </script>
 
 <template>
@@ -46,7 +47,7 @@ instrumentMap.delete('pics');
       </p>
       <p class="w-full border-slate-950 row-fontSize py-2 flex min-[480px]:flex-row flex-col" style="border-bottom-width: 1px">
         <span class="inline-block min-w-[72px] pb-1 info-padding">Info</span>
-        <span class="min-[480px]:ml-4 inline-block text-justify">{{!instrument.description || instrument.description === '' ? '-' : instrument.description}}</span>
+        <span id='bio' class="min-[480px]:ml-4 inline-block text-justify">{{!instrument.description || instrument.description === '' ? '-' : instrument.description}}</span>
       </p>
       <div class="flex flex-wrap">
           <p class="w-full min-[480px]:w-[50%] border-slate-950 row-fontSize py-2 flex" style="border-bottom-width: 1px">

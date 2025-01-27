@@ -47,6 +47,19 @@ const toggleModal = (i:number) => {
   slideshow.value.toggleModal(i)
 }
 
+onMounted(() => {
+  if(window.innerWidth > 1000) {
+    const lines = document.getElementById('bio').getBoundingClientRect().height / (11 * 1.25);
+    const titleLines = Math.floor(document.getElementById(instrument.value.name).getBoundingClientRect().height / 48)
+    const titleHeight = (titleLines - 1) * 48;
+    const bioHeight = (((13 - lines)) * 13.75) - 587 - titleHeight;
+    const gallery = document.getElementsByClassName('gallery');
+    gallery[0].style.transform = "translateY(" + bioHeight + "px)";
+    gallery[0].style.marginBottom = bioHeight + "px";
+    console.log(titleLines)
+  }
+});
+
 </script>
 
 <template>
@@ -156,12 +169,12 @@ const toggleModal = (i:number) => {
 
 @media all and (min-width:1000px) {
   .gallery {
-    transform: translateY(-35em);
-    margin-bottom: -35em;
+    transform: translateY(-628.25px);
+    margin-bottom: -628.25px;
     width: 50vw;
     flex-direction: column;
     padding-top: 4rem;
-    margin-top: 0
+    margin-top: 0 !important;
   }
 }
 </style>

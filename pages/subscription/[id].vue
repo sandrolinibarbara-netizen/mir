@@ -3,7 +3,7 @@ definePageMeta({
   middleware: 'user'
 })
   const userStore = useUserStore();
-  const {errorMessage} = storeToRefs(userStore)
+  const {currentUser, errorMessage} = storeToRefs(userStore)
   const plans = [
     {
       value: '1',
@@ -28,7 +28,7 @@ definePageMeta({
     }
   ]
   const selectedStepper = ref(1);
-  const disableButton = ref(false)
+  const disableButton = ref(false);
 
   const selectedPlan = ref({
     value: 0,

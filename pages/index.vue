@@ -2,6 +2,8 @@
 
 const {data: instruments, status} = useLazyFetch('/api/instruments/top');
 console.log(instruments.value)
+const currentPage = ref(1)
+const topDisplayed = computed(() => instruments.value.slice((currentPage.value-1)*4,(currentPage.value-1)*3+4))
 
 const sectionTwo = ref(null);
 const sectionTwoSlide = ref(false);
@@ -59,6 +61,30 @@ useIntersectionObserver(
     },
 )
 
+function nextPage() {
+  document.getElementById('topInstruments')?.classList.add('fadeToBlack');
+  setTimeout(() => {
+    if(currentPage.value === Math.ceil(instruments.value.length/4)) {
+      currentPage.value = 1;
+    } else {
+      currentPage.value = currentPage.value + 1
+    }
+  }, 1000);
+  setTimeout(() => document.getElementById('topInstruments')?.classList.remove('fadeToBlack'), 2000)
+}
+
+function prevPage() {
+  document.getElementById('topInstruments')?.classList.add('fadeToBlack');
+  setTimeout(() => {
+    if(currentPage.value === 1) {
+      currentPage.value = Math.ceil(instruments.value.length/4);
+    } else {
+      currentPage.value = currentPage.value - 1
+    }
+  }, 1000);
+  setTimeout(() => document.getElementById('topInstruments')?.classList.remove('fadeToBlack'), 2000)
+}
+
 </script>
 <template>
   <section class="h-screen w-screen relative text-center">
@@ -102,10 +128,16 @@ useIntersectionObserver(
       <H2 ref="sectionThree" title-italic="Top" title-reg="Instruments" v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope pt-8 pb-12`" color-italic="h-orange" color-reg="h-orange" :thin='true'/>
       <div>
         <div v-if="status === 'pending'">Loading...</div>
-        <div v-else v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope`">
-          <ul v-for="n in Math.ceil(instruments.length/4)" :key="n" :id="n.toString()" class="flex gap-4 mt-16 w-full justify-start flex-wrap align-center">
-            <SliderItem v-for="instrument in instruments.slice((n-1)*4,(n-1)*3+4)" :id="instrument.owner.collectionType === true || instrument.owner.collectionType === false ? `/instrument/public/${instrument.objectId}?type=collectors` : `/instrument/public/${instrument.objectId}?type=constructors` " :url="instrument.previewImage.url" :instrument="instrument.name" :author="instrument.owner.collectionType === true || instrument.owner.collectionType === false ? instrument.owner.company : instrument.owner.name + ' ' + instrument.owner.lastname"/>
+        <div v-else v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope flex align-center gap-4`">
+          <div @click='prevPage' class="rounded-circle p-2 bg-white cursor-pointer">
+            <Left/>
+          </div>
+          <ul id="topInstruments" class="flex gap-4 mt-16 w-full justify-start flex-wrap align-center">
+            <SliderItem v-for="instrument in topDisplayed" :id="instrument.owner.collectionType === true || instrument.owner.collectionType === false ? `/instrument/public/${instrument.objectId}?type=collectors` : `/instrument/public/${instrument.objectId}?type=constructors` " :url="instrument.previewImage.url" :instrument="instrument.name" :author="instrument.owner.collectionType === true || instrument.owner.collectionType === false ? instrument.owner.company : instrument.owner.name + ' ' + instrument.owner.lastname"/>
           </ul>
+          <div @click='nextPage' class="rounded-circle p-2 bg-white cursor-pointer">
+            <Right/>
+          </div>
         </div>
       </div>
     </div>
@@ -159,6 +191,22 @@ useIntersectionObserver(
 </template>
 
 <style>
+.fadeToBlack {
+  animation-name: toBlack;
+  animation-duration: 2s;
+}
+@keyframes toBlack {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
 @media all and (min-width: 1200px){
   .button-gap {
     gap: 6rem

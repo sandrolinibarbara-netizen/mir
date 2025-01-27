@@ -8,7 +8,6 @@ const userStore = useUserStore();
 const resetPwSent = ref(false);
 function resetPassword() {
   resetPwSent.value = true;
-  console.log(resetPwSent);
   userStore.resetPassword(props.email);
 }
 </script>

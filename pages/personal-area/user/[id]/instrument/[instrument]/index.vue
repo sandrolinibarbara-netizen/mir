@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {useAllUsersStore} from "@/stores/Users";
+import Slideshow from "@/components/Slideshow.vue";
 
 definePageMeta({
   layout: 'backoffice',
@@ -20,9 +21,10 @@ const pics = ref([]);
 const audios = ref([]);
 const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
 const tab = ref();
-const showFullPicModal = ref(false);
-const carouselIndex = ref(0);
-const carouselImage = ref({src:'/', alt:''})
+const slideshow = ref(null);
+const toggleModal = (i:number) => {
+  slideshow.value.toggleModal(i)
+}
 
 const singleUser = users.value.filter(el => el.user.objectId === userId)[0];
 const instrument = singleUser.instruments.filter(el => el.objectId === instrumentId)[0];
@@ -93,36 +95,10 @@ const {data: approval, status: approvalStatus} = useLazyFetch(`/api/instruments/
 const instrumentStatus = ref(instrument.status.name)
 const status = ['Approved', 'Pending', 'Action Requested']
 
-function toggleModal(i:number) {
-  carouselIndex.value = i;
-  carouselImage.value.alt = pics.value[carouselIndex.value].name;
-  carouselImage.value.src = pics.value[carouselIndex.value].file.url;
-  showFullPicModal.value = true;
-}
-
-function changeIndex(step:'previous'|'next') {
-  if(step === 'previous') {
-    carouselIndex.value--;
-    if(carouselIndex.value < 0) {
-      carouselIndex.value = pics.value.length - 1
-    }
-  } else {
-    carouselIndex.value++;
-    if(carouselIndex.value > pics.value.length - 1) {
-      carouselIndex.value = 0
-    }
-  }
-  carouselImage.value.alt = pics.value[carouselIndex.value].name;
-  carouselImage.value.src = pics.value[carouselIndex.value].file.url;
-}
-
-function closeModal() {
-  showFullPicModal.value = false;
-}
-
 </script>
 
 <template>
+  <Slideshow :data=pics type='instrument' ref="slideshow"/>
   <div class="flex flex-col gap-4 py-16">
     <div class="w-full">
       <BackButton content="Back" :back="true"/>
@@ -175,22 +151,6 @@ function closeModal() {
                       <img class="h-12 w-12 object-cover rounded" :src="img.file.url" :alt="img.name"/>
                     </button>
                     <p v-else>No pictures were uploaded for this instrument</p>
-                    <div id="modal-request" :class="`${showFullPicModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50`">
-                      <div class="rounded bg-white shadow-lg max-w-[80vw] max-h-[80vh] overflow-auto relative" id="div-img" style="border: solid 12px #FFFFFF; border-radius: 8px">
-                        <div class="fixed top-10 right-[8.5vw] rounded-full bg-slate-50 p-1 cursor-pointer" @click="closeModal">
-                          <Close class="w-6 h-6"/>
-                        </div>
-                        <div class="fixed w-[90vw] flex justify-between align-center" style="transform: translate(-50%, -50%); top: 50%; left: 50%">
-                          <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('previous')">
-                            <Left class="w-6 h-6"/>
-                          </div>
-                          <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('next')">
-                            <Right class="w-6 h-6"/>
-                          </div>
-                        </div>
-                        <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" class="rounded"/>
-                      </div>
-                    </div>
                   </div>
                 </td>
               </tr>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import PwResetButton from "@/components/PwResetButton.vue";
+  import Slideshow from "@/components/Slideshow.vue";
 
   const router = useRoute();
   const id = router.params.id;
@@ -15,10 +16,10 @@
   const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
   const userStatus = {status: ['Active', 'Expired', 'Disabled'], user: 'subbed'}
   const tab = ref();
-  const showFullPicModal = ref(false);
-  const showArrows = ref(false);
-  const carouselIndex = ref(0);
-  const carouselImage = ref({src:'/', alt:''});
+  const slideshow = ref(null);
+  const toggleModal = (i:number) => {
+    slideshow.value.toggleModal(i)
+  }
 
   const windowWidth = ref(window?.innerWidth);
   onMounted(() => {
@@ -58,45 +59,6 @@
       default:
         return '#cbd5e1'
     }
-  }
-
-  function toggleModal(i:number) {
-    carouselIndex.value = i;
-    if(i === 0) {
-      showArrows.value = true;
-      carouselImage.value.alt = 'user-idFront';
-      carouselImage.value.src = userData.value.user.idFront?.url ? userData.value.user.idFront.url : defaultPic;
-    } else if(i === 1) {
-      showArrows.value = true;
-
-      carouselImage.value.alt = 'user-idBack';
-      carouselImage.value.src = userData.value.user.idBack?.url ? userData.value.user.idBack.url : defaultPic;
-    } else if(i === 2) {
-      showArrows.value = false;
-      carouselImage.value.alt = 'user-avatar';
-      carouselImage.value.src = userData.value.user.avatar?.url ? userData.value.user.avatar.url : defaultPic;
-    } else {
-      showArrows.value = false;
-      carouselImage.value.alt = 'user-logo';
-      carouselImage.value.src = userData.value.user.logo.url;
-    }
-    showFullPicModal.value = true;
-  }
-
-  function changeIndex() {
-    if(carouselIndex.value === 0) {
-      carouselIndex.value = 1;
-      carouselImage.value.alt = 'user-idBack';
-      carouselImage.value.src = userData.value.user.idBack?.url ? userData.value.user.idBack.url : defaultPic;
-    } else if(carouselIndex.value === 1) {
-      carouselIndex.value = 0;
-      carouselImage.value.alt = 'user-idFront';
-      carouselImage.value.src = userData.value.user.idFront?.url ? userData.value.user.idFront.url : defaultPic;
-    }
-  }
-
-  function closeModal() {
-    showFullPicModal.value = false;
   }
 
   function submit(data: 'info' | 'notifications') {
@@ -148,6 +110,7 @@
 </script>
 
 <template>
+  <Slideshow :data=userData type='user' ref="slideshow"/>
   <section>
     <div v-if="isLoading === true">Loading...</div>
     <div v-else class="flex flex-col gap-4 py-16">
@@ -208,22 +171,6 @@
                     <button @click="toggleModal(1)">
                       <img class="h-12 w-12 object-cover rounded" :src="userData.user.idBack?.url ? userData.user.idBack.url : defaultPic" alt="user-idBack"/>
                     </button>
-                    <div id="modal-request" :class="`${showFullPicModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50`">
-                      <div class="rounded bg-white shadow-lg max-w-[80vw] max-h-[80vh] overflow-auto relative" id="div-img" style="border: solid 12px #FFFFFF; border-radius: 8px">
-                        <div class="fixed top-10 right-[8.5vw] rounded-full bg-slate-50 p-1 cursor-pointer" @click="closeModal">
-                          <Close class="w-6 h-6"/>
-                        </div>
-                        <div v-if="showArrows" class="fixed w-[90vw] flex justify-between align-center" style="transform: translate(-50%, -50%); top: 50%; left: 50%">
-                          <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex">
-                            <Left class="w-6 h-6"/>
-                          </div>
-                          <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex">
-                            <Right class="w-6 h-6"/>
-                          </div>
-                        </div>
-                        <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" class="rounded"/>
-                      </div>
-                    </div>
                   </td>
                 </tr>
                 <tr>

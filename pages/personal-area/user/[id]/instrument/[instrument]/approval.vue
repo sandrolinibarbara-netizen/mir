@@ -1,6 +1,8 @@
 <script setup lang="ts">
 
 
+import Slideshow from "@/components/Slideshow.vue";
+
 definePageMeta({
   layout: 'backoffice',
   middleware: 'admin'
@@ -45,9 +47,10 @@ instrumentMap.delete('topInstrument');
 
 const lastAction = instrument.process[instrument.process.length - 1];
 userStore.isYourTurn(instrument.process[instrument.process.length - 1].agent.objectId)
-const showFullPicModal = ref(false);
-const carouselIndex = ref(0);
-const carouselImage = ref({src:'/', alt:''})
+const slideshow = ref(null);
+const toggleModalPic = (i:number) => {
+  slideshow.value.toggleModal(i)
+}
 
 const request = ref('');
 const showRequestModal = ref(false);
@@ -78,33 +81,6 @@ async function sendApproval() {
   sendingApproval.value = 'sent';
 }
 
-function toggleModalPic(i:number) {
-  carouselIndex.value = i;
-  carouselImage.value.alt = instrument.media.pics[carouselIndex.value].name;
-  carouselImage.value.src = instrument.media.pics[carouselIndex.value].file.url;
-  showFullPicModal.value = true;
-}
-
-function changeIndex(step:'previous'|'next') {
-  if(step === 'previous') {
-    carouselIndex.value--;
-    if(carouselIndex.value < 0) {
-      carouselIndex.value = instrument.media.pics.length - 1
-    }
-  } else {
-    carouselIndex.value++;
-    if(carouselIndex.value > instrument.media.pics.length - 1) {
-      carouselIndex.value = 0
-    }
-  }
-  carouselImage.value.alt = instrument.media.pics[carouselIndex.value].name;
-  carouselImage.value.src = instrument.media.pics[carouselIndex.value].file.url;
-}
-
-function closeModal() {
-  showFullPicModal.value = false;
-}
-
 function downloadPic(picName:string, url:string) {
   fetch(url)
       .then(res => res.blob())
@@ -123,6 +99,7 @@ function downloadPic(picName:string, url:string) {
 </script>
 
 <template>
+  <Slideshow :data=instrument.media.pics type='instrument' ref="slideshow"/>
   <div class="flex flex-col gap-4 py-16 relative">
     <div v-if="isLoading === true">Loading...</div>
     <div v-else>
@@ -205,22 +182,6 @@ function downloadPic(picName:string, url:string) {
             <p class="w-[200px]">{{pic.name}}</p>
           </div>
           <p v-else>No images were provided</p>
-          <div id="modal-request" :class="`${showFullPicModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50`">
-            <div class="rounded bg-white shadow-lg max-w-[80vw] max-h-[80vh] overflow-auto relative" id="div-img" style="border: solid 12px #FFFFFF; border-radius: 8px">
-              <div class="fixed top-10 right-[8.5vw] rounded-full bg-slate-50 p-1 cursor-pointer" @click="closeModal">
-                <Close class="w-6 h-6"/>
-              </div>
-              <div class="fixed w-[90vw] flex justify-between align-center" style="transform: translate(-50%, -50%); top: 50%; left: 50%">
-                <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('previous')">
-                  <Left class="w-6 h-6"/>
-                </div>
-                <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('next')">
-                  <Right class="w-6 h-6"/>
-                </div>
-              </div>
-              <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" class="rounded"/>
-            </div>
-          </div>
         </div>
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request, DeletedMedia} from "@/composables/types";
 import {Trash} from "#components";
+import Slideshow from "@/components/Slideshow.vue";
 
 definePageMeta({
   layout: 'backoffice',
@@ -61,9 +62,6 @@ const media = ref({
 
 const blobImageUrls = ref({});
 const blobAudioUrls = ref({});
-const showFullPicModal = ref(false);
-const carouselIndex = ref(0);
-const carouselImage = ref({src:'/', alt:''})
 
 const request = ref('');
 const showRequestModal = ref(false);
@@ -76,6 +74,10 @@ const updatedAudios = ref<UpdatedAudios[]>([]);
 const deletedMedia = ref<DeletedMedia[]>([])
 const requestMessage = ref<Request>({request: request.value, actionType: 'I8AA16xOSF'});
 const operationId = ref('');
+const slideshow = ref(null);
+const toggleModalPic = (i:number) => {
+  slideshow.value.toggleModal(i)
+}
 
 async function submitUpdates() {
   submittingUpdates.value = 'sending';
@@ -238,36 +240,10 @@ function toggleModal() {
   }
 }
 
-function toggleModalPic(i:number) {
-  carouselIndex.value = i;
-  carouselImage.value.alt = media.value.instrumentPics[carouselIndex.value].name ? media.value.instrumentPics[carouselIndex.value].name : media.value.instrumentPics[carouselIndex.value].file.name;
-  carouselImage.value.src = media.value.instrumentPics[carouselIndex.value].file.url ? media.value.instrumentPics[carouselIndex.value].file.url : blobImageUrls.value[i];
-  showFullPicModal.value = true;
-}
-
-function changeIndex(step:'previous'|'next') {
-  if(step === 'previous') {
-    carouselIndex.value--;
-    if(carouselIndex.value < 0) {
-      carouselIndex.value = media.value.instrumentPics.length - 1
-    }
-  } else {
-    carouselIndex.value++;
-    if(carouselIndex.value > media.value.instrumentPics.length - 1) {
-      carouselIndex.value = 0
-    }
-  }
-  carouselImage.value.alt = media.value.instrumentPics[carouselIndex.value].name ? media.value.instrumentPics[carouselIndex.value].name : media.value.instrumentPics[carouselIndex.value].file.name;
-  carouselImage.value.src = media.value.instrumentPics[carouselIndex.value].file.url ? media.value.instrumentPics[carouselIndex.value].file.url : blobImageUrls.value[carouselIndex.value];
-}
-
-function closeModal() {
-  showFullPicModal.value = false;
-}
-
 </script>
 
 <template>
+  <Slideshow :data=media.instrumentPics type='instrument' ref="slideshow"/>
   <div class="flex flex-col gap-4 py-16">
     <div v-if="isLoading === true">Loading...</div>
     <div v-else>
@@ -350,22 +326,6 @@ function closeModal() {
             </label>
             <input :id="`pic-${i}`" type="file" @change="updatePic" accept="image/*" :disabled="submittingUpdates === 'sent' || !processTurn"/>
             <p :id="`name-pic-${i}`" class="max-w-[200px] break-all">{{pic.name ?? pic.file.name}}</p>
-            <div id="modal-request" :class="`${showFullPicModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50`">
-              <div class="rounded bg-white shadow-lg max-w-[80vw] max-h-[80vh] overflow-auto relative" id="div-img" style="border: solid 12px #FFFFFF; border-radius: 8px">
-                <div class="fixed top-10 right-[8.5vw] rounded-full bg-slate-50 p-1 cursor-pointer" @click="closeModal">
-                  <Close class="w-6 h-6"/>
-                </div>
-                <div class="fixed w-[90vw] flex justify-between align-center" style="transform: translate(-50%, -50%); top: 50%; left: 50%">
-                  <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('previous')">
-                    <Left class="w-6 h-6"/>
-                  </div>
-                  <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('next')">
-                    <Right class="w-6 h-6"/>
-                  </div>
-                </div>
-                <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" class="rounded"/>
-              </div>
-            </div>
           </div>
           <p v-else>No images were provided</p>
           <div v-if="processTurn && submittingUpdates !== 'sent'">

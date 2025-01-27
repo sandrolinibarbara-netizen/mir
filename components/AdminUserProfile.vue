@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {useAllUsersStore} from "@/stores/Users";
+import Slideshow from "@/components/Slideshow.vue";
 const router = useRoute();
 const id = router.params.id;
 
@@ -40,10 +41,10 @@ const workshopRep = computed(() => {
 const tab = ref();
 const updateMessage = ref(false);
 const disableButton = ref(false);
-const showFullPicModal = ref(false);
-const showArrows = ref(false);
-const carouselIndex = ref(0);
-const carouselImage = ref({src:'/', alt:''})
+const slideshow = ref(null);
+const toggleModal = (i:number) => {
+  slideshow.value.toggleModal(i)
+}
 
 const headers = [
   {title: '', key: 'preview'},
@@ -111,47 +112,10 @@ async function confirmStatus() {
   disableButton.value = false;
   userStatus.value.user = 'deliberated';
 }
-function toggleModal(i:number) {
-  carouselIndex.value = i;
-  if(i === 0) {
-    showArrows.value = true;
-    carouselImage.value.alt = 'user-idFront';
-    carouselImage.value.src = singleUser.user.idFront?.url ? singleUser.user.idFront.url : defaultPic;
-  } else if(i === 1) {
-    showArrows.value = true;
-
-    carouselImage.value.alt = 'user-idBack';
-    carouselImage.value.src = singleUser.user.idBack?.url ? singleUser.user.idBack.url : defaultPic;
-  } else if(i === 2) {
-    showArrows.value = false;
-    carouselImage.value.alt = 'user-avatar';
-    carouselImage.value.src = singleUser.user.avatar?.url ? singleUser.user.avatar.url : defaultPic;
-  } else {
-    showArrows.value = false;
-    carouselImage.value.alt = 'user-logo';
-    carouselImage.value.src = singleUser.user.logo.url;
-  }
-  showFullPicModal.value = true;
-}
-
-function changeIndex() {
-  if(carouselIndex.value === 0) {
-    carouselIndex.value = 1;
-    carouselImage.value.alt = 'user-idBack';
-    carouselImage.value.src = singleUser.user.idBack?.url ? singleUser.user.idBack.url : defaultPic;
-  } else if(carouselIndex.value === 1) {
-    carouselIndex.value = 0;
-    carouselImage.value.alt = 'user-idFront';
-    carouselImage.value.src = singleUser.user.idFront?.url ? singleUser.user.idFront.url : defaultPic;
-  }
-}
-
-function closeModal() {
-  showFullPicModal.value = false;
-}
 </script>
 
 <template>
+  <Slideshow :data=singleUser type='user' ref="slideshow"/>
   <div class="flex flex-col gap-4 py-16">
     <div class="w-full">
       <BackButton content="Back" :back="true"/>
@@ -227,22 +191,6 @@ function closeModal() {
                   <button @click="toggleModal(1)">
                     <img class="h-12 w-12 object-cover rounded" :src="singleUser.user.idBack?.url ? singleUser.user.idBack.url : defaultPic" alt="user-idBack"/>
                   </button>
-                  <div id="modal-request" :class="`${showFullPicModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50`">
-                    <div class="rounded bg-white shadow-lg max-w-[80vw] max-h-[80vh] overflow-auto relative" id="div-img" style="border: solid 12px #FFFFFF; border-radius: 8px">
-                      <div class="fixed top-10 right-[8.5vw] rounded-full bg-slate-50 p-1 cursor-pointer" @click="closeModal">
-                        <Close class="w-6 h-6"/>
-                      </div>
-                      <div v-if="showArrows" class="fixed w-[90vw] flex justify-between align-center" style="transform: translate(-50%, -50%); top: 50%; left: 50%">
-                        <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex">
-                          <Left class="w-6 h-6"/>
-                        </div>
-                        <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex">
-                          <Right class="w-6 h-6"/>
-                        </div>
-                      </div>
-                      <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" class="rounded"/>
-                    </div>
-                  </div>
                 </td>
               </tr>
               <tr>

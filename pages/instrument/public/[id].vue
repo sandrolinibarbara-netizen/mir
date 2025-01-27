@@ -1,5 +1,7 @@
 <script setup lang="ts">
 
+import Slideshow from "@/components/Slideshow.vue";
+
 definePageMeta({
   middleware: 'public-instrument'
 })
@@ -13,9 +15,6 @@ const {data:instrument, status} = useLazyFetch(`/api/instruments/${id}`)
 const links = ref([]);
 const pics = ref([]);
 const audios = ref([]);
-const showFullPicModal = ref(false);
-const carouselIndex = ref(0);
-const carouselImage = ref({src:'/', alt:''})
 const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/${id}`, {
   transform: (data) => {
     data.forEach(el => {
@@ -31,38 +30,17 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
           break;
       }
     });
-
   }
 })
-
-function toggleModal(i:number) {
-  carouselIndex.value = i;
-  carouselImage.value.alt = pics.value[carouselIndex.value].name;
-  carouselImage.value.src = pics.value[carouselIndex.value].file.url;
-  showFullPicModal.value = true;
-}
-function changeIndex(step:'previous'|'next') {
-  if(step === 'previous') {
-    carouselIndex.value--;
-    if(carouselIndex.value < 0) {
-      carouselIndex.value = pics.value.length - 1
-    }
-  } else {
-    carouselIndex.value++;
-    if(carouselIndex.value > pics.value.length - 1) {
-      carouselIndex.value = 0
-    }
-  }
-  carouselImage.value.alt = pics.value[carouselIndex.value].name;
-  carouselImage.value.src = pics.value[carouselIndex.value].file.url;
-}
-function closeModal() {
-  showFullPicModal.value = false;
+const slideshow = ref(null);
+const toggleModal = (i:number) => {
+  slideshow.value.toggleModal(i)
 }
 
 </script>
 
 <template>
+  <Slideshow :data=pics type='instrument' ref="slideshow"/>
   <section>
     <div v-if="status === 'pending'" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
     <div v-else class="w-[85vw] m-auto pt-16 pb-16">
@@ -91,22 +69,6 @@ function closeModal() {
       </div>
     </div>
   </section>
-  <div id="modal-request" :class="`${showFullPicModal ? '' : 'hidden'} w-full h-full flex align-center justify-center fixed top-0 left-0 bg-slate-800/50 z-50`">
-    <div class="rounded bg-white shadow-lg max-w-[80vw] max-h-[80vh] overflow-auto relative stylish-bars" id="div-img" style="border: solid 12px #FFFFFF; border-radius: 8px">
-      <div class="fixed top-10 right-[8.5vw] rounded-full bg-slate-50 p-1 cursor-pointer" @click="closeModal">
-        <Close class="w-6 h-6"/>
-      </div>
-      <div class="fixed w-[90vw] flex justify-between align-center" style="transform: translate(-50%, -50%); top: 50%; left: 50%">
-        <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('previous')">
-          <Left class="w-6 h-6"/>
-        </div>
-        <div class="rounded-full bg-slate-50 p-1 cursor-pointer" @click="changeIndex('next')">
-          <Right class="w-6 h-6"/>
-        </div>
-      </div>
-      <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" class="rounded"/>
-    </div>
-  </div>
   <section>
     <div class="w-[90vw] m-auto mt-20 py-16" style="border-bottom: #61524C solid 1px; border-top: #61524C solid 1px">
       <div class="flex w-full gap-8 flex-col min-[800px]:flex-row">

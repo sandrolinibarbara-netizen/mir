@@ -7,7 +7,7 @@
 
   const userStore = useUserStore();
   const {userData, isLoading} = storeToRefs(userStore);
-
+  console.log(userData)
   userStore.getAllUserInfo(id);
   const saveInfoDisabled = ref(true);
   const saveNotificationsDisabled = ref(true);
@@ -61,6 +61,14 @@
     }
   }
 
+  function updatePic(e) {
+    const [file] = e.target.files;
+    userData.value.updatedInfo.avatar.url = URL.createObjectURL(file);
+    userData.value.updatedInfo.avatar.name = file.name;
+    console.log(userData.value.user.avatar)
+    saveInfoDisabled.value = false;
+  }
+
   function submit(data: 'info' | 'notifications') {
     isSubmitting.value = true;
     switch(data) {
@@ -77,7 +85,8 @@
             infosMap.set(key, new Date(value))
           }
         }
-        userStore.updateUserData(infosMap);
+        // userStore.updateUserData(infosMap);
+          console.log(infosMap)
         saveInfoDisabled.value = true;
         isSubmitting.value = false;
         break;
@@ -103,6 +112,10 @@
       city: userData.value.user.city,
       country: userData.value.user.country,
       bio: userData.value.user.bio,
+      avatar: {
+        name: userData.value.user.avatar.name,
+        url: userData.value.user.avatar.url
+      }
     }
     saveInfoDisabled.value = false;
   }
@@ -305,6 +318,15 @@
                 <Accordion question="Personal info" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
                   <table class="w-full">
                     <tbody class="text-sm">
+                    <tr>
+                      <td class="px-6">Profile picture</td>
+                      <td class="py-3">
+                        <label for="pic-profile" id="label-pic-profile" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
+                          <img id="preview-pic-profile" class="rounded w-[200px] h-[200px] object-cover" :alt="userData.updatedInfo.avatar.name" :src="userData.updatedInfo.avatar.url"/>
+                        </label>
+                        <input id="pic-profile" type="file" @change="updatePic" accept="image/*" :disabled="isSubmitting"/>
+                      </td>
+                    </tr>
                     <tr>
                       <td class="px-6">Username</td>
                       <td class="py-3">{{userData.user.username}}</td>

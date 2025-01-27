@@ -232,7 +232,11 @@ export const useUserStore = defineStore('userStore', {
                     city: this.userData.user.city,
                     country: this.userData.user.country,
                     bio: this.userData.user.bio,
-                    notifications: this.userData.user.notifications
+                    notifications: this.userData.user.notifications,
+                    avatar: {
+                        name: this.userData.user.avatar.name,
+                        url: this.userData.user.avatar.url
+                    }
                 }
                 this.isLoading = false;
             } catch(error) {

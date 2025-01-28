@@ -128,7 +128,7 @@ async function confirmStatus() {
         <img class="h-24 w-24 object-cover rounded" :src="singleUser.user.avatar?.url ? singleUser.user.avatar.url : defaultPic" alt="user-avatar"/>
         <div>
           <h4 class="font-bold pt-2">{{singleUser.type === 'Collector' ? singleUser.user.company : singleUser.user.name + " " + singleUser.user.lastname}}</h4>
-          <p class="text-sm">{{singleUser.type}}</p>
+          <p class="text-sm">{{singleUser.type === 'Constructor' ? 'Maker' : singleUser.type}}</p>
         </div>
       </div>
       <v-tabs
@@ -211,7 +211,7 @@ async function confirmStatus() {
               </tr>
               <tr>
                 <td class="px-6">Subscription</td>
-                <td class="py-4">{{singleUser.type}}</td>
+                <td class="py-4">{{singleUser.type === 'Constructor' ? 'Maker' : singleUser.type}}}</td>
               </tr>
               <tr>
                 <td class="px-6">Contact email</td>

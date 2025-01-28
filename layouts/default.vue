@@ -29,7 +29,7 @@ const archiveLink = computed({
       }
     } else {
       return {
-        cons: '/constructors',
+        cons: '/makers',
         cols: '/collectors',
       }
     }
@@ -61,7 +61,7 @@ watch(currentUser, async (currentUser) => {
   }
   if(currentUser.role) {
     archiveLink.value = {
-      cons: '/constructors',
+      cons: '/makers',
       cols: '/collectors',
 
     }
@@ -81,10 +81,10 @@ watch(currentUser, async (currentUser) => {
       <div v-if="(showMenu && windowWidth < 940) || windowWidth >= 940" class="mr-4 rounded-b p-4 min-[940px]:p-0 flex flex-col-reverse min-[940px]:flex-row fixed min-[940px]:static align-center justify-between min-[940px]:w-[calc(100%-180px)] text-slate-950 top-16 right-0 min-[940px]:top-0 bg-menu/50 backdrop-blur-sm min-[940px]:bg-transparent min-[940px]:backdrop-blur-none">
         <div class="flex flex-col min-[940px]:flex-row justify-evenly gap-4 min-[940px]:w-[calc(100%-200px)]">
           <MenuLinkFront content="Who we are" to="/who"/>
-          <MenuLinkFront content="Constructors" :to="archiveLink.cons"/>
+          <MenuLinkFront content="Makers" :to="archiveLink.cons"/>
           <MenuLinkFront content="Collectors" :to="archiveLink.cols"/>
           <MenuLinkFront content="Pricing" to="/pricing"/>
-          <MenuLinkFront content="Guide & Rules" to="/guide"/>
+          <MenuLinkFront content="Terms & Conditions" to="/guide"/>
           <MenuLinkFront content="Contacts" to="/contacts"/>
         </div>
         <div v-if="isLogged" class="user flex align-center gap-2 w-[200px] mb-4 ml-4">
@@ -111,7 +111,7 @@ watch(currentUser, async (currentUser) => {
     <NuxtLink to="/" class="pt-12 w-[200px]"><Logo class="h-16"/></NuxtLink>
     <div class="footer-menu flex align-center flex-col font-regular font-light w-[calc(100%-200px)] pb-8 text-center">
       <NuxtLink to="/who" class="pb-3 pt-1 text-braun">Who we are</NuxtLink>
-      <NuxtLink to="/constructors/persona" class="pb-3 text-braun">Constructors</NuxtLink>
+      <NuxtLink to="/makers/persona" class="pb-3 text-braun">Makers</NuxtLink>
       <NuxtLink to="/collectors/persona" class="pb-3 text-braun">Collectors</NuxtLink>
       <NuxtLink to="/pricing" class="pb-3 text-braun">Pricing</NuxtLink>
       <NuxtLink to="/guide" class="pb-3 text-braun">Guide & Rules</NuxtLink>

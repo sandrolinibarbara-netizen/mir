@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import PwResetButton from "@/components/PwResetButton.vue";
   import Slideshow from "@/components/Slideshow.vue";
-  import {createCorrectFilename} from "@/composables/createCorrectFilename";
 
   const router = useRoute();
   const id = router.params.id;
@@ -140,7 +139,7 @@
           <img class="h-24 w-24 object-cover rounded" :src="userData.user.avatar?.url ? userData.user.avatar.url : defaultPic" alt="user-avatar"/>
           <div>
             <h4 class="font-bold pt-2">{{userData.type === 'Constructor' ? userData.user.name + " " + userData.user.lastname : userData.user.company}}</h4>
-            <p class="text-sm">{{userData.type}}</p>
+            <p class="text-sm">{{userData.type === 'Constructor' ? 'Maker' : userData.type}}</p>
           </div>
         </div>
         <v-tabs
@@ -195,11 +194,15 @@
                 </tr>
                 <tr>
                   <td class="px-6">Subscription</td>
-                  <td class="py-4">{{userData.type}}</td>
+                  <td class="py-4">{{userData.type === 'Constructor' ? 'Maker' : userData.type}}</td>
                 </tr>
                 <tr>
                   <td class="px-6">Name</td>
-                  <td class="py-4">{{userData.user.company ?? userData.user.name + " " + userData.user.lastname}}</td>
+                  <td class="py-4">{{
+                      userData.type === 'Constructor' || userData.type === 'Visitor'
+                          ?  userData.user.name + " " + userData.user.lastname
+                          : userData.user.company
+                    }}</td>
                 </tr>
                 <tr>
                   <td class="px-6">Email</td>
@@ -287,7 +290,7 @@
                             :items="userData.subs">
                 <template v-slot:item.subType="{item, index}">
                   <div>
-                    <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">{{ item.type }}</p>
+                    <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">{{ item.type === 'Constructor' ? 'Maker' : item.type }}</p>
                   </div>
                 </template>
                 <template v-slot:item.start="{item, index}">

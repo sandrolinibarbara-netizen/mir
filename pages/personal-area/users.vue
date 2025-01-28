@@ -23,6 +23,9 @@ const headers = [
     }
     }},
   {title: 'Subscription', key:'subName', value: (data:any) => {
+    if(data.type === 'Constructor') {
+      return 'Maker'
+    }
     return data.type
     }},
   {title: 'Subscription status', key: "subStatus"},

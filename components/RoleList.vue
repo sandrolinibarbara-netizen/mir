@@ -26,6 +26,9 @@ const color = computed(() => {
 });
 const title = computed(() => {
   if(role.value) {
+    if(role.value === 'constructors') {
+      return 'Makers';
+    }
     const arr = role.value.split('');
     const capital = arr[0].toUpperCase();
     arr.shift();

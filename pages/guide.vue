@@ -4,7 +4,7 @@
 
 <template>
   <section class="w-[90vw] pt-24 m-auto pb-16">
-    <H2 title-italic="Guide &" title-reg="Rules" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
+    <H2 title-italic="Terms & " title-reg="Conditions" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
     <div class="pb-12">
       <p class="font-regular">
         ART. 1<br/>

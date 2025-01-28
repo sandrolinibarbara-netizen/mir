@@ -63,9 +63,10 @@
 
   function updatePic(e) {
     const [file] = e.target.files;
-    userData.value.updatedInfo.avatar.url = URL.createObjectURL(file);
-    userData.value.updatedInfo.avatar.name = file.name;
-    console.log(userData.value.user.avatar)
+    userData.value.updatedInfo.displayPic.url = URL.createObjectURL(file);
+    userData.value.updatedInfo.displayPic.name = file.name;
+    userData.value.updatedInfo.avatar = file;
+    console.log(userData.value.updatedInfo.avatar)
     saveInfoDisabled.value = false;
   }
 
@@ -78,15 +79,16 @@
           if(value === "") {
             infosMap.set(key, undefined);
           }
-          if(value === userData.value.user[key] || (key === 'birthday' && new Date(value).toISOString() === userData.value.user.birthday.iso)) {
+          if(value === userData.value.user[key]
+              || (key === 'birthday' && new Date(value).toISOString() === userData.value.user.birthday.iso)
+              || key === 'displayPic') {
             infosMap.delete(key)
           }
           if(key === 'birthday' && new Date(value).toISOString() !== userData.value.user.birthday.iso) {
             infosMap.set(key, new Date(value))
           }
         }
-        // userStore.updateUserData(infosMap);
-          console.log(infosMap)
+        userStore.updateUserData(infosMap);
         saveInfoDisabled.value = true;
         isSubmitting.value = false;
         break;
@@ -112,6 +114,10 @@
       city: userData.value.user.city,
       country: userData.value.user.country,
       bio: userData.value.user.bio,
+      displayPic: {
+        name: userData.value.user.avatar.name,
+        url: userData.value.user.avatar.url
+      },
       avatar: {
         name: userData.value.user.avatar.name,
         url: userData.value.user.avatar.url
@@ -322,7 +328,7 @@
                       <td class="px-6">Profile picture</td>
                       <td class="py-3">
                         <label for="pic-profile" id="label-pic-profile" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
-                          <img id="preview-pic-profile" class="rounded w-[200px] h-[200px] object-cover" :alt="userData.updatedInfo.avatar.name" :src="userData.updatedInfo.avatar.url"/>
+                          <img id="preview-pic-profile" class="rounded w-[200px] h-[200px] object-cover" :alt="userData.updatedInfo.displayPic.name" :src="userData.updatedInfo.displayPic.url"/>
                         </label>
                         <input id="pic-profile" type="file" @change="updatePic" accept="image/*" :disabled="isSubmitting"/>
                       </td>

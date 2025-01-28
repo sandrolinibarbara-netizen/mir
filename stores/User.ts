@@ -190,6 +190,7 @@ export const useUserStore = defineStore('userStore', {
         },
         async logout() {
             try {
+                console.log('quaso')
                 await navigateTo('/');
                 await Parse.User.logOut();
                 this.$reset();
@@ -233,6 +234,10 @@ export const useUserStore = defineStore('userStore', {
                     country: this.userData.user.country,
                     bio: this.userData.user.bio,
                     notifications: this.userData.user.notifications,
+                    displayPic: {
+                        name: this.userData.user.avatar.name,
+                        url: this.userData.user.avatar.url
+                    },
                     avatar: {
                         name: this.userData.user.avatar.name,
                         url: this.userData.user.avatar.url
@@ -975,9 +980,17 @@ export const useUserStore = defineStore('userStore', {
             const user = Parse.User.current();
 
             for (let [key, value] of arrayMap.entries()) {
-                user.set(key, value);
-                if(key !== 'birthday') {
+                if(key === 'avatar') {
+                    const avatarFile = new Parse.File(value.name, value)
+                    user.set('avatar', avatarFile);
+                } else {
+                    user.set(key, value);
+                }
+                if(key !== 'birthday' && key !== 'avatar') {
                     this.userData.user[key] = this.userData.updatedInfo[key]
+                } else if(key === 'avatar') {
+                    this.userData.user.avatar.name = this.userData.updatedInfo.avatar.name;
+                    this.userData.user.avatar.url = URL.createObjectURL(this.userData.updatedInfo.avatar);
                 } else {
                     this.userData.user.birthday.iso = new Date(this.userData.updatedInfo.birthday).toISOString()
                 }

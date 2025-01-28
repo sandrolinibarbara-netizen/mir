@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import PwResetButton from "@/components/PwResetButton.vue";
   import Slideshow from "@/components/Slideshow.vue";
+  import {createCorrectFilename} from "@/composables/createCorrectFilename";
 
   const router = useRoute();
   const id = router.params.id;

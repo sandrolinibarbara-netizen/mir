@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 import Parse from "~/parseClient"
 import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request, DeletedMedia} from "@/composables/types";
+import {createCorrectFilename} from "@/composables/createCorrectFilename";
 
 type UserStore = {
     currentUser: User,
@@ -359,12 +360,12 @@ export const useUserStore = defineStore('userStore', {
                     }
                 }
 
-                const avatarFile = new Parse.File(infos.userPics.avatar.name, infos.userPics.avatar)
-                const idFrontFile = new Parse.File(infos.userPics["id-front"].name, infos.userPics["id-front"])
-                const idBackFile = new Parse.File(infos.userPics["id-back"].name, infos.userPics["id-back"])
+                const avatarFile = new Parse.File(createCorrectFilename(infos.userPics.avatar.name), infos.userPics.avatar)
+                const idFrontFile = new Parse.File(createCorrectFilename(infos.userPics["id-front"].name), infos.userPics["id-front"])
+                const idBackFile = new Parse.File(createCorrectFilename(infos.userPics["id-back"].name), infos.userPics["id-back"])
 
                 if(infos.userPics.logo !== '') {
-                    const logoFile = new Parse.File(infos.userPics.logo.name, infos.userPics.logo)
+                    const logoFile = new Parse.File(createCorrectFilename(infos.userPics.logo.name), infos.userPics.logo)
                     user.set('logo', logoFile);
                 }
 
@@ -522,7 +523,7 @@ export const useUserStore = defineStore('userStore', {
             instrument.set('owner', user);
             instrument.set('name', infos.name);
             instrument.set('year', Number(infos.year));
-            const parseFile = new Parse.File(infos.instrumentPics[0].name, infos.instrumentPics[0]);
+            const parseFile = new Parse.File(createCorrectFilename(infos.instrumentPics[0].name), infos.instrumentPics[0]);
             instrument.set('previewImage', parseFile);
 
             if(infos.size) {
@@ -620,7 +621,7 @@ export const useUserStore = defineStore('userStore', {
                 if(infos.instrumentPics) {
                     infos.instrumentPics.forEach(el => {
                         const pic = new Media();
-                        const parseFile = new Parse.File(el.name, el)
+                        const parseFile = new Parse.File(createCorrectFilename(el.name), el)
                         pic.set('name', el.name);
                         pic.set('file', parseFile);
                         pic.set('type', 'image')
@@ -631,7 +632,7 @@ export const useUserStore = defineStore('userStore', {
                 if(infos.instrumentAudios) {
                     infos.instrumentAudios.forEach(el => {
                         const audio = new Media();
-                        const parseFile = new Parse.File(el.name, el)
+                        const parseFile = new Parse.File(createCorrectFilename(el.name), el)
                         audio.set('name', el.name);
                         audio.set('file', parseFile);
                         audio.set('type', 'audio')
@@ -710,7 +711,7 @@ export const useUserStore = defineStore('userStore', {
             if(updatedPics.length > 0) {
                 updatedPics.forEach(el => {
                     const pic = new Media();
-                    const parseFile = new Parse.File(el.file.name, el.file)
+                    const parseFile = new Parse.File(createCorrectFilename(el.file.name), el.file)
                     pic.set('name', el.file.name);
                     pic.set('file', parseFile);
                     pic.set('type', 'image')
@@ -723,7 +724,7 @@ export const useUserStore = defineStore('userStore', {
             if(updatedAudios.length > 0) {
                 updatedAudios.forEach(el => {
                     const audio = new Media();
-                    const parseFile = new Parse.File(el.file.name, el.file)
+                    const parseFile = new Parse.File(createCorrectFilename(el.file.name), el.file)
                     audio.set('name', el.file.name);
                     audio.set('file', parseFile);
                     audio.set('type', 'audio')
@@ -981,7 +982,7 @@ export const useUserStore = defineStore('userStore', {
 
             for (let [key, value] of arrayMap.entries()) {
                 if(key === 'avatar') {
-                    const avatarFile = new Parse.File(value.name, value)
+                    const avatarFile = new Parse.File(createCorrectFilename(value.name), value);
                     user.set('avatar', avatarFile);
                 } else {
                     user.set(key, value);

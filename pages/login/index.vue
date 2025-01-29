@@ -43,9 +43,9 @@
       {{errorMessage}}
     </div>
       <div class="text-sm w-full flex flex-col align-center justify-center">
-        <NuxtLink to="/" class="text-braun">Hai dimenticato la password?</NuxtLink>
+        <NuxtLink to="/recovery/forgotten-password" class="text-braun underline">Hai dimenticato la password?</NuxtLink>
         <div class="my-4 w-[200px]" style="border-bottom: #0f172a solid 1px"></div>
-        <p>Non hai un account? <NuxtLink to="/" class="text-braun">Iscriviti adesso!</NuxtLink></p>
+        <p>Non hai un account? <NuxtLink to="/signup" class="text-braun underline">Iscriviti adesso!</NuxtLink></p>
       </div>
   </section>
 </template>

@@ -293,10 +293,19 @@
   function addPic(e) {
     const picsFilesPosition = Number(e.target.id.split('-')[1]);
     const [file] = e.target.files;
+    console.log(file)
     if (picsFilesPosition <= picsFiles.value.length) {
       picsFiles.value[picsFilesPosition] = {file, url: URL.createObjectURL(file)}
     } else {
       picsFiles.value.push({file, url: URL.createObjectURL(file)});
+    }
+  }
+
+  function addMultiPic(e) {
+    const input = document.getElementById('pic-' + Number(e.target.id.split('-')[1]));
+    for(let i = 0; i < input.files.length; i++) {
+      const file = input.files[i]
+      picsFiles.value.push({file, url: URL.createObjectURL(file)})
     }
   }
 
@@ -385,7 +394,7 @@
               <Upload width="48px" height="48px"/>
               Choose a photo
             </label>
-            <input :id="`pic-${picsFiles.length}`" type="file" @change="addPic" accept="image/*"/>
+            <input :id="`pic-${picsFiles.length}`" type="file" @change="addMultiPic" accept="image/*" multiple/>
           </li>
         </ul>
         <form @submit.prevent="submit()" id="instrument-data" class="w-[80%] flex flex-col align-center justify-center gap-8">

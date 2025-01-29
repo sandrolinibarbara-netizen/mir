@@ -116,6 +116,23 @@ function updatePic(e) {
   };
 }
 
+function updateMultiPic(e) {
+  const input = document.getElementById('pic-' + Number(e.target.id.split('-')[1]));
+  for(let i = 0; i < input.files.length; i++) {
+    const file = input.files[i]
+    media.value.instrumentPics.push({
+      oldObjectId: undefined,
+      oldObjectName: undefined,
+      update: file.name + ' was added',
+      newFile: true,
+      file: file,
+      actionType: 'gDh7uY9Edh'
+    });
+    blobImageUrls.value[media.value.instrumentPics.length - 1] = URL.createObjectURL(file);
+    console.log(blobImageUrls.value, media.value.instrumentPics)
+  }
+}
+
 function removePic(e) {
   const picsFilesPosition = Number(e.currentTarget.value.split('-')[1]);
   if(!media.value.instrumentPics[picsFilesPosition].newFile) {
@@ -333,7 +350,7 @@ function toggleModal() {
               <Upload width="48px" height="48px"/>
               Choose a photo
             </label>
-            <input :id="`pic-${media.instrumentPics.length}`" type="file" @change="updatePic" accept="image/*"/>
+            <input :id="`pic-${media.instrumentPics.length}`" type="file" @change="updateMultiPic" accept="image/*" multiple/>
           </div>
         </div>
       </Accordion>

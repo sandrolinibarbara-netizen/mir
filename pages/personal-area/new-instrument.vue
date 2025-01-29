@@ -21,7 +21,7 @@
   const {currentUser} = storeToRefs(userStore);
 
   if(currentUser.value.role !== 'Constructor' && currentUser.value.role !== 'Collector') {
-    navigate('/permission-denied');
+    await navigateTo('/permission-denied');
   }
 
   const { data:types, status } = useLazyFetch('/api/instruments/categoriesTypes', {

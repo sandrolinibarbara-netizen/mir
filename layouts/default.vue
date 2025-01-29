@@ -111,10 +111,10 @@ watch(currentUser, async (currentUser) => {
     <NuxtLink to="/" class="pt-12 w-[200px]"><Logo class="h-16"/></NuxtLink>
     <div class="footer-menu flex align-center flex-col font-regular font-light w-[calc(100%-200px)] pb-8 text-center">
       <NuxtLink to="/who" class="pb-3 pt-1 text-braun">Who we are</NuxtLink>
-      <NuxtLink to="/makers/persona" class="pb-3 text-braun">Makers</NuxtLink>
-      <NuxtLink to="/collectors/persona" class="pb-3 text-braun">Collectors</NuxtLink>
+      <NuxtLink to="/makers" class="pb-3 text-braun">Makers</NuxtLink>
+      <NuxtLink to="/collectors" class="pb-3 text-braun">Collectors</NuxtLink>
       <NuxtLink to="/pricing" class="pb-3 text-braun">Pricing</NuxtLink>
-      <NuxtLink to="/guide" class="pb-3 text-braun">Guide & Rules</NuxtLink>
+      <NuxtLink to="/guide" class="pb-3 text-braun">Terms & Conditions</NuxtLink>
       <NuxtLink to="/contacts" class="pb-3 text-braun">Contacts</NuxtLink>
     </div>
   </footer>

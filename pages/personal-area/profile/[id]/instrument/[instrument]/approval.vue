@@ -60,9 +60,6 @@ const media = ref({
   instrumentAudios: instrument.media.audios,
 })
 
-const blobImageUrls = ref({});
-const blobAudioUrls = ref({});
-
 const request = ref('');
 const showRequestModal = ref(false);
 const submittingUpdates = ref('');
@@ -105,14 +102,14 @@ function updatePic(e) {
   const [file] = e.target.files;
 
   const picsFilesPosition = Number(e.target.id.split('-')[1]);
-  blobImageUrls.value[picsFilesPosition] = URL.createObjectURL(file);
   media.value.instrumentPics[picsFilesPosition] = {
     oldObjectId: media.value.instrumentPics[picsFilesPosition]?.objectId ?? undefined,
     oldObjectName: media.value.instrumentPics[picsFilesPosition]?.name ?? undefined,
     update: media.value.instrumentPics[picsFilesPosition] ? media.value.instrumentPics[picsFilesPosition].name + ' was replaced with ' + file.name : file.name + ' was added',
     newFile: !media.value.instrumentPics[picsFilesPosition],
     file: file,
-    actionType: 'gDh7uY9Edh'
+    actionType: 'gDh7uY9Edh',
+    localUrl: URL.createObjectURL(file)
   };
 }
 
@@ -126,10 +123,9 @@ function updateMultiPic(e) {
       update: file.name + ' was added',
       newFile: true,
       file: file,
-      actionType: 'gDh7uY9Edh'
+      actionType: 'gDh7uY9Edh',
+      localUrl: URL.createObjectURL(file)
     });
-    blobImageUrls.value[media.value.instrumentPics.length - 1] = URL.createObjectURL(file);
-    console.log(blobImageUrls.value, media.value.instrumentPics)
   }
 }
 
@@ -163,14 +159,14 @@ function updateAudio(e) {
   const [file] = e.target.files;
 
   const audioFilesPosition = Number(e.target.id.split('-')[1]);
-  blobAudioUrls.value[audioFilesPosition] = URL.createObjectURL(file);
   media.value.instrumentAudios[audioFilesPosition] = {
     oldObjectId: media.value.instrumentAudios[audioFilesPosition]?.objectId ?? undefined,
     oldObjectName: media.value.instrumentAudios[audioFilesPosition]?.name ?? undefined,
     update: media.value.instrumentAudios[audioFilesPosition] ? media.value.instrumentAudios[audioFilesPosition].name + ' was replaced with ' + file.name : file.name + ' was added',
     newFile: !media.value.instrumentAudios[audioFilesPosition],
     file: file,
-    actionType: 'vghMoh8LaC'
+    actionType: 'vghMoh8LaC',
+    localUrl: URL.createObjectURL(file)
   };
 }
 
@@ -331,7 +327,7 @@ function toggleModal() {
         <div class="flex flex-wrap gap-4">
           <div class="flex flex-col gap-2" v-if="media.instrumentPics.length > 0" v-for="(pic, i) in media.instrumentPics" :key="pic.name">
             <label :for="`pic-${i}`" :id="`label-pic-${i}`" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
-              <img :id="`preview-pic-${i}`" class="rounded w-[200px] h-[200px] object-cover" :alt="pic.name" :src="pic.file?.url ?? blobImageUrls[i]"/>
+              <img :id="`preview-pic-${i}`" class="rounded w-[200px] h-[200px] object-cover" :alt="pic.name" :src="pic.file?.url ?? pic.localUrl"/>
               <span class="absolute top-0 right-0 mt-2 mr-2 flex gap-2">
                 <button class="bg-slate-50 rounded p-1" :value="`pic-${i}`" @click="toggleModalPic(i)">
                   <View/>
@@ -388,8 +384,10 @@ function toggleModal() {
         <ul class="flex flex-col gap-4">
           <li class="flex align-center justify-between" v-if="media.instrumentAudios.length > 0" v-for="(audio, i) in media.instrumentAudios" :key="audio.name">
             <div class="audios flex flex-col min-[640px]:flex-row gap-4 align-start">
-              <audio controls :src="audio.file?.url ?? blobAudioUrls[i]"></audio>
+              <audio controls :src="audio.file?.url ?? audio.localUrl"></audio>
               <p>{{ audio.name ?? audio.file.name}}</p>
+
+
             </div>
             <div v-if="processTurn && submittingUpdates !== 'sent'" class="flex gap-2 px-3">
               <label :for="`audio-${i}`" :id="`label-audio-${i}`" class="flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center p-1" style="border: #00000099 solid 1px">

@@ -9,6 +9,9 @@ definePageMeta({
   const types = ref([]);
   const disabled = ref(true);
 
+  const itemsPerPage = ref(10);
+  const page = ref(1);
+
   const {data: instruments, status} = useLazyFetch('/api/instruments/published', {
     transform: (data) => {
       displayed.value = data;
@@ -39,6 +42,14 @@ const headers = [
       return date.value
     }},
 ]
+
+function updateItems(n: number) {
+  itemsPerPage.value = n;
+}
+
+function updatePage(n: number) {
+  page.value = n;
+}
 
 function submit() {
   userStore.updateTopInstruments(topInstrumentsChecks.value);
@@ -81,9 +92,10 @@ function resetFilters() {
         </v-card-item>
       </v-card>
       <div class="rounded-t pb-16">
-          <v-data-table :items="displayed" :headers="headers">
+          <v-data-table :items="displayed" :headers="headers" @update:itemsPerPage="(items)=>updateItems(items)" @update:page="(page)=>updatePage(page)">
             <template v-slot:item.top="{item, index}">
-              <input @change="enableButtons" type="checkbox" :checked="item.topInstrument" :id="item.objectId" v-model="topInstrumentsChecks[index].top"/>
+              <p>{{topInstrumentsChecks[index + ((page - 1) * itemsPerPage)]}}</p>
+              <input @change="enableButtons" type="checkbox" :checked="item.topInstrument" :id="item.objectId" v-model="topInstrumentsChecks[index + ((page - 1) * itemsPerPage)].top"/>
             </template>
             <template v-slot:item.preview="{item}">
               <div class="w-[50px] h-[50px] my-2">

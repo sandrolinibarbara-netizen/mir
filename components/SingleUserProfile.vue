@@ -79,10 +79,15 @@
           if(value === "") {
             infosMap.set(key, undefined);
           }
+
+          if(key === 'avatar' && value.url === userData.value.user.avatar.url) {
+            infosMap.delete(key);
+          }
+
           if(value === userData.value.user[key]
               || (key === 'birthday' && new Date(value).toISOString() === userData.value.user.birthday.iso)
               || key === 'displayPic') {
-            infosMap.delete(key)
+            infosMap.delete(key);
           }
           if(key === 'birthday' && new Date(value).toISOString() !== userData.value.user.birthday.iso) {
             infosMap.set(key, new Date(value))

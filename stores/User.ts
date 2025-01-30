@@ -939,6 +939,7 @@ export const useUserStore = defineStore('userStore', {
             return this.userData.instruments[indexInstrument];
         },
         async updateTopInstruments(top:{objectId:string, top:boolean}[]) {
+            console.log(top);
             const Instrument = Parse.Object.extend('Instrument');
             const queryInstrument = new Parse.Query(Instrument);
             queryInstrument.containedIn("objectId", top.map(el => el.objectId));

@@ -14,13 +14,7 @@ export default defineEventHandler(async () => {
         if(expiredSubs.length > 0) {
             expiredSubs.forEach(el => {
                 el.set("isActive", false);
-                el.set("userStatus", {className: "UserStatus", objectId: 'DcjaICb0SA', __type: "Pointer"})
-                for(let i = 0; i < users.length; i++) {
-                    if(el.id === users[i].objectId) {
-                        users[i].set("isActive", false);
-                        users[i].set("userStatus", {className: "UserStatus", objectId: '8iPJOBYPfY', __type: "Pointer"})
-                    }
-                }
+                el.set("userStatus", {className: "UserStatus", objectId: '8iPJOBYPfY', __type: "Pointer"})
             })
             await Parse.Object.saveAll(expiredSubs);
         }

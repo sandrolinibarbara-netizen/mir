@@ -239,7 +239,7 @@
               </div>
             </v-card>
           </v-tabs-window-item>
-          <v-tabs-window-item :value=2>
+          <v-tabs-window-item v-if="userData.type !== 'Visitor'" :value=2>
             <v-card>
               <v-card-title class="add-instrument w-full d-flex justify-between align-center px-6 py-6">
                 <p class="inline-block">Instrument List</p>
@@ -280,7 +280,7 @@
               </v-card-item>
             </v-card>
           </v-tabs-window-item>
-          <v-tabs-window-item v-if="userData.type !== 'Visitor'" :value=3>
+          <v-tabs-window-item :value=3>
             <v-card title="Subscription">
               <div v-if="isLoading === true">Loading...</div>
               <v-data-table v-else

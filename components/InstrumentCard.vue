@@ -48,16 +48,16 @@ console.log(instrumentMap)
         <span class="inline-block min-w-[72px] pb-1 info-padding">Info</span>
         <span id='bio' class="min-[480px]:ml-4 inline-block text-justify">{{!instrument.description || instrument.description === '' ? '-' : instrument.description}}</span>
       </p>
-    <p v-if="instrument.size" class="w-full border-slate-950 row-fontSize py-2 flex`" style="border-bottom-width: 1px">
+    <p v-if="instrument.size" class="w-full border-slate-950 row-fontSize py-2 flex full-row" style="border-bottom-width: 1px">
       <span class="inline-block w-[112px] min-[480px]:w-[72px]">Size</span>
       <span class="inline-block ml-4">{{props.instrument.size.width + ' x ' + props.instrument.size.height + ' x ' + props.instrument.size.depth}}</span>
     </p>
       <div class="flex flex-wrap">
-        <p class="w-full min-[480px]:w-[50%] border-slate-950 row-fontSize py-2" style="border-bottom-width: 1px">
+        <p class="w-full min-[480px]:w-[50%] border-slate-950 row-fontSize py-2 half-row" style="border-bottom-width: 1px">
           <span class="inline-block w-[112px] min-[480px]:w-[72px]">Year</span>
           <span class="ml-4 inline-block">{{instrument.year}}</span>
         </p>
-        <p  v-for="(key, i) in instrumentMap" :key="key[0]" :class="`${i === instrumentMap.size - 1 && instrumentMap.size%2 === 0 ? 'w-full' : 'w-full min-[480px]:w-[50%]'} border-slate-950 row-fontSize py-2 flex`" style="border-bottom-width: 1px">
+        <p  v-for="(key, i) in instrumentMap" :key="key[0]" :class="`${i === instrumentMap.size - 1 && instrumentMap.size%2 === 0 ? 'w-full' : 'w-full min-[480px]:w-[50%]'} border-slate-950 row-fontSize py-2 flex half-row`" style="border-bottom-width: 1px">
           <span :class="`inline-block w-[112px] min-[480px]:w-[72px] ${i%2 !== 0 ? '' : 'min-[480px]:ml-4 '}`">{{propertyName(key[0], '_')}}</span>
           <span class="inline-block ml-4">{{key[1]}}</span>
         </p>

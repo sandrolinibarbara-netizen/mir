@@ -997,7 +997,11 @@ export const useUserStore = defineStore('userStore', {
                     this.userData.user.birthday.iso = new Date(this.userData.updatedInfo.birthday).toISOString()
                 }
             }
-            await user.save();
+            try {
+                await user.save();
+            } catch(error) {
+                console.log(error.message)
+            }
 
         },
         async updateUserNotifications(notifications:boolean) {

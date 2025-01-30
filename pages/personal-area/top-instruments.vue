@@ -94,7 +94,6 @@ function resetFilters() {
       <div class="rounded-t pb-16">
           <v-data-table :items="displayed" :headers="headers" @update:itemsPerPage="(items)=>updateItems(items)" @update:page="(page)=>updatePage(page)">
             <template v-slot:item.top="{item, index}">
-              <p>{{topInstrumentsChecks[index + ((page - 1) * itemsPerPage)]}}</p>
               <input @change="enableButtons" type="checkbox" :checked="item.topInstrument" :id="item.objectId" v-model="topInstrumentsChecks[index + ((page - 1) * itemsPerPage)].top"/>
             </template>
             <template v-slot:item.preview="{item}">

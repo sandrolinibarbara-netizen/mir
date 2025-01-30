@@ -126,16 +126,16 @@ function prevPage() {
   <section class="bg-web-back py-16 text-center">
     <div class="min-[800px]:h-[80vh] w-[90vw] m-auto flex flex-col align-center justify-center">
       <H2 ref="sectionThree" title-italic="Top" title-reg="Instruments" v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope pt-8 pb-12`" color-italic="h-orange" color-reg="h-orange" :thin='true'/>
-      <div>
+      <div class="w-full">
         <div v-if="status === 'pending'">Loading...</div>
-        <div v-else v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope flex align-center gap-4`">
-          <div @click='prevPage' class="rounded-circle p-2 bg-white cursor-pointer">
+        <div v-else v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope flex align-center gap-4 w-full`">
+          <div v-if="instruments.length > 4" @click='prevPage' class="rounded-circle p-2 bg-white cursor-pointer">
             <Left/>
           </div>
           <ul id="topInstruments" class="flex gap-4 mt-16 w-full justify-start flex-wrap align-center">
             <SliderItem v-for="instrument in topDisplayed" :id="instrument.owner.collectionType === true || instrument.owner.collectionType === false ? `/instrument/public/${instrument.objectId}?type=collectors` : `/instrument/public/${instrument.objectId}?type=constructors` " :url="instrument.previewImage.url" :instrument="instrument.name" :author="instrument.owner.collectionType === true || instrument.owner.collectionType === false ? instrument.owner.company : instrument.owner.name + ' ' + instrument.owner.lastname"/>
           </ul>
-          <div @click='nextPage' class="rounded-circle p-2 bg-white cursor-pointer">
+          <div v-if="instruments.length > 4" @click='nextPage' class="rounded-circle p-2 bg-white cursor-pointer">
             <Right/>
           </div>
         </div>

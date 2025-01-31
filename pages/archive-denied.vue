@@ -13,8 +13,8 @@
           <p>Check your subscription plan, or sign up.</p>
         </div>
         <div class="flex gap-4 w-full justify-center mt-2">
-          <ButtonCta to="/login" content="Login" color="braun"/>
-          <ButtonCta to="/signup" content="Sign up" color="braun"/>
+          <ButtonCta to="/login" content="Login" color="braun" stay/>
+          <ButtonCta to="/signup" content="Sign up" color="braun" stay/>
         </div>
       </div>
     </div>

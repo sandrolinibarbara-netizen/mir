@@ -6,6 +6,8 @@
 
   const {currentUser} = storeToRefs(userStore);
   const showMenu = ref(false);
+  const showModal = ref(false);
+  const isLoggingOut = ref(false)
 
   const colorMenu = computed(() => {
     if(currentUser.value.role === 'Admin') {
@@ -22,9 +24,31 @@
     });
   });
 
+  function logout() {
+    isLoggingOut.value = true;
+    userStore.logout();
+    isLoggingOut.value = false;
+    showModal.value = false;
+  }
+
 </script>
 
 <template>
+  <div id="modal-request" :class="`${showModal ? '' : 'hidden'} w-full h-full flex flex-col align-center justify-center fixed top-0 left-0 bg-slate-800/50`" style="z-index:90">
+    <div class="rounded bg-white shadow-lg p-8 w-[600px] flex flex-col align-center justify-center">
+      <h5 class="mb-2 text-lg">Are you sure to logout?</h5>
+      <p class="mb-6">If that's the case, see you soon!</p>
+      <div v-if="isLoggingOut" class="flex align-center justify-center gap-2 w-full">
+        <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
+      </div>
+      <div v-else class="flex align-center justify-center gap-2 w-full">
+        <button class="px-2 py-1 bg-sky-600 rounded text-white" @click="logout" >Yes</button>
+        <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="showModal = false">No</button>
+      </div>
+    </div>
+  </div>
+
+
   <header class="relative" style="z-index: 60">
     <nav :class="`fixed flex min-[1160px]:flex-col justify-between min-[1160px]:justify-start top-0 ${colorMenu} w-screen min-[1160px]:w-[20vw] min-[1160px]:h-screen`">
       <NuxtLink to="/">
@@ -41,7 +65,7 @@
         <div v-else-if="currentUser.role === 'Constructor' || currentUser.role === 'Collector' || currentUser.role === 'Visitor'" class="flex flex-col">
           <MenuLinkBack to="/" content="Tutorial" :color=currentUser.role />
           <MenuLinkBack :to="`/personal-area/profile/${currentUser.id}`" content="Profile" :color=currentUser.role />
-          <MenuLinkBack :onclick=userStore.logout content="Logout" :color=currentUser.role />
+          <MenuLinkBack :onclick="() => showModal = true" content="Logout" :color=currentUser.role />
         </div>
 
         <div class="w-full pl-1 mt-8">

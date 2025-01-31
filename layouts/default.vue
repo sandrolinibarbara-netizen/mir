@@ -38,7 +38,9 @@ const archiveLink = computed({
     return newValue
   }
 });
-const showMenu = ref(false)
+const showMenu = ref(false);
+const showModal = ref(false);
+const isLoggingOut = ref(false)
 
 const windowWidth = ref(window?.innerWidth);
 onMounted(() => {
@@ -71,9 +73,30 @@ watch(currentUser, async (currentUser) => {
   }
 }, {deep:true})
 
+function logout() {
+  isLoggingOut.value = true;
+  userStore.logout();
+  isLoggingOut.value = false;
+  showModal.value = false;
+}
+
 </script>
 
 <template>
+  <div id="modal-request" :class="`${showModal ? '' : 'hidden'} w-full h-full flex flex-col align-center justify-center fixed top-0 left-0 bg-slate-800/50`" style="z-index:90">
+    <div class="rounded bg-white shadow-lg p-8 w-[600px] flex flex-col align-center justify-center">
+      <h5 class="mb-2 text-lg">Are you sure to logout?</h5>
+      <p class="mb-6">If that's the case, see you soon!</p>
+      <div v-if="isLoggingOut" class="flex align-center justify-center gap-2 w-full">
+        <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
+      </div>
+      <div v-else class="flex align-center justify-center gap-2 w-full">
+        <button class="px-2 py-1 bg-sky-600 rounded text-white" @click="logout" >Yes</button>
+        <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="showModal = false">No</button>
+      </div>
+    </div>
+  </div>
+
   <header class="relative z-20 w-screen">
   <nav class="text-regular fixed top-0 bg-menu/50 w-full flex align-center justify-between blurred-menu">
     <NuxtLink to="/"><Logo class="h-16 w-[164px]"/></NuxtLink>
@@ -91,7 +114,7 @@ watch(currentUser, async (currentUser) => {
           <LinkWeb :content="`${fullName}`" color="grei" :to="`/personal-area/${link}`">
             <User width="20px" height="20px"/>
           </LinkWeb>
-          <ButtonWeb content="Logout" color="grei" :click=userStore.logout />
+          <ButtonWeb content="Logout" color="grei" :click="() => showModal = true" />
         </div>
         <div v-else class="no-user mb-3 flex align-center gap-2">
           <LinkWeb content="Login" color="grei" to="/login"/>

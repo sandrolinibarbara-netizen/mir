@@ -511,7 +511,7 @@
             <v-card-item>
             <ul>
               <li v-if="links.length > 0" v-for="link in links" :key="link.name" class="flex gap-8 py-2" style="border-bottom: #94a3b8 solid 1px">
-                <NuxtLink :to="link.name">{{link.display}} <span class="text-sm">({{link.name}})</span></NuxtLink>
+                <NuxtLink :to="link.name" target="_blank">{{link.display}} <span class="text-sm">({{link.name}})</span></NuxtLink>
               </li>
               <li v-else>No links were provided</li>
             </ul>

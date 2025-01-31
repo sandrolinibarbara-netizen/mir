@@ -186,7 +186,7 @@ function downloadPic(picName:string, url:string) {
       </Accordion>
       <Accordion question="Video links" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <div class="flex flex-col gap-2">
-          <NuxtLink v-if="instrument.media.links.length > 0" v-for="link in instrument.media.links" :key="link.name" :to="link.name">
+          <NuxtLink v-if="instrument.media.links.length > 0" v-for="link in instrument.media.links" :key="link.name" :to="link.name" target="_blank">
             {{link.display}}
           </NuxtLink>
           <p v-else>No links were provided</p>

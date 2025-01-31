@@ -181,7 +181,7 @@ const status = ['Approved', 'Pending', 'Action Requested']
               <ul v-else>
                 <li v-if="links.length === 0">No links were uploaded for this instrument</li>
                 <li v-else v-for="link in links" :key="link.name" class="flex gap-8 py-2">
-                  <NuxtLink :to="link.name">{{link.display}}</NuxtLink>
+                  <NuxtLink :to="link.name" target="_blank">{{link.display}}</NuxtLink>
                 </li>
               </ul>
             </v-card-item>

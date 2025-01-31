@@ -72,7 +72,7 @@
               <div v-if="displayedUser.socialMedia.length > 0">
                 <h3 :class="`font-italic text-${color} text-0.5lg font-medium mb-2`">Social media</h3>
                 <div class="flex flex-col">
-                  <NuxtLink v-for="social in displayedUser.socialMedia" :key="social.link" :to="social.link" class="font-regular">{{social.link}}</NuxtLink>
+                  <NuxtLink v-for="social in displayedUser.socialMedia" :key="social.link" :to="social.link" class="font-regular" target="_blank">{{social.link}}</NuxtLink>
                 </div>
               </div>
             </div>
@@ -107,7 +107,7 @@
               <div v-if="displayedUser.socialMedia.length > 0">
                 <h3 :class="`font-italic text-${color} text-0.5lg font-medium mb-2`">Social media</h3>
                 <div class="flex flex-col">
-                  <NuxtLink v-for="social in displayedUser.socialMedia" :key="social.link" :to="social.link" class="font-regular">{{social.link}}</NuxtLink>
+                  <NuxtLink v-for="social in displayedUser.socialMedia" :key="social.link" :to="social.link" class="font-regular" target="_blank">{{social.link}}</NuxtLink>
                 </div>
               </div>
             </div>

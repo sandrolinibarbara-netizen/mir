@@ -238,7 +238,7 @@
             </v-card>
             <v-card v-if="userData.socialMedia.length > 0" title="Social media" class="mt-4">
               <div class="flex flex-col px-6 pb-6">
-                <NuxtLink v-for="socialMedia in userData.socialMedia" :key="socialMedia.link" :to="socialMedia.link" class="">
+                <NuxtLink v-for="socialMedia in userData.socialMedia" :key="socialMedia.link" :to="socialMedia.link" class="" target="_blank">
                   {{socialMedia.link}}
                 </NuxtLink>
               </div>

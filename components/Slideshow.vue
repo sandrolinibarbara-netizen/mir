@@ -10,10 +10,19 @@ const carouselIndex = ref(0);
 const carouselImage = ref({src:'/', alt:''});
 const showFullPicModal = ref(false);
 const showArrows = ref(false);
-const zoom = ref(false)
+const zoom = ref(false);
+const min = ref(0);
+const max = ref(0);
+const zoomValue = ref(0)
 
 const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
 
+onMounted(() => {
+  const img = document.getElementById('img-preview');
+  img.addEventListener('load', () => {
+    console.log('load', img.getBoundingClientRect().width)
+  })
+})
 function toggleModal(i:number) {
   carouselIndex.value = i;
   if(props.type === 'user') {
@@ -79,6 +88,24 @@ function closeModal() {
 
 function toggleZoom() {
   zoom.value = !zoom.value
+  const img = document.getElementById('img-preview');
+  if(zoom.value) {
+    setTimeout(() => {
+      min.value = img.getBoundingClientRect().width;
+      zoomValue.value = img.getBoundingClientRect().width;
+      max.value = img.naturalWidth;
+      console.log(min.value, max.value)
+    }, 100)
+  } else {
+    img.style.width = '100%'
+  }
+
+}
+
+function updateZoom() {
+  const img = document.getElementById('img-preview');
+  img.style.width = ((100 * zoomValue.value) / min.value).toString() + '%';
+  console.log(zoomValue.value, ((100 * zoomValue.value) / min.value))
 }
 
 defineExpose({
@@ -105,6 +132,11 @@ defineExpose({
           <ZoomIn v-if="!zoom" class="w-6 h-6" />
           <ZoomOut v-else class="w-6 h-6" />
         </div>
+        <div v-if="zoom" class="w-[200px] fixed mt-4 ml-2 rounded-full bg-slate-50 p-3 cursor-pointer flex" style="transform: rotate(90deg); transform-origin: bottom left">
+          <MinusZoom class="mr-2" style="transform: rotate(90deg)"/>
+          <input type="range" :min="min" :max="max" v-model="zoomValue" @input="updateZoom"/>
+          <Plus class="ml-2" style="transform: rotate(90deg)"/>
+        </div>
         <img id="img-preview" :src="carouselImage.src" :alt="carouselImage.alt" :class="`rounded ${zoom ? 'less-fit' : 'super-fit'}`"/>
       </div>
     </div>
@@ -115,12 +147,13 @@ defineExpose({
 <style scoped lang="scss">
 
 .less-fit {
-  width: auto;
-  height: auto;
+  width: 100%;
   max-width: fit-content;
 }
 
 .super-fit {
+  width: auto;
+  height: auto;
   max-width: calc(80vw - 24px);
   max-height: calc(80vh - 24px);
   object-fit: contain;

@@ -9,9 +9,9 @@ const props = defineProps<HomeNav>()
 
   const link = computed(() => {
     if(props.subSection === 'Instrument Makers') {
-      return '/constructors/persona'
+      return '/makers'
     } else if(props.subSection === 'Collectors') {
-      return '/collectors/persona'
+      return '/collectors'
     } else {
       return '/guide'
     }

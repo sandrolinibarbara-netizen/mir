@@ -94,7 +94,6 @@ function toggleZoom() {
       min.value = img.getBoundingClientRect().width;
       zoomValue.value = img.getBoundingClientRect().width;
       max.value = img.naturalWidth;
-      console.log(min.value, max.value)
     }, 100)
   } else {
     img.style.width = '100%'
@@ -105,7 +104,6 @@ function toggleZoom() {
 function updateZoom() {
   const img = document.getElementById('img-preview');
   img.style.width = ((100 * zoomValue.value) / min.value).toString() + '%';
-  console.log(zoomValue.value, ((100 * zoomValue.value) / min.value))
 }
 
 defineExpose({

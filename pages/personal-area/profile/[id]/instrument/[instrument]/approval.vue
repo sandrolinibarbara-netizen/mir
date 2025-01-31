@@ -332,6 +332,9 @@ function toggleModal() {
                 <button class="bg-slate-50 rounded p-1" :value="`pic-${i}`" @click="toggleModalPic(i)">
                   <View/>
                 </button>
+                <span class="bg-slate-50 rounded p-1">
+                  <Update/>
+                </span>
                 <button v-if="processTurn && submittingUpdates !== 'sent'" class="bg-slate-50 rounded p-1" :value="`pic-${i}`" @click="removePic">
                   <Trash/>
                 </button>

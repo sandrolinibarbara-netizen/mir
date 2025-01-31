@@ -338,6 +338,9 @@
                       <td class="py-3">
                         <label for="pic-profile" id="label-pic-profile" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
                           <img id="preview-pic-profile" class="rounded w-[200px] h-[200px] object-cover" :alt="userData.updatedInfo.displayPic.name" :src="userData.updatedInfo.displayPic.url"/>
+                          <span class="absolute top-0 right-0 mt-2 mr-2 flex gap-2 bg-slate-50 rounded p-1">
+                              <Update/>
+                        </span>
                         </label>
                         <input id="pic-profile" type="file" @change="updatePic" accept="image/*" :disabled="isSubmitting"/>
                       </td>

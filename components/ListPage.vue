@@ -3,10 +3,10 @@
     data: any,
     title: string | undefined,
     color: string,
-    user: 'collectors' | 'constructors'
+    user: 'collectors' | 'constructors',
   }
 
-  const props = defineProps<List>()
+  const props = defineProps<List>();
 
 </script>
 
@@ -14,7 +14,7 @@
   <section>
     <div class="pt-24 w-[90vw] flex flex-col align-center justify-center m-auto">
       <H2 :title-italic="`${title}`" title-reg="list" class="w-full pt-8 pb-12" :color-italic="`${color}`" :color-reg="`${color}`"/>
-      <SearchBar/>
+     <slot name="searchBar"/>
     </div>
     <div class="filters flex flex-col align-center min-[1000px]:flex-row w-[90vw] m-auto mt-4 pb-24">
       <slot/>
@@ -28,7 +28,7 @@
           <span class="w-2/4 inline-block mr-2 normal-text text-[1.25rem]">Collection</span>
           <span class="w-[40%] inline-block normal-text text-[1.25rem]">Representative</span>
         </li>
-        <li v-if="user === 'constructors'" v-for="(user, index) in data" :key="user.name" class="w-full py-3" style="border-bottom: #61524C solid 1px">
+        <li v-if="user === 'constructors'" v-for="(user, index) in data" :key="user.name + ' ' + user.lastname " class="w-full py-3" style="border-bottom: #61524C solid 1px">
           <NuxtLink :to="`/${title.toLowerCase()}/${user.objectId}`" class="w-full flex align-center pr-2 pl-1">
             <span :class="`min-[550px]:w-1/3 w-[45%] inline-block text-${color} mr-2 pb-1 lastname normal-text text-[1.15rem]`">{{user.lastname.toUpperCase()}}</span>
             <span class="min-[550px]:w-[25%] w-[45%] inline-block font-italic normal-text text-[1.15rem]">{{user.name}}</span>
@@ -37,7 +37,7 @@
           </NuxtLink>
           <span :class="`w-full inline-block min-[550px]:hidden font-italic break-normal text-[0.875rem] ml-1 pt-1`" style="border-top: #61524C dashed 1px">Workshop: {{user.company ?? '-'}}</span>
         </li>
-        <li v-else v-for="(user, index) in data" :key="user.company" class="w-full py-3" style="border-bottom: #61524C solid 1px">
+        <li v-else v-for="(user, index) in data" :key="user.company + ' ' + index" class="w-full py-3" style="border-bottom: #61524C solid 1px">
           <NuxtLink :to="`/${title.toLowerCase()}/${user.objectId}`" class="w-full flex align-center pr-2 pl-1">
             <span :class="`w-2/4 inline-block text-${color} mr-2 normal-text text-[1.15rem]`">{{user.company.toUpperCase()}}</span>
             <span class="w-[40%] inline-block font-italic normal-text text-[1.15rem]">{{user.name + " " + user.lastname}}</span>

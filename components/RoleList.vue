@@ -37,6 +37,7 @@ const title = computed(() => {
 })
 const range = ref();
 const collectionType = ref("2");
+const search = ref('');
 
 const windowWidth = ref(window?.innerWidth);
 onMounted(() => {
@@ -45,8 +46,29 @@ onMounted(() => {
   });
 });
 
+function startsWith(n:number) {
+  search.value = '';
+  rolesStore.startsWith(String.fromCharCode(64+n));
+}
+
+function findType(event) {
+  search.value = '';
+  rolesStore.findType(event)
+}
+
+function chooseCollectionType(event) {
+  search.value = '';
+  rolesStore.chooseCollectionType(event);
+}
+
+function maxRange(range) {
+  search.value = '';
+  rolesStore.maxRange(range);
+}
+
 function reset() {
   collectionType.value = '2';
+  search.value = '';
   rolesStore.resetFilter();
 }
 
@@ -54,7 +76,13 @@ function reset() {
 
 <template>
     <div v-if="isLoading === true" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
-    <ListPage v-else :title="title" :data=displayed :color="`${color}`" :user="props.role">
+    <ListPage v-else :title="title" :data=displayed :color="`${color}`" :user="props.role" v-model="search">
+      <template v-slot:searchBar>
+        <form @submit.prevent="rolesStore.contains(search)" class="min-[1000px]:w-full w-[98%] flex gap-2 align-center bg-white rounded p-2 mb-1">
+          <Magnifier class="text-slate-400"/>
+          <input class="w-full" type="text" placeholder="Search..." v-model="search"/>
+        </form>
+      </template>
       <div v-if="!windowWidth">Loading...</div>
       <div v-else class="w-[98%] min-[1000px]:w-1/3">
         <Accordion v-if="windowWidth < 1000" question="Filters" icon="filter" item-classes="bg-white min-[1000px]:bg-transparent text-md mb-12 rounded bg-white text-gray-400">
@@ -114,7 +142,7 @@ function reset() {
               <div class="filter w-full">
                 <h4 class="filter-first-title text-slate-950 pb-2" style="border-bottom: #0a0a0a solid 1px">Starts with</h4>
                 <div class="flex flex-wrap gap-1 w-4/5 pt-2 text-slate-400">
-                  <button @click="rolesStore.startsWith(String.fromCharCode(64+n))" v-for="n in 26" :key="n" class="-pb-1">
+                  <button @click="startsWith(n)" v-for="n in 26" :key="n" class="-pb-1">
                     {{String.fromCharCode(64+n)}}
                   </button>
                 </div>
@@ -124,10 +152,10 @@ function reset() {
                 <h4 class="filter-title text-slate-950 pb-2" style="border-bottom: #0a0a0a solid 1px">Collection type</h4>
                 <div class="flex flex-wrap gap-4 w-4/5 pt-4 text-slate-400">
                   <label class="flex align-center gap-2">Public
-                    <input @input="rolesStore.chooseCollectionType($event)" name="collectionType" v-model="collectionType" type="radio" class="pt-2 rounded px-2 py-1 bg-white" value="1" />
+                    <input @input="chooseCollectionType($event)" name="collectionType" v-model="collectionType" type="radio" class="pt-2 rounded px-2 py-1 bg-white" value="1" />
                   </label>
                   <label class="flex align-center gap-2">Private
-                    <input @input="rolesStore.chooseCollectionType($event)" name="collectionType" v-model="collectionType" type="radio" class="pt-2 rounded px-2 py-1 bg-white" value="0" />
+                    <input @input="chooseCollectionType($event)" name="collectionType" v-model="collectionType" type="radio" class="pt-2 rounded px-2 py-1 bg-white" value="0" />
                   </label>
                 </div>
               </div>
@@ -135,7 +163,7 @@ function reset() {
               <div v-if="types.length > 0" class="filter w-full">
                 <h4 class="filter-title text-slate-950 pb-2" style="border-bottom: #0a0a0a solid 1px">Instrument type</h4>
                 <div class="flex flex-wrap gap-1 w-4/5 pt-4 text-slate-400">
-                  <button @click="rolesStore.findType($event)" v-for="(instrument, index) in types" :key="index" class="pt-2 rounded px-2 py-1 bg-white" :value="`${instrument}`">
+                  <button @click="findType($event)" v-for="(instrument, index) in types" :key="index" class="pt-2 rounded px-2 py-1 bg-white" :value="`${instrument}`">
                     {{instrument}}
                   </button>
                 </div>
@@ -144,7 +172,7 @@ function reset() {
               <div v-if="min !== 0" class="filter w-full">
                 <h4 class="filter-title text-slate-950 pb-2" style="border-bottom: #0a0a0a solid 1px">Instrument date</h4>
                 <div class="flex flex-wrap gap-1 w-4/5 pt-4 text-slate-400">
-                  <input @mouseup="rolesStore.maxRange(range)" class="w-full" type="range" id="years" name="years" :min="`${min}`" :max="`${max}`" v-model="range"/>
+                  <input @mouseup="maxRange(range)" class="w-full" type="range" id="years" name="years" :min="`${min}`" :max="`${max}`" v-model="range"/>
 
                   <div class="flex justify-between align-center w-full text-slate-400">
                     <p>{{min}}</p>

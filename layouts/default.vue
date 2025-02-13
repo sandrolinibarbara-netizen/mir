@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import {useUserStore} from "@/stores/User";
 import MenuLinkFront from "@/components/MenuLinkFront.vue";
+import checkTemp from "@/composables/checkDate";
 
 const userStore = useUserStore();
 const {currentUser, fullName, isLogged} = storeToRefs(userStore);
@@ -22,7 +23,7 @@ const link = computed({
 });
 const archiveLink = computed({
   get(){
-    if (!currentUser.value.role) {
+    if (!currentUser.value.role && !checkTemp(currentUser.value.createdAt)) {
       return {
         cons: '/archive-denied',
         cols: '/archive-denied',

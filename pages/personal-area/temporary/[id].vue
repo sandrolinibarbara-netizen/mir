@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import PwResetButton from "@/components/PwResetButton.vue";
+import checkTemp from "@/composables/checkDate";
+
 definePageMeta({
   middleware: 'user'
 })
@@ -58,17 +60,28 @@ function deleteAccount() {
         </div>
       </div>
     </div>
-    <div v-if="currentUser.sub.length === 0">
+    <div v-if="currentUser.sub.length === 0  && checkTemp(currentUser.createdAt)">
         <div class="mb-8">
-          <p class="text-sm">Please, keep in mind that this is just a temporary profile. To unlock the platform's features you have to subscribe to one of our plans.</p>
+          <p class="text-center text-sm"><strong>Please, keep in mind that this is just a temporary profile.</strong><br/>
+            Your free trial is currently active, but keep in mind that it lasts only 2 days.<br/>
+            To unlock the platform's features you have to subscribe to one of our plans.</p>
         </div>
         <div class="w-full text-end">
           <ButtonCta content="Subscribe &rarr;" color="braun" :to="`/subscription/${id}`"/>
         </div>
       </div>
+    <div v-else-if="!checkTemp(currentUser.createdAt)" class="mb-8">
+      <div class="mb-8">
+        <p class="text-center text-sm"><strong>Your free trial has ended.</strong><br/>
+          To unlock the platform's features you have to subscribe to one of our plans.</p>
+      </div>
+      <div class="w-full text-end">
+        <ButtonCta content="Subscribe &rarr;" color="braun" :to="`/subscription/${id}`"/>
+      </div>
+    </div>
     <div v-else-if="currentUser.sub[0].userStatus.name === 'Pending'" class="mb-8">
         <p class="text-sm">Your subscription is under evaluation. You will receive an email when the process is complete.</p>
-      </div>
+    </div>
     <div v-else-if="currentUser.sub[0].userStatus.name === 'Approved'">
       <div class="mb-8">
         <p class="text-sm">Congratulations! Your subscription has been accepted. You may now proceed with the payment.</p>

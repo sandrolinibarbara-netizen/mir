@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {useRoleListStore} from "@/stores/RoleList";
+import checkTemp from "@/composables/checkDate";
 
 type Type = {
   role: 'constructors' | 'collectors',
@@ -10,7 +11,7 @@ const userStore = useUserStore();
 const rolesStore = useRoleListStore();
 const {currentUser} = storeToRefs(userStore);
 
-if(!currentUser.value.role) {
+if(!currentUser.value.role && !checkTemp(currentUser.value.createdAt)) {
   await navigateTo('/archive-denied');
 } else {
   rolesStore.fetch(props.role);

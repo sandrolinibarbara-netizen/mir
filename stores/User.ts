@@ -12,7 +12,7 @@ type UserStore = {
     isLogged: boolean,
     isLoadingUser: boolean,
     isLoading: boolean,
-    processTurn?: boolean
+    processTurn?: boolean,
 }
 
 type Subscription = {
@@ -71,7 +71,8 @@ type User = {
     id?: string,
     token?: string,
     role?: string,
-    sub?: any
+    sub?: any,
+    createdAt?: Date
 }
 
 export const useUserStore = defineStore('userStore', {
@@ -84,7 +85,8 @@ export const useUserStore = defineStore('userStore', {
         isLogged: false,
         isLoadingUser: false,
         isLoading: false,
-        processTurn: false
+        processTurn: false,
+
     }),
 
     actions: {
@@ -125,6 +127,8 @@ export const useUserStore = defineStore('userStore', {
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
                 this.currentUser.role = role;
+                this.currentUser.createdAt = user.get('createdAt');
+                console.log(this.currentUser)
                 if(user.get('name') !== undefined) {
                     this.fullName = user.get('name') + " " + user.get('lastname');
                 } else {

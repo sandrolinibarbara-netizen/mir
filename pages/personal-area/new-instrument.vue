@@ -19,24 +19,6 @@
 
   const userStore = useUserStore();
   const {currentUser, userData} = storeToRefs(userStore);
-  const instrumentYears:number[] = [];
-  const yearsCount = {}
-  userData.value.instruments.forEach(el => instrumentYears.push(el.year));
-  instrumentYears.forEach(el => {
-    if(!yearsCount[el]) {
-      yearsCount[el] = 1
-    } else {
-      yearsCount[el]++
-    }
-  })
-  const map = new Map(Object.entries(yearsCount));
-
-  for (let [key, value] of map.entries()) {
-    // check se per l'anno inserito il value e' > 10
-    console.log(value)
-  }
-
-
 
   if(currentUser.value.role !== 'Constructor' && currentUser.value.role !== 'Collector') {
     await navigateTo('/permission-denied');
@@ -361,6 +343,27 @@
 
   async function submit() {
     disableButton.value = true;
+
+    if(currentUser.value.role === 'Constructor') {
+      const instrumentYears: number[] = [];
+      const yearsCount = {}
+      userData.value.instruments.forEach(el => instrumentYears.push(el.year));
+      instrumentYears.forEach(el => {
+        if (!yearsCount[el]) {
+          yearsCount[el] = 1
+        } else {
+          yearsCount[el]++
+        }
+      })
+      const map = new Map(Object.entries(yearsCount));
+
+      for (let [key, value] of map.entries()) {
+        if(chosenType().year === key && value as number > 9) {
+          errorMessage.value = 'You have already uploaded 10 instruments for the year ' + key
+          return;
+        }
+      }
+    }
     chosenType().instrumentPics = picsFiles.value.map(el => el.file);
     chosenType().instrumentAudios = audioFiles.value.map(el => el.file);
     chosenType().instrumentLinks = links.value;

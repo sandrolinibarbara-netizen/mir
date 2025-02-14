@@ -18,7 +18,25 @@
   }
 
   const userStore = useUserStore();
-  const {currentUser} = storeToRefs(userStore);
+  const {currentUser, userData} = storeToRefs(userStore);
+  const instrumentYears:number[] = [];
+  const yearsCount = {}
+  userData.value.instruments.forEach(el => instrumentYears.push(el.year));
+  instrumentYears.forEach(el => {
+    if(!yearsCount[el]) {
+      yearsCount[el] = 1
+    } else {
+      yearsCount[el]++
+    }
+  })
+  const map = new Map(Object.entries(yearsCount));
+
+  for (let [key, value] of map.entries()) {
+    // check se per l'anno inserito il value e' > 10
+    console.log(value)
+  }
+
+
 
   if(currentUser.value.role !== 'Constructor' && currentUser.value.role !== 'Collector') {
     await navigateTo('/permission-denied');

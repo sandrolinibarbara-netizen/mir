@@ -67,7 +67,7 @@ function deleteAccount() {
             To unlock the platform's features you have to subscribe to one of our plans.</p>
         </div>
         <div class="w-full text-end">
-          <ButtonCta content="Subscribe &rarr;" color="braun" :to="`/subscription/${id}`"/>
+          <ButtonCta :stay=true content="Subscribe &rarr;" color="braun" :to="`/subscription/${id}`"/>
         </div>
       </div>
     <div v-else-if="!checkTemp(currentUser.createdAt)" class="mb-8">
@@ -76,7 +76,7 @@ function deleteAccount() {
           To unlock the platform's features you have to subscribe to one of our plans.</p>
       </div>
       <div class="w-full text-end">
-        <ButtonCta content="Subscribe &rarr;" color="braun" :to="`/subscription/${id}`"/>
+        <ButtonCta :stay=true content="Subscribe &rarr;" color="braun" :to="`/subscription/${id}`"/>
       </div>
     </div>
     <div v-else-if="currentUser.sub[0].userStatus.name === 'Pending'" class="mb-8">
@@ -87,7 +87,7 @@ function deleteAccount() {
         <p class="text-sm">Congratulations! Your subscription has been accepted. You may now proceed with the payment.</p>
       </div>
       <div class="w-full text-end">
-        <ButtonCta content="Go to checkout &rarr;" color="braun" :to="`/checkout/${id}`"/>
+        <ButtonCta :stay=true content="Go to checkout &rarr;" color="braun" :to="`/checkout/${id}`"/>
       </div>
     </div>
     <div v-else-if="currentUser.sub[0].userStatus.name === 'Rejected'">

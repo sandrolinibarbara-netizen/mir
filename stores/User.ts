@@ -28,6 +28,7 @@ type Subscription = {
     city: string,
     country: string,
     plan: number,
+    bio?: string,
     userPics: {
         avatar: File,
         'id-front': File,
@@ -274,18 +275,6 @@ export const useUserStore = defineStore('userStore', {
             this.currentUser.sub = await $fetch(`/api/subscription/${id}`);
             this.isLoading = false;
         },
-        getUserFullname() {
-            Parse.enableEncryptedUser();
-            Parse.secret = 'QUASO';
-            const user = Parse.User.current();
-            if(user.get('name') !== undefined) {
-                this.fullName = user.get('name') + " " + user.get('lastname');
-            } else if(user.get('company') !== undefined) {
-                this.fullName = user.get('company')
-            } else {
-                this.fullName = user.get('username')
-            }
-        },
         async subscribe(infos:Subscription) {
             if(infos.plan === 0) {
                 this.errorMessage = 'Please select a subscription plan';
@@ -307,8 +296,13 @@ export const useUserStore = defineStore('userStore', {
                 return;
             }
 
-            if(!infos.userPics.avatar || !infos.userPics["id-front"] || !infos.userPics["id-back"] ) {
+            if(infos.plan !== 1 && (!infos.userPics.avatar || !infos.userPics["id-front"] || !infos.userPics["id-back"])) {
                 this.errorMessage = 'Please choose an avatar image and the pictures of your ID';
+                return;
+            }
+
+            if(infos.plan === 1 && !infos.userPics.avatar) {
+                this.errorMessage = 'Please choose an avatar image';
                 return;
             }
 
@@ -365,17 +359,19 @@ export const useUserStore = defineStore('userStore', {
                 }
 
                 const avatarFile = new Parse.File(createCorrectFilename(infos.userPics.avatar.name), infos.userPics.avatar)
-                const idFrontFile = new Parse.File(createCorrectFilename(infos.userPics["id-front"].name), infos.userPics["id-front"])
-                const idBackFile = new Parse.File(createCorrectFilename(infos.userPics["id-back"].name), infos.userPics["id-back"])
+                user.set('avatar', avatarFile);
 
                 if(infos.userPics.logo !== '') {
                     const logoFile = new Parse.File(createCorrectFilename(infos.userPics.logo.name), infos.userPics.logo)
                     user.set('logo', logoFile);
                 }
 
-                user.set('avatar', avatarFile);
-                user.set('idFront', idFrontFile);
-                user.set('idBack', idBackFile);
+                if(infos.plan !== 1) {
+                    const idFrontFile = new Parse.File(createCorrectFilename(infos.userPics["id-front"].name), infos.userPics["id-front"])
+                    const idBackFile = new Parse.File(createCorrectFilename(infos.userPics["id-back"].name), infos.userPics["id-back"])
+                    user.set('idFront', idFrontFile);
+                    user.set('idBack', idBackFile);
+                }
 
                 user.set('birthday', infos.birthday);
                 user.set('vat', infos.vat);
@@ -415,7 +411,12 @@ export const useUserStore = defineStore('userStore', {
                 sub.set('type', roleName);
                 sub.set('user', user);
                 sub.set('isActive', false);
-                sub.set('userStatus', {className: "UserStatus", objectId: 'UkoGsHEFwi', __type: "Pointer"})
+                if(infos.plan === 1) {
+                    sub.set('userStatus', {className: "UserStatus", objectId: 'DcjaICb0SA', __type: "Pointer"})
+
+                } else {
+                    sub.set('userStatus', {className: "UserStatus", objectId: 'UkoGsHEFwi', __type: "Pointer"})
+                }
 
                 const aclSub = new Parse.ACL();
                 aclSub.setPublicReadAccess(true);
@@ -424,7 +425,11 @@ export const useUserStore = defineStore('userStore', {
 
                 await sub.save();
 
-                await navigateTo('/subscription/wait-approval')
+                if(infos.plan === 1) {
+                    await navigateTo(`/checkout/${user.id}`)
+                } else {
+                    await navigateTo('/subscription/wait-approval')
+                }
 
             } catch(error) {
                 this.errorMessage = error.message
@@ -463,7 +468,12 @@ export const useUserStore = defineStore('userStore', {
                 sub.set('startDate', startDate);
                 sub.set('endDate', endDate)
                 await sub.save();
-                this.currentUser.sub = sub;
+
+                if(user.get('name') !== undefined) {
+                    this.fullName = user.get('name') + " " + user.get('lastname');
+                }
+
+                this.currentUser.sub = {isActive: sub.get("isActive"), endDate: sub.get('endDate'), type: sub.get('type')};
                 this.currentUser.role = this.currentUser.sub.type;
                 this.isLoading = false;
             } catch(error) {

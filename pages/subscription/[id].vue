@@ -84,7 +84,6 @@ definePageMeta({
         break;
     }
   }
-
   async function submit() {
     disableButton.value = true;
     const birthday = userInfo.value.birthday;
@@ -93,7 +92,6 @@ definePageMeta({
     userInfo.value.birthday = birthday;
     disableButton.value = false;
   }
-
   function generateNewInput(e) {
     const labelInput = document.getElementById('label-' + e.target.id);
     while(labelInput.firstChild) {
@@ -179,7 +177,7 @@ definePageMeta({
           </div>
         </div>
 
-        <div class="w-[50%] text-start">
+        <div v-if="selectedPlan.value !== 1" class="w-[50%] text-start">
           <div class="mb-4 mt-12">
             <h3 class="font-medium text-lg">ID (*)</h3>
           </div>
@@ -267,7 +265,7 @@ definePageMeta({
               <input @input="userStore.clearError" id="birthday" type="date" class="rounded bg-white p-2" v-model="userInfo.birthday"/>
             </label>
           </div>
-          <div class="flex justify-between gap-4 mt-2">
+          <div v-if="selectedPlan.value !== 1" class="flex justify-between gap-4 mt-2">
             <label for="vat" class="flex flex-col gap-1 w-[50%]">VAT
               <input @input="userStore.clearError" id="vat" type="text" class="rounded bg-white p-2" v-model="userInfo.vat"/>
             </label>
@@ -291,7 +289,7 @@ definePageMeta({
               <input @input="userStore.clearError" id="country" type="text" class="rounded bg-white p-2" v-model="userInfo.country"/>
             </label>
           </div>
-          <div class="flex flex-col mt-4">
+          <div v-if="selectedPlan.value !== 1" class="flex flex-col mt-4">
             <label class="mb-1">Social media</label>
             <div>
               <ul class="flex flex-col w-full gap-2">

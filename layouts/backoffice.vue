@@ -7,7 +7,7 @@
   const {currentUser} = storeToRefs(userStore);
   const showMenu = ref(false);
   const showModal = ref(false);
-  const isLoggingOut = ref(false)
+  const isLoggingOut = ref(false);
 
   const colorMenu = computed(() => {
     if(currentUser.value.role === 'Admin') {

@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+
+
 import {useUserStore} from "@/stores/User";
 import MenuLinkFront from "@/components/MenuLinkFront.vue";
 import checkTemp from "@/composables/checkDate";
@@ -55,24 +57,29 @@ watch(() => route.fullPath, () => {
 })
 
 watch(currentUser, async (currentUser) => {
-  if(currentUser.id){
-    userStore.getUserFullname();
-  } else {
-    if(route.path === '/login/success') {
+  console.log('watch');
+  console.log(currentUser.role);
+  if(currentUser.id && route.path === '/login/success') {
+      console.log('login');
+
       await navigateTo('/');
     }
-  }
+
   if(currentUser.role) {
+    console.log('accessList');
+
     archiveLink.value = {
       cons: '/makers',
       cols: '/collectors',
-
     }
   }
+
   if(currentUser.role && currentUser.role !== 'Admin') {
+    console.log('noTemp');
+
     link.value = 'profile/' + currentUser.id
   }
-}, {deep:true})
+}, {deep: true})
 
 function logout() {
   isLoggingOut.value = true;

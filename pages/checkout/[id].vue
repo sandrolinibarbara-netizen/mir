@@ -12,11 +12,11 @@ userStore.getSub(id);
 const disableButton = ref(false)
   const subPrice = computed(() => {
     if(currentUser.value.sub.type === 'Visitor') {
-      return '199,00'
+      return '120,00'
     } else if(currentUser.value.sub.type === 'Constructor') {
-      return '299,00'
+      return '120,00'
     } else {
-      return '399,00'
+      return '120,00'
     }
   })
 async function goTo() {

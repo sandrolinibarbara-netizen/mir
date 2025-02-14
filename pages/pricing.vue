@@ -40,9 +40,9 @@
     </div>
     <div class="w-[80vw] m-auto align-center justify-center">
       <div class="flex flex-wrap w-full gap-4 pt-16">
-        <SubPlan name="Visitor" :price=199 :checked=4 />
-        <SubPlan name="Instrument Maker" :price=299 :checked=8 />
-        <SubPlan name="Collector" :price=399 :checked=10 />
+        <SubPlan name="Visitor" :price=20 :checked=4 :month="true"/>
+        <SubPlan name="Instrument Maker" :price=120 :checked=8 />
+        <SubPlan name="Collector" :price=120 :checked=10 />
       </div>
     </div>
   </section>

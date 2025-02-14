@@ -6,6 +6,7 @@ type Plan = {
   price: number,
   checked: number,
   selectable?: boolean,
+  month?: boolean
 }
 
 const userStore = useUserStore();
@@ -66,7 +67,14 @@ const link = computed(() => {
     <div :class="`${color} rounded-t-[5px] p-4`">
       <h4 class="text-0.5xl text-menu font-italic">{{name}}</h4>
     </div>
-      <h5 class="text-braun font-regular p-4" style="border-bottom: #61524C solid 1px"><span class="text-0.5xl">€ {{price}},00 </span><span class="text-md">/ MONTH</span></h5>
+      <h5 class="text-braun font-regular p-4" style="border-bottom: #61524C solid 1px"><span class="text-0.5xl">€ {{price}},00 </span>
+        <span v-if="month" class="text-md">/ MONTH</span>
+        <span v-else class="text-md">/ YEAR</span>
+        <span class="text-sm"> (VAT excl.)</span>
+        <br/>
+        <span v-if="name === 'Visitor'" class="pt-4 text-sm">or € 120,00 / year (VAT excl.)</span>
+        <span v-else class="pt-4 text-sm">only billed annually</span>
+      </h5>
     <div class="p-6">
       <ul class="py-6">
         <li v-for="n in props.checked" :key="n" class="text-sm text-slate-950 flex gap-2 text-start">

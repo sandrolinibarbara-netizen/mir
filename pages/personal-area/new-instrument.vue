@@ -356,10 +356,11 @@
         }
       })
       const map = new Map(Object.entries(yearsCount));
-
+      console.log(userData.value)
+      console.log(map)
       for (let [key, value] of map.entries()) {
         if(chosenType().year === key && value as number > 9) {
-          errorMessage.value = 'You have already uploaded 10 instruments for the year ' + key
+          errorMessage.value = 'You have already uploaded 10 instruments for the year ' + key + '.'
           return;
         }
       }

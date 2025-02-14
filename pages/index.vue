@@ -125,7 +125,7 @@ function prevPage() {
 
   <section class="bg-web-back py-16 text-center">
     <div class="min-[800px]:h-[80vh] w-[90vw] m-auto flex flex-col align-center justify-center">
-      <H2 ref="sectionThree" title-italic="Top" title-reg="Instruments" v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope pt-8 pb-12`" color-italic="h-orange" color-reg="h-orange" :thin='true'/>
+      <H2 ref="sectionThree" title-italic="Most" title-reg="Recent" v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope pt-8 pb-12`" color-italic="h-orange" color-reg="h-orange" :thin='true'/>
       <div class="w-full">
         <div v-if="status === 'pending'">Loading...</div>
         <div v-else v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope flex align-center gap-4 w-full`">
@@ -172,9 +172,9 @@ function prevPage() {
         Praesent rhoncus metus porta sagittis lacinia. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
       </p>
       <div class="flex w-full justify-center gap-4 pt-16 flex-wrap">
-        <SubPlan name="Visitor" :price=199 :checked=4 />
-        <SubPlan name="Instrument Maker" :price=299 :checked=8 />
-        <SubPlan name="Collector" :price=399 :checked=10 />
+        <SubPlan name="Visitor" :price=20 :checked=4 :month="true"/>
+        <SubPlan name="Instrument Maker" :price=120 :checked=8 />
+        <SubPlan name="Collector" :price=120 :checked=10 />
       </div>
     </div>
   </section>

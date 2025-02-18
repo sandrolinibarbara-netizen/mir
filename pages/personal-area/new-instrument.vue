@@ -336,7 +336,7 @@
 
   function addMultiPic(e) {
     const input = document.getElementById('pic-' + Number(e.target.id.split('-')[1]));
-    if(picsFiles.value.length > 6 || input.files.length > 6 || picsFiles.value.length + input.files.length > 6) {
+    if(picsFiles.value.length >= 6 || input.files.length > 6 || picsFiles.value.length + input.files.length > 6) {
       errorMessage.value = 'Only 6 images per instrument are allowed.';
       return;
     }
@@ -352,7 +352,7 @@
   }
 
   function addAudio(e) {
-    if(audioFiles.value.length > 3) {
+    if(audioFiles.value.length >= 3) {
       errorMessage.value = 'Only 3 audio files per instrument are allowed.';
       return;
     }
@@ -508,7 +508,7 @@
     <template v-slot:item.4>
       <div class="flex flex-col align-center justify-center gap-8">
         <h3 class="font-semibold text-xl font-regular">Audio files</h3>
-        <p class="w-[80%] text-sm">Upload audio files where the sound of your instrument is best showcased.</p>
+        <p class="w-[80%] text-sm">Upload <strong>up to 3</strong> audio files where the sound of your instrument is best showcased. </p>
         <ul class="flex flex-wrap gap-4 w-[80%] align-center">
           <li v-for="(audio, n) in audioFiles" :key="audio.file.name" class="w-full flex gap-4 justify-between break-all">
             <div class="flex gap-4 align-center">

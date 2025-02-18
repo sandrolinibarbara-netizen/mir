@@ -48,7 +48,7 @@ console.log(instrumentMap)
       </p>
       <div class="flex flex-wrap">
         <p  v-for="(key, i) in instrumentMap" :key="key[0]" :class="`w-full ${i === instrumentMap.size - 1 && instrumentMap.size % 2 !== 0 ? 'min-[480px]:w-full' : 'min-[480px]:w-[50%]'} border-slate-950 row-fontSize py-2 flex half-row`" style="border-bottom-width: 1px">
-          <span :class="`inline-block w-[136px] min-[480px]:w-[100px] ${i%2 === 0 ? '' : 'min-[480px]:ml-4 '}`">{{dbColumnFormat(key[0])}}</span>
+          <span :class="`inline-block w-[136px] min-[480px]:w-[120px] ${i%2 === 0 ? '' : 'min-[480px]:ml-4 '}`">{{dbColumnFormat(key[0])}}</span>
           <span class="inline-block ml-4">{{key[1]}}
             <span v-if="
               ((type === 'Violin' || type === 'Viola' || type === 'Cello' || type === 'Double Bass')

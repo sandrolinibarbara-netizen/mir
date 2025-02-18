@@ -128,6 +128,8 @@
     'lower-ribs-height': '',
     model: '',
     wood: '',
+    sound: '',
+    varnish: '',
     info: '',
     instrumentPics: [],
     instrumentLinks: [],
@@ -147,6 +149,8 @@
     'lower-ribs-height': '',
     model: '',
     wood: '',
+    sound: '',
+    varnish: '',
     info: '',
     instrumentPics: [],
     instrumentLinks: [],
@@ -166,6 +170,8 @@
     'lower-ribs-height': '',
     model: '',
     wood: '',
+    sound: '',
+    varnish: '',
     info: '',
     instrumentPics: [],
     instrumentLinks: [],
@@ -185,6 +191,8 @@
     'lower-ribs-height': '',
     model: '',
     wood: '',
+    sound: '',
+    varnish: '',
     info: '',
     instrumentPics: [],
     instrumentLinks: [],
@@ -456,7 +464,7 @@
                 <span>{{propertyName(key[0], '-')}}</span>
                 <span v-if="
                   ((selectedType === 'Violin' || selectedType === 'Viola' || selectedType === 'Cello' || selectedType === 'Double Bass')
-                  && (key[0] !== 'name' && key[0] !== 'year-of-construction' && key[0] !== 'model' && key[0] !== 'wood'))
+                  && (key[0] !== 'name' && key[0] !== 'year-of-construction' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
                   || (selectedType === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
                 "> (mm)</span>
               </span>

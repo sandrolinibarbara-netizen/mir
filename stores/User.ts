@@ -79,6 +79,7 @@ type Instrument = {
     'lower-ribs-height'?: string,
     model?: string,
     wood?: string,
+    sound?: string,
     info?: string,
 
     instrumentPics?: File[],
@@ -614,6 +615,9 @@ export const useUserStore = defineStore('userStore', {
             }
             if(infos.varnish) {
                 instrument.set('varnish', infos.varnish)
+            }
+            if(infos.sound) {
+                instrument.set('sound', infos.sound)
             }
             if(infos.body) {
                 instrument.set('body', infos.body)

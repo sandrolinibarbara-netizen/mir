@@ -58,6 +58,8 @@ export type Violin = {
     'lower-ribs-height': string,
     model: string,
     wood: string,
+    sound: string,
+    varnish: string,
     info: string,
     instrumentPics: any[],
     instrumentLinks: any[],

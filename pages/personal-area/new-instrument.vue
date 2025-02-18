@@ -420,9 +420,7 @@
     <template v-slot:item.1>
       <div class="flex flex-col align-center justify-center gap-8">
         <h3 class="font-semibold text-xl font-regular">Instrument category info</h3>
-        <p class="w-[80%] text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
-          Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
-          Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
+        <p class="w-[80%] text-sm">Choose the category and then select the type of tool from the dropdown menu.</p>
         <div class="flex align-center justify-center w-full gap-4">
           <div v-for="category in types[0].categories" :key="category.name" class="flex flex-col gap-4 align-center w-[40%]">
             <button :value="`${category.name}`" @click="selectCategory" :class="`rounded ${selectedCategory === category.name ? 'active' : ''}`">

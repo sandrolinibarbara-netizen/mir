@@ -103,8 +103,8 @@ function prevPage() {
     <div class="min-h-[30vh] min-[940px]:h-[70vh] w-[90vw] flex m-auto gap-20 align-center justify-center">
       <div v-on:animationend="removeClass($event)" :class="`${sectionTwoSlide ? 'animate-slideIn' : ''} opacity-nope button-gap min-[1200px]:w-1/5 min-[940px]:w-2/4 w-full mx-12 flex flex-col gap-8`">
         <p class="text-2.5xl font-regular text-braun">Start by publishing your instruments
-          to create a
-          globally-tiered archive of tools under the guidance of industry experts to create the largest digital archive from past to future</p>
+          to create a globally-tiered archive of tools under the guidance of industry experts to create
+          the largest digital archive from past to future</p>
         <div class="w-full min-[940px]:w-fit text-end">
           <ButtonCta to="/signup" content="Sign up now &rarr;" color="braun"/>
         </div>

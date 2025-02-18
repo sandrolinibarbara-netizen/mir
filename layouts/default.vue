@@ -178,6 +178,10 @@ function logout() {
     z-index: -1;
   }
 
+  img {
+    pointer-events: none;
+  }
+
   //@media all and (min-width: 1200px){
   //  .menu-links {
   //    margin-right: 3rem !important;

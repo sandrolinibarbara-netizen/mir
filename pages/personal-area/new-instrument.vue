@@ -336,6 +336,10 @@
 
   function addMultiPic(e) {
     const input = document.getElementById('pic-' + Number(e.target.id.split('-')[1]));
+    if(picsFiles.value.length > 6 || input.files.length > 6 || picsFiles.value.length + input.files.length > 6) {
+      errorMessage.value = 'Only 6 images per instrument are allowed.';
+      return;
+    }
     for(let i = 0; i < input.files.length; i++) {
       const file = input.files[i]
       picsFiles.value.push({file, url: URL.createObjectURL(file)})
@@ -348,6 +352,10 @@
   }
 
   function addAudio(e) {
+    if(audioFiles.value.length > 3) {
+      errorMessage.value = 'Only 3 audio files per instrument are allowed.';
+      return;
+    }
     const audioFilesPosition = Number(e.target.id.split('-')[1])
     const [file] = e.target.files;
     if(audioFilesPosition <= audioFiles.value.length) {
@@ -428,10 +436,8 @@
     </template>
     <template v-slot:item.2>
       <div class="flex flex-col align-center justify-center gap-8">
-        <h3 class="font-semibold text-xl font-regular">Instrument pictures <em>(max 6)</em></h3>
-          <p class="w-[80%] text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
-            Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
-            Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
+        <h3 class="font-semibold text-xl font-regular">Instrument pictures</h3>
+        <p class="w-[80%] text-sm">Choose up to a <strong>maximum of 6 images</strong> of your instrument. Make sure they are of the highest possible quality to best showcase your instrument on MIR.</p>
         <ul class="flex flex-wrap gap-4">
           <li v-for="(pic, n) in picsFiles" :key="pic.file.name">
             <label :for="`pic-${n}`" :id="`label-pic-${n}`" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
@@ -454,10 +460,6 @@
         </ul>
         <form @submit.prevent="submit()" id="instrument-data" class="w-[80%] flex flex-col align-center justify-center gap-8">
           <h3 class="font-semibold text-xl font-regular">Instrument data</h3>
-          <p class="text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
-            Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
-            Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
-
           <div v-if="selectedType" class="flex gap-[4%] w-full flex-wrap">
             <label v-for="key in mapInstrument(chosenType(), true)" :key="key[0]" :for="key" class="flex flex-col gap-1 w-[48%] mt-4">
               <span>
@@ -468,11 +470,11 @@
                   || (selectedType === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
                 "> (mm)</span>
               </span>
-              <input :id="key" type="text" class="rounded bg-white p-2" v-model="chosenType()[key[0]]"/>
+              <input :id="key" type="text" class="rounded bg-white p-2" v-model="chosenType()[key[0]]" @input="clearError"/>
             </label>
           </div>
             <label v-if="selectedType" for="bio" class="flex flex-col gap-1 w-full">Info
-              <textarea @input="console.log(chosenType())" id="bio" type="text" class="rounded bg-white p-2 h-[200px]" v-model="chosenType()['info']"/>
+              <textarea @input="clearError" id="bio" type="text" class="rounded bg-white p-2 h-[200px]" v-model="chosenType()['info']"/>
             </label>
         </form>
       </div>
@@ -480,9 +482,7 @@
     <template v-slot:item.3>
       <div class="flex flex-col align-center justify-center gap-8">
         <h3 class="font-semibold text-xl font-regular">Video links</h3>
-        <p class="w-[80%] text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
-          Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
-          Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
+        <p class="w-[80%] text-sm">Add links to videos where your instrument can be seen and heard.</p>
         <ul class="flex flex-col gap-2 w-[80%]">
           <li v-for="(link, n) in links" class="flex" :key="`link-${n}`">
             <div class="flex gap-2 w-full">
@@ -508,9 +508,7 @@
     <template v-slot:item.4>
       <div class="flex flex-col align-center justify-center gap-8">
         <h3 class="font-semibold text-xl font-regular">Audio files</h3>
-        <p class="w-[80%] text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
-          Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
-          Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
+        <p class="w-[80%] text-sm">Upload audio files where the sound of your instrument is best showcased.</p>
         <ul class="flex flex-wrap gap-4 w-[80%] align-center">
           <li v-for="(audio, n) in audioFiles" :key="audio.file.name" class="w-full flex gap-4 justify-between break-all">
             <div class="flex gap-4 align-center">
@@ -540,9 +538,7 @@
     <template v-slot:item.5>
       <div class="flex flex-col align-center justify-center gap-8 mb-8">
         <h3 class="font-semibold text-xl font-regular">Recap</h3>
-        <p class="w-[80%] text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
-          Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
-          Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
+        <p class="w-[80%] text-sm">Check the information and uploaded materials before requesting publication on MIR.</p>
         <div class="flex flex-col flex-wrap gap-4 w-[80%]">
           <v-card>
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Instrument type</v-card-title>

@@ -39,33 +39,51 @@ type Subscription = {
 
 type Instrument = {
     name: string,
-    year: string,
     type: string,
+
+    year?: string,
+    'year-of-construction'?: string,
+    stick?: string,
+    'length-of-stick'?: string,
+    frog?: string,
+    pins?: string,
+    'screw-and-eyelet'?: string,
+    'diameter-of-the-ivory-circles'?: string,
+    'diameter-of-the-mother-of-pearl-eyes'?: string,
+    ferrule?: string,
+    button?: string,
+    'branding-iron'?: string,
+    maker?: string,
+    neck?: string,
+    soundboard?: string,
+    back?: string,
+    sides?: string,
+    bridge?: string,
+    rosette?: string,
+    'tuning-machines'?: string,
+    'scale-length'?: string,
+    fretboard?: string,
+    body?: string,
+    binding?: string,
+    pickguard?: string,
+    strings?: string,
+    pickup?: string,
+    varnish?: string,
+    'body-length'?: string,
+    'stop-length'?: string,
+    'upper-bouts-length'?: string,
+    'c-bouts'?: string,
+    'lower-bouts'?: string,
+    'ff-holes-distance'?: string,
+    'upper-ribs-height'?: string,
+    'lower-ribs-height'?: string,
+    model?: string,
+    wood?: string,
+    info?: string,
+
     instrumentPics?: File[],
     instrumentLinks?: string[],
     instrumentAudios?: File[],
-    paletta?: string,
-    manico?: string,
-    board?: string,
-    mech?: string,
-    binding?: string,
-    battipenna?: string,
-    cordiera?: string,
-    corde?: string,
-    fork?: string,
-    pickup?: string,
-    tastiera?: string,
-    varnish?: string,
-    bio?: string,
-    bottom?: string,
-    strips?: string,
-    measurements?: string,
-    'top-width'?: string,
-    'central-width'?: string,
-    'bottom-width'?: string,
-    tag?: string,
-    bridge?: string,
-
 }
 
 type User = {
@@ -536,73 +554,124 @@ export const useUserStore = defineStore('userStore', {
             const instrument = new Instrument();
             instrument.set('owner', user);
             instrument.set('name', infos.name);
-            instrument.set('year', Number(infos.year));
             const parseFile = new Parse.File(createCorrectFilename(infos.instrumentPics[0].name), infos.instrumentPics[0]);
             instrument.set('previewImage', parseFile);
 
-            if(infos.size) {
-                const sizes = infos.size.split('x');
-                instrument.set('size', {"width": sizes[0], "height": sizes[1], "depth": sizes[2]})
+            if(infos["year-of-construction"]) {
+                instrument.set('yearOfConstruction', Number(infos["year-of-construction"]))
             }
-            if(infos["top-width"]) {
-                instrument.set('top_width', infos["top-width"])
+            if(infos.year) {
+                instrument.set('year', Number(infos.year))
             }
-            if(infos["central-width"]) {
-                instrument.set('central_width', infos["central-width"])
+
+            if(infos["body-length"]) {
+                instrument.set('bodyLength', Number(infos["body-length"]))
             }
-            if(infos["bottom-width"]) {
-                instrument.set('bottom_width', infos["bottom-width"])
+            if(infos["stop-length"]) {
+                instrument.set('stopLength', Number(infos["stop-length"]))
+            }
+            if(infos["upper-bouts-length"]) {
+                instrument.set('upperBoutsLength', Number(infos["upper-bouts-length"]))
+            }
+            if(infos["c-bouts"]) {
+                instrument.set('cBouts', Number(infos["c-bouts"]))
+            }
+            if(infos["ff-holes-distance"]) {
+                instrument.set('ffHolesDistance', Number(infos["ff-holes-distance"]))
+            }
+            if(infos["upper-ribs-height"]) {
+                instrument.set('upperRibsHeight', Number(infos["upper-ribs-height"]))
+            }
+            if(infos["lower-ribs-height"]) {
+                instrument.set('lowerRibsHeight', Number(infos["lower-ribs-height"]))
+            }
+            if(infos["tuning-machines"]) {
+                instrument.set('tuningMachines', infos["tuning-machines"])
+            }
+            if(infos["scale-length"]) {
+                instrument.set('scaleLength', infos["scale-length"])
+            }
+            if(infos["length-of-stick"]) {
+                instrument.set('stickLength', Number(infos["length-of-stick"]))
+            }
+            if(infos["screw-and-eyelet"]) {
+                instrument.set('screwEyelet', infos["screw-and-eyelet"])
+            }
+            if(infos["diameter-of-the-ivory-circles"]) {
+                instrument.set('diameterIvory', Number(infos["diameter-of-the-ivory-circles"]))
+            }
+            if(infos["diameter-of-the-mother-of-pearl-eyes"]) {
+                instrument.set('diameterEyes', Number(infos["diameter-of-the-mother-of-pearl-eyes"]))
+            }
+            if(infos["branding-iron"]) {
+                instrument.set('brandingIron', infos["branding-iron"])
+            }
+            if(infos.model) {
+                instrument.set('model', infos.model)
+            }
+            if(infos.wood) {
+                instrument.set('wood', infos.wood)
             }
             if(infos.varnish) {
                 instrument.set('varnish', infos.varnish)
             }
-            if(infos.board) {
-                instrument.set('board', infos.board)
+            if(infos.body) {
+                instrument.set('body', infos.body)
             }
-            if(infos.bottom) {
-                instrument.set('bottom', infos.bottom)
+            if(infos.pickguard) {
+                instrument.set('pickguard', infos.pickguard)
             }
-            if(infos.strips) {
-                instrument.set('strips', infos.strips)
-            }
-            if(infos.fork) {
-                instrument.set('fork', infos.fork)
+            if(infos.strings) {
+                instrument.set('strings', infos.strings)
             }
             if(infos.bridge) {
                 instrument.set('bridge', infos.bridge)
             }
-            if(infos.tag) {
-                instrument.set('tag', infos.tag)
-            }
-            if(infos.paletta) {
-                instrument.set('paletta', infos.paletta)
-            }
-            if(infos.manico) {
-                instrument.set('manico', infos.manico)
-            }
-            if(infos.mech) {
-                instrument.set('mech', infos.mech)
-            }
             if(infos.binding) {
                 instrument.set('binding', infos.binding)
             }
-            if(infos.battipenna) {
-                instrument.set('battipenna', infos.battipenna)
-            }
-            if(infos.cordiera) {
-                instrument.set('cordiera', infos.cordiera)
-            }
-            if(infos.corde) {
-                instrument.set('corde', infos.corde)
-            }
             if(infos.pickup) {
-                instrument.set('pickUp', infos.pickup)
+                instrument.set('pickup', infos.pickup)
             }
-            if(infos.tastiera) {
-                instrument.set('tastiera', infos.tastiera)
+            if(infos.maker) {
+                instrument.set('maker', infos.maker)
             }
-            if(infos.bio) {
-                instrument.set('description', infos.bio)
+            if(infos.neck) {
+                instrument.set('neck', infos.neck)
+            }
+            if(infos.soundboard) {
+                instrument.set('soundboard', infos.soundboard)
+            }
+            if(infos.back) {
+                instrument.set('back', infos.back)
+            }
+            if(infos.sides) {
+                instrument.set('sides', infos.sides)
+            }
+            if(infos.rosette) {
+                instrument.set('rosette', infos.rosette)
+            }
+            if(infos.fretboard) {
+                instrument.set('fretboard', infos.fretboard)
+            }
+            if(infos.stick) {
+                instrument.set('stick', infos.stick)
+            }
+            if(infos.frog) {
+                instrument.set('frog', infos.frog)
+            }
+            if(infos.pins) {
+                instrument.set('pins', infos.pins)
+            }
+            if(infos.ferrule) {
+                instrument.set('ferrule', infos.ferrule)
+            }
+            if(infos.button) {
+                instrument.set('button', infos.button)
+            }
+
+            if(infos.info) {
+                instrument.set('info', infos.info)
             }
 
             instrument.set('type', {className: "InstrumentType", objectId: infos.type, __type: "Pointer"})

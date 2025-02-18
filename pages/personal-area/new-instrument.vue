@@ -56,20 +56,20 @@
   // instruments data refs
   const electricGuitar = ref<ElectricGuitar>({
     name: '',
+    maker: '',
     year: '',
-    paletta: '',
-    manico: '',
-    board: '',
-    mechanics: '',
+    neck: '',
+    body: '',
+    'tuning-machines': '',
     binding: '',
-    battipenna: '',
-    cordiera: '',
-    corde: '',
-    fork: '',
+    pickguard: '',
+    bridge: '',
+    strings: '',
+    'scale-length': '',
     pickup: '',
-    tastiera: '',
+    fretboard: '',
     varnish: '',
-    bio: '',
+    info: '',
     instrumentPics: [],
     instrumentLinks: [],
     instrumentAudios: [],
@@ -77,19 +77,39 @@
   });
   const acousticGuitar = ref<AcousticGuitar>({
     name: '',
+    maker: '',
     year: '',
-    paletta: '',
-    manico: '',
-    board: '',
-    bottom: '',
-    strips: '',
+    neck: '',
+    soundboard: '',
+    back: '',
+    sides: '',
     bridge: '',
-    rosone: '',
-    mechanics: '',
-    fork: '',
-    tastiera: '',
+    rosette: '',
+    'tuning-machines': '',
+    'scale-length': '',
+    fretboard: '',
     varnish: '',
-    bio: '',
+    info: '',
+    instrumentPics: [],
+    instrumentLinks: [],
+    instrumentAudios: [],
+    type: ''
+  });
+  const classicalGuitar = ref<AcousticGuitar>({
+    name: '',
+    maker: '',
+    year: '',
+    neck: '',
+    soundboard: '',
+    back: '',
+    sides: '',
+    bridge: '',
+    rosette: '',
+    'tuning-machines': '',
+    'scale-length': '',
+    fretboard: '',
+    varnish: '',
+    info: '',
     instrumentPics: [],
     instrumentLinks: [],
     instrumentAudios: [],
@@ -97,19 +117,18 @@
   });
   const violin = ref<Violin>({
     name: '',
-    year: '',
-    bottom: '',
-    strips: '',
-    board: '',
-    size: '',
-    'top-width': '',
-    'central-width': '',
-    'bottom-width': '',
-    tag: '',
-    fork: '',
-    bridge: '',
-    varnish: '',
-    bio: '',
+    'year-of-construction': '',
+    'body-length': '',
+    'stop-length': '',
+    'upper-bouts-length': '',
+    'c-bouts': '',
+    'lower-bouts': '',
+    'ff-holes-distance': '',
+    'upper-ribs-height': '',
+    'lower-ribs-height': '',
+    model: '',
+    wood: '',
+    info: '',
     instrumentPics: [],
     instrumentLinks: [],
     instrumentAudios: [],
@@ -117,19 +136,18 @@
   });
   const viola = ref<Violin>({
     name: '',
-    year: '',
-    bottom: '',
-    strips: '',
-    board: '',
-    size: '',
-    'top-width': '',
-    'central-width': '',
-    'bottom-width': '',
-    tag: '',
-    fork: '',
-    bridge: '',
-    varnish: '',
-    bio: '',
+    'year-of-construction': '',
+    'body-length': '',
+    'stop-length': '',
+    'upper-bouts-length': '',
+    'c-bouts': '',
+    'lower-bouts': '',
+    'ff-holes-distance': '',
+    'upper-ribs-height': '',
+    'lower-ribs-height': '',
+    model: '',
+    wood: '',
+    info: '',
     instrumentPics: [],
     instrumentLinks: [],
     instrumentAudios: [],
@@ -137,19 +155,18 @@
   });
   const cello = ref<Violin>({
     name: '',
-    year: '',
-    bottom: '',
-    strips: '',
-    board: '',
-    size: '',
-    'top-width': '',
-    'central-width': '',
-    'bottom-width': '',
-    tag: '',
-    fork: '',
-    bridge: '',
-    varnish: '',
-    bio: '',
+    'year-of-construction': '',
+    'body-length': '',
+    'stop-length': '',
+    'upper-bouts-length': '',
+    'c-bouts': '',
+    'lower-bouts': '',
+    'ff-holes-distance': '',
+    'upper-ribs-height': '',
+    'lower-ribs-height': '',
+    model: '',
+    wood: '',
+    info: '',
     instrumentPics: [],
     instrumentLinks: [],
     instrumentAudios: [],
@@ -157,34 +174,38 @@
   });
   const doubleBass = ref<Violin>({
     name: '',
-    year: '',
-    bottom: '',
-    strips: '',
-    board: '',
-    size: '',
-    'top-width': '',
-    'central-width': '',
-    'bottom-width': '',
-    tag: '',
-    fork: '',
-    bridge: '',
-    varnish: '',
-    bio: '',
+    'year-of-construction': '',
+    'body-length': '',
+    'stop-length': '',
+    'upper-bouts-length': '',
+    'c-bouts': '',
+    'lower-bouts': '',
+    'ff-holes-distance': '',
+    'upper-ribs-height': '',
+    'lower-ribs-height': '',
+    model: '',
+    wood: '',
+    info: '',
     instrumentPics: [],
     instrumentLinks: [],
     instrumentAudios: [],
     type: ''
   });
   const bow = ref<Bow>({
-    wood: '',
+    stick: '',
+    'length-of-stick': '',
+    frog: '',
+    pins: '',
+    'screw-and-eyelet': '',
+    'diameter-of-the-ivory-circles': '',
+    'diameter-of-the-mother-of-pearl-eyes': '',
+    ferrule: '',
     button: '',
-    montatura: '',
-    model: '',
-    other: '',
-    bio: '',
+    'branding-iron': '',
     instrumentPics: [],
     instrumentLinks: [],
     instrumentAudios: [],
+    info: '',
     type: ''
   })
   let instrumentMap;
@@ -277,16 +298,20 @@
       case 'Bow':
         chosenType = bow.value;
         break;
+      case 'Classical Guitar':
+        chosenType = classicalGuitar.value;
+        break;
     }
     return chosenType;
   }
   function mapInstrument(instrument:Ref<any>, extended?:boolean) {
     const instrumentMap = new Map(Object.entries(instrument));
-    if(extended) instrumentMap.delete('bio');
+    if(extended) instrumentMap.delete('info');
     instrumentMap.delete('instrumentPics');
     instrumentMap.delete('instrumentAudios');
     instrumentMap.delete('instrumentLinks');
     instrumentMap.delete('type');
+    console.log(instrumentMap)
     return instrumentMap;
   }
 
@@ -390,7 +415,7 @@
               <p>{{category.name}}</p>
           </div>
         </div>
-        <v-select v-model="selectedType" :items="typesList" :disabled="typesList.length === 0" class="w-[200px]" @update:modelValue="addType"></v-select>
+        <v-select v-if="selectedCategory !== ''" v-model="selectedType" :items="typesList" :disabled="typesList.length === 0" class="w-[200px]" @update:modelValue="addType"></v-select>
       </div>
     </template>
     <template v-slot:item.2>
@@ -426,12 +451,20 @@
             Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>
 
           <div v-if="selectedType" class="flex gap-[4%] w-full flex-wrap">
-            <label v-for="key in mapInstrument(chosenType(), true)" :key="key[0]" :for="key" class="flex flex-col gap-1 w-[48%] mt-4">{{propertyName(key[0], '-')}}
+            <label v-for="key in mapInstrument(chosenType(), true)" :key="key[0]" :for="key" class="flex flex-col gap-1 w-[48%] mt-4">
+              <span>
+                <span>{{propertyName(key[0], '-')}}</span>
+                <span v-if="
+                  ((selectedType === 'Violin' || selectedType === 'Viola' || selectedType === 'Cello' || selectedType === 'Double Bass')
+                  && (key[0] !== 'name' && key[0] !== 'year-of-construction' && key[0] !== 'model' && key[0] !== 'wood'))
+                  || (selectedType === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
+                "> (mm)</span>
+              </span>
               <input :id="key" type="text" class="rounded bg-white p-2" v-model="chosenType()[key[0]]"/>
             </label>
           </div>
-            <label for="bio" class="flex flex-col gap-1 w-full">Info
-              <textarea @input="console.log(chosenType())" id="bio" type="text" class="rounded bg-white p-2 h-[200px]" v-model="chosenType()['bio']"/>
+            <label v-if="selectedType" for="bio" class="flex flex-col gap-1 w-full">Info
+              <textarea @input="console.log(chosenType())" id="bio" type="text" class="rounded bg-white p-2 h-[200px]" v-model="chosenType()['info']"/>
             </label>
         </form>
       </div>

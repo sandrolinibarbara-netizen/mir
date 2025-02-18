@@ -2,6 +2,7 @@
 
 
 import Slideshow from "@/components/Slideshow.vue";
+import {dbColumnFormat} from "../../../../../../composables/stringModders";
 
 definePageMeta({
   layout: 'backoffice',
@@ -21,18 +22,14 @@ const singleUser = users.value.filter(el => el.user.objectId === userId)[0];
 const instrument = singleUser.instruments.filter(el => el.objectId === instrumentId)[0];
 
 const instrumentMap = new Map(Object.entries(instrument));
-if(instrument.size) {
-  instrumentMap.set('size', instrument.size.width + ' x ' + instrument.size.height + ' x ' + instrument.size.depth)
-}
-// DA CANCELLARE
-if(instrument.type.name !== 'Violin') {
-  instrumentMap.delete('size');
-  instrumentMap.delete('top_width');
-  instrumentMap.delete('central_width');
-  instrumentMap.delete('bottom_width');
-}
 instrumentMap.delete('name');
-instrumentMap.delete('year');
+instrumentMap.delete('info');
+if(instrumentMap.has('year')) {
+  instrumentMap.delete('year')
+}
+if(instrumentMap.has('yearOfConstruction')) {
+  instrumentMap.delete('yearOfConstruction')
+}
 instrumentMap.delete('createdAt');
 instrumentMap.delete('updatedAt');
 instrumentMap.delete('type');
@@ -42,7 +39,6 @@ instrumentMap.delete('objectId');
 instrumentMap.delete('process');
 instrumentMap.delete('previewImage');
 instrumentMap.delete('status');
-instrumentMap.delete('description');
 instrumentMap.delete('topInstrument');
 
 const lastAction = instrument.process[instrument.process.length - 1];
@@ -155,13 +151,17 @@ function downloadPic(picName:string, url:string) {
             <td class="py-4">{{instrument.name}}</td>
           </tr>
           <tr>
-            <td class="px-6 w-[124px] min-[600px]:w-[200px]">Year</td>
-            <td class="py-4">{{instrument.year}}</td>
+            <td class="px-6 w-[124px] min-[600px]:w-[200px]">Year<span v-if="instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass'"> of Construction</span></td>
+            <td class="py-4">{{instrument.year ?? instrument.yearOfConstruction}}</td>
           </tr>
             <tr v-for="key in instrumentMap" :key="key[0]">
-              <td class="px-6 w-[124px] min-[600px]:w-[200px]">{{propertyName(key[0], '_')}}</td>
+              <td class="px-6 w-[124px] min-[600px]:w-[200px]">{{dbColumnFormat(key[0])}}</td>
               <td class="py-4">{{key[1]}}</td>
             </tr>
+          <tr>
+            <td class="px-6 w-[124px] min-[600px]:w-[200px]">Info</td>
+            <td class="py-4">{{instrument.info}}</td>
+          </tr>
           </tbody>
         </table>
       </Accordion>

@@ -2,6 +2,7 @@
 import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request, DeletedMedia} from "@/composables/types";
 import {Trash} from "#components";
 import Slideshow from "@/components/Slideshow.vue";
+import {dbColumnFormat} from "@/composables/stringModders";
 
 definePageMeta({
   layout: 'backoffice',
@@ -14,18 +15,15 @@ const userStore = useUserStore();
 const {currentUser, userData, processTurn, isLoading} = storeToRefs(userStore);
 const instrument = userData.value.instruments.filter(el => el.objectId === instrumentId)[0];
 const instrumentMap = new Map(Object.entries(instrument));
-if(instrument.size) {
-  instrumentMap.set('size', instrument.size.width + 'x' + instrument.size.height + 'x' + instrument.size.depth)
-}
-// DA CANCELLARE
-if(instrument.type.name !== 'Violin') {
-  instrumentMap.delete('size');
-  instrumentMap.delete('top_width');
-  instrumentMap.delete('central_width');
-  instrumentMap.delete('bottom_width');
-}
+
 instrumentMap.delete('name');
-instrumentMap.delete('year');
+instrumentMap.delete('info');
+if(instrumentMap.has('year')) {
+  instrumentMap.delete('year')
+}
+if(instrumentMap.has('yearOfConstruction')) {
+  instrumentMap.delete('yearOfConstruction')
+}
 instrumentMap.delete('createdAt');
 instrumentMap.delete('updatedAt');
 instrumentMap.delete('type');
@@ -35,7 +33,6 @@ instrumentMap.delete('objectId');
 instrumentMap.delete('process');
 instrumentMap.delete('previewImage');
 instrumentMap.delete('status');
-instrumentMap.delete('description');
 instrumentMap.delete('topInstrument');
 
 const instrumentObj = {};
@@ -43,7 +40,16 @@ instrumentMap.forEach((value, key) => {
   instrumentObj[key] = value;
 })
 instrumentObj.name = instrument.name;
-instrumentObj.year = instrument.year;
+if(instrument.year) {
+  instrumentObj.year = instrument.year;
+}
+if(instrument.yearOfConstruction) {
+  instrumentObj.yearOfConstruction = instrument.yearOfConstruction;
+}
+if(instrument.info) {
+  instrumentObj.info = instrument.info;
+}
+
 const instrumentRef = ref(instrumentObj);
 
 const lastAction = instrument.process[instrument.process.length - 1];
@@ -312,14 +318,29 @@ function toggleModal() {
             <td class="row-name px-3 w-[200px]">Name</td>
             <td class="py-3"><input class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef.name" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
-          <tr class="row flex flex-col min-[600px]:flex-row align-start">
+          <tr v-if="instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass'" class="row flex flex-col min-[600px]:flex-row align-start">
+            <td class="row-name px-3 w-[200px]">Year of Construction</td>
+            <td class="py-3"><input class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef.yearOfConstruction" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
+          </tr>
+          <tr v-else class="row flex flex-col min-[600px]:flex-row align-start">
             <td class="row-name px-3 w-[200px]">Year</td>
             <td class="py-3"><input class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef.year" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
             <tr v-for="key in instrumentMap" :key="key[0]" class="row flex flex-col min-[600px]:flex-row align-start">
-              <td class="row-name px-3 w-[200px]">{{propertyName(key[0], '_')}}</td>
+              <td class="row-name px-3 w-[200px]">
+                {{dbColumnFormat(key[0])}}
+                <span v-if="
+                  ((instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass')
+                  && (key[0] !== 'name' && key[0] !== 'year-of-construction' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
+                  || (instrument.type.name === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
+                "> (mm)</span>
+              </td>
               <td class="py-3"><input class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef[key[0]]" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
+          <tr class="row flex flex-col min-[600px]:flex-row align-start">
+            <td class="row-name px-3 w-[200px]">Info</td>
+            <td class="py-3"><textarea class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw] h-[100px]" v-model="instrumentRef['info']" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
+          </tr>
           </tbody>
         </table>
       </Accordion>

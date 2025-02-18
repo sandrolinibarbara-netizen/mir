@@ -52,7 +52,7 @@ export type Violin = {
     'stop-length': string,
     'upper-bouts-length': string,
     'c-bouts': string,
-    'lower-bouts': string,
+    'lower-bouts-length': string,
     'ff-holes-distance': string,
     'upper-ribs-height': string,
     'lower-ribs-height': string,

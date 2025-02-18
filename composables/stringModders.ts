@@ -12,7 +12,7 @@ export function propertyName(str:string, separator:string) {
 
 export function dbColumnFormat(str:string) {
     const arr = str.split('');
-    const indexes = [];
+    const indexes:number[] = [];
     arr.forEach((el,i) => {
         if(el === el.toUpperCase()) {
             indexes.push(i)

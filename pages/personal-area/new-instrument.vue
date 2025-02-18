@@ -122,7 +122,7 @@
     'stop-length': '',
     'upper-bouts-length': '',
     'c-bouts': '',
-    'lower-bouts': '',
+    'lower-bouts-length': '',
     'ff-holes-distance': '',
     'upper-ribs-height': '',
     'lower-ribs-height': '',
@@ -143,7 +143,7 @@
     'stop-length': '',
     'upper-bouts-length': '',
     'c-bouts': '',
-    'lower-bouts': '',
+    'lower-bouts-length': '',
     'ff-holes-distance': '',
     'upper-ribs-height': '',
     'lower-ribs-height': '',
@@ -164,7 +164,7 @@
     'stop-length': '',
     'upper-bouts-length': '',
     'c-bouts': '',
-    'lower-bouts': '',
+    'lower-bouts-length': '',
     'ff-holes-distance': '',
     'upper-ribs-height': '',
     'lower-ribs-height': '',
@@ -185,7 +185,7 @@
     'stop-length': '',
     'upper-bouts-length': '',
     'c-bouts': '',
-    'lower-bouts': '',
+    'lower-bouts-length': '',
     'ff-holes-distance': '',
     'upper-ribs-height': '',
     'lower-ribs-height': '',
@@ -428,7 +428,7 @@
     </template>
     <template v-slot:item.2>
       <div class="flex flex-col align-center justify-center gap-8">
-          <h3 class="font-semibold text-xl font-regular">Instrument pictures</h3>
+        <h3 class="font-semibold text-xl font-regular">Instrument pictures <em>(max 6)</em></h3>
           <p class="w-[80%] text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vulputate ut odio vel scelerisque.
             Quisque condimentum, urna id dapibus dictum, dui mauris lacinia lacus, eget gravida diam sapien ac ante.
             Phasellus tincidunt ligula ac tristique pretium. Quisque rutrum porta mi, in accumsan sem facilisis a.</p>

@@ -73,7 +73,7 @@ type Instrument = {
     'stop-length'?: string,
     'upper-bouts-length'?: string,
     'c-bouts'?: string,
-    'lower-bouts'?: string,
+    'lower-bouts-length'?: string,
     'ff-holes-distance'?: string,
     'upper-ribs-height'?: string,
     'lower-ribs-height'?: string,
@@ -570,6 +570,9 @@ export const useUserStore = defineStore('userStore', {
             }
             if(infos["stop-length"]) {
                 instrument.set('stopLength', Number(infos["stop-length"]))
+            }
+            if(infos["lower-bouts-length"]) {
+                instrument.set('lowerBoutsLength', Number(infos["lower-bouts-length"]))
             }
             if(infos["upper-bouts-length"]) {
                 instrument.set('upperBoutsLength', Number(infos["upper-bouts-length"]))

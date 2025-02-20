@@ -1101,6 +1101,20 @@ export const useUserStore = defineStore('userStore', {
             user.set('notifications', notifications)
             await user.save();
             this.userData.user.notifications = this.userData.updatedInfo.notifications
+        },
+        async sendDeletion(id: string, message: string) {
+            try {
+                await $fetch(`/api/instruments/removal/${id}`, {
+                    method: 'post',
+                    body: {
+                        message
+                    }
+                })
+                const instrument = this.userData.instruments.filter(el => el.objectId === id);
+                instrument[0].deletionRequest = true;
+            } catch (error) {
+                console.log(error.message)
+            }
         }
     },
     persist: {

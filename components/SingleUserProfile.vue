@@ -17,6 +17,10 @@
   const userStatus = {status: ['Active', 'Expired', 'Disabled'], user: 'subbed'}
   const tab = ref();
   const slideshow = ref(null);
+  const showModal = ref({show: false, id:'', abort: false});
+  const isSending = ref(false);
+  const requestSent = ref(false);
+  const deletionMessage = ref('');
   const toggleModal = (i:number) => {
     slideshow.value.toggleModal(i)
   }
@@ -48,6 +52,7 @@
     {title: 'Status', key: 'status', value: 'status'},
     {title: 'Actions', key:'actions'}
   ]
+
   function selectStatusColor(status:string, index:number) {
     switch(index) {
       case 0:
@@ -60,7 +65,6 @@
         return '#cbd5e1'
     }
   }
-
   function updatePic(e) {
     const [file] = e.target.files;
     userData.value.updatedInfo.displayPic.url = URL.createObjectURL(file);
@@ -69,7 +73,6 @@
     console.log(userData.value.updatedInfo.avatar)
     saveInfoDisabled.value = false;
   }
-
   function submit(data: 'info' | 'notifications') {
     isSubmitting.value = true;
     switch(data) {
@@ -105,7 +108,6 @@
         break;
     }
   }
-
   function reset() {
     userData.value.updatedInfo = {
       name: userData.value.user.name,
@@ -129,6 +131,31 @@
       }
     }
     saveInfoDisabled.value = false;
+  }
+  function requestDeletion(id:string, abort:boolean) {
+    if(userData.value.instruments.filter(el => el.objectId === id && el.deletionRequest === true).length > 0) {
+      showModal.value.show = true;
+      requestSent.value = true;
+      return
+    }
+
+    showModal.value.show = true;
+    showModal.value.id = id;
+    if(abort) {
+      showModal.value.abort = true;
+    }
+  }
+  function hideModal() {
+    showModal.value.show = false;
+    showModal.value.id = '';
+    showModal.value.abort = false;
+    requestSent.value = true;
+  }
+  function sendDeletionRequest(id:string, message:string) {
+    isSending.value = true;
+    userStore.sendDeletion(id, message);
+    isSending.value = false;
+    requestSent.value = true;
   }
 
 </script>
@@ -273,12 +300,18 @@
                     </div>
                   </template>
                   <template v-slot:item.actions="{item}">
-                    <div>
+                    <div class="flex gap-2">
                       <NuxtLink :to="`/personal-area/profile/${id}/instrument/${item.objectId}`">
                         <v-chip>
                           &rarr;
                         </v-chip>
                       </NuxtLink>
+                      <button @click="requestDeletion(item.objectId, item.deletionRequest)">
+                        <v-chip>
+                          <Trash v-if="!item.deletionRequest"/>
+                          <Close v-else/>
+                        </v-chip>
+                      </button>
                     </div>
                   </template>
                 </v-data-table>
@@ -450,6 +483,32 @@
       </div>
     </div>
   </section>
+
+  <div id="modal-request" :class="`${showModal.show ? '' : 'hidden'} w-full h-full flex flex-col align-center justify-center fixed top-0 left-0 bg-slate-800/50`" style="z-index:90">
+    <div v-if="!requestSent" class="rounded bg-white shadow-lg p-8 w-[600px] flex flex-col align-center justify-center">
+      <div class="w-100">
+        <h5 class="mb-2 text-lg">A deletion request will be forwarded to MIR.</h5>
+        <p class="mb-6">Please let us know what prompted your request.</p>
+      </div>
+      <textarea v-model="deletionMessage" class="bg-gray-100 mb-4 rounded w-100 h-[200px] p-2"></textarea>
+      <div v-if="isSending" class="flex align-center justify-center gap-2 w-full">
+        <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
+      </div>
+      <div v-else class="flex align-center justify-end gap-2 w-full">
+        <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="hideModal">Back</button>
+        <button class="px-2 py-1 bg-sky-600 rounded text-white" @click="sendDeletionRequest(showModal.id, deletionMessage)">Send</button>
+      </div>
+    </div>
+    <div v-else class="rounded bg-white shadow-lg p-8 w-[600px] flex flex-col align-center justify-center">
+      <div>
+        <h5 class="mb-2 text-lg">Your deletion request has been sent!</h5>
+        <p class="mb-6">Until MIR has reviewed the request, you can withdraw it at any time.</p>
+      </div>
+      <div class="flex align-center justify-end gap-2 w-full">
+        <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="hideModal">Back</button>
+      </div>
+    </div>
+  </div>
 </template>
 
 <style scoped lang="scss">

@@ -49,7 +49,9 @@ const toggleModal = (i:number) => {
 const headers = [
   {title: '', key: 'preview'},
   {title: 'Name', key: 'name', value: 'name'},
-  {title: 'Year', key:'year', value: 'year'},
+  {title: 'Year', key:'year', value: (data:any) => {
+  return data.year ?? data.yearOfConstruction
+}},
   {title: 'Created', key: 'createdAt', value: (data:any) => {
       const date = useDateFormat(data.createdAt, 'DD/MM/YYYY');
       return date.value
@@ -97,7 +99,6 @@ function changeSelect(reset = false) {
     updateMessage.value = false
   }
 }
-
 async function confirmStatus() {
   disableButton.value = true;
   await $fetch('/api/users/confirmStatus', {
@@ -302,9 +303,13 @@ async function confirmStatus() {
               </template>
               <template v-slot:item.status="{item, index}">
                 <div>
-                  <v-chip
+                  <v-chip v-if="!item.deletionRequest"
                       :text="item.status"
                       :color="selectStatusColor(item.status, index)"
+                  ></v-chip>
+                  <v-chip v-else
+                      text="Deletion Request"
+                      color="#f87171"
                   ></v-chip>
                 </div>
               </template>

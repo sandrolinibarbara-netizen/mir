@@ -35,7 +35,9 @@
   const headers = [
     {title: '', key: 'preview'},
     {title: 'Name', key: 'name', value: 'name'},
-    {title: 'Year', key:'year', value: 'year'},
+    {title: 'Year', key:'year', value: (data:any) => {
+      return data.year ?? data.yearOfConstruction
+      }},
     {title: 'Created', key: 'createdAt', value: (data:any) => {
         const date = useDateFormat(data.createdAt, 'DD/MM/YYYY');
         return date.value
@@ -133,12 +135,6 @@
     saveInfoDisabled.value = false;
   }
   function requestDeletion(id:string, abort:boolean) {
-    if(userData.value.instruments.filter(el => el.objectId === id && el.deletionRequest === true).length > 0) {
-      showModal.value.show = true;
-      requestSent.value = true;
-      return
-    }
-
     showModal.value.show = true;
     showModal.value.id = id;
     if(abort) {
@@ -149,11 +145,19 @@
     showModal.value.show = false;
     showModal.value.id = '';
     showModal.value.abort = false;
-    requestSent.value = true;
+    deletionMessage.value = ''
+    requestSent.value = false;
   }
   function sendDeletionRequest(id:string, message:string) {
     isSending.value = true;
     userStore.sendDeletion(id, message);
+    deletionMessage.value = '';
+    isSending.value = false;
+    requestSent.value = true;
+  }
+  function abortDeletionRequest(id:string) {
+    isSending.value = true;
+    userStore.abortDeletion(id);
     isSending.value = false;
     requestSent.value = true;
   }
@@ -293,9 +297,13 @@
                   </template>
                   <template v-slot:item.status="{item}">
                     <div>
-                      <v-chip
+                      <v-chip v-if="!item.deletionRequest"
                           :text="item.status.name"
                           :color="item.status.name === 'Approved' || item.status.name === 'Published' ? '#4ade80' : '#f87171'"
+                      ></v-chip>
+                      <v-chip v-else
+                           text="Deletion Request"
+                           color="#f87171"
                       ></v-chip>
                     </div>
                   </template>
@@ -485,7 +493,20 @@
   </section>
 
   <div id="modal-request" :class="`${showModal.show ? '' : 'hidden'} w-full h-full flex flex-col align-center justify-center fixed top-0 left-0 bg-slate-800/50`" style="z-index:90">
-    <div v-if="!requestSent" class="rounded bg-white shadow-lg p-8 w-[600px] flex flex-col align-center justify-center">
+    <div v-if="!requestSent && showModal.abort" class="rounded bg-white shadow-lg p-8 w-[600px] flex flex-col align-center justify-center">
+      <div class="w-100">
+        <h5 class="mb-2 text-lg">Your deletion request is still under evaluation.</h5>
+        <p class="mb-6">Do you want to withdraw it?</p>
+      </div>
+      <div v-if="isSending" class="flex align-center justify-center gap-2 w-full">
+        <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
+      </div>
+      <div v-else class="flex align-center justify-end gap-2 w-full">
+        <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="hideModal">Back</button>
+        <button class="px-2 py-1 bg-sky-600 rounded text-white" @click="abortDeletionRequest(showModal.id)">Withdraw</button>
+      </div>
+    </div>
+    <div v-else-if="!requestSent" class="rounded bg-white shadow-lg p-8 w-[600px] flex flex-col align-center justify-center">
       <div class="w-100">
         <h5 class="mb-2 text-lg">A deletion request will be forwarded to MIR.</h5>
         <p class="mb-6">Please let us know what prompted your request.</p>
@@ -500,8 +521,12 @@
       </div>
     </div>
     <div v-else class="rounded bg-white shadow-lg p-8 w-[600px] flex flex-col align-center justify-center">
-      <div>
-        <h5 class="mb-2 text-lg">Your deletion request has been sent!</h5>
+      <div v-if="showModal.abort">
+        <h5 class="mb-2 text-lg">Your deletion request has been withdrawn.</h5>
+        <p class="mb-6">The process of removing your instrument from the archive has been interrupted.</p>
+      </div>
+      <div v-else>
+        <h5 class="mb-2 text-lg">Your deletion request has been sent.</h5>
         <p class="mb-6">Until MIR has reviewed the request, you can withdraw it at any time.</p>
       </div>
       <div class="flex align-center justify-end gap-2 w-full">

@@ -1115,6 +1115,15 @@ export const useUserStore = defineStore('userStore', {
             } catch (error) {
                 console.log(error.message)
             }
+        },
+        async abortDeletion(id: string) {
+            try {
+                await $fetch(`/api/instruments/abort/${id}`)
+                const instrument = this.userData.instruments.filter(el => el.objectId === id);
+                instrument[0].deletionRequest = false;
+            } catch (error) {
+                console.log(error.message)
+            }
         }
     },
     persist: {

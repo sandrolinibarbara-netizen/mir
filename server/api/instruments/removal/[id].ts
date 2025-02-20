@@ -19,9 +19,10 @@ export default defineEventHandler(async (event) => {
         return sendMail({
             to: 'barbara.sandrolini@gmail.com',
             subject: 'Hey MIR, you have a deletion request',
-            html: `<p>${instrument.owner.get('name') + " " + instrument.owner.get('lastname')} would like to remove 
-            <em>${instrument.get('name') + ", " + instrument.get('year') ?? instrument.get('yearOfConstruction')}</em> 
-            from the archive. Here's the reason of the request: ${body.message._value}</p>`,
+            text: 'Quaso wants to delete an instrument'
+            // html: `<p>${instrument.owner.get('name') + " " + instrument.owner.get('lastname')} would like to remove
+            // <em>${instrument.get('name') + ", " + instrument.get('year') ?? instrument.get('yearOfConstruction')}</em>
+            // from the archive. Here's the reason of the request: ${body.message._value}</p>`,
         })
     } catch(error: any) {
         return error.message

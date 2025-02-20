@@ -66,9 +66,13 @@ function status(data:any) {
           </template>
           <template v-slot:item.status="{item}">
             <div>
-              <v-chip
+              <v-chip v-if="item.instruments.filter(el => el.deletionRequest === true).length === 0"
                   :text="status(item)"
                   :color="status(item) === '-' ? '#38bdf8' : '#f87171'"
+              ></v-chip>
+              <v-chip v-else
+                      text="Deletion Request"
+                      color="#f87171"
               ></v-chip>
             </div>
           </template>

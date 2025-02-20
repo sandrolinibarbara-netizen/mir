@@ -42,6 +42,9 @@ const tab = ref();
 const updateMessage = ref(false);
 const disableButton = ref(false);
 const slideshow = ref(null);
+const showModal = ref({show: false, id:'', message: ''});
+const isSending = ref(false);
+const confirmedDeletion = ref(false);
 const toggleModal = (i:number) => {
   slideshow.value.toggleModal(i)
 }
@@ -112,6 +115,23 @@ async function confirmStatus() {
   updateMessage.value = false;
   disableButton.value = false;
   userStatus.value.user = 'deliberated';
+}
+function requestDeletion(id:string, message:string) {
+  showModal.value.show = true;
+  showModal.value.id = id;
+  showModal.value.message = message;
+}
+function hideModal() {
+  showModal.value.show = false;
+  showModal.value.id = '';
+  showModal.value.message = '';
+  confirmedDeletion.value = false;
+}
+function confirmDeletion(id:string) {
+  isSending.value = true;
+  userStore.deleteInstrument(id);
+  isSending.value = false;
+  confirmedDeletion.value = true;
 }
 </script>
 
@@ -259,19 +279,28 @@ async function confirmStatus() {
                 </template>
                 <template v-slot:item.status="{item}">
                   <div>
-                    <v-chip
+                    <v-chip v-if="!item.deletionRequest"
                         :text="item.status.name"
                         :color="item.status.name === 'Approved' || item.status.name === 'Published' ? '#4ade80' : '#f87171'"
+                    ></v-chip>
+                    <v-chip v-else
+                            text="Deletion Request"
+                            color="#f87171"
                     ></v-chip>
                   </div>
                 </template>
                 <template v-slot:item.actions="{item}">
-                  <div>
+                  <div class="flex gap-2">
                     <NuxtLink :to="`/personal-area/user/${id}/instrument/${item.objectId}`">
                       <v-chip>
                         &rarr;
                       </v-chip>
                     </NuxtLink>
+                    <button v-if="item.deletionRequest" @click="requestDeletion(item.objectId, item.deletionMessage)">
+                      <v-chip>
+                        <Trash/>
+                      </v-chip>
+                    </button>
                   </div>
                 </template>
               </v-data-table>
@@ -319,6 +348,35 @@ async function confirmStatus() {
       </v-tabs-window>
     </div>
   </div>
+
+  <div id="modal-request" :class="`${showModal.show ? '' : 'hidden'} w-full h-full flex flex-col align-center justify-center fixed top-0 left-0 bg-slate-800/50`" style="z-index:90">
+    <div v-if="!confirmedDeletion" class="rounded bg-white shadow-lg p-8 w-[600px] flex flex-col align-center justify-center">
+      <div class="w-100">
+        <p>{{singleUser.user.name + " " + singleUser.user.lastname}} would like to remove this instrument from the archive.<br/>
+        Here's the reason for the request:</p>
+        <div class="bg-gray-100 p-2 rounded my-4">{{showModal.message}}</div>
+        <h6 class="text-lg">Do you want to proceed?<br/></h6>
+        <p class="mb-6">Please remember that this action is IRREVERSIBLE.</p>
+      </div>
+      <div v-if="isSending" class="flex align-center justify-center gap-2 w-full">
+        <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
+      </div>
+      <div v-else class="flex align-center justify-end gap-2 w-full">
+        <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="hideModal">No</button>
+        <button class="px-2 py-1 bg-sky-600 rounded text-white" @click="confirmDeletion(showModal.id)">Yes</button>
+      </div>
+    </div>
+    <div v-else class="rounded bg-white shadow-lg p-8 w-[600px] flex flex-col align-center justify-center">
+      <div>
+        <h5 class="mb-2 text-lg">The instrument has been removed.</h5>
+        <p class="mb-6">The instrument and all its related content has been permanently deleted.</p>
+      </div>
+      <div class="flex align-center justify-end gap-2 w-full">
+        <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="hideModal">Back</button>
+      </div>
+    </div>
+  </div>
+
 </template>
 
 <style scoped lang="scss">

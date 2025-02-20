@@ -91,6 +91,27 @@ export const useAllUsersStore = defineStore('allUserStore', {
                 this.errorMessage = error.message;
                 console.log(error.message)
             }
+        },
+        async deleteInstrument(id: string, userId:string) {
+            try {
+                await $fetch(`/api/instruments/destroy/${id}`);
+                let index;
+                let userIndex;
+                const user = this.users.filter((el, i) => {
+                    userIndex = i;
+                    return el.user.objectId === userId
+                })[0];
+                user.instruments.forEach((el, i) => {
+                    if(el.objectId === id) {
+                        index = i
+                    }
+                })
+                const newInstruments = user.instruments;
+                newInstruments.splice(index, 1);
+                this.users[userIndex].instruments = newInstruments;
+            } catch (error) {
+                console.log(error.message)
+            }
         }
     }
 })

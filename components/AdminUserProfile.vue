@@ -10,6 +10,7 @@ allUsersStore.getOldSubs(id);
 const {users, isLoading} = storeToRefs(allUsersStore);
 
 const singleUser = users.value.filter(el => el.user.objectId === id)[0];
+
 const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
 console.log(singleUser)
 const userStatus = ref(singleUser.userStatus.name === 'Pending'
@@ -127,9 +128,9 @@ function hideModal() {
   showModal.value.message = '';
   confirmedDeletion.value = false;
 }
-function confirmDeletion(id:string) {
+function confirmDeletion(id:string, user:string) {
   isSending.value = true;
-  userStore.deleteInstrument(id);
+  allUsersStore.deleteInstrument(id, user);
   isSending.value = false;
   confirmedDeletion.value = true;
 }
@@ -363,7 +364,7 @@ function confirmDeletion(id:string) {
       </div>
       <div v-else class="flex align-center justify-end gap-2 w-full">
         <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="hideModal">No</button>
-        <button class="px-2 py-1 bg-sky-600 rounded text-white" @click="confirmDeletion(showModal.id)">Yes</button>
+        <button class="px-2 py-1 bg-sky-600 rounded text-white" @click="confirmDeletion(showModal.id, singleUser.user.objectId)">Yes</button>
       </div>
     </div>
     <div v-else class="rounded bg-white shadow-lg p-8 w-[600px] flex flex-col align-center justify-center">

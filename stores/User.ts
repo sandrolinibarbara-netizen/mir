@@ -1125,14 +1125,6 @@ export const useUserStore = defineStore('userStore', {
                 console.log(error.message)
             }
         },
-        async deleteInstrument(id: string) {
-            try {
-                console.log(id)
-                // await $fetch(`/api/instruments/abort/${id}`)
-            } catch (error) {
-                console.log(error.message)
-            }
-        }
     },
     persist: {
         storage: piniaPluginPersistedstate.cookies(),

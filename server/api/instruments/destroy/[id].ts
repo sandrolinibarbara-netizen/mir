@@ -1,0 +1,33 @@
+import Parse from "~/parseServer";
+
+export default defineEventHandler(async (event) => {
+
+    const id = getRouterParam(event, 'id');
+    const Instrument = Parse.Object.extend('Instrument');
+    const queryInstrument = new Parse.Query(Instrument)
+    queryInstrument.equalTo('objectId', id)
+    try {
+            // search for the instrument
+            const instrument = await queryInstrument.first();
+
+            // search for all instrument media
+            const InstrumentsMedia = Parse.Object.extend('InstrumentMedia');
+            const queryInstrumentMedia = new Parse.Query(InstrumentsMedia);
+            queryInstrumentMedia.equalTo("instrument", instrument.id);
+            const instrumentMedia = await queryInstrumentMedia.find();
+
+            // search for all actions
+            const Actions = Parse.Object.extend('ActionHystory');
+            const queryActions = new Parse.Query(Actions);
+            queryActions.equalTo("instrument", instrument.id);
+            const actions = await queryActions.find();
+
+            await instrument.destroy({useMasterKey:true});
+            await instrumentMedia.destroyAll({useMasterKey:true});
+            await actions.destroyAll({useMasterKey:true});
+
+    } catch(error: any) {
+        return error.message
+    }
+
+})

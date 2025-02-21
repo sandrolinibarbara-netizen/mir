@@ -166,14 +166,14 @@ function confirmDeletion(id:string, user:string) {
 
     <div class="flex flex-col-reverse gap-4 min-[840px]:flex-row">
 
-      <v-card title="Status" :class="`min-[840px]:w-1/3 w-full ${updateMessage ? 'h-[275px]' : 'h-[150px]'}`">
-        <v-select :disabled="userStatus.user === 'subbed' || userStatus.user === 'deliberated'" :items="userStatus.status" v-model="accountStatus" @update:modelValue="changeSelect(false)" class="w-[90%] mx-auto">
+      <v-card title="Status" class="min-[840px]:w-1/3 w-full h-fit">
+        <v-select :disabled="userStatus.user === 'subbed' || userStatus.user === 'deliberated'" :items="userStatus.status" v-model="accountStatus" @update:modelValue="changeSelect(false)" class="w-[90%] mx-auto mb-7">
         </v-select>
-        <div v-if="updateMessage" class="px-8 py-4 my-4 bg-red-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
+        <div v-if="updateMessage" class="px-8 py-4 my-4 rounded text-slate-950 w-[90%] mx-auto text-center" style="border: #0284C7 solid 1px">
           <p class="mb-2">Are you sure you want to proceed?</p>
           <div v-if="!disableButton" class="flex gap-2 w-full justify-center">
-            <button @click="confirmStatus" class="bg-slate-300 text-slate-950 px-2 py-1 rounded">Ok</button>
-            <button @click="changeSelect(true)" class="bg-slate-500 text-white px-2 py-1 rounded">Cancel</button>
+            <button @click="changeSelect(true)" class="bg-slate-200 text-slate-950 px-2 py-1 rounded">Cancel</button>
+            <button @click="confirmStatus" class="bg-sky-600 text-white px-2 py-1 rounded">Ok</button>
           </div>
           <div v-else class="flex gap-2 w-full justify-center">
             <button type="button" class="rounded px-4 py-2 bg-gray-200" disabled>

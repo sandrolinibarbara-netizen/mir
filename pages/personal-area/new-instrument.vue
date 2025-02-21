@@ -31,7 +31,7 @@
         if(categoriesArr.filter(sel => sel.name === el.category.name).length === 0) {
           if(el.category.name === 'Plucked Instrument') {
             categoriesArr.push({name: el.category.name, src : new URL(`@/assets/images/pc_main_acoustic_guitars_na_sp.jpg`, import.meta.url).href})
-          } else if(el.category.name === 'Bowed String Instrument') {
+          } else if(el.category.name === 'Bowed String Instrument / Bow') {
             categoriesArr.push({name: el.category.name, src : new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href})
           }
         }
@@ -226,9 +226,9 @@
     selectedCategory.value = e.currentTarget.value;
     typesList.value = [];
     selectedType.value = undefined;
-    if(e.currentTarget.value === 'Bowed String Instrument') {
+    if(e.currentTarget.value === 'Bowed String Instrument / Bow') {
       types.value.forEach(el => {
-          if(el.name && el.category.name === 'Bowed String Instrument') typesList.value.push(el.name);
+          if(el.name && el.category.name === 'Bowed String Instrument / Bow') typesList.value.push(el.name);
       })
     } else if(e.currentTarget.value === 'Plucked Instrument') {
       types.value.forEach(el => {
@@ -536,7 +536,14 @@
     <template v-slot:item.5>
       <div class="flex flex-col align-center justify-center gap-8 mb-8">
         <h3 class="font-semibold text-xl font-regular">Recap</h3>
-        <p class="w-[80%] text-sm">Check the information and uploaded materials before requesting publication on MIR.</p>
+        <p class="w-[80%] text-sm">
+          Check the information and uploaded materials before requesting publication on MIR.<br/>
+          Submitting the instrument will start its approval procedure. It may therefore happen that you will have to change
+          some data or some files, so that they will respect MIR standards.<br/>
+          When MIR approves your instrument, you will be granted
+          the permission to publish it.<br/>
+          <em><strong>Please remember that you will not be able to update the instrument's data or files after its publishing.</strong></em>
+        </p>
         <div class="flex flex-col flex-wrap gap-4 w-[80%]">
           <v-card>
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Instrument type</v-card-title>

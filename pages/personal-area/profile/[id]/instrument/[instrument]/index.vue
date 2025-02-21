@@ -131,13 +131,14 @@ async function publish() {
     </v-card>
     <div class="flex flex-col-reverse gap-4 min-[840px]:flex-row">
 
-      <v-card title="Status" :class="`w-full min-[840px]:w-1/3 ${instrumentStatus === 'Approved' ? 'h-[300px]' : 'h-[150px]'}`">
+      <v-card title="Status" class="w-full min-[840px]:w-1/3 h-fit">
         <v-select :items="status" v-model="instrumentStatus" class="w-[90%] mx-auto" :disabled="true">
         </v-select>
-        <div v-if="instrumentStatus === 'Approved'" class="px-8 py-4 my-4 bg-green-500 rounded text-white w-[90%] mx-auto text-center" style="border: #fca5a5 solid 1px">
+        <div v-if="instrumentStatus === 'Approved'" class="px-8 py-4 my-4 rounded text-slate-950 w-[90%] mx-auto" style="border: #0284C7 solid 1px">
           <p class="mb-2">Your instrument has been approved!<br/>Do you want to publish it?</p>
-          <div class="flex gap-2 w-full justify-center">
-            <button @click="publish" class="bg-slate-300 text-slate-950 px-2 py-1 rounded">Ok</button>
+          <p class="mb-2 text-sm"><em>Please remember that, once published, the instrument's data or files cannot be changed.</em></p>
+          <div class="flex gap-2 w-full justify-end">
+            <button @click="publish" class="bg-sky-600 text-white px-2 py-1 rounded">Ok</button>
           </div>
         </div>
       </v-card>

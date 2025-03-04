@@ -30,9 +30,9 @@
       data.forEach(el => {
         if(categoriesArr.filter(sel => sel.name === el.category.name).length === 0) {
           if(el.category.name === 'Plucked Instrument') {
-            categoriesArr.push({name: el.category.name, src : new URL(`@/assets/images/pc_main_acoustic_guitars_na_sp.jpg`, import.meta.url).href})
+            categoriesArr.push({name: el.category.name, src : new URL(`@/assets/images/chitarra_sceltastrum.jpg`, import.meta.url).href})
           } else if(el.category.name === 'Bowed String Instrument / Bow') {
-            categoriesArr.push({name: el.category.name, src : new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href})
+            categoriesArr.push({name: el.category.name, src : new URL(`@/assets/images/Violino_sceltastrum.jpg`, import.meta.url).href})
           }
         }
       })

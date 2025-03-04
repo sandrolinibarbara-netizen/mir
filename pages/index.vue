@@ -88,7 +88,7 @@ function prevPage() {
 </script>
 <template>
   <section class="h-screen w-screen relative text-center">
-    <img class="absolute z-0 object-cover object-center h-screen w-screen" src="@/assets/images/da465aa15acdd84de8687aa450df1300.jpeg" alt="hero-violin"/>
+    <img class="absolute z-0 object-cover object-center h-screen w-screen" src="@/assets/images/foto_copertina_mir_.webp" alt="hero-violin"/>
     <div class="relative z-10 w-full" style="top:55%; transform:translateY(-55%);">
     <h1 class="flex flex-col justify-center align-center">
       <span class="inline-block font-italic text-h-orange text-9xlb font-extralight"><em>Welcome</em></span>
@@ -106,7 +106,7 @@ function prevPage() {
           to create a globally-tiered archive of tools under the guidance of industry experts to create
           the largest digital archive from past to future</p>
         <div class="w-full min-[940px]:w-fit text-end">
-          <ButtonCta to="/signup" content="Sign up now &rarr;" color="braun"/>
+          <ButtonCta to="/signup" content="Sign up now &rarr;" color="braun" :stay=true />
         </div>
       </div>
       <div v-if="status === 'pending'" class="w-3/5 h-full flex gap-12 align-center">Loading...</div>

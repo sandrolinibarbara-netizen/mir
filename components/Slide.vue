@@ -4,7 +4,7 @@
   const props = defineProps({
     image: {
       type: String,
-      default: '2d5ca0c0467c033d141ad9d33b071e21.jpeg'
+      default: '2d5ca0c0467c033d141ad9d33b071e21.jpg'
     },
     class: {
       type: String,
@@ -25,7 +25,7 @@
 
   })
 
-  const glob = import.meta.glob('@/assets/images/*.jpeg', {eager:true});
+  const glob = import.meta.glob('@/assets/images/*.jpg', {eager:true});
   const images = Object.fromEntries(
       Object.entries(glob).map(([key, value]) => [filename(key), value.default])
   )

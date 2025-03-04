@@ -23,6 +23,8 @@ const buttonText = computed(() => {
 const link = computed(() => {
   if(!currentUser.value.id) {
     return '/login'
+  } else if(currentUser.value.id && currentUser.value.role){
+    return '/personal-area/profile/' + currentUser.value.id
   } else {
     return '/subscription/' + currentUser.value.id
   }
@@ -87,7 +89,7 @@ const link = computed(() => {
         </li>
       </ul>
       <div v-if="!selectable" class="text-end w-full">
-        <ButtonCta :to="`${link}`" class="text-small" :content="buttonText" color="braun" :border="true"/>
+        <ButtonCta :to="`${link}`" class="text-small" :content="buttonText" color="braun" :border="true" :stay=true />
       </div>
     </div>
   </div>

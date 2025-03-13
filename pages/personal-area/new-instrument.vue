@@ -548,7 +548,8 @@
           <v-card>
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Instrument type</v-card-title>
             <div class="flex align-center gap-8 p-6">
-              <img class="rounded w-[50px] h-[50px] object-cover" alt="instrument-pic" src="@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp"/>
+              <img v-if="selectedCategory === 'Plucked Instrument'" class="rounded w-[50px] h-[50px] object-cover" alt="instrument-pic" src="@/assets/images/chitarra_sceltastrum.jpg"/>
+              <img v-else class="rounded w-[50px] h-[50px] object-cover" alt="instrument-pic" src="@/assets/images/violino-arco.webp"/>
               <p>{{selectedType}}</p>
             </div>
           </v-card>

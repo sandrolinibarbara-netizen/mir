@@ -51,21 +51,15 @@ const link = computed(() => {
   })
 
   const bulletPoints = [
-    'Clarity of goals guides actions',
-    'Organization optimizes resources',
-    'Efficiency through clear task assignments',
-    'Risk identification for proactive management',
-    'Resource allocation reduces waste',
-    'Coordination fosters teamwork',
-    'Progress measurement allows for adjustments',
-    'Flexibility to adapt to changes',
-    'Motivation from clear direction',
-    'Increased likelihood of success'
+    'Ability to browse the portal without any limitations',
+    'You may take advantage of the fee-based services offered by MIR',
+    'Once enabled, you will be able to enter instruments within the limits of the stipulated conditions',
+    'May apply for TAGs to be included in instruments or within insurance certificates',
   ]
 </script>
 
 <template>
-  <div :class="`rounded ${selectable ? 'w-full' : 'min-[940px]:w-[calc(33%-1rem)] w-[90%]'} bg-white`" style="border: #61524C solid 1px">
+  <div :class="`rounded ${selectable ? 'w-full' : 'min-[1021px]:w-[calc(33%-1rem)] w-[90%]'} bg-white`" style="border: #61524C solid 1px">
     <div :class="`${color} rounded-t-[5px] p-4`">
       <h4 class="text-0.5xl text-menu font-italic">{{name}}</h4>
     </div>
@@ -81,7 +75,9 @@ const link = computed(() => {
       <ul class="py-6">
         <li v-for="n in props.checked" :key="n" class="text-sm text-slate-950 flex gap-2 text-start">
           <Check width="24px" height="24px" class="pb-1"/>
-          {{bulletPoints[n-1]}}
+          <span class="w-[470px] inline-block">
+            {{bulletPoints[n-1]}}
+          </span>
         </li>
         <li v-for="n in notChecked" :key="n" class="text-inactive text-sm line-through flex gap-2 text-start">
           <Minus width="24px" height="24px" class="pb-1"/>

@@ -153,14 +153,12 @@ function prevPage() {
 
   <section ref="sectionFive" class="bg-chocolate pt-32 pb-16 slide">
     <div class="w-[90vw] m-auto align-center justify-center">
-      <Slide order="min-[1200px]:flex-row" :section="sectionFiveSlide" animation="animate-slideInRev">
-        <p v-on:animationend="removeClass($event)" :class="`${sectionFiveSlide ? 'animate-slideIn' : ''} opacity-nope min-[1200px]:w-2/4 w-[90%] font-regular text-menu text-1.5xl`">
+        <p v-on:animationend="removeClass($event)" :class="`${sectionFiveSlide ? 'animate-slideIn' : ''} opacity-nope font-regular text-menu text-1.5xl`">
           From many years, the question of the identification and the authenticity of the musical instruments – especially the ones of recent construction - in the word of lutherie has become ever more pressing.<br/>
           M.I.R. S.r.l. has been created in order to share differences experiences in the world of lutherie, with the common aim to offer the professional insiders – and all the other subjects, that it need – the essential information to identify a specific musical instrument in the most definitive and incontestable way, through information provided from the same luthiers.<br/>
           Luthiers and collectors can register the instruments directly, through high-definition images complete with every historical and technical information. Then the platform will assign them an ID-Code. This unique code will be used from the manufacturer in order to identify the instrument more specifically.<br/>
           Our task is to verify the identity of the subject who registers the instruments in the platform – he will be the one who can guarantee the authorship, the origin and the manufacture of the instruments. No one else except the manufacturer can register information about the instrument.
         </p>
-      </Slide>
     </div>
   </section>
 
@@ -172,9 +170,9 @@ function prevPage() {
         Praesent rhoncus metus porta sagittis lacinia. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
       </p>
       <div class="flex w-full justify-center gap-4 pt-16 flex-wrap">
-        <SubPlan name="Visitor" :price=20 :checked=4 :month="true"/>
-        <SubPlan name="Instrument Maker" :price=120 :checked=8 />
-        <SubPlan name="Collector" :price=120 :checked=10 />
+        <SubPlan name="Visitor" :price=20 :checked=2 :month="true"/>
+        <SubPlan name="Instrument Maker" :price=120 :checked=4 />
+        <SubPlan name="Collector" :price=120 :checked=4 />
       </div>
     </div>
   </section>

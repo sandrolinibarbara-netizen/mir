@@ -32,7 +32,7 @@
           if(el.category.name === 'Plucked Instrument') {
             categoriesArr.push({name: el.category.name, src : new URL(`@/assets/images/chitarra_sceltastrum.jpg`, import.meta.url).href})
           } else if(el.category.name === 'Bowed String Instrument / Bow') {
-            categoriesArr.push({name: el.category.name, src : new URL(`@/assets/images/Violino_sceltastrum.jpg`, import.meta.url).href})
+            categoriesArr.push({name: el.category.name, src : new URL(`@/assets/images/violino-arco.webp`, import.meta.url).href})
           }
         }
       })
@@ -429,7 +429,7 @@
               <p>{{category.name}}</p>
           </div>
         </div>
-        <v-select v-if="selectedCategory !== ''" v-model="selectedType" :items="typesList" :disabled="typesList.length === 0" class="w-[200px]" @update:modelValue="addType"></v-select>
+        <v-select v-if="selectedCategory !== ''" v-model="selectedType" :items="typesList" :disabled="typesList.length === 0" class="w-[250px]" @update:modelValue="addType" label="Select an instrument"></v-select>
       </div>
     </template>
     <template v-slot:item.2>

@@ -21,11 +21,18 @@
     animation: {
       type: String,
       default: undefined
+    },
+    slideshow: {
+      type: Boolean,
+      default: false
+    },
+    bigImage: {
+      type: Boolean,
+      default: false
     }
-
   })
 
-  const glob = import.meta.glob('@/assets/images/*.jpg', {eager:true});
+  const glob = import.meta.glob('@/assets/images/*', {eager:true});
   const images = Object.fromEntries(
       Object.entries(glob).map(([key, value]) => [filename(key), value.default])
   )
@@ -37,7 +44,29 @@
 <template>
   <div :class="`flex flex-col w-full h-full align-center justify-center gap-20 ${props.order}`">
    <slot/>
-    <img v-on:animationend="removeClass($event)" :class="`${section ? animation : ''} opacity-nope pic ${props.class}`" :src="images[`${imageName}`]" alt="violin-lab"/>
+    <v-carousel v-if="slideshow" v-on:animationend="removeClass($event)" :class="`${section ? animation : ''} opacity-nope pic text-center ${props.class}`"
+    :hide-delimiters="true">
+      <v-carousel-item
+          src="/_nuxt/assets/images/00.webp"
+          cover
+      ></v-carousel-item>
+
+      <v-carousel-item
+          src="/_nuxt/assets/images/01.webp"
+          cover
+      ></v-carousel-item>
+
+      <v-carousel-item
+          src="/_nuxt/assets/images/02.webp"
+          cover
+      ></v-carousel-item>
+
+      <v-carousel-item
+          src="/_nuxt/assets/images/03.webp"
+          cover
+      ></v-carousel-item>
+    </v-carousel>
+    <img v-else v-on:animationend="removeClass($event)" :class="`${section ? animation : ''} opacity-nope ${bigImage ? 'bigPic' : 'pic'} ${props.class}`" :src="images[`${imageName}`]" alt="violin-lab"/>
   </div>
 </template>
 
@@ -48,8 +77,11 @@
   object-fit: cover;
   object-position: center;
 }
+.bigPic {
+  width: 100%;
+}
 @media all and (min-width:1200px) {
-  .pic {
+  .pic, .bigPic {
     width: 50%;
     height: auto;
   }

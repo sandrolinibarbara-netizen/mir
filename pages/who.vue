@@ -47,8 +47,8 @@ useIntersectionObserver(
   </section>
 
   <section class="bg-chocolate py-16">
-    <div ref="sectionTwo" class="w-[90vw] min-h-[70vh] m-auto align-center justify-center">
-      <Slide :section="sectionTwoSlide" image="62d7d3c08a8bbf182da700535aa19b0e.jpg" class="h-[85%] rounded" order="min-[1200px]:flex-row-reverse" animation="animate-slideIn">
+    <div ref="sectionTwo" class="w-[90vw] min-h-[70vh] m-auto flex align-center justify-center">
+      <Slide :slideshow=true :section="sectionTwoSlide" image="62d7d3c08a8bbf182da700535aa19b0e.jpg" class="h-[85%] rounded" order="min-[1200px]:flex-row-reverse" animation="animate-slideIn">
         <div v-on:animationend="removeClass($event)" :class="`${sectionTwoSlide ? 'animate-slideInTop' : ''} opacity-nope min-[1200px]:w-2/4 w-full`">
           <H2 title-italic="What " title-reg="we do" class="pt-8 pb-12" color-italic="menu" color-reg="menu" :thin='true'/>
             <p class="font-regular text-lg text-white">
@@ -65,13 +65,20 @@ useIntersectionObserver(
   </section>
 
   <section class="bg-web-back py-16 text-center">
-    <div class="w-[90vw] min-h-[70vh] m-auto align-center justify-center">
-      <Slide ref="sectionThree" text-align="left" :section="sectionThreeSlide" image="violino_tag.jpg" class="h-[85%] rounded" order="min-[1200px]:flex-row-reverse" animation="animate-slideIn">
+    <div class="w-[90vw] min-h-[70vh] m-auto flex align-center justify-center">
+      <Slide ref="sectionThree" text-align="left" :section="sectionThreeSlide" image="file-tag_def_ridimensione_.webp" class="h-[85%] rounded" order="min-[1200px]:flex-row-reverse" animation="animate-slideIn" :big-image="true">
         <div class="min-[1200px]:w-3/4 w-full text-left">
-          <p class="mb-4">As a further protection service, MIR is pleased to offer a technology which is able to verify with complete independence the authenticity and the history of any musical instrument of the portal through an Anti-Counterfeiting TAG. Without downloading any applications, the TAG will be read by a smartphone or a tablet and it will be possible to be connected to the portal.
-            Through the additional payment service of Anti-Counterfeiting TAGs it is possible to ensure the retention of data on a long-term basis.
+          <p class="mb-8">
+            Musical Instrument Register aims at creating a protection service for the present and the future,
+            providing necessary information to identify clearly and unambiguously a handcrafted contemporary
+            musical instrument through information provided by the makers themselves. The musical instruments
+            will be verified through certificates produced by the authors and/or a unique code provided by MIR.
           </p>
-          <p class="mb-4">MIR is also available in order to provide the following services:</p>
+          <ButtonCta content="What is a tag? &rarr;" color="braun" to="/tag" :stay=true />
+<!--          <p class="mb-4">As a further protection service, MIR is pleased to offer a technology which is able to verify with complete independence the authenticity and the history of any musical instrument of the portal through an Anti-Counterfeiting TAG. Without downloading any applications, the TAG will be read by a smartphone or a tablet and it will be possible to be connected to the portal.-->
+<!--            Through the additional payment service of Anti-Counterfeiting TAGs it is possible to ensure the retention of data on a long-term basis.-->
+<!--          </p>-->
+          <p class="mt-16 mb-4">MIR is also available in order to provide the following services:</p>
           <NumberedList :section="sectionThreeSlide" animation="animate-slideInRev" number="01"
                         content="Cataloguing service for private and public collections with the possibility to provide evaluations, estimations, pictures of instruments of all kinds"/>
           <NumberedList :section="sectionThreeSlide" animation="animate-slideInRevMoreDelay" number="02"

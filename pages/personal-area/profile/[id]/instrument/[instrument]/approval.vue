@@ -84,13 +84,7 @@ const toggleModalPic = (i:number) => {
 
 async function submitUpdates() {
   submittingUpdates.value = 'sending';
-
-  updatedData.value.forEach(el => {
-    if(el.column === 'size') {
-      const sizesArr = el.value.split("x");
-      el.value = {width: sizesArr[0], height: sizesArr[1], depth: sizesArr[2]}
-    }
-  })
+  console.log(updatedData.value)
 
   await userStore.updateInstrument(
       instrumentId,
@@ -318,9 +312,9 @@ function toggleModal() {
             <td class="row-name px-3 w-[200px]">Name</td>
             <td class="py-3"><input class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef.name" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
-          <tr v-if="instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass'" class="row flex flex-col min-[600px]:flex-row align-start">
+          <tr v-if="instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass' || instrument.type.name === 'Bow'" class="row flex flex-col min-[600px]:flex-row align-start">
             <td class="row-name px-3 w-[200px]">Year of Construction</td>
-            <td class="py-3"><input class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef.yearOfConstruction" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
+            <td class="py-3"><input disabled class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef.yearOfConstruction" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr v-else class="row flex flex-col min-[600px]:flex-row align-start">
             <td class="row-name px-3 w-[200px]">Year</td>
@@ -335,7 +329,18 @@ function toggleModal() {
                   || (instrument.type.name === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
                 "> (mm)</span>
               </td>
-              <td class="py-3"><input class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef[key[0]]" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
+              <td class="py-3"><input :type="`${((instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass')
+                  && (key[0] !== 'name' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
+                  || (instrument.type.name === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
+                  ? 'number' : 'text'}`"
+                  @keydown="(e) => {
+                    ((instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass')
+                  && (key[0] !== 'name' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
+                  || (instrument.type.name === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
+                  ? ['e', 'E', '+', '-'].includes(e.key) && e.preventDefault()
+                  : null
+                  }"
+                  class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef[key[0]]" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
             </tr>
           <tr class="row flex flex-col min-[600px]:flex-row align-start">
             <td class="row-name px-3 w-[200px]">Info</td>

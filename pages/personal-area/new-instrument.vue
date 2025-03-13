@@ -200,6 +200,7 @@
     type: ''
   });
   const bow = ref<Bow>({
+    'year-of-construction': '',
     stick: '',
     'length-of-stick': '',
     frog: '',
@@ -319,11 +320,11 @@
     instrumentMap.delete('instrumentAudios');
     instrumentMap.delete('instrumentLinks');
     instrumentMap.delete('type');
-    console.log(instrumentMap)
     return instrumentMap;
   }
 
   function addPic(e) {
+    clearError();
     const picsFilesPosition = Number(e.target.id.split('-')[1]);
     const [file] = e.target.files;
     console.log(file)
@@ -335,6 +336,7 @@
   }
 
   function addMultiPic(e) {
+    clearError();
     const input = document.getElementById('pic-' + Number(e.target.id.split('-')[1]));
     if(picsFiles.value.length >= 6 || input.files.length > 6 || picsFiles.value.length + input.files.length > 6) {
       errorMessage.value = 'Only 6 images per instrument are allowed.';
@@ -385,10 +387,27 @@
   async function submit() {
     disableButton.value = true;
 
-    if(currentUser.value.role === 'Constructor') {
+    if(chosenType().name === '') {
+      errorMessage.value = 'You must provide a name for the instrument.';
+      disableButton.value = false;
+      return;
+    }
+    if(!picsFiles.value[0]) {
+      errorMessage.value = 'You must provide at least one picture.';
+      disableButton.value = false;
+      return;
+    }
+    if(chosenType().year === '' && chosenType()['year-of-construction'] === '') {
+      errorMessage.value = 'You must provide the instrument\'s year of construction.';
+      disableButton.value = false;
+      return;
+    }
+
+    if(currentUser.value.role === 'Constructor' && (selectedType.value === 'Violin' || selectedType.value === 'Viola' || selectedType.value === 'Cello' || selectedType.value === 'Double Bass')) {
+      const bowedInstruments = userData.value.instruments.filter(el => el.type.name === ('Violin' || 'Viola' || 'Cello' || 'Double Bass'));
       const instrumentYears: number[] = [];
-      const yearsCount = {}
-      userData.value.instruments.forEach(el => instrumentYears.push(el.year));
+      const yearsCount = {};
+      bowedInstruments.forEach(el => instrumentYears.push(el.yearOfConstruction));
       instrumentYears.forEach(el => {
         if (!yearsCount[el]) {
           yearsCount[el] = 1
@@ -396,12 +415,32 @@
           yearsCount[el]++
         }
       })
+
       const map = new Map(Object.entries(yearsCount));
-      console.log(userData.value)
-      console.log(map)
       for (let [key, value] of map.entries()) {
-        if(chosenType().year === key && value as number > 9) {
-          errorMessage.value = 'You have already uploaded 10 instruments for the year ' + key + '.'
+        if(chosenType()['year-of-construction'] === key && value as number > 9) {
+          errorMessage.value = 'You have already uploaded 10 bowed instruments for the year ' + key + '.'
+          return;
+        }
+      }
+    }
+    if(currentUser.value.role === 'Constructor' && selectedType.value === 'Bow') {
+      const bows = userData.value.instruments.filter(el => el.type.name === 'Bow');
+      const instrumentYears: number[] = [];
+      const yearsCount = {};
+      bows.forEach(el => instrumentYears.push(el.yearOfConstruction));
+      instrumentYears.forEach(el => {
+        if (!yearsCount[el]) {
+          yearsCount[el] = 1
+        } else {
+          yearsCount[el]++
+        }
+      })
+
+      const map = new Map(Object.entries(yearsCount));
+      for (let [key, value] of map.entries()) {
+        if(chosenType()['year-of-construction'] === key && value as number > 79) {
+          errorMessage.value = 'You have already uploaded 80 bows for the year ' + key + '.'
           return;
         }
       }
@@ -468,7 +507,18 @@
                   || (selectedType === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
                 "> (mm)</span>
               </span>
-              <input :id="key" type="text" class="rounded bg-white p-2" v-model="chosenType()[key[0]]" @input="clearError"/>
+              <input :id="key" :type="`${((selectedType === 'Violin' || selectedType === 'Viola' || selectedType === 'Cello' || selectedType === 'Double Bass')
+                  && (key[0] !== 'name' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
+                  || (selectedType === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes' || key[0] === 'year-of-construction'))
+                  || ((selectedType === 'Electric Guitar' || selectedType === 'Acoustic Guitar') && key[0] === 'year')
+                  ? 'number' : 'text'}`" class="rounded bg-white p-2" v-model="chosenType()[key[0]]" @keydown="(e) => {
+                    ((selectedType === 'Violin' || selectedType === 'Viola' || selectedType === 'Cello' || selectedType === 'Double Bass')
+                  && (key[0] !== 'name' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
+                  || (selectedType === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes' || key[0] === 'year-of-construction'))
+                  || ((selectedType === 'Electric Guitar' || selectedType === 'Acoustic Guitar') && key[0] === 'year')
+                  ? ['e', 'E', '+', '-'].includes(e.key) && e.preventDefault()
+                  : null
+                  }" @input="clearError"/>
             </label>
           </div>
             <label v-if="selectedType" for="bio" class="flex flex-col gap-1 w-full">Info

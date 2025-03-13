@@ -111,6 +111,7 @@ export type AcousticGuitar = {
 }
 
 export type Bow = {
+    'year-of-construction': string,
     stick: string,
     'length-of-stick': string,
     frog: string,

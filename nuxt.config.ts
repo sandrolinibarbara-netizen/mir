@@ -181,8 +181,10 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    appId: process.env.APP_ID,
-    jsKey: process.env.JS_KEY
+    public: {
+      appId: process.env.NUXT_PUBLIC_APP_ID,
+      jsKey: process.env.NUXT_PUBLIC_JS_KEY
+    }
   },
 
   ssr: true,

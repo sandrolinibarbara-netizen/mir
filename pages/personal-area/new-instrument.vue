@@ -454,7 +454,9 @@
 </script>
 
 <template>
-  <div v-if="status === 'pending'"> Loading...</div>
+  <div v-if="status === 'pending'" class="text-9xl text-h-orange flex align-center justify-center pt-32 font-regular">
+    <Loader/>
+  </div>
   <v-stepper v-else editable v-model="selectedStepper" :items="['Instrument type', 'Data and photo', 'Video links', 'Audio files', 'Recap']" bg-color="#EFEFEF" class="w-[100%] m-auto py-12 large">
     <template v-slot:item.1>
       <div class="flex flex-col align-center justify-center gap-8">

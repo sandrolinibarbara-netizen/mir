@@ -53,19 +53,20 @@ export default defineEventHandler(async (event) => {
             }));
             const actions = await queryActions.find();
 
-            await socialMedia.destroyAll({useMasterKey:true});
-            await oldSubs.destroyAll({useMasterKey:true});
-            await sub.destroyAll({useMasterKey:true});
-            await instruments.destroyAll({useMasterKey:true});
-            await instrumentsMedia.destroyAll({useMasterKey:true});
-            await actions.destroyAll({useMasterKey:true});
+            if(socialMedia.length > 0) await Parse.Object.destroyAll(socialMedia, {useMasterKey:true});
+            if(oldSubs.length > 0) await Parse.Object.destroyAll(oldSubs, {useMasterKey:true});
+            if(sub.length > 0) await Parse.Object.destroyAll(sub, {useMasterKey:true});
+            if(instruments.length > 0) await Parse.Object.destroyAll(instruments, {useMasterKey:true});
+            if(instrumentsMedia.length > 0) await Parse.Object.destroyAll(instrumentsMedia, {useMasterKey:true});
+            if(actions.length > 0) await Parse.Object.destroyAll(actions, {useMasterKey:true});
         }
 
         const Session = Parse.Object.extend('_Session');
         const querySession = new Parse.Query(Session);
         querySession.equalTo('user', {className: "_User", objectId: body.userId, __type: "Pointer"})
-        const session = await querySession.first({useMasterKey:true});
-        await session.destroy({useMasterKey:true});
+        const session = await querySession.find({useMasterKey:true});
+
+        if(session.length > 0) await Parse.Object.destroyAll(session, {useMasterKey:true});
         return await user.destroy({useMasterKey:true});
 
     } catch(error: any) {

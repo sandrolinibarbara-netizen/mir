@@ -167,7 +167,7 @@
 <template>
   <Slideshow :data=userData type='user' ref="slideshow"/>
   <section>
-    <div v-if="isLoading === true">Loading...</div>
+    <div v-if="isLoading === true"><Loader/></div>
     <div v-else class="flex flex-col gap-4 py-16">
       <h3 class="font-regular text-3xl pb-4 pl-2">USER PROFILE</h3>
       <v-card class="w-full px-8 py-8 font-regular">
@@ -328,7 +328,7 @@
           </v-tabs-window-item>
           <v-tabs-window-item :value=3>
             <v-card title="Subscription">
-              <div v-if="isLoading === true">Loading...</div>
+              <div v-if="isLoading === true"><Loader/></div>
               <v-data-table v-else
                             width="100%"
                             :items-per-page=10

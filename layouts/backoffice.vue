@@ -56,14 +56,14 @@
       </NuxtLink>
       <aside v-if="(showMenu && windowWidth < 1160) || windowWidth >= 1160" :class="`menu-links p-4 fixed min-[1160px]:static rounded-b ${colorMenu} top-16 right-0 min-[1160px]:top-0`">
         <div v-if="currentUser.role === 'Admin'" class="flex flex-col w-[240px] min-[1160px]:w-auto">
-          <MenuLinkBack to="/" content="Tutorial" :color=currentUser.role />
+          <MenuLinkBack to="/personal-area/tutorial" content="Tutorial" :color=currentUser.role />
           <MenuLinkBack to="/personal-area/users" content="Users" :color=currentUser.role />
           <MenuLinkBack to="/personal-area/instruments-requests" content="Instrument requests" :color=currentUser.role />
           <MenuLinkBack to="/personal-area/top-instruments" content="Top instruments" :color=currentUser.role />
           <MenuLinkBack :onclick="userStore.logout" content="Logout" :color=currentUser.role />
         </div>
         <div v-else-if="currentUser.role === 'Constructor' || currentUser.role === 'Collector' || currentUser.role === 'Visitor'" class="flex flex-col">
-          <MenuLinkBack to="/" content="Tutorial" :color=currentUser.role />
+          <MenuLinkBack to="/personal-area/tutorial" content="Tutorial" :color=currentUser.role />
           <MenuLinkBack :to="`/personal-area/profile/${currentUser.id}`" content="Profile" :color=currentUser.role />
           <MenuLinkBack :onclick="() => showModal = true" content="Logout" :color=currentUser.role />
         </div>

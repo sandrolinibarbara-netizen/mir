@@ -159,7 +159,7 @@ async function publish() {
               <tr>
                 <td class="px-6 w-[150px] min-[600px]:w-[240px]">Images</td>
                 <td class="flex gap-2 py-4">
-                  <p v-if="mediaStatus === 'pending'">Loading...</p>
+                  <p v-if="mediaStatus === 'pending'"><Loader/></p>
                   <div v-else class="flex gap-2 relative">
                     <button v-if="pics.length > 0" v-for="(img, i) in pics" :key="img.name" @click="toggleModal(i)">
                       <img class="h-12 w-12 object-cover rounded" :src="img.file.url" :alt="img.name"/>
@@ -197,7 +197,7 @@ async function publish() {
           <v-card class="mb-4">
             <v-card-title class="px-4 py-4 relative" style="border-bottom: #0f172a solid 1px">Video links</v-card-title>
             <v-card-item>
-              <div v-if="mediaStatus === 'pending'">Loading...</div>
+              <div v-if="mediaStatus === 'pending'"><Loader/></div>
               <ul v-else>
                 <li v-if="links.length === 0">No links were uploaded for this instrument</li>
                 <li v-else v-for="link in links" :key="link.name" class="flex gap-8 py-2">
@@ -209,7 +209,7 @@ async function publish() {
           <v-card>
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Audio files</v-card-title>
             <v-card-item>
-              <div v-if="mediaStatus === 'pending'">Loading...</div>
+              <div v-if="mediaStatus === 'pending'"><Loader/></div>
               <ul v-else>
                   <li v-if="audios.length === 0">No audio files were uploaded for this instrument</li>
                   <li v-else v-for="audio in audios" :key="audio.file.name" class="audios flex flex-col min-[640px]:flex-row gap-4 py-2 align-start">
@@ -223,7 +223,7 @@ async function publish() {
 
         <v-tabs-window-item :value=2>
           <v-card title="Approval process">
-            <div v-if="approvalStatus === 'pending'">Loading...</div>
+            <div v-if="approvalStatus === 'pending'"><Loader/></div>
             <div v-else>
               <ul class="p-4">
                 <li v-for="(step, i) in approval" :key="step.actions[0].action.name + i">

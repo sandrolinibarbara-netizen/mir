@@ -29,7 +29,7 @@ async function goTo() {
 <template>
 
   <section class="w-screen h-screen flex align-center justify-center">
-    <div v-if="isLoading === true">Loading...</div>
+    <div v-if="isLoading === true"><Loader/></div>
     <div v-else class="w-[90%] p-7 flex gap-8 justify-between bg-white rounded">
       <div class="w-[49.9%]">
         <img class="mb-4" alt="stripe" src="@/assets/images/stripe.png"/>

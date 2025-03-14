@@ -58,7 +58,7 @@ onMounted(() => {
 <template>
   <Slideshow :data=pics type='instrument' ref="slideshow"/>
   <section>
-    <div v-if="status === 'pending'" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
+    <div v-if="status === 'pending'" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular"><Loader/></div>
     <div v-else class="w-[85vw] m-auto pt-16 pb-16">
       <div class="w-full mt-8 relative z-50">
         <BackButton content="Back" :back="true"/>

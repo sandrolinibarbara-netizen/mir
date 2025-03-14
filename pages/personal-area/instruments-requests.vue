@@ -29,7 +29,9 @@ const headers = [
 <template>
   <div class="flex flex-col gap-4 py-16">
     <h3 class="font-regular text-3xl pb-4 pl-2">INSTRUMENTS REQUESTS</h3>
-    <div v-if="status === 'pending'">Loading...</div>
+    <div v-if="status === 'pending'" class="text-9xl text-h-orange flex align-center justify-center pt-32 font-regular">
+      <Loader/>
+    </div>
     <div v-else>
       <div class="rounded-t pb-16">
           <v-data-table :items="instruments" :headers="headers">

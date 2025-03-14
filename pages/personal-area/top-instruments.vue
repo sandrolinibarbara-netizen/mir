@@ -79,12 +79,14 @@ function resetFilters() {
 <template>
   <div class="flex flex-col gap-4 py-16">
     <h3 class="font-regular text-3xl pb-4 pl-2">TOP INSTRUMENTS</h3>
-    <div v-if="status === 'pending'">Loading...</div>
+    <div v-if="status === 'pending'" class="text-9xl text-h-orange flex align-center justify-center pt-32 font-regular">
+      <Loader/>
+    </div>
     <div v-else>
       <v-card class="mb-4" title="Choose instruments">
         <v-card-item class="pt-0">
           <div class="w-full flex gap-2 flex-wrap">
-            <button @click="findType($event)" :value="type" v-for="type in types" :key="type" class="pt-2 rounded px-2 py-1 bg-backoffice-admin text-white">{{type}}</button>
+            <button @click="findType($event)" :value="type" v-for="type in types" :key="type" class="rounded px-2 py-1 bg-[#3f4254] text-white">{{type}}</button>
           </div>
           <div class="w-full text-end">
             <button @click="resetFilters" class="rounded px-2 py-1 text-backoffice-admin text-sm mt-2" style="border: #060922 solid 1px">Reset filters</button>

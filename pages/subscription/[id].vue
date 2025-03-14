@@ -9,21 +9,21 @@ definePageMeta({
       value: '1',
       name: 'Visitor',
       price: 20,
-      checked: 4,
+      checked: 2,
       color: 'visitor'
     },
     {
       value: '2',
       name: 'Instrument Maker',
       price: 120,
-      checked: 8,
+      checked: 4,
       color: 'h-orange'
     },
     {
       value: '3',
       name: 'Collector',
       price: 120,
-      checked: 10,
+      checked: 4,
       color: 'braun'
     }
   ]
@@ -123,14 +123,14 @@ definePageMeta({
     <template v-slot:item.1>
       <div class="flex flex-col align-center justify-center gap-8">
         <H2 title-italic="Choose your" title-reg="subscription" class="pt-8 pb-12" color-italic="slate-950" color-reg="slate-950" :thin='true'/>
-        <div class="flex align-center justify-center w-full gap-4">
-          <button :value="`${plans[0].value}`" @click="selectPlan" :class="`rounded text-start ${selectedPlan.value === 1 ? 'active' : ''}`">
+        <div class="flex flex-column align-center justify-center w-full gap-4">
+          <button class="w-full max-w-[700px]" :value="`${plans[0].value}`" @click="selectPlan" :class="`rounded text-start ${selectedPlan.value === 1 ? 'active' : ''}`">
             <SubPlan :name="`${plans[0].name}`" :price=plans[0].price :checked=plans[0].checked selectable :month="true"/>
           </button>
-          <button :value="`${plans[1].value}`" @click="selectPlan" :class="`rounded text-start ${selectedPlan.value === 2 ? 'active' : ''}`">
+          <button class="w-full max-w-[700px]" :value="`${plans[1].value}`" @click="selectPlan" :class="`rounded text-start ${selectedPlan.value === 2 ? 'active' : ''}`">
             <SubPlan :name="`${plans[1].name}`" :price=plans[1].price :checked=plans[1].checked selectable/>
           </button>
-          <button :value="`${plans[2].value}`" @click="selectPlan" :class="`rounded text-start ${selectedPlan.value === 3 ? 'active' : ''}`">
+          <button class="w-full max-w-[700px]" :value="`${plans[2].value}`" @click="selectPlan" :class="`rounded text-start ${selectedPlan.value === 3 ? 'active' : ''}`">
             <SubPlan :name="`${plans[2].name}`" :price=plans[2].price :checked=plans[2].checked selectable/>
           </button>
         </div>

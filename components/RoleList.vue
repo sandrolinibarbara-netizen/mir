@@ -80,7 +80,7 @@ function reset() {
 </script>
 
 <template>
-    <div v-if="isLoading === true" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
+    <div v-if="isLoading === true" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular"><Loader/></div>
     <ListPage v-else :title="title" :data=displayed :color="`${color}`" :user="props.role" v-model="search">
       <template v-slot:searchBar>
         <form @submit.prevent="rolesStore.contains(search)" class="min-[1000px]:w-full w-[98%] flex gap-2 align-center bg-white rounded p-2 mb-1">
@@ -88,7 +88,7 @@ function reset() {
           <input class="w-full" type="text" placeholder="Search..." v-model="search"/>
         </form>
       </template>
-      <div v-if="!windowWidth">Loading...</div>
+      <div v-if="!windowWidth"><Loader/></div>
       <div v-else class="w-[98%] min-[1000px]:w-1/3">
         <Accordion v-if="windowWidth < 1000" question="Filters" icon="filter" item-classes="bg-white min-[1000px]:bg-transparent text-md mb-12 rounded bg-white text-gray-400">
           <div class="filters-box w-full rounded p-4">

@@ -310,7 +310,7 @@ function confirmDeletion(id:string, user:string) {
         </v-tabs-window-item>
         <v-tabs-window-item :value=3>
           <v-card title="Subscription">
-            <div v-if="isLoading === true">Loading...</div>
+            <div v-if="isLoading === true"><Loader/></div>
             <v-data-table v-else
                 width="100%"
                 :items-per-page=10

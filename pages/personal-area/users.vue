@@ -11,15 +11,16 @@ const {isLoading, users, errorMessage} = storeToRefs(allUsersStore);
 const itemsPerPage = ref(10);
 
 
-allUsersStore.fetchAllUsers()
+allUsersStore.fetchAllUsers();
+
 
 const headers = [
   {title: '', key: 'avatar'},
   {title: 'Name', key: 'fullName', value: (data:any) => {
     if(data.type === 'Collector') {
-      return `${data.user.company}`
+      return `${data.userInfo.company}`
     } else {
-      return `${data.user.name + " " + data.user.lastname}`
+      return `${data.userInfo.name + " " + data.userInfo.lastname}`
     }
     }},
   {title: 'Subscription', key:'subName', value: (data:any) => {
@@ -30,7 +31,7 @@ const headers = [
     }},
   {title: 'Subscription status', key: "subStatus"},
   {title: 'Created', key: 'createdAt', value: (data:any) => {
-    const date = useDateFormat(data.user.createdAt, 'DD/MM/YYYY');
+    const date = useDateFormat(data.userInfo.createdAt, 'DD/MM/YYYY');
     return date.value
     }},
   {title: 'Instruments status', key: 'status'},
@@ -52,7 +53,9 @@ function status(data:any) {
 
   <div class="flex flex-col gap-4 py-16">
     <h3 class="font-regular text-3xl pb-4 pl-2">USERS LIST</h3>
-    <div v-if="isLoading === true">Loading...</div>
+    <div v-if="isLoading === true" class="text-9xl text-h-orange flex align-center justify-center pt-32 font-regular">
+      <Loader/>
+    </div>
     <div v-else class="rounded pb-16">
         <v-data-table
             width="100%"
@@ -61,7 +64,7 @@ function status(data:any) {
             :items="users">
           <template v-slot:item.avatar="{item}">
             <div class="w-[50px] h-[50px] my-2">
-              <img class="w-[50px] h-[50px] rounded object-cover" :src="item.user.avatar.url" :alt="item.user.avatar.name"/>
+              <img class="w-[50px] h-[50px] rounded object-cover" :src="item.userInfo.avatar.url" :alt="item.userInfo.avatar.name"/>
             </div>
           </template>
           <template v-slot:item.status="{item}">
@@ -86,7 +89,7 @@ function status(data:any) {
           </template>
         <template v-slot:item.actions="{item}">
             <div>
-              <NuxtLink :to="`/personal-area/user/${item.user.objectId}`">
+              <NuxtLink :to="`/personal-area/user/${item.userInfo.objectId}`">
                 <v-chip>
                   &rarr;
                 </v-chip>

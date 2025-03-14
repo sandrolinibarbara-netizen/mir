@@ -97,7 +97,7 @@ function downloadPic(picName:string, url:string) {
 <template>
   <Slideshow :data=instrument.media.pics type='instrument' ref="slideshow"/>
   <div class="flex flex-col gap-4 py-16 relative">
-    <div v-if="isLoading === true">Loading...</div>
+    <div v-if="isLoading === true"><Loader/></div>
     <div v-else>
       <div class="w-full mb-4">
         <BackButton content="Back" :back="true"/>
@@ -199,7 +199,7 @@ function downloadPic(picName:string, url:string) {
         <p v-else>No audio files were provided</p>
       </Accordion>
     </div>
-    <div v-if="isLoading === true">Loading...</div>
+    <div v-if="isLoading === true"><Loader/></div>
     <div v-else-if="processTurn" class="w-full bg-white rounded shadow-md p-4 font-regular flex flex-col gap-4">
       <div class="pt-2 pb-4 px-4 font-medium">
         What do you want to do next?

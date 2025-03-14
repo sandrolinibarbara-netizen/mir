@@ -23,6 +23,7 @@ export const useAllUsersStore = defineStore('allUserStore', {
             try {
                 const [users, instruments, socialMedia] = await $fetch('/api/users/all');
                 for(let i = 0; i < users.length; i++) {
+                    users[i].userInfo = Object.assign({}, users[i].user);
                     users[i].instruments = [];
                     for(let j = 0; j < instruments.length; j++) {
                         if(instruments[j].owner?.objectId === users[i].user?.objectId) {
@@ -37,8 +38,9 @@ export const useAllUsersStore = defineStore('allUserStore', {
                         }
                     }
                 }
-                this.users = users;
-                console.log(users)
+                const finalUsers = users.filter(el => el.userInfo.name)
+                this.users = finalUsers;
+                console.log(finalUsers)
                 this.isLoading = false;
             } catch(error) {
                 console.error(error.message)

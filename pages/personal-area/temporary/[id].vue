@@ -20,7 +20,7 @@ function deleteAccount() {
 </script>
 
 <template>
-  <div v-if="isLoading === true" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular">Loading...</div>
+  <div v-if="isLoading === true" class="text-9xl h-screen text-h-orange flex align-center justify-center pt-32 font-regular"><Loader/></div>
   <section v-else class="w-[45vw] m-auto h-screen flex flex-col justify-center align-center">
     <div>
       <H2 title-italic="Profile" class="pt-8 pb-12 flex align-baseline justify-center flex-wrap" color-italic="slate-950" color-reg="slate-950"/>
@@ -69,19 +69,8 @@ function deleteAccount() {
         <div class="w-full text-end">
           <ButtonCta :stay=true content="Subscribe &rarr;" color="braun" :to="`/subscription/${id}`"/>
         </div>
-      </div>
-    <div v-else-if="!checkTemp(currentUser.createdAt)" class="mb-8">
-      <div class="mb-8">
-        <p class="text-center text-sm"><strong>Your free trial has ended.</strong><br/>
-          To unlock the platform's features you have to subscribe to one of our plans.</p>
-      </div>
-      <div class="w-full text-end">
-        <ButtonCta :stay=true content="Subscribe &rarr;" color="braun" :to="`/subscription/${id}`"/>
-      </div>
     </div>
-    <div v-else-if="currentUser.sub[0].userStatus.name === 'Pending'" class="mb-8">
-        <p class="text-sm">Your subscription is under evaluation. You will receive an email when the process is complete.</p>
-    </div>
+
     <div v-else-if="currentUser.sub[0].userStatus.name === 'Approved'">
       <div class="mb-8">
         <p class="text-sm">Congratulations! Your subscription has been accepted. You may now proceed with the payment.</p>
@@ -94,6 +83,19 @@ function deleteAccount() {
       <div class="mb-8">
         <p class="text-sm">We're sorry to inform you that your subscription has been rejected. Please contact the administration to understand what went wrong,</p>
       </div>
+    </div>
+
+    <div v-else-if="!checkTemp(currentUser.createdAt)" class="mb-8">
+      <div class="mb-8">
+        <p class="text-center text-sm"><strong>Your free trial has ended.</strong><br/>
+          To unlock the platform's features you have to subscribe to one of our plans.</p>
+      </div>
+      <div class="w-full text-end">
+        <ButtonCta :stay=true content="Subscribe &rarr;" color="braun" :to="`/subscription/${id}`"/>
+      </div>
+    </div>
+    <div v-else-if="currentUser.sub[0].userStatus.name === 'Pending'" class="mb-8">
+        <p class="text-sm">Your subscription is under evaluation. You will receive an email when the process is complete.</p>
     </div>
   </section>
 </template>

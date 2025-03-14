@@ -33,12 +33,17 @@ export const useRoleListStore = defineStore('usersStore', {
             this.min = 0;
             this.max = 0;
             const years = [];
+            console.log(instruments)
             for(let i = 0; i < users.length; i++) {
                 users[i].instruments = [];
                 for(let j = 0; j < instruments.length; j++) {
                     if(instruments[j].owner.objectId === users[i].objectId) {
                         users[i].instruments.push(instruments[j]);
-                        years.push(instruments[j].year);
+                        if(instruments[j].year) {
+                            years.push(instruments[j].year);
+                        } else if(instruments[j].yearOfConstruction){
+                            years.push(instruments[j].yearOfConstruction)
+                        }
                         if(!this.types.includes(instruments[j].type.name)) {
                             this.types.push(instruments[j].type.name)
                         }
@@ -128,7 +133,7 @@ export const useRoleListStore = defineStore('usersStore', {
             this.displayed = []
             for(let i= 0; i < this.users.length; i++) {
                 for(let j= 0; j < this.users[i].instruments.length; j++) {
-                    if(this.users[i].instruments[j].year <= year) {
+                    if(this.users[i].instruments[j].year <= year || this.users[i].instruments[j].yearOfConstruction <= year) {
                         this.displayed.push(this.users[i]);
                         break;
                     }

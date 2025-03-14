@@ -11,10 +11,6 @@ const userStore = useUserStore();
 const rolesStore = useRoleListStore();
 const {currentUser} = storeToRefs(userStore);
 
-console.log(currentUser.value.role);
-console.log(checkTemp(currentUser.value.createdAt))
-console.log(currentUser.value.createdAt)
-
 if(!currentUser.value.role && (!checkTemp(currentUser.value.createdAt) || !currentUser.value.createdAt)) {
   await navigateTo('/archive-denied');
 } else {

@@ -2,6 +2,7 @@ import { defineStore } from "pinia";
 import Parse from "~/parseClient"
 import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request, DeletedMedia} from "@/composables/types";
 import {createCorrectFilename} from "@/composables/createCorrectFilename";
+import {status} from "~/composables/statusIds";
 
 type UserStore = {
     currentUser: User,
@@ -139,7 +140,7 @@ export const useUserStore = defineStore('userStore', {
                     const now = new Date();
                     if(sub[0].get('endDate') <= now && sub[0].get('isActive') === true) {
                         sub[0].set("isActive", false);
-                        sub[0].set("userStatus", {className: "UserStatus", objectId: '8iPJOBYPfY', __type: "Pointer"})
+                        sub[0].set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
                         await sub[0].save();
                     }
                     this.currentUser.sub = {isActive: sub[0].get("isActive"), endDate: sub[0].get('endDate')};
@@ -197,12 +198,12 @@ export const useUserStore = defineStore('userStore', {
                 console.log(error.message)
             }
         },
-        async destroyUser(all?:number) {
+        async destroyUser() {
             try {
                 await Parse.User.logOut();
                 await $fetch('/api/user/destroy', {
                     method: 'post',
-                    body: {sessionToken: this.currentUser.token, userId: this.currentUser.id, all: all}
+                    body: {sessionToken: this.currentUser.token, userId: this.currentUser.id}
                 });
 
                 await navigateTo('/account-deleted');
@@ -215,9 +216,9 @@ export const useUserStore = defineStore('userStore', {
         },
         async logout() {
             try {
-                await navigateTo('/');
                 await Parse.User.logOut();
                 this.$reset();
+                await navigateTo('/');
                 // localStorage.clear();
             } catch(error) {
                 this.errorMessage = error.message;
@@ -430,10 +431,10 @@ export const useUserStore = defineStore('userStore', {
                 sub.set('user', user);
                 sub.set('isActive', false);
                 if(infos.plan === 1) {
-                    sub.set('userStatus', {className: "UserStatus", objectId: 'DcjaICb0SA', __type: "Pointer"})
+                    sub.set('userStatus', {className: "UserStatus", objectId: status.user.approved, __type: "Pointer"})
 
                 } else {
-                    sub.set('userStatus', {className: "UserStatus", objectId: 'UkoGsHEFwi', __type: "Pointer"})
+                    sub.set('userStatus', {className: "UserStatus", objectId: status.user.pending, __type: "Pointer"})
                 }
 
                 const aclSub = new Parse.ACL();
@@ -482,7 +483,7 @@ export const useUserStore = defineStore('userStore', {
                 querySub.equalTo("objectId", this.currentUser.sub.objectId);
                 const sub = await querySub.first();
                 sub.set('isActive', true);
-                sub.set('userStatus', {className: "UserStatus", objectId: 'vhMxzir5Xu', __type: "Pointer"});
+                sub.set('userStatus', {className: "UserStatus", objectId: status.user.active, __type: "Pointer"});
                 sub.set('startDate', startDate);
                 sub.set('endDate', endDate)
                 await sub.save();
@@ -526,7 +527,7 @@ export const useUserStore = defineStore('userStore', {
                 this.userData.subs.unshift({startDate: {iso: sub.get('startDate').toISOString()}, endDate: {iso: sub.get('endDate').toISOString()}, type: this.userData.type, status: 'Expired'})
 
                 sub.set('isActive', true);
-                sub.set('userStatus', {className: "UserStatus", objectId: 'vhMxzir5Xu', __type: "Pointer"});
+                sub.set('userStatus', {className: "UserStatus", objectId: status.user.active, __type: "Pointer"});
                 sub.set('startDate', startDate);
                 sub.set('endDate', endDate)
                 await sub.save();
@@ -681,7 +682,7 @@ export const useUserStore = defineStore('userStore', {
             }
 
             instrument.set('type', {className: "InstrumentType", objectId: infos.type, __type: "Pointer"})
-            instrument.set('status', {className: "InstrumentStatus", objectId: 'UCCCOZxhe3', __type: "Pointer"});
+            instrument.set('status', {className: "InstrumentStatus", objectId: status.instrument.pending, __type: "Pointer"});
             console.log(instrument)
             try {
 
@@ -691,7 +692,7 @@ export const useUserStore = defineStore('userStore', {
                 const action = new Action();
                 action.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
                 action.set('agent', user);
-                action.set('action', {className: "ActionType", objectId: '51KFYNSoXT', __type: "Pointer"});
+                action.set('action', {className: "ActionType", objectId: status.actions.creation, __type: "Pointer"});
                 action.set('operationId', useUUID());
                 await action.save();
 
@@ -912,7 +913,7 @@ export const useUserStore = defineStore('userStore', {
             const action = new Action();
             action.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
             action.set('agent', user);
-            action.set('action', {className: "ActionType", objectId: 'I8AA16xOSF', __type: "Pointer"});
+            action.set('action', {className: "ActionType", objectId: status.actions.editRequest, __type: "Pointer"});
             action.set('request', request);
             action.set('operationId', useUUID());
 
@@ -946,7 +947,7 @@ export const useUserStore = defineStore('userStore', {
             const action = new Action();
             action.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
             action.set('agent', user);
-            action.set('action', {className: "ActionType", objectId: 'dHbY5zP5mZ', __type: "Pointer"});
+            action.set('action', {className: "ActionType", objectId: status.actions.approval, __type: "Pointer"});
             action.set('operationId', useUUID());
 
             try {

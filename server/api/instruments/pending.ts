@@ -1,4 +1,5 @@
 import Parse from "~/parseServer";
+import {status} from "~/composables/statusIds";
 
 export default defineEventHandler(async () => {
     const Instrument = Parse.Object.extend('Instrument');
@@ -6,7 +7,7 @@ export default defineEventHandler(async () => {
     queryInstrument.include("owner");
     queryInstrument.include("type");
     queryInstrument.include("status");
-    queryInstrument.equalTo("status", {className: "InstrumentStatus", objectId: 'UCCCOZxhe3', __type: "Pointer"})
+    queryInstrument.equalTo("status", {className: "InstrumentStatus", objectId: status.instrument.pending, __type: "Pointer"})
 
     try {
         return await queryInstrument.find({json: true});

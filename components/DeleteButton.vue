@@ -9,7 +9,7 @@ const showModal = ref(false);
 const isDeletingAccount = ref(false);
 function deleteAccount() {
   isDeletingAccount.value = true;
-  userStore.destroyUser(1);
+  userStore.destroyUser();
 }
 </script>
 

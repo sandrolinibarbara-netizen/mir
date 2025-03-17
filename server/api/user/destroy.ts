@@ -8,8 +8,6 @@ export default defineEventHandler(async (event) => {
     try {
         const user = await query.first({sessionToken: body.sessionToken, useMasterKey:true});
 
-        if(body.all === 1) {
-
             // search for all social media
             const SocialMedia = Parse.Object.extend('UserSocialMedia');
             const querySocialMedia = new Parse.Query(SocialMedia)
@@ -59,7 +57,6 @@ export default defineEventHandler(async (event) => {
             if(instruments.length > 0) await Parse.Object.destroyAll(instruments, {useMasterKey:true});
             if(instrumentsMedia.length > 0) await Parse.Object.destroyAll(instrumentsMedia, {useMasterKey:true});
             if(actions.length > 0) await Parse.Object.destroyAll(actions, {useMasterKey:true});
-        }
 
         const Session = Parse.Object.extend('_Session');
         const querySession = new Parse.Query(Session);

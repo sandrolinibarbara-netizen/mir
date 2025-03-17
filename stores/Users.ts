@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import {status} from "~/composables/statusIds";
 
 type UsersList = {
     users: any[],
@@ -46,21 +47,21 @@ export const useAllUsersStore = defineStore('allUserStore', {
                 console.error(error.message)
             }
         },
-        updateInstrumentStatus(userId:string, instrumentId:string, status:string) {
+        updateInstrumentStatus(userId:string, instrumentId:string, statusName:string) {
             const singleUser = this.users.filter(el => el.user.objectId === userId)[0];
             const index = this.users.indexOf(singleUser);
             const singleInstrument = this.users[index].instruments.filter(el => el.objectId === instrumentId)[0];
             const indexInstrument = this.users[index].instruments.indexOf(singleInstrument);
-            this.users[index].instruments[indexInstrument].status.name = status;
-            switch (status) {
+            this.users[index].instruments[indexInstrument].status.name = statusName;
+            switch (statusName) {
                 case 'Pending':
-                    this.users[index].instruments[indexInstrument].status.objectId = 'UCCCOZxhe3';
+                    this.users[index].instruments[indexInstrument].status.objectId = status.instrument.pending;
                     break;
                 case 'Approved':
-                    this.users[index].instruments[indexInstrument].status.objectId = 'lQEFc63ush';
+                    this.users[index].instruments[indexInstrument].status.objectId = status.instrument.approved;
                     break;
-                case 'Action Requested':
-                    this.users[index].instruments[indexInstrument].status.objectId = 'NVPYY7oqqg';
+                case 'Published':
+                    this.users[index].instruments[indexInstrument].status.objectId = status.instrument.published;
                     break;
             }
         },

@@ -1,11 +1,12 @@
 import Parse from "~/parseServer";
+import {status} from "~/composables/statusIds";
 
 export default defineEventHandler(async (event) => {
     const body = await readBody(event)
     const statusIds = {
-        'Approved' : 'lQEFc63ush',
-        'Pending' : 'UCCCOZxhe3',
-        'Action Requested' : 'NVPYY7oqqg',
+        'Approved' : status.instrument.approved,
+        'Pending' : status.instrument.pending,
+        'Published' : status.instrument.published,
     }
 
     const Instrument = Parse.Object.extend('Instrument');

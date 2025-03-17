@@ -1,12 +1,13 @@
 import Parse from "~/parseServer";
+import {status} from "~/composables/statusIds";
 
 export default defineEventHandler(async (event) => {
-    const body = await readBody(event)
-    const { sendMail } = useNodeMailer()
+    const body = await readBody(event);
+    const { sendMail } = useNodeMailer();
     const statusIds = {
-        'Approved' : 'DcjaICb0SA',
-        'Rejected' : 'xxvTye2DHp',
-        'Pending' : 'UkoGsHEFwi'
+        'Approved' : status.user.approved,
+        'Rejected' : status.user.rejected,
+        'Pending' : status.user.pending
     }
 
     const message = body.status === 'Approved'

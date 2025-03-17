@@ -233,7 +233,7 @@ function confirmDeletion(id:string, user:string) {
               </tr>
               <tr>
                 <td class="px-6">Subscription</td>
-                <td class="py-4">{{singleUser.type === 'Constructor' ? 'Maker' : singleUser.type}}}</td>
+                <td class="py-4">{{singleUser.type === 'Constructor' ? 'Maker' : singleUser.type}}</td>
               </tr>
               <tr>
                 <td class="px-6">Contact email</td>

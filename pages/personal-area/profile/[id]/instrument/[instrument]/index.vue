@@ -14,7 +14,7 @@ const userStore = useUserStore();
 const {currentUser, userData} = storeToRefs(userStore);
 const tab = ref();
 
-const status = ['Approved', 'Published', 'Pending', 'ActionRequested'];
+const status = ['Approved', 'Published', 'Pending'];
 const links = ref([]);
 const pics = ref([]);
 const audios = ref([]);
@@ -76,10 +76,16 @@ const {data: approval, status: approvalStatus} = useLazyFetch(`/api/instruments/
     const operationsEntries = Object.entries(operations);
     operationsEntries.sort((a,b) => new Date(a[1][0].createdAt) - new Date(b[1][0].createdAt));
     operationsEntries.forEach(el => {
+      let agent;
+      if(el[1][0].agent) {
+        agent = el[1][0].agent
+      } else {
+        agent = {name: 'Account', lastname: 'Deleted'}
+      }
       steps.push({
         operationId: el[0],
         date: el[1][0].createdAt,
-        agent: el[1][0].agent,
+        agent: agent,
         actions: el[1]
       })
     })
@@ -131,7 +137,7 @@ async function publish() {
     </v-card>
     <div class="flex flex-col-reverse gap-4 min-[840px]:flex-row">
 
-      <v-card title="Status" class="w-full min-[840px]:w-1/3 h-fit">
+      <v-card title="Status" class="w-full min-[840px]:w-1/3 h-fit pb-7">
         <v-select :items="status" v-model="instrumentStatus" class="w-[90%] mx-auto" :disabled="true">
         </v-select>
         <div v-if="instrumentStatus === 'Approved'" class="px-8 py-4 my-4 rounded text-slate-950 w-[90%] mx-auto" style="border: #0284C7 solid 1px">

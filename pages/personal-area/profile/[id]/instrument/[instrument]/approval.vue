@@ -53,6 +53,11 @@ if(instrument.info) {
 const instrumentRef = ref(instrumentObj);
 
 const lastAction = instrument.process[instrument.process.length - 1];
+if(!lastAction.agent.name) {
+  lastAction.agent.name = 'Account';
+  lastAction.agent.lastname = 'Deleted';
+  lastAction.agent.objectId = '000'
+}
 userStore.isYourTurn(lastAction.agent.objectId);
 
 const links = [];

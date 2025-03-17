@@ -78,10 +78,16 @@ const {data: approval, status: approvalStatus} = useLazyFetch(`/api/instruments/
     const operationsEntries = Object.entries(operations);
     operationsEntries.sort((a,b) => new Date(a[1][0].createdAt) - new Date(b[1][0].createdAt));
     operationsEntries.forEach(el => {
+      let agent;
+      if(el[1][0].agent) {
+        agent = el[1][0].agent
+      } else {
+        agent = {name: 'Account', lastname: 'Deleted'}
+      }
       steps.push({
         operationId: el[0],
         date: el[1][0].createdAt,
-        agent: el[1][0].agent,
+        agent: agent,
         actions: el[1]
       })
     })

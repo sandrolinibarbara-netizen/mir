@@ -60,7 +60,7 @@
           <MenuLinkBack to="/personal-area/users" content="Users" :color=currentUser.role />
           <MenuLinkBack to="/personal-area/instruments-requests" content="Instrument requests" :color=currentUser.role />
           <MenuLinkBack to="/personal-area/top-instruments" content="Top instruments" :color=currentUser.role />
-          <MenuLinkBack :onclick="userStore.logout" content="Logout" :color=currentUser.role />
+          <MenuLinkBack :onclick="() => showModal = true" content="Logout" :color=currentUser.role />
         </div>
         <div v-else-if="currentUser.role === 'Constructor' || currentUser.role === 'Collector' || currentUser.role === 'Visitor'" class="flex flex-col">
           <MenuLinkBack to="/personal-area/tutorial" content="Tutorial" :color=currentUser.role />

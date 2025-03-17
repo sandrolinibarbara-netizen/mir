@@ -8,7 +8,7 @@
     </div>
 
     <div class="text-sm w-full flex flex-col align-center justify-center">
-      <p>Go back to <NuxtLink to="/" class="text-braun">home</NuxtLink></p>
+      <p>Go back to <NuxtLink to="/" class="text-braun underline">home</NuxtLink></p>
     </div>
   </section>
 </template>

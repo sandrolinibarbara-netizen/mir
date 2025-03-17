@@ -42,7 +42,12 @@ instrumentMap.delete('status');
 instrumentMap.delete('topInstrument');
 
 const lastAction = instrument.process[instrument.process.length - 1];
-userStore.isYourTurn(instrument.process[instrument.process.length - 1].agent.objectId)
+if(!lastAction.agent.name) {
+  lastAction.agent.name = 'Account';
+  lastAction.agent.lastname = 'Deleted';
+  lastAction.agent.objectId = '000'
+}
+userStore.isYourTurn(lastAction.agent.objectId)
 const slideshow = ref(null);
 const toggleModalPic = (i:number) => {
   slideshow.value.toggleModal(i)

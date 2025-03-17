@@ -13,6 +13,7 @@ type UserStore = {
     isLogged: boolean,
     isLoadingUser: boolean,
     isLoading: boolean,
+    isLoggingOut: boolean,
     processTurn?: boolean,
 }
 
@@ -107,7 +108,7 @@ export const useUserStore = defineStore('userStore', {
         isLoadingUser: false,
         isLoading: false,
         processTurn: false,
-
+        isLoggingOut: false
     }),
 
     actions: {
@@ -138,7 +139,7 @@ export const useUserStore = defineStore('userStore', {
                 const sub = await querySub.find();
                 if(sub.length > 0) {
                     const now = new Date();
-                    if(sub[0].get('endDate') <= now && sub[0].get('isActive') === true) {
+                    if(sub[0].get('endDate') <= now) {
                         sub[0].set("isActive", false);
                         sub[0].set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
                         await sub[0].save();
@@ -216,12 +217,15 @@ export const useUserStore = defineStore('userStore', {
         },
         async logout() {
             try {
+                this.isLoggingOut = true;
+                await navigateTo('/logout');
                 await Parse.User.logOut();
                 this.$reset();
-                await navigateTo('/');
+                this.isLoggingOut = false;
                 // localStorage.clear();
             } catch(error) {
                 this.errorMessage = error.message;
+                this.isLoggingOut = false;
             }
         },
         clearError() {

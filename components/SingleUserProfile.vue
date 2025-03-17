@@ -205,7 +205,7 @@
                   <td class="px-6">Picture</td>
                   <td>
                     <button @click="toggleModal(2)">
-                      <img class="h-12 w-12 object-cover rounded" :src="userData.user.avatar?.url ? userData.user.avatar.url : defaultPic" alt="user-avatar"/>
+                      <img class="h-12 w-12 object-cover rounded" :src="userData.user.avatar.url ?? defaultPic" alt="user-avatar"/>
                     </button>
                   </td>
                 </tr>

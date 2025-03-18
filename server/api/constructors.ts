@@ -1,5 +1,5 @@
 import Parse from "~/parseServer";
-
+import {status} from "~/composables/statusIds";
 export default defineEventHandler(async (event) => {
 
     const Role = Parse.Object.extend('_Role');
@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
     const queryInstrument = new Parse.Query(Instrument);
     queryInstrument.include("type");
     queryInstrument.include("status");
-    queryInstrument.equalTo("status", {className: "InstrumentStatus", objectId: 'zpgMOJ8CXD', __type: "Pointer"})
+    queryInstrument.equalTo("status", {className: "InstrumentStatus", objectId: status.instrument.published, __type: "Pointer"})
     try {
         const roles = await query.find();
         let constructorsRole = roles[0].relation('users');

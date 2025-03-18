@@ -167,7 +167,9 @@
 <template>
   <Slideshow :data=userData type='user' ref="slideshow"/>
   <section>
-    <div v-if="isLoading === true"><Loader/></div>
+    <div v-if="isLoading === true" class="text-9xl text-h-orange flex align-center justify-center pt-32 font-regular">
+      <Loader/>
+    </div>
     <div v-else class="flex flex-col gap-4 py-16">
       <h3 class="font-regular text-3xl pb-4 pl-2">USER PROFILE</h3>
       <v-card class="w-full px-8 py-8 font-regular">

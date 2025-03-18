@@ -48,3 +48,8 @@ Thumbs.db
 *.mov
 *.wmv
 
+# Individual files
+composables/statusIds.ts
+parseClient.ts
+
+

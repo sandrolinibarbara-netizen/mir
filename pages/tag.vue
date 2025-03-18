@@ -6,7 +6,7 @@
   <section class="w-[90vw] pt-24 m-auto pb-16">
     <H2 title-italic="What is a " title-reg="Tag" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
     <div class="wrapper">
-      <iframe class="rounded mx-auto max-h-[70vh]" src="https://www.youtube.com/embed/wPV2yev14bU?si=LWgeFBye4vDshI4x" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <iframe class="rounded mx-auto max-h-[70vh]" src="https://www.youtube.com/embed/VJrqTx9iImk?si=zZ1mmcDkD_nY0k02" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
       <v-tabs
         v-model="tab"

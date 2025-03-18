@@ -1,8 +1,10 @@
+import {status} from "@/composables/statusIds";
+
 export type UpdatedData = {
     column: string,
     value: string,
     update: string,
-    actionType: 'EvFeL9d6iU'
+    actionType: status.actions.dataUpdate
 }
 
 export type UpdatedLinks = {
@@ -12,7 +14,7 @@ export type UpdatedLinks = {
     newLink: string,
     newFile: boolean,
     newDisplay: string,
-    actionType: '0Y8M2n8Y1O'
+    actionType: status.actions.linkUpdate
 }
 
 export type UpdatedPics = {
@@ -21,7 +23,7 @@ export type UpdatedPics = {
     update: string,
     file: File,
     newFile: boolean,
-    actionType: 'gDh7uY9Edh'
+    actionType: status.actions.picUpdate
 }
 
 export type UpdatedAudios = {
@@ -30,19 +32,19 @@ export type UpdatedAudios = {
     update: string,
     file: File,
     newFile: boolean,
-    actionType: 'vghMoh8LaC'
+    actionType: status.actions.audioUpdate
 }
 
 export type Request = {
     request: string,
-    actionType: 'I8AA16xOSF'
+    actionType: status.actions.editRequest
 }
 
 export type DeletedMedia = {
     oldObjectId: string,
     type: 'audio' | 'link' | 'image',
     update: string,
-    actionType: 'gDh7uY9Edh'
+    actionType: status.actions.picUpdate
 }
 
 export type Violin = {

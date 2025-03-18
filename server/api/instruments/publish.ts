@@ -1,5 +1,5 @@
 import Parse from "~/parseServer";
-
+import {status} from "~/composables/statusIds";
 export default defineEventHandler(async (event) => {
     const body = await readBody(event)
 
@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
     query.equalTo('objectId', body.instrumentId)
     try {
         const instrument = await query.find({sessionToken: body.sessionToken});
-        instrument[0].set('status', {className: "InstrumentStatus", objectId: 'zpgMOJ8CXD', __type: "Pointer"});
+        instrument[0].set('status', {className: "InstrumentStatus", objectId: status.instrument.published, __type: "Pointer"});
         instrument[0].set('topInstrument', false);
         return await instrument[0].save();
     } catch(error: any) {

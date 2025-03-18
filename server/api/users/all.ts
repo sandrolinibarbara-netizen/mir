@@ -1,5 +1,5 @@
 import Parse from "~/parseServer";
-
+import {status} from "~/composables/statusIds";
 export default defineEventHandler(async () => {
     const Sub = Parse.Object.extend('Subscription');
     const querySub = new Parse.Query(Sub)
@@ -14,7 +14,7 @@ export default defineEventHandler(async () => {
         if(expiredSubs.length > 0) {
             expiredSubs.forEach(el => {
                 el.set("isActive", false);
-                el.set("userStatus", {className: "UserStatus", objectId: '8iPJOBYPfY', __type: "Pointer"})
+                el.set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
             })
             await Parse.Object.saveAll(expiredSubs);
         }

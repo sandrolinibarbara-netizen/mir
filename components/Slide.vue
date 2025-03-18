@@ -42,27 +42,27 @@
 </script>
 
 <template>
-  <div :class="`flex flex-col w-full h-full align-center justify-center gap-20 ${props.order}`">
+  <div :class="`flex flex-col w-full h-full ${!bigImage ? 'align-center justify-center' : ''} gap-20 ${props.order}`">
    <slot/>
     <v-carousel v-if="slideshow" v-on:animationend="removeClass($event)" :class="`${section ? animation : ''} opacity-nope pic text-center ${props.class}`"
     :hide-delimiters="true">
       <v-carousel-item
-          src="/_nuxt/assets/images/00.webp"
+          src="00.webp"
           cover
       ></v-carousel-item>
 
       <v-carousel-item
-          src="/_nuxt/assets/images/01.webp"
+          src="01.webp"
           cover
       ></v-carousel-item>
 
       <v-carousel-item
-          src="/_nuxt/assets/images/02.webp"
+          src="02.webp"
           cover
       ></v-carousel-item>
 
       <v-carousel-item
-          src="/_nuxt/assets/images/03.webp"
+          src="03.webp"
           cover
       ></v-carousel-item>
     </v-carousel>

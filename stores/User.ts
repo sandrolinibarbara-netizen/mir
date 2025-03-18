@@ -220,6 +220,7 @@ export const useUserStore = defineStore('userStore', {
                 this.isLoggingOut = true;
                 await navigateTo('/logout');
                 await Parse.User.logOut();
+                await Parse.User._clearCache();
                 this.$reset();
                 this.isLoggingOut = false;
                 // localStorage.clear();

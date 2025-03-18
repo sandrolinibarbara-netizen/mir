@@ -5,11 +5,13 @@
 <template>
   <section class="w-[90vw] pt-24 m-auto pb-16">
     <H2 title-italic="What is a " title-reg="Tag" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
-
-    <v-tabs
+    <div class="wrapper">
+      <iframe class="rounded mx-auto max-h-[70vh]" src="https://www.youtube.com/embed/wPV2yev14bU?si=LWgeFBye4vDshI4x" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+      <v-tabs
         v-model="tab"
         align-tabs="start"
-        class="mt-4"
+        class="mt-8"
     >
       <v-tab :value="1">English</v-tab>
       <v-tab :value="2">Italiano</v-tab>
@@ -24,7 +26,7 @@
           The exchange takes place safely and quickly. In the case of smartphones, it is sufficient to bring them close together The security lies precisely in the proximity that the devices must maintain.
           Physically, they are tiny chips (integrated circuits) connected to an antenna. The chip has a unique code and a memory part. The antenna allows the chip to interact with an NFC reader, such as an NFC smartphone.
           They do not require direct power supply. In fact, they are activated by the magnetic field of the NFC sensor of the cell phone. They do not require any direct power supply because they are activated directly by the magnetic field of the NFC sensor of the cell phone or device that reads them. A Tag can therefore stick to an object for years and continue to function without any problems.
-          All NFC Tags have a unique code, called the UID (Unique ID), located in a part of the memory that is not modifiable. Through the UID, it is therefore possible to uniquely associate an NFC Tag with an instrument, previously entered by the luthier on the portal
+          All NFC Tags have a unique code, called the UID (Unique ID), located in a part of the memory that is not modifiable. Through the UID, it is therefore possible to uniquely associate an NFC Tag with an instrument, previously entered by the luthier on the portal.
           </p>
 
           <h4 class="sub mt-4">MEMORY</h4>
@@ -33,7 +35,7 @@
           </p>
 
           <h4 class="sub mt-4">WHAT FORMAT THEY HAVE AND WHAT THEY ARE MADE OF</h4>
-          <p class="padding-left">They are in the form of discs with very small sizes (discs with diameters starting from 10mm and h.1.9mm or even 120 μm± 15µm), made of different materials (aluminum, nylon, PP), with an operating temperature from -35°C to 70°C
+          <p class="padding-left">They are in the form of discs with very small sizes (discs with diameters starting from 10mm and h.1.9mm or even 120 μm± 15µm), made of different materials (aluminum, nylon, PP), with an operating temperature from -35°C to 70°C.
           </p>
           <h6 class="article">NB. For instruments (e.g., electric guitars) with metal components</h6>
           <p class="more-padd-left">One of the common problems with all NFC Tags is that they do not work when placed over a metal surface. For this, special tags, called shielded (or anti-metal) tags, have been made that can be applied to metal or any lat conductor.</p>
@@ -51,7 +53,7 @@
           <p class="padding-left">The Tag is also called "locked" and can no longer be overwritten. It is locked with a password and can be reprogrammed only by those who know the password.
           </p>
           <h4 class="sub mt-4">HOW MUCH DOES A TAG COST (to be inserted in the instrument and/or on the certificate)</h4>
-          <p class="padding-left">The TAG already pre-set by MIR has a unit cost of € 20.00 (VAT EXCLUDED) per piece
+          <p class="padding-left">The TAG already pre-set by MIR has a unit cost of € 20.00 (VAT EXCLUDED) per piece.
           </p>
           <h4 class="sub mt-4">How to enable/disable NFC on my cell phone?</h4>
           <p class="padding-left">Normally all cell phones have NFC enabled by default. Otherwise, it takes only a few simple steps:</p>
@@ -71,7 +73,7 @@
             Lo scambio avviene in totale sicurezza e in modo veloce. Nel caso di smartphone, è sufficiente avvicinarli La sicurezza è data proprio dalla vicinanza che devono mantenere i dispositivi.
             Fisicamente sono dei minuscoli chip(circuiti integrati)collegati a un'antenna. Il chip ha un codice univoco e una parte di memoria. L'antenna permette al chip di interagire con un lettore NFC, come ad esempio uno smartphone NFC.
             Non richiedono alimentazione diretta. Vengono infatti attivati dal campo magnetico del sensore NFC del cellulare. Non necessitano di alcuna alimentazione diretta, perché vengono attivati direttamente dal campo magnetico del sensore NFC del cellulare o del dispositivo che li legge. Un Tag può quindi rimanere incollato a un oggetto per anni e continuare a funzionare senza problemi.
-            Tutti i Tag NFC sono dotati di un codice univoco, chiamato UID (Unique ID), localizzato in una parte della memoria che non è modificabile. Tramite l'UID, è possibile quindi associare in maniera univoca un Tag NFC ad uno strumento, precedentemente inserito dal liutaio sul portale
+            Tutti i Tag NFC sono dotati di un codice univoco, chiamato UID (Unique ID), localizzato in una parte della memoria che non è modificabile. Tramite l'UID, è possibile quindi associare in maniera univoca un Tag NFC ad uno strumento, precedentemente inserito dal liutaio sul portale.
           </p>
 
           <h4 class="sub mt-4">MEMORIA</h4>
@@ -80,7 +82,7 @@
           </p>
 
           <h4 class="sub mt-4">CHE FORMATO HANNO E DI COSA SONO FATTI</h4>
-          <p class="padding-left">Hanno forma di dischetti con misure contenutissime (dischetti di diametro a partire da 10 mm e h.1,9 mm o anche 120 μm ± 15µm), fatti di materiali diversi (alluminio, nylon, PP), con una temperatura di funzionamento da da -35°C a 70°C</p>
+          <p class="padding-left">Hanno forma di dischetti con misure contenutissime (dischetti di diametro a partire da 10 mm e h.1,9 mm o anche 120 μm ± 15µm), fatti di materiali diversi (alluminio, nylon, PP), con una temperatura di funzionamento da da -35°C a 70°C.</p>
           <h6 class="article">NB. Per strumenti (ad es. chitarre elettriche) con componenti in metallo</h6>
           <p class="more-padd-left">Uno dei problemi comuni a tutti i Tag NFC è che non funzionano se posizionati sopra una superficie metallica. Per questo, sono stati realizzati dei Tag appositi, chiamati schermati (o anti-metal), che possono essere applicati sul metallo o qualsiasi latro conduttore.</p>
 
@@ -96,7 +98,7 @@
           <p class="padding-left">Il Tag si dice anche “bloccato” e non può più essere sovrascritto. E’ bloccato con una password e può essere riprogrammato solo da chi conosce la password.
           </p>
           <h4 class="sub mt-4">QUANTO COSTA UN TAG (da inserire nello strumento e/o sul certificato)</h4>
-          <p class="padding-left">Il TAG già preimpostato da MIR ha un costo unitario di € 20,00 (IVA ESCLUSA) al pezzo
+          <p class="padding-left">Il TAG già preimpostato da MIR ha un costo unitario di € 20,00 (IVA ESCLUSA) al pezzo.
           </p>
           <h4 class="sub mt-4">Come fare per attivare/disattivare l'NFC sul mio cellulare?</h4>
           <p class="padding-left">Normalmente tutti i cellulari hanno NFC attivato default. Altrimenti bastano pochi e semplici passaggi:</p>
@@ -154,6 +156,21 @@
 .more-padd-left {
   padding-left: 0.75rem
 }
+
+.wrapper {
+  position: relative;
+  padding-bottom: 45%;
+  padding-top: 25px;
+  height: 0;
+}
+.wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
   @media all and (min-width:840px) {
     .double-accordion {
       gap: 1rem;

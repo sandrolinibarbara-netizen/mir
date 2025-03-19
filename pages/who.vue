@@ -65,7 +65,7 @@ useIntersectionObserver(
 
   <section class="bg-web-back py-16 text-center">
     <div class="w-[90vw] min-h-[70vh] m-auto flex">
-      <Slide ref="sectionThree" text-align="left" :section="sectionThreeSlide" image="file-tag_def_ridimensione_.webp" class="h-[85%] rounded" order="min-[1200px]:flex-row-reverse" animation="animate-slideIn" :big-image="true">
+      <Slide ref="sectionThree" text-align="left" :section="sectionThreeSlide" image="violino_tag.webp" class="h-[85%] rounded" order="min-[1200px]:flex-row-reverse" animation="animate-slideIn" :big-image="true">
         <div class="min-[1200px]:w-3/4 w-full text-left">
           <p class="mt-4 mb-8">
             Musical Instrument Register aims at creating a protection service for the present and the future,

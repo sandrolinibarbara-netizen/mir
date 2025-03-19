@@ -1,7 +1,8 @@
 <script setup lang="ts">
 
-const {data: instruments, status} = useLazyFetch('/api/instruments/top');
-console.log(instruments.value)
+const topStore = useTopStore()
+const {instruments, isLoading} = storeToRefs(topStore);
+topStore.fetch();
 const currentPage = ref(1)
 const topDisplayed = computed(() => instruments.value.slice((currentPage.value-1)*4,(currentPage.value-1)*3+4))
 
@@ -109,7 +110,7 @@ function prevPage() {
           <ButtonCta to="/signup" content="Sign up now &rarr;" color="braun" :stay=true />
         </div>
       </div>
-      <div v-if="status === 'pending'" class="w-3/5 h-full flex gap-12 align-center"><Loader/></div>
+      <div v-if="isLoading === true" class="w-3/5 h-full flex gap-12 align-center"><Loader/></div>
       <div v-else v-on:animationend="removeClass($event)" :class="`${sectionTwoSlide ? 'animate-slideInRev' : ''} opacity-nope min-[1200px]:w-3/5 w-2/4 min-[940px]:flex inline-block hidden h-full gap-12 align-center`">
         <img class="hidden min-[1200px]:inline-block h-full w-2/5 object-cover rounded" :src="instruments[0].previewImage.url" :alt="instruments[0].previewImage.name"/>
         <InstrumentCard
@@ -127,7 +128,7 @@ function prevPage() {
     <div class="min-[800px]:h-[80vh] w-[90vw] m-auto flex flex-col align-center justify-center">
       <H2 ref="sectionThree" title-italic="Most" title-reg="Recent" v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope pt-8 pb-12`" color-italic="h-orange" color-reg="h-orange" :thin='true'/>
       <div class="w-full">
-        <div v-if="status === 'pending'"><Loader/></div>
+        <div v-if="isLoading === true"><Loader/></div>
         <div v-else v-on:animationend="removeClass($event)" :class="`${sectionThreeSlide ? 'animate-slideInSlow' : ''} opacity-nope flex align-center gap-4 w-full`">
           <div v-if="instruments.length > 4" @click='prevPage' class="rounded-circle p-2 bg-white cursor-pointer">
             <Left/>

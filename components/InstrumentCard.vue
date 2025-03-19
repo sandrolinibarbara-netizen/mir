@@ -6,7 +6,7 @@ type Instrument = {
   owner: string | undefined,
   type: string | undefined,
   instrument: any,
-  color?: 'braun' | 'h-orange'
+  color?: 'braun' | 'h-orange' | 'slate-950'
 }
 
 const props = defineProps<Instrument>();
@@ -34,8 +34,6 @@ instrumentMap.delete('status');
 instrumentMap.delete('description');
 instrumentMap.delete('topInstrument');
 instrumentMap.delete('pics');
-
-console.log(instrumentMap)
 
 </script>
 

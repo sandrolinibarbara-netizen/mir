@@ -3,7 +3,7 @@
 import Slideshow from "@/components/Slideshow.vue";
 
 definePageMeta({
-  middleware: 'public-instrument'
+  middleware: 'private-instrument'
 })
 
 const router = useRoute();
@@ -168,6 +168,11 @@ onMounted(() => {
 /* Handle on hover */
 .stylish-bars::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+.gallery {
+  transform: translateY(0px);
+  margin-bottom: 0;
 }
 
 @media all and (min-width:1000px) {

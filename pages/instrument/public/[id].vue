@@ -1,5 +1,4 @@
 <script setup lang="ts">
-
 import Slideshow from "@/components/Slideshow.vue";
 
 definePageMeta({
@@ -8,9 +7,18 @@ definePageMeta({
 
 const router = useRoute();
 const id = router.params.id;
-const role = router.query.type
+const topStore = useTopStore();
+const {instruments} = storeToRefs(topStore);
 
-const {data:instrument, status} = useLazyFetch(`/api/instruments/${id}`)
+const instrument = computed(() => {
+  for(let i = 0; i < instruments.value.length; i++) {
+      if(instruments.value[i].objectId === id) {
+        instruments.value[i].owner = instruments.value[i].name + ' ' + instruments.value[i].lastname ?? instruments.value[i].name.company;
+        return instruments.value[i];
+      }
+  }
+  return null;
+})
 
 const links = ref([]);
 const pics = ref([]);
@@ -70,7 +78,7 @@ onMounted(() => {
             :owner="`${instrument.owner}`"
             :type="`${instrument.type.name}`"
             :instrument="instrument"
-            :color="`${role === 'constructors' ? 'h-orange' : 'braun'}`"
+            color="slate-950"
         />
       </div>
       <div class="w-full flex flex-wrap gap-4 align-center justify-center overflow-y-scroll invisible-bars gallery mt-8">

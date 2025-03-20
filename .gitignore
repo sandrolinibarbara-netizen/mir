@@ -50,6 +50,7 @@ Thumbs.db
 
 # Individual files
 composables/statusIds.ts
+composables/instrumentIds.ts
 parseClient.ts
 
 

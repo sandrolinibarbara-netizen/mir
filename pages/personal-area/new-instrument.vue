@@ -271,8 +271,10 @@
   }
 
   function next() {
+    disableButton.value = true;
     if(selectedStepper.value === 1 && (selectedCategory.value === '' || !selectedType.value)) {
       errorMessage.value = 'Please choose both the category and the type of the instrument you want to add.';
+      disableButton.value = false;
       return;
     }
     if (selectedStepper.value < 5) {
@@ -281,6 +283,7 @@
     if(selectedStepper.value === 5) {
       instrumentMap = mapInstrument(chosenType())
     }
+    disableButton.value = false;
   }
 
   function chosenType() {

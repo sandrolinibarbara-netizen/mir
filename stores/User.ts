@@ -3,6 +3,7 @@ import Parse from "~/parseClient"
 import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request, DeletedMedia} from "@/composables/types";
 import {createCorrectFilename} from "@/composables/createCorrectFilename";
 import {status} from "~/composables/statusIds";
+import {instrumentTypes} from "@/composables/instrumentIds";
 
 type UserStore = {
     currentUser: User,
@@ -223,7 +224,7 @@ export const useUserStore = defineStore('userStore', {
                 await Parse.User._clearCache();
                 this.$reset();
                 this.isLoggingOut = false;
-                // localStorage.clear();
+                localStorage.clear();
             } catch(error) {
                 this.errorMessage = error.message;
                 this.isLoggingOut = false;
@@ -555,6 +556,7 @@ export const useUserStore = defineStore('userStore', {
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
             const user = Parse.User.current();
+            console.log("Infos: ", infos);
 
             const Instrument = Parse.Object.extend('Instrument');
             const instrument = new Instrument();
@@ -570,116 +572,205 @@ export const useUserStore = defineStore('userStore', {
                 instrument.set('year', Number(infos.year))
             }
 
-            if(infos["body-length"]) {
-                instrument.set('bodyLength', Number(infos["body-length"]))
+            if(infos.type === instrumentTypes.type.cello || infos.type === instrumentTypes.type.violin || infos.type === instrumentTypes.type.viola || infos.type === instrumentTypes.type.doubleBass) {
+                if (infos["body-length"]) {
+                    instrument.set('bodyLength', Number(infos["body-length"]))
+                } else {
+                    instrument.set('bodyLength', 0)
+                }
+                if (infos["stop-length"]) {
+                    instrument.set('stopLength', Number(infos["stop-length"]))
+                } else {
+                    instrument.set('stopLength', 0)
+                }
+                if (infos["lower-bouts-length"]) {
+                    instrument.set('lowerBoutsLength', Number(infos["lower-bouts-length"]))
+                } else {
+                    instrument.set('lowerBoutsLength', 0)
+                }
+                if (infos["upper-bouts-length"]) {
+                    instrument.set('upperBoutsLength', Number(infos["upper-bouts-length"]))
+                } else {
+                    instrument.set('upperBoutsLength', 0)
+                }
+                if (infos["c-bouts"]) {
+                    instrument.set('cBouts', Number(infos["c-bouts"]))
+                } else {
+                    instrument.set('cBouts', 0)
+                }
+                if (infos["ff-holes-distance"]) {
+                    instrument.set('ffHolesDistance', Number(infos["ff-holes-distance"]))
+                } else {
+                    instrument.set('ffHolesDistance', 0)
+                }
+                if (infos["upper-ribs-height"]) {
+                    instrument.set('upperRibsHeight', Number(infos["upper-ribs-height"]))
+                } else {
+                    instrument.set('upperRibsHeight', 0)
+                }
+                if (infos["lower-ribs-height"]) {
+                    instrument.set('lowerRibsHeight', Number(infos["lower-ribs-height"]))
+                } else {
+                    instrument.set('lowerRibsHeight', 0)
+                }
+                if(infos.model) {
+                    instrument.set('model', infos.model)
+                } else {
+                    instrument.set('model', '-')
+                }
+                if(infos.wood) {
+                    instrument.set('wood', infos.wood)
+                } else {
+                    instrument.set('wood', '-')
+                }
+                if(infos.varnish) {
+                    instrument.set('varnish', infos.varnish)
+                } else {
+                    instrument.set('varnish', '-')
+                }
+                if(infos.sound) {
+                    instrument.set('sound', infos.sound)
+                } else {
+                    instrument.set('sound', '-')
+                }
             }
-            if(infos["stop-length"]) {
-                instrument.set('stopLength', Number(infos["stop-length"]))
+            if(infos.type === instrumentTypes.type.electricGuit || infos.type === instrumentTypes.type.acousticGuit || infos.type === instrumentTypes.type.classicalGuit) {
+                if(infos.maker) {
+                    instrument.set('maker', infos.maker)
+                } else {
+                    instrument.set('maker', '-')
+                }
+                if(infos.neck) {
+                    instrument.set('neck', infos.neck)
+                } else {
+                    instrument.set('neck', '-')
+                }
+                if(infos["tuning-machines"]) {
+                    instrument.set('tuningMachines', infos["tuning-machines"])
+                } else {
+                    instrument.set('tuningMachines', '-')
+                }
+                if(infos.bridge) {
+                    instrument.set('bridge', infos.bridge)
+                } else {
+                    instrument.set('bridge', '-')
+                }
+                if(infos["scale-length"]) {
+                    instrument.set('scaleLength', infos["scale-length"])
+                } else {
+                    instrument.set('scaleLength', '-')
+                }
+                if(infos.fretboard) {
+                    instrument.set('fretboard', infos.fretboard)
+                } else {
+                    instrument.set('fretboard', '-')
+                }
+                if(infos.varnish) {
+                    instrument.set('varnish', infos.varnish)
+                } else {
+                    instrument.set('varnish', '-')
+                }
             }
-            if(infos["lower-bouts-length"]) {
-                instrument.set('lowerBoutsLength', Number(infos["lower-bouts-length"]))
+            if(infos.type === instrumentTypes.type.electricGuit) {
+                if(infos.body) {
+                    instrument.set('body', infos.body)
+                } else {
+                    instrument.set('body', '-')
+                }
+                if(infos.binding) {
+                    instrument.set('binding', infos.binding)
+                } else {
+                    instrument.set('binding', '-')
+                }
+                if(infos.pickguard) {
+                    instrument.set('pickguard', infos.pickguard)
+                } else {
+                    instrument.set('pickguard', '-')
+                }
+                if(infos.strings) {
+                    instrument.set('strings', infos.strings)
+                } else {
+                    instrument.set('strings', '-')
+                }
+                if(infos.pickup) {
+                    instrument.set('pickup', infos.pickup)
+                } else {
+                    instrument.set('pickup', '-')
+                }
             }
-            if(infos["upper-bouts-length"]) {
-                instrument.set('upperBoutsLength', Number(infos["upper-bouts-length"]))
+            if(infos.type === instrumentTypes.type.acousticGuit || infos.type === instrumentTypes.type.classicalGuit) {
+                if(infos.soundboard) {
+                    instrument.set('soundboard', infos.soundboard)
+                } else {
+                    instrument.set('soundboard', '-')
+                }
+                if(infos.back) {
+                    instrument.set('back', infos.back)
+                } else {
+                    instrument.set('back', '-')
+                }
+                if(infos.sides) {
+                    instrument.set('sides', infos.sides)
+                } else {
+                    instrument.set('sides', '-')
+                }
+                if(infos.rosette) {
+                    instrument.set('rosette', infos.rosette)
+                } else {
+                    instrument.set('rosette', '-')
+                }
             }
-            if(infos["c-bouts"]) {
-                instrument.set('cBouts', Number(infos["c-bouts"]))
-            }
-            if(infos["ff-holes-distance"]) {
-                instrument.set('ffHolesDistance', Number(infos["ff-holes-distance"]))
-            }
-            if(infos["upper-ribs-height"]) {
-                instrument.set('upperRibsHeight', Number(infos["upper-ribs-height"]))
-            }
-            if(infos["lower-ribs-height"]) {
-                instrument.set('lowerRibsHeight', Number(infos["lower-ribs-height"]))
-            }
-            if(infos["tuning-machines"]) {
-                instrument.set('tuningMachines', infos["tuning-machines"])
-            }
-            if(infos["scale-length"]) {
-                instrument.set('scaleLength', infos["scale-length"])
-            }
-            if(infos["length-of-stick"]) {
-                instrument.set('stickLength', Number(infos["length-of-stick"]))
-            }
-            if(infos["screw-and-eyelet"]) {
-                instrument.set('screwEyelet', infos["screw-and-eyelet"])
-            }
-            if(infos["diameter-of-the-ivory-circles"]) {
-                instrument.set('diameterIvory', Number(infos["diameter-of-the-ivory-circles"]))
-            }
-            if(infos["diameter-of-the-mother-of-pearl-eyes"]) {
-                instrument.set('diameterEyes', Number(infos["diameter-of-the-mother-of-pearl-eyes"]))
-            }
-            if(infos["branding-iron"]) {
-                instrument.set('brandingIron', infos["branding-iron"])
-            }
-            if(infos.model) {
-                instrument.set('model', infos.model)
-            }
-            if(infos.wood) {
-                instrument.set('wood', infos.wood)
-            }
-            if(infos.varnish) {
-                instrument.set('varnish', infos.varnish)
-            }
-            if(infos.sound) {
-                instrument.set('sound', infos.sound)
-            }
-            if(infos.body) {
-                instrument.set('body', infos.body)
-            }
-            if(infos.pickguard) {
-                instrument.set('pickguard', infos.pickguard)
-            }
-            if(infos.strings) {
-                instrument.set('strings', infos.strings)
-            }
-            if(infos.bridge) {
-                instrument.set('bridge', infos.bridge)
-            }
-            if(infos.binding) {
-                instrument.set('binding', infos.binding)
-            }
-            if(infos.pickup) {
-                instrument.set('pickup', infos.pickup)
-            }
-            if(infos.maker) {
-                instrument.set('maker', infos.maker)
-            }
-            if(infos.neck) {
-                instrument.set('neck', infos.neck)
-            }
-            if(infos.soundboard) {
-                instrument.set('soundboard', infos.soundboard)
-            }
-            if(infos.back) {
-                instrument.set('back', infos.back)
-            }
-            if(infos.sides) {
-                instrument.set('sides', infos.sides)
-            }
-            if(infos.rosette) {
-                instrument.set('rosette', infos.rosette)
-            }
-            if(infos.fretboard) {
-                instrument.set('fretboard', infos.fretboard)
-            }
-            if(infos.stick) {
-                instrument.set('stick', infos.stick)
-            }
-            if(infos.frog) {
-                instrument.set('frog', infos.frog)
-            }
-            if(infos.pins) {
-                instrument.set('pins', infos.pins)
-            }
-            if(infos.ferrule) {
-                instrument.set('ferrule', infos.ferrule)
-            }
-            if(infos.button) {
-                instrument.set('button', infos.button)
+            if(infos.type === instrumentTypes.type.bow) {
+                if(infos.stick) {
+                    instrument.set('stick', infos.stick)
+                } else {
+                    instrument.set('stick', '-')
+                }
+                if(infos["length-of-stick"]) {
+                    instrument.set('stickLength', Number(infos["length-of-stick"]))
+                } else {
+                    instrument.set('stickLength', 0)
+                }
+                if(infos.frog) {
+                    instrument.set('frog', infos.frog)
+                } else {
+                    instrument.set('frog', '-')
+                }
+                if(infos.pins) {
+                    instrument.set('pins', infos.pins)
+                } else {
+                    instrument.set('pins', '-')
+                }
+                if(infos["screw-and-eyelet"]) {
+                    instrument.set('screwEyelet', infos["screw-and-eyelet"])
+                } else {
+                    instrument.set('screwEyelet', '-')
+                }
+                if(infos["diameter-of-the-ivory-circles"]) {
+                    instrument.set('diameterIvory', Number(infos["diameter-of-the-ivory-circles"]))
+                } else {
+                    instrument.set('diameterIvory', 0)
+                }
+                if(infos["diameter-of-the-mother-of-pearl-eyes"]) {
+                    instrument.set('diameterEyes', Number(infos["diameter-of-the-mother-of-pearl-eyes"]))
+                } else {
+                    instrument.set('diameterEyes', 0)
+                }
+                if(infos.ferrule) {
+                    instrument.set('ferrule', infos.ferrule)
+                } else {
+                    instrument.set('ferrule', '-')
+                }
+                if(infos.button) {
+                    instrument.set('button', infos.button)
+                } else {
+                    instrument.set('button', '-')
+                }
+                if(infos["branding-iron"]) {
+                    instrument.set('brandingIron', infos["branding-iron"])
+                } else {
+                    instrument.set('brandingIron', '-')
+                }
             }
 
             if(infos.info) {

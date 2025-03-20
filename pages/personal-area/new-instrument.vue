@@ -386,7 +386,6 @@
 
   async function submit() {
     disableButton.value = true;
-
     if(chosenType().name === '') {
       errorMessage.value = 'You must provide a name for the instrument.';
       disableButton.value = false;
@@ -397,7 +396,7 @@
       disableButton.value = false;
       return;
     }
-    if(chosenType().year === '' && chosenType()['year-of-construction'] === '') {
+    if((chosenType().year === '' || chosenType().year === undefined) && (chosenType()['year-of-construction'] === '' || chosenType()['year-of-construction'] === undefined)) {
       errorMessage.value = 'You must provide the instrument\'s year of construction.';
       disableButton.value = false;
       return;
@@ -464,7 +463,7 @@
         <p class="w-[80%] text-sm">Choose the category and then select the type of tool from the dropdown menu.</p>
         <div class="flex align-center justify-center w-full gap-4">
           <div v-for="category in types[0].categories" :key="category.name" class="flex flex-col gap-4 align-center w-[40%]">
-            <button :value="`${category.name}`" @click="selectCategory" :class="`rounded ${selectedCategory === category.name ? 'active' : ''}`">
+            <button type="button" :value="`${category.name}`" @click="selectCategory" :class="`rounded ${selectedCategory === category.name ? 'active' : ''}`">
             <img alt="guitar" :src="`${category.src}`" class="w-full rounded"/>
             </button>
               <p>{{category.name}}</p>
@@ -482,7 +481,7 @@
             <label :for="`pic-${n}`" :id="`label-pic-${n}`" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
               <img :src="pic.url" :id="`preview-pic-${n}`" class="rounded w-[200px] h-[200px] object-cover" :alt="pic.file.name"/>
               <span class="absolute top-0 right-0 mt-2 mr-2">
-                <button class="bg-slate-50 rounded p-1" :value="`pic-${n}`" @click="removePic">
+                <button type="button" class="bg-slate-50 rounded p-1" :value="`pic-${n}`" @click="removePic">
                   <Trash/>
                 </button>
               </span>
@@ -544,7 +543,7 @@
                 <label :for="`link-name-${n}`">Link</label>
                 <div class="w-full flex">
                   <input placeholder="ex.: https://www.google.com" class="rounded-l bg-white p-2 w-full" type="text" :id="`link-name-${n}`" v-model="links[n].name"/>
-                  <button class="rounded-r bg-white py-2 px-4" :value="`link-${n}`" @click="removeLink">
+                  <button type="button" class="rounded-r bg-white py-2 px-4" :value="`link-${n}`" @click="removeLink">
                     <Trash/>
                   </button>
                 </div>
@@ -570,7 +569,7 @@
                 <Update />
                 <input class="bg-sky-600 w-12 h-12" :id="`audio-${n}`" type="file" @change="addAudio" accept="audio/*"/>
               </label>
-              <button class="p-1 rounded h-fit" :value="`audio-${n}`" @click="removeAudio" style="border: #00000099 solid 1px">
+              <button type="button" class="p-1 rounded h-fit" :value="`audio-${n}`" @click="removeAudio" style="border: #00000099 solid 1px">
                 <Trash/>
               </button>
             </div>
@@ -618,7 +617,7 @@
                 </li>
                 <li v-for="(value, key) in instrumentMap" :key="key" style="border-bottom: #94a3b8 solid 1px" class="py-2">
                   <p class="w-[175px] inline-block">{{propertyName(value[0], '-')}}</p>
-                  <p class="inline-block">{{value[1]}}</p>
+                  <p class="inline-block">{{value[1] === '' ? '-' : value[1]}}</p>
                 </li>
               </ul>
             </v-card-item>

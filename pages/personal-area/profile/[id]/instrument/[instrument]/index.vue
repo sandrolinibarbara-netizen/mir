@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Slideshow from "@/components/Slideshow.vue";
-import {dbColumnFormat} from "../../../../../../composables/stringModders";
+import {dbColumnFormat} from "@/composables/stringModders";
 
 definePageMeta({
   layout: 'backoffice',
@@ -46,6 +46,7 @@ instrumentMap.delete('previewImage');
 instrumentMap.delete('status');
 instrumentMap.delete('description');
 instrumentMap.delete('topInstrument');
+instrumentMap.delete('deletionRequest');
 
 const instrumentStatus = ref(instrument.status.name)
 const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/${id}`, {
@@ -120,7 +121,7 @@ async function publish() {
     <h3 class="font-regular text-3xl pb-4 pl-2">INSTRUMENT PROFILE</h3>
     <v-card class="w-full px-8 py-8 font-regular">
       <div class="flex gap-4">
-        <img class="w-24 h-24 rounded" :src="instrument.previewImage ? instrument.previewImage.url : defaultPic" alt="instrument-preview"/>
+        <img class="w-24 h-24 rounded object-cover" :src="instrument.previewImage ? instrument.previewImage.url : defaultPic" alt="instrument-preview"/>
         <div>
           <h4 class="font-bold pt-2">{{instrument.name}}</h4>
           <p class="text-sm">{{userData.type === 'Collector' ? userData.user.company : userData.user.name + " " + userData.user.lastname}}</p>
@@ -154,8 +155,8 @@ async function publish() {
           <v-card class="mb-4">
             <v-card-title class="px-4 py-4" style="border-bottom: #0f172a solid 1px">Instrument type</v-card-title>
             <div class="flex align-center gap-8 p-6">
-              <img class="rounded w-[50px] h-[50px] object-cover" alt="instrument-pic" src="@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp"/>
-              <p>{{instrument.type.name}}</p>
+              <img v-if="instrument.type.name === 'Acoustic Guitar' || instrument.type.name === 'Electric Guitar' || instrument.type.name === 'Classical Guitar'" class="rounded w-[50px] h-[50px] object-cover" alt="instrument-pic" src="@/assets/images/chitarra_sceltastrum.jpg"/>
+              <img v-else class="rounded w-[50px] h-[50px] object-cover" alt="instrument-pic" src="@/assets/images/violino-arco.webp"/><p>{{instrument.type.name}}</p>
             </div>
           </v-card>
           <v-card class="mb-4 relative" style="z-index: 50">
@@ -185,11 +186,11 @@ async function publish() {
               <tr v-for="key in instrumentMap" :key="key[0]">
                 <td class="px-6">{{ dbColumnFormat(key[0]) }}</td>
                 <td class="py-4">
-                  {{ key[1] }}
+                  {{ key[1] !== 0 ? key[1] : '-' }}
                   <span v-if="
-                  ((instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass')
+                  key[1] !== 0 && (((instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass')
                   && (key[0] !== 'name' && key[0] !== 'year-of-construction' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
-                  || (instrument.type.name === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
+                  || (instrument.type.name === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes')))
                 "> mm</span>
                 </td>
               </tr>

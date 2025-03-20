@@ -3,6 +3,7 @@ import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request, Del
 import {Trash} from "#components";
 import Slideshow from "@/components/Slideshow.vue";
 import {dbColumnFormat} from "@/composables/stringModders";
+import {status} from "~/composables/statusIds";
 
 definePageMeta({
   layout: 'backoffice',
@@ -34,6 +35,7 @@ instrumentMap.delete('process');
 instrumentMap.delete('previewImage');
 instrumentMap.delete('status');
 instrumentMap.delete('topInstrument');
+instrumentMap.delete('deletionRequest');
 
 const instrumentObj = {};
 instrumentMap.forEach((value, key) => {
@@ -80,7 +82,7 @@ const updatedLinks = ref<UpdatedLinks[]>([]);
 const updatedPics = ref<UpdatedPics[]>([]);
 const updatedAudios = ref<UpdatedAudios[]>([]);
 const deletedMedia = ref<DeletedMedia[]>([])
-const requestMessage = ref<Request>({request: request.value, actionType: 'I8AA16xOSF'});
+const requestMessage = ref<Request>({request: request.value, actionType: status.actions.editRequest});
 const operationId = ref('');
 const slideshow = ref(null);
 const toggleModalPic = (i:number) => {
@@ -88,19 +90,19 @@ const toggleModalPic = (i:number) => {
 }
 
 async function submitUpdates() {
-  submittingUpdates.value = 'sending';
+  // submittingUpdates.value = 'sending';
   console.log(updatedData.value)
 
-  await userStore.updateInstrument(
-      instrumentId,
-      updatedData.value,
-      updatedPics.value,
-      updatedLinks.value,
-      updatedAudios.value,
-      deletedMedia.value,
-      requestMessage.value,
-      operationId.value)
-  submittingUpdates.value = 'sent';
+  // await userStore.updateInstrument(
+  //     instrumentId,
+  //     updatedData.value,
+  //     updatedPics.value,
+  //     updatedLinks.value,
+  //     updatedAudios.value,
+  //     deletedMedia.value,
+  //     requestMessage.value,
+  //     operationId.value)
+  // submittingUpdates.value = 'sent';
 }
 
 function updatePic(e) {
@@ -113,7 +115,7 @@ function updatePic(e) {
     update: media.value.instrumentPics[picsFilesPosition] ? media.value.instrumentPics[picsFilesPosition].name + ' was replaced with ' + file.name : file.name + ' was added',
     newFile: !media.value.instrumentPics[picsFilesPosition],
     file: file,
-    actionType: 'gDh7uY9Edh',
+    actionType: status.actions.picUpdate,
     localUrl: URL.createObjectURL(file)
   };
 }
@@ -128,7 +130,7 @@ function updateMultiPic(e) {
       update: file.name + ' was added',
       newFile: true,
       file: file,
-      actionType: 'gDh7uY9Edh',
+      actionType: status.actions.picUpdate,
       localUrl: URL.createObjectURL(file)
     });
   }
@@ -141,7 +143,7 @@ function removePic(e) {
       oldObjectId: media.value.instrumentPics[picsFilesPosition].objectId ?? media.value.instrumentPics[picsFilesPosition].oldObjectId,
       type: 'image',
       update: media.value.instrumentPics[picsFilesPosition].name ? media.value.instrumentPics[picsFilesPosition].name + ' has been deleted' : media.value.instrumentPics[picsFilesPosition].oldObjectName + ' has been deleted',
-      actionType: 'gDh7uY9Edh'
+      actionType: status.actions.picUpdate
     });
   }
   media.value.instrumentPics.splice(picsFilesPosition, 1);
@@ -154,7 +156,7 @@ function removeAudio(e) {
       oldObjectId: media.value.instrumentAudios[audiosFilesPosition].objectId ?? media.value.instrumentAudios[audiosFilesPosition].oldObjectId,
       type: 'audio',
       update: media.value.instrumentAudios[audiosFilesPosition].name ? media.value.instrumentAudios[audiosFilesPosition].name + ' has been deleted' : media.value.instrumentAudios[audiosFilesPosition].oldObjectName + ' has been deleted',
-      actionType: 'gDh7uY9Edh'
+      actionType: status.actions.audioUpdate
     });
   }
   media.value.instrumentAudios.splice(audiosFilesPosition, 1);
@@ -170,7 +172,7 @@ function updateAudio(e) {
     update: media.value.instrumentAudios[audioFilesPosition] ? media.value.instrumentAudios[audioFilesPosition].name + ' was replaced with ' + file.name : file.name + ' was added',
     newFile: !media.value.instrumentAudios[audioFilesPosition],
     file: file,
-    actionType: 'vghMoh8LaC',
+    actionType: status.actions.audioUpdate,
     localUrl: URL.createObjectURL(file)
   };
 }
@@ -182,7 +184,7 @@ function removeLink(e) {
       oldObjectId: media.value.instrumentLinks[linkPosition].objectId,
       type: 'link',
       update: media.value.instrumentLinks[linkPosition].oldName + ' has been deleted',
-      actionType: '0Y8M2n8Y1O'
+      actionType: status.actions.linkUpdate
     });
   }
   media.value.instrumentLinks.splice(linkPosition, 1);
@@ -207,7 +209,7 @@ function toggleModal() {
       } else {
         originalValue = instrument[key]
       }
-      if(originalValue !== value) {
+      if(originalValue !== value && value !== '') {
         let updatedValue;
         if(key === 'year') {
           updatedValue = Number(value)
@@ -218,7 +220,7 @@ function toggleModal() {
           column: key,
           value: updatedValue,
           update: 'In the ' + key + ' column, "' + originalValue + '" was replaced with "' + updatedValue + '"',
-          actionType: 'EvFeL9d6iU'
+          actionType: status.actions.dataUpdate
         })
       }
     }
@@ -233,7 +235,7 @@ function toggleModal() {
           newLink: media.value.instrumentLinks[i].name,
           newFile: media.value.instrumentLinks[i].newFile,
           newDisplay: media.value.instrumentLinks[i].display,
-          actionType: '0Y8M2n8Y1O'
+          actionType: status.actions.linkUpdate
         })
       }
     }

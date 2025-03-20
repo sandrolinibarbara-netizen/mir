@@ -71,8 +71,8 @@ export type Violin = {
 
 export type ElectricGuitar = {
     name: string,
-    maker: string,
     year: string,
+    maker: string,
     neck: string,
     body: string,
     'tuning-machines': string,
@@ -93,8 +93,8 @@ export type ElectricGuitar = {
 
 export type AcousticGuitar = {
     name: string,
-    maker: string,
     year: string,
+    maker: string,
     neck: string,
     soundboard: string,
     back: string,

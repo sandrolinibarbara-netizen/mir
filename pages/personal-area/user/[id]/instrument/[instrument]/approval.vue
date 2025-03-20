@@ -1,8 +1,6 @@
 <script setup lang="ts">
-
-
 import Slideshow from "@/components/Slideshow.vue";
-import {dbColumnFormat} from "../../../../../../composables/stringModders";
+import {dbColumnFormat} from "@/composables/stringModders";
 
 definePageMeta({
   layout: 'backoffice',
@@ -40,6 +38,7 @@ instrumentMap.delete('process');
 instrumentMap.delete('previewImage');
 instrumentMap.delete('status');
 instrumentMap.delete('topInstrument');
+instrumentMap.delete('deletionRequest');
 
 const lastAction = instrument.process[instrument.process.length - 1];
 if(!lastAction.agent.name) {
@@ -160,7 +159,14 @@ function downloadPic(picName:string, url:string) {
             <td class="py-4">{{instrument.year ?? instrument.yearOfConstruction}}</td>
           </tr>
             <tr v-for="key in instrumentMap" :key="key[0]">
-              <td class="px-6 w-[124px] min-[600px]:w-[200px]">{{dbColumnFormat(key[0])}}</td>
+              <td class="px-6 w-[124px] min-[600px]:w-[200px]">
+                {{dbColumnFormat(key[0])}}
+                <span v-if="
+                  ((instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass')
+                  && (key[0] !== 'name' && key[0] !== 'year-of-construction' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
+                  || (instrument.type.name === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
+                "> (mm)</span>
+              </td>
               <td class="py-4">{{key[1]}}</td>
             </tr>
           <tr>

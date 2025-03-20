@@ -2,7 +2,7 @@
 type Instrument = {
   instrument: unknown
 }
-  const props = defineProps<Instrument>()
+  const props = defineProps<Instrument>();
 </script>
 
 <template>
@@ -18,7 +18,7 @@ type Instrument = {
         <div class="min-[720px]:hidden">
           <img :key="props.instrument.previewImage.name" class="h-32 w-24 object-cover rounded" :src="props.instrument.previewImage.url" alt="instrument-pic"/>
         </div>
-        <p class="text-center text-medium text-lg">{{props.instrument.name}} ({{props.instrument.year}})</p>
+        <p class="text-center text-medium text-lg">{{props.instrument.name}} ({{props.instrument.year ?? props.instrument.yearOfConstruction}})</p>
       </div>
       <div class="pr-4 text-center text-lg ml-4">SEE MORE &rarr;</div>
     </div>

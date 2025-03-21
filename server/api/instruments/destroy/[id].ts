@@ -23,8 +23,8 @@ export default defineEventHandler(async (event) => {
             const actions = await queryActions.find();
 
             await instrument.destroy({useMasterKey:true});
-            await instrumentMedia.destroyAll({useMasterKey:true});
-            await actions.destroyAll({useMasterKey:true});
+            if(instrumentMedia.length > 0) await Parse.Object.destroyAll(instrumentMedia, {useMasterKey:true});
+            await Parse.Object.destroyAll(actions, {useMasterKey:true});
 
     } catch(error: any) {
         return error.message

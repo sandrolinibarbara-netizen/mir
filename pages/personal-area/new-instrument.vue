@@ -499,9 +499,9 @@
             <input :id="`pic-${picsFiles.length}`" type="file" @change="addMultiPic" accept="image/*" multiple/>
           </li>
         </ul>
-        <form @submit.prevent="submit()" id="instrument-data" class="w-[80%] flex flex-col align-center justify-center gap-8">
+        <form @submit.prevent="submit()" id="instrument-data" class="w-[80%] flex flex-col align-center justify-center gap-8 shrink-0">
           <h3 class="font-semibold text-xl font-regular">Instrument data</h3>
-          <div v-if="selectedType" class="flex gap-[4%] w-full flex-wrap">
+          <div v-if="selectedType" class="flex gap-[4%] w-full flex-wrap overflow-auto">
             <label v-for="key in mapInstrument(chosenType(), true)" :key="key[0]" :for="key" class="flex flex-col gap-1 w-[48%] mt-4">
               <span>
                 <span>{{propertyName(key[0], '-')}}</span>
@@ -511,7 +511,7 @@
                   || (selectedType === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
                 "> (mm)</span>
               </span>
-              <input :id="key" :type="`${((selectedType === 'Violin' || selectedType === 'Viola' || selectedType === 'Cello' || selectedType === 'Double Bass')
+              <input :id="key[0]" :type="`${((selectedType === 'Violin' || selectedType === 'Viola' || selectedType === 'Cello' || selectedType === 'Double Bass')
                   && (key[0] !== 'name' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
                   || (selectedType === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes' || key[0] === 'year-of-construction'))
                   || ((selectedType === 'Electric Guitar' || selectedType === 'Acoustic Guitar') && key[0] === 'year')
@@ -520,14 +520,14 @@
                   && (key[0] !== 'name' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
                   || (selectedType === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes' || key[0] === 'year-of-construction'))
                   || ((selectedType === 'Electric Guitar' || selectedType === 'Acoustic Guitar') && key[0] === 'year')
-                  ? ['e', 'E', '+', '-'].includes(e.key) && e.preventDefault()
+                  ? ['e', 'E', '+', '-', '.', ','].includes(e.key) && e.preventDefault()
                   : null
                   }" @input="clearError"/>
             </label>
-          </div>
-            <label v-if="selectedType" for="bio" class="flex flex-col gap-1 w-full">Info
+            <label v-if="selectedType" for="bio" class="flex flex-col gap-1 w-full mt-4">Info
               <textarea @input="clearError" id="bio" type="text" class="rounded bg-white p-2 h-[200px]" v-model="chosenType()['info']"/>
             </label>
+          </div>
         </form>
       </div>
     </template>

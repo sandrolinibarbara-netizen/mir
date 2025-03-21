@@ -344,7 +344,7 @@ function toggleModal() {
                     ((instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass')
                   && (key[0] !== 'name' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
                   || (instrument.type.name === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
-                  ? ['e', 'E', '+', '-'].includes(e.key) && e.preventDefault()
+                  ? ['e', 'E', '+', '-', '.', ','].includes(e.key) && e.preventDefault()
                   : null
                   }"
                   class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef[key[0]]" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>

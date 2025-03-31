@@ -992,8 +992,6 @@ export const useUserStore = defineStore('userStore', {
             user.setACL(acl);
             try {
                 await user.save();
-
-                await navigateTo('/subscription/success');
             } catch(error) {
                 this.errorMessage = error.message;
                 console.log(error.message)

@@ -47,7 +47,7 @@ useIntersectionObserver(
 
   <section class="bg-chocolate py-16">
     <div ref="sectionTwo" class="w-[90vw] min-h-[70vh] m-auto flex align-center justify-center">
-      <Slide :slideshow=true :section="sectionTwoSlide" image="62d7d3c08a8bbf182da700535aa19b0e.jpg" class="h-[85%] rounded" order="min-[1200px]:flex-row-reverse" animation="animate-slideIn">
+      <Slide :slideshow=true :section="sectionTwoSlide" class="h-[85%] rounded" order="min-[1200px]:flex-row-reverse" animation="animate-slideIn">
         <div v-on:animationend="removeClass($event)" :class="`${sectionTwoSlide ? 'animate-slideInTop' : ''} opacity-nope min-[1200px]:w-2/4 w-full`">
           <H2 title-italic="What " title-reg="we do" class="pt-8 pb-12" color-italic="menu" color-reg="menu" :thin='true'/>
             <p class="font-regular text-lg text-white">

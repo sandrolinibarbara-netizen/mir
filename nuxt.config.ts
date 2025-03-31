@@ -181,9 +181,11 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    stripeSecret: process.env.NUXT_STRIPE_SECRET,
     public: {
       appId: process.env.NUXT_PUBLIC_APP_ID,
-      jsKey: process.env.NUXT_PUBLIC_JS_KEY
+      jsKey: process.env.NUXT_PUBLIC_JS_KEY,
+      stripePublic: process.env.NUXT_PUBLIC_STRIPE_KEY
     }
   },
 

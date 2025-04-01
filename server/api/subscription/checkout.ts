@@ -1,23 +1,26 @@
 import Stripe from "stripe";
 
 export default defineEventHandler(async(e) => {
-    const {productID} = await readBody(e);
+    const {productID, customerID} = await readBody(e);
     const stripe = new Stripe(process.env.NUXT_STRIPE_SECRET as string);
     const {data} = await stripe.prices.list({
         product: productID
     })
 
     try {
-        //   SE FOSSE UN PAYMENT, MA E' UNA SUB
-        // const paymentIntent = await stripe.paymentIntents.create({
-        //     amount: 1,
-        //     currency: data[0].currency,
-        //     automatic_payment_methods: {
-        //         enabled: true
-        //     }
-        // })
-        //
-        // return {secret: paymentIntent.client_secret}
+        const subscription = await stripe.subscriptions.create({
+            customer: customerID,
+            items: [{
+                price: data[0].id,
+            }],
+            payment_behavior: 'default_incomplete',
+            expand: ['latest_invoice.payment_intent'],
+        });
+
+        return {
+            subscriptionId: subscription.id,
+            clientSecret: subscription.latest_invoice.payment_intent.client_secret,
+        };
     } catch(error) {
         console.log((error as Error).message);
         throw createError({

@@ -4,6 +4,8 @@ import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request, Del
 import {createCorrectFilename} from "@/composables/createCorrectFilename";
 import {status} from "~/composables/statusIds";
 import {instrumentTypes} from "@/composables/instrumentIds";
+import type {StripeElements, Stripe} from "@stripe/stripe-js";
+import {loadStripe} from "@stripe/stripe-js";
 
 type UserStore = {
     currentUser: User,
@@ -95,7 +97,8 @@ type User = {
     token?: string,
     role?: string,
     sub?: any,
-    createdAt?: Date
+    createdAt?: Date,
+    stripeID?: string
 }
 
 export const useUserStore = defineStore('userStore', {
@@ -145,7 +148,7 @@ export const useUserStore = defineStore('userStore', {
                         sub[0].set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
                         await sub[0].save();
                     }
-                    this.currentUser.sub = {isActive: sub[0].get("isActive"), endDate: sub[0].get('endDate')};
+                    this.currentUser.sub = {isActive: sub[0].get("isActive"), endDate: sub[0].get('endDate'), stripeSubID: sub[0].get('stripeSubID')};
                 }
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
@@ -235,6 +238,12 @@ export const useUserStore = defineStore('userStore', {
             if(this.errorMessage !== '') {
                 this.errorMessage = "";
             }
+        },
+        getStripeId() {
+            Parse.enableEncryptedUser();
+            Parse.secret = 'QUASO';
+            const user = Parse.User.current();
+            return user.get('stripeID');
         },
         async getAllUserInfo(id:string) {
             this.isLoading = true;
@@ -460,6 +469,7 @@ export const useUserStore = defineStore('userStore', {
                 sub.setACL(aclSub)
 
                 await sub.save();
+                this.currentUser.stripeID = customer.id;
 
                 if(infos.plan === 1) {
                     await navigateTo(`/checkout/${user.id}`)
@@ -471,7 +481,7 @@ export const useUserStore = defineStore('userStore', {
                 this.errorMessage = error.message
             }
         },
-        async updateSub() {
+        async updateSub(stripeSubID: string) {
             if(!this.currentUser.id) return;
             this.isLoading = true;
             try {
@@ -502,14 +512,15 @@ export const useUserStore = defineStore('userStore', {
                 sub.set('isActive', true);
                 sub.set('userStatus', {className: "UserStatus", objectId: status.user.active, __type: "Pointer"});
                 sub.set('startDate', startDate);
-                sub.set('endDate', endDate)
+                sub.set('endDate', endDate);
+                sub.set('stripeSubID', stripeSubID);
                 await sub.save();
 
                 if(user.get('name') !== undefined) {
                     this.fullName = user.get('name') + " " + user.get('lastname');
                 }
 
-                this.currentUser.sub = {isActive: sub.get("isActive"), endDate: sub.get('endDate'), type: sub.get('type')};
+                this.currentUser.sub = {isActive: sub.get("isActive"), endDate: sub.get('endDate'), type: sub.get('type'), stripeSubID: stripeSubID};
                 this.currentUser.role = this.currentUser.sub.type;
                 this.isLoading = false;
             } catch(error) {

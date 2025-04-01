@@ -90,19 +90,19 @@ const toggleModalPic = (i:number) => {
 }
 
 async function submitUpdates() {
-  // submittingUpdates.value = 'sending';
+  submittingUpdates.value = 'sending';
   console.log(updatedData.value)
 
-  // await userStore.updateInstrument(
-  //     instrumentId,
-  //     updatedData.value,
-  //     updatedPics.value,
-  //     updatedLinks.value,
-  //     updatedAudios.value,
-  //     deletedMedia.value,
-  //     requestMessage.value,
-  //     operationId.value)
-  // submittingUpdates.value = 'sent';
+  await userStore.updateInstrument(
+      instrumentId,
+      updatedData.value,
+      updatedPics.value,
+      updatedLinks.value,
+      updatedAudios.value,
+      deletedMedia.value,
+      requestMessage.value,
+      operationId.value)
+  submittingUpdates.value = 'sent';
 }
 
 function updatePic(e) {

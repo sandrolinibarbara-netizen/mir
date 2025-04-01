@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {loadStripe, type Stripe, type StripeElements} from "@stripe/stripe-js";
+import Parse from "@/parseClient";
 
   type SubType = {
     price: number,
@@ -13,7 +14,6 @@ import {loadStripe, type Stripe, type StripeElements} from "@stripe/stripe-js";
   const loadingStripe = ref(false);
   let elements: StripeElements;
 
-  const router = useRouter();
   const userStore = useUserStore();
 
   onMounted(async() => {
@@ -35,40 +35,42 @@ async function handleSubmit() {
     loadingStripe.value = true;
 
     try {
-      const response = await $fetch('/api/subscription/checkout', {
+      const stripeId = userStore.getStripeId();
+      const {subscriptionId, clientSecret} = await $fetch('/api/subscription/checkout', {
         method: 'POST',
         body: {
-          productID: 'prod_S2kYLZJg4uKUT6'
+          productID: 'prod_S2kYLZJg4uKUT6',
+          customerID: stripeId
         }
       })
-    //   SE FOSSE UN PAYMENT, MA E' UNA SUB
-    //   const {secret: clientSecret} = response;
-    //
-    //   const {error: submitError} = await elements.submit();
-    //   if(submitError) {
-    //     loadingStripe.value = false;
-    //     return;
-    //   }
-    //
-    //   const {error} = await stripe.confirmPayment({
-    //     elements,
-    //     clientSecret,
-    //     confirmParams: {
-    //       return_url: 'http://localhost:3000/subscription/success'
-    //     }
-    //   })
-    //   loadingStripe.value = false;
-    //   if(error.type === 'card_error' || error.type === 'validation_error') {
-    //     await router.push('/error');
-    //   } else {
-    //     // funziona?
-    //     await userStore.updateUserACL();
-    //   }
-    //
+
+      const {error: submitError} = await elements.submit();
+      if(submitError) {
+        return;
+      }
+
+      const {error} = await stripe.confirmPayment({
+        elements,
+        clientSecret,
+        confirmParams: {
+          return_url: 'http://localhost:3000/subscription/success'
+        }
+      })
+
+      if(error.type === 'card_error' || error.type === 'validation_error') {
+        await navigateTo('/error');
+      } else {
+        // da spostare nella pagina /success, mettendo la subId nel session storage
+        await userStore.updateUserACL();
+        await userStore.updateSub(subscriptionId);
+        console.log('yeeee')
+      }
+
     } catch(error) {
-      await router.push('/error');
+      await navigateTo('/error');
       console.log(error.message);
     }
+  loadingStripe.value = false;
 }
 </script>
 

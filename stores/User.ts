@@ -181,6 +181,7 @@ export const useUserStore = defineStore('userStore', {
                     const token = loggedUser.getSessionToken();
                     this.currentUser.id = loggedUser.id;
                     this.currentUser.token = token;
+                    this.currentUser.createdAt = new Date(Date.now());
                     this.fullName = username;
                     this.isLogged = true;
                     await navigateTo('/signup/success')
@@ -415,6 +416,16 @@ export const useUserStore = defineStore('userStore', {
                 if(infos.bio) {
                     user.set('bio', infos.bio)
                 }
+
+                // create customer on Stripe and retrieve his/her id
+                const {customer} = await $fetch('/api/subscription/createCustomer', {
+                    method: 'POST',
+                    body: {
+                        userId: user.id
+                    }
+                });
+                console.log(customer.id);
+                user.set('stripeID', customer.id);
 
                 await user.save();
 

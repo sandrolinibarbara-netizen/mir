@@ -65,10 +65,10 @@ async function handleSubmit() {
     //     await userStore.updateUserACL();
     //   }
     //
-    // } catch(error) {
-    //   await router.push('/error');
-    //   console.log(error.message);
-    // }
+    } catch(error) {
+      await router.push('/error');
+      console.log(error.message);
+    }
 }
 </script>
 

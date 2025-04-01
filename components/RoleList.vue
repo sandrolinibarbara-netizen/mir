@@ -14,6 +14,7 @@ const {currentUser} = storeToRefs(userStore);
 if(!currentUser.value.role && (!checkTemp(currentUser.value.createdAt) || !currentUser.value.createdAt)) {
   await navigateTo('/archive-denied');
 } else {
+  console.log(checkTemp(currentUser.value.createdAt), currentUser.value.createdAt)
   rolesStore.fetch(props.role);
 }
 

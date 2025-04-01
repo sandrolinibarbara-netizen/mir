@@ -160,7 +160,7 @@ function confirmDeletion(id:string, user:string) {
       >
         <v-tab :value="1">Profile</v-tab>
         <v-tab v-if="singleUser.type !== 'Visitor'" :value="2">Instruments list</v-tab>
-        <v-tab :value="3">Subscription</v-tab>
+        <v-tab v-if="accountStatus !== 'Approved' && accountStatus !== 'Pending' && accountStatus !== 'Rejected'" :value="3">Subscription</v-tab>
       </v-tabs>
     </v-card>
 

@@ -496,18 +496,21 @@ export const useUserStore = defineStore('userStore', {
                 if(!this.currentUser.sub) {
                     this.currentUser.sub = await this.getSub(this.currentUser.id)
                 }
-                console.log(this.currentUser)
+
                 const roleQuery = new Parse.Query(Parse.Role);
                 roleQuery.equalTo('name', this.currentUser.sub[0].type);
                 const role = await roleQuery.first();
                 const relationRole = role.relation('users');
                 relationRole.add(user);
+
                 await role.save();
+
                 this.currentUser.role = this.currentUser.sub[0].type;
                 console.log(this.currentUser.role)
 
                 const userRelation = user.relation('role');
                 userRelation.add(role);
+
                 await user.save();
 
                 const startDate = new Date();
@@ -517,12 +520,12 @@ export const useUserStore = defineStore('userStore', {
                 const querySub = new Parse.Query(Sub)
                 querySub.equalTo("objectId", this.currentUser.sub[0].objectId);
                 const sub = await querySub.first();
-                console.log(sub)
                 sub.set('isActive', true);
                 sub.set('userStatus', {className: "UserStatus", objectId: status.user.active, __type: "Pointer"});
                 sub.set('startDate', startDate);
                 sub.set('endDate', endDate);
                 sub.set('stripeSubID', stripeSubID);
+
                 await sub.save();
 
                 if(user.get('name') !== undefined) {
@@ -534,7 +537,7 @@ export const useUserStore = defineStore('userStore', {
             } catch(error) {
                 console.log(error.message);
                 this.isLoading = false;
-                await navigateTo('/error');
+                await navigateTo('/subscription/error')
             }
 
         },

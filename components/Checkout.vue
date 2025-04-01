@@ -12,6 +12,7 @@ import {loadStripe, type Stripe, type StripeElements} from "@stripe/stripe-js";
   let stripe: Stripe | null;
   const loadingStripe = ref(false);
   let elements: StripeElements;
+  const errorMessage = ref('')
 
   const userStore = useUserStore();
 
@@ -59,7 +60,7 @@ async function handleSubmit() {
       })
 
       if(error.type === 'card_error' || error.type === 'validation_error') {
-        await navigateTo('/error');
+        errorMessage.value = error.message as string;
       } else {
         console.log('yeeee')
       }
@@ -74,6 +75,7 @@ async function handleSubmit() {
 
 <template>
   <div id="paymentEl"></div>
+  <div v-if='errorMessage !== ""' class="rounded px-4 py-2 bg-red-500 text-white mt-8 w-full">{{errorMessage}}</div>
   <button v-if="loadingStripe === true" type="button" class="rounded px-4 py-2 bg-gray-200 mt-8 w-full" disabled>
     <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
   </button>

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {loadStripe, type Stripe, type StripeElements} from "@stripe/stripe-js";
-import Parse from "@/parseClient";
 
   type SubType = {
     price: number,
@@ -44,6 +43,8 @@ async function handleSubmit() {
         }
       })
 
+      window.sessionStorage.setItem('subscriptionId', subscriptionId);
+
       const {error: submitError} = await elements.submit();
       if(submitError) {
         return;
@@ -60,9 +61,6 @@ async function handleSubmit() {
       if(error.type === 'card_error' || error.type === 'validation_error') {
         await navigateTo('/error');
       } else {
-        // da spostare nella pagina /success, mettendo la subId nel session storage
-        await userStore.updateUserACL();
-        await userStore.updateSub(subscriptionId);
         console.log('yeeee')
       }
 

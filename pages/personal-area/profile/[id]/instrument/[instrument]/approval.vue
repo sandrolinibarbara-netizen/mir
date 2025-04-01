@@ -11,7 +11,7 @@ definePageMeta({
 })
 
 const router = useRoute();
-const instrumentId = router.params.instrument;
+const instrumentId = router.params.instrument as string;
 const userStore = useUserStore();
 const {currentUser, userData, processTurn, isLoading} = storeToRefs(userStore);
 const instrument = userData.value.instruments.filter(el => el.objectId === instrumentId)[0];

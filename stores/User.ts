@@ -4,8 +4,6 @@ import type {UpdatedAudios, UpdatedData, UpdatedLinks, UpdatedPics, Request, Del
 import {createCorrectFilename} from "@/composables/createCorrectFilename";
 import {status} from "~/composables/statusIds";
 import {instrumentTypes} from "@/composables/instrumentIds";
-import type {StripeElements, Stripe} from "@stripe/stripe-js";
-import {loadStripe} from "@stripe/stripe-js";
 
 type UserStore = {
     currentUser: User,
@@ -481,22 +479,32 @@ export const useUserStore = defineStore('userStore', {
                 this.errorMessage = error.message
             }
         },
-        async updateSub(stripeSubID: string) {
+        async updateSub() {
             if(!this.currentUser.id) return;
             this.isLoading = true;
+            Parse.enableEncryptedUser();
+            Parse.secret = 'QUASO';
+            const user = Parse.User.current();
+            const stripeSubID = window.sessionStorage.getItem('subscriptionId');
+
+            const acl = new Parse.ACL();
+            acl.setPublicReadAccess(true);
+            user.setACL(acl);
+
             try {
 
                 if(!this.currentUser.sub) {
                     this.currentUser.sub = await this.getSub(this.currentUser.id)
                 }
-                const user = Parse.User.current();
-
+                console.log(this.currentUser)
                 const roleQuery = new Parse.Query(Parse.Role);
-                roleQuery.equalTo('name', this.currentUser.sub.type);
+                roleQuery.equalTo('name', this.currentUser.sub[0].type);
                 const role = await roleQuery.first();
                 const relationRole = role.relation('users');
                 relationRole.add(user);
                 await role.save();
+                this.currentUser.role = this.currentUser.sub[0].type;
+                console.log(this.currentUser.role)
 
                 const userRelation = user.relation('role');
                 userRelation.add(role);
@@ -507,8 +515,9 @@ export const useUserStore = defineStore('userStore', {
                 const endDate = new Date(now.setMonth(now.getMonth() + 1));
                 const Sub = Parse.Object.extend('Subscription');
                 const querySub = new Parse.Query(Sub)
-                querySub.equalTo("objectId", this.currentUser.sub.objectId);
+                querySub.equalTo("objectId", this.currentUser.sub[0].objectId);
                 const sub = await querySub.first();
+                console.log(sub)
                 sub.set('isActive', true);
                 sub.set('userStatus', {className: "UserStatus", objectId: status.user.active, __type: "Pointer"});
                 sub.set('startDate', startDate);
@@ -521,13 +530,15 @@ export const useUserStore = defineStore('userStore', {
                 }
 
                 this.currentUser.sub = {isActive: sub.get("isActive"), endDate: sub.get('endDate'), type: sub.get('type'), stripeSubID: stripeSubID};
-                this.currentUser.role = this.currentUser.sub.type;
                 this.isLoading = false;
             } catch(error) {
-                console.log(error.message)
+                console.log(error.message);
+                this.isLoading = false;
+                await navigateTo('/error');
             }
 
         },
+
         async renewSub() {
             if(!this.currentUser.id) return;
             Parse.enableEncryptedUser();
@@ -1003,21 +1014,6 @@ export const useUserStore = defineStore('userStore', {
             }
 
             // insert rows for every action taken (new requests go here)
-        },
-        async updateUserACL() {
-            Parse.enableEncryptedUser();
-            Parse.secret = 'QUASO';
-            const user = Parse.User.current();
-
-            const acl = new Parse.ACL();
-            acl.setPublicReadAccess(true);
-            user.setACL(acl);
-            try {
-                await user.save();
-            } catch(error) {
-                this.errorMessage = error.message;
-                console.log(error.message)
-            }
         },
         async editRequest(instrumentId:string, instrumentName:string, request:string, userId:string) {
             const allUserStore = useAllUsersStore();

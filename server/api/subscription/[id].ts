@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
     querySub.include("userStatus");
 
     try {
-        return await querySub.first();
+        return await querySub.find();
 
     } catch(error: any) {
         return error.message

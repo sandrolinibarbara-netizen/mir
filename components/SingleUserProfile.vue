@@ -18,6 +18,7 @@
   const tab = ref();
   const slideshow = ref(null);
   const showModal = ref({show: false, id:'', abort: false});
+  const showCancelSubModal = ref(false);
   const isSending = ref(false);
   const requestSent = ref(false);
   const deletionMessage = ref('');
@@ -158,6 +159,12 @@
     userStore.abortDeletion(id);
     isSending.value = false;
     requestSent.value = true;
+  }
+  function cancelSubscription() {
+    isSending.value = true;
+    userStore.cancelSub();
+    isSending.value = false;
+    showCancelSubModal.value = false;
   }
 
 </script>
@@ -363,7 +370,7 @@
                     <div v-if="isLoading === true">
                       <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
                     </div>
-                    <button v-else @click="userStore.renewSub" class="bg-red-500 text-white text-sm px-2 py-1 rounded">Cancel</button>
+                    <button v-else @click="() => showCancelSubModal = true" class="bg-red-500 text-white text-sm px-2 py-1 rounded">Cancel</button>
                   </div>
                 </template>
               </v-data-table>
@@ -532,6 +539,20 @@
       </div>
       <div class="flex align-center justify-end gap-2 w-full">
         <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="hideModal">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cancel-sub-modal" :class="`${showCancelSubModal ? '' : 'hidden'} w-full h-full flex flex-col align-center justify-center fixed top-0 left-0 bg-slate-800/50`" style="z-index:90">
+    <div class="rounded bg-white shadow-lg p-8 w-[600px] mx-auto flex flex-col align-center justify-center">
+        <h5 class="mb-2 text-lg">You are about to cancel your subscription.</h5>
+        <p class="mb-6">No refund will be provided. Are you sure to proceed?</p>
+      <div v-if="isSending" class="flex align-center justify-center gap-2">
+        <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
+      </div>
+      <div v-else class="flex align-center justify-end gap-2">
+        <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="() => showCancelSubModal = false">Back</button>
+        <button class="px-2 py-1 bg-red-500 rounded text-white" @click="cancelSubscription">Cancel subscription</button>
       </div>
     </div>
   </div>

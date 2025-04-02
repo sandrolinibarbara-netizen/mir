@@ -551,52 +551,52 @@ export const useUserStore = defineStore('userStore', {
             }
 
         },
-        async renewSub() {
-            if(!this.currentUser.id) return;
-            Parse.enableEncryptedUser();
-            Parse.secret = 'QUASO';
-            const user = Parse.User.current();
-            this.isLoading = true;
-            try {
-                const startDate = new Date();
-                const now = new Date();
-                const endDate = new Date(now.setMonth(now.getMonth() + 1));
-
-                const Sub = Parse.Object.extend('Subscription');
-                const querySub = new Parse.Query(Sub)
-                querySub.equalTo("objectId", this.userData.objectId);
-                const sub = await querySub.first();
-
-                const OldSub = Parse.Object.extend('OldSubscriptions');
-                const oldSub = new OldSub();
-                oldSub.set('type', this.currentUser.role);
-                oldSub.set('user', user);
-                oldSub.set('startDate', sub.get('startDate'));
-                oldSub.set('endDate', sub.get('endDate'));
-                await oldSub.save();
-                this.userData.subs.shift();
-                this.userData.subs.unshift({startDate: {iso: sub.get('startDate').toISOString()}, endDate: {iso: sub.get('endDate').toISOString()}, type: this.userData.type, status: 'Expired'})
-
-                sub.set('isActive', true);
-                sub.set('userStatus', {className: "UserStatus", objectId: status.user.active, __type: "Pointer"});
-                sub.set('startDate', startDate);
-                sub.set('endDate', endDate)
-                await sub.save();
-
-                this.currentUser.sub = sub;
-                this.userData.userStatus.name = 'Active';
-                this.userData.startDate.iso = startDate.toISOString();
-                this.userData.endDate.iso = endDate.toISOString();
-                this.userData.isActive = true;
-
-                this.userData.subs.unshift({startDate: this.userData.startDate, endDate: this.userData.endDate, type: this.userData.type, status: this.userData.userStatus.name});
-                console.log('halo', this.userData.subs)
-                this.isLoading = false;
-            } catch(error) {
-                this.errorMessage = error.message;
-                console.log(error.message);
-            }
-        },
+        // async renewSub() {
+        //     if(!this.currentUser.id) return;
+        //     Parse.enableEncryptedUser();
+        //     Parse.secret = 'QUASO';
+        //     const user = Parse.User.current();
+        //     this.isLoading = true;
+        //     try {
+        //         const startDate = new Date();
+        //         const now = new Date();
+        //         const endDate = new Date(now.setMonth(now.getMonth() + 1));
+        //
+        //         const Sub = Parse.Object.extend('Subscription');
+        //         const querySub = new Parse.Query(Sub)
+        //         querySub.equalTo("objectId", this.userData.objectId);
+        //         const sub = await querySub.first();
+        //
+        //         const OldSub = Parse.Object.extend('OldSubscriptions');
+        //         const oldSub = new OldSub();
+        //         oldSub.set('type', this.currentUser.role);
+        //         oldSub.set('user', user);
+        //         oldSub.set('startDate', sub.get('startDate'));
+        //         oldSub.set('endDate', sub.get('endDate'));
+        //         await oldSub.save();
+        //         this.userData.subs.shift();
+        //         this.userData.subs.unshift({startDate: {iso: sub.get('startDate').toISOString()}, endDate: {iso: sub.get('endDate').toISOString()}, type: this.userData.type, status: 'Expired'})
+        //
+        //         sub.set('isActive', true);
+        //         sub.set('userStatus', {className: "UserStatus", objectId: status.user.active, __type: "Pointer"});
+        //         sub.set('startDate', startDate);
+        //         sub.set('endDate', endDate)
+        //         await sub.save();
+        //
+        //         this.currentUser.sub = sub;
+        //         this.userData.userStatus.name = 'Active';
+        //         this.userData.startDate.iso = startDate.toISOString();
+        //         this.userData.endDate.iso = endDate.toISOString();
+        //         this.userData.isActive = true;
+        //
+        //         this.userData.subs.unshift({startDate: this.userData.startDate, endDate: this.userData.endDate, type: this.userData.type, status: this.userData.userStatus.name});
+        //         console.log('halo', this.userData.subs)
+        //         this.isLoading = false;
+        //     } catch(error) {
+        //         this.errorMessage = error.message;
+        //         console.log(error.message);
+        //     }
+        // },
         async createInstrument(infos:Instrument) {
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
@@ -1250,6 +1250,14 @@ export const useUserStore = defineStore('userStore', {
                 console.log(error.message)
             }
         },
+        async cancelSub() {
+            const subscriptionId = this.currentUser.sub.stripeSubID
+            const {subscription} = await $fetch('/api/subscription/deleteSub', {
+                method: 'POST',
+                body: {subscriptionId}
+            });
+            return subscription;
+        }
     },
     persist: {
         storage: piniaPluginPersistedstate.cookies(),

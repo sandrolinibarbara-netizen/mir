@@ -141,11 +141,11 @@ export const useUserStore = defineStore('userStore', {
                 const sub = await querySub.find();
                 if(sub.length > 0) {
                     const stripeId = this.getStripeId();
-                    const {subscriptions} = await $fetch('/api/subscription/getActiveSubs', {
+                    const {subscriptions} = await $fetch('/api/subscription/getAllSubs', {
                         method: 'POST',
                         body: {customerId: stripeId}
                     });
-                    if(subscriptions.data.length === 0) {
+                    if(subscriptions.data.length > 0 && subscriptions.data[0].status !== 'active') {
                         sub[0].set("isActive", false);
                         sub[0].set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
                         await sub[0].save();

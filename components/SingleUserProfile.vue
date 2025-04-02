@@ -14,7 +14,7 @@
   const isSubmitting = ref(false);
 
   const defaultPic = new URL(`@/assets/images/DSC3566_a4798d69-8980-44b4-afe4-cce077825676.webp`, import.meta.url).href
-  const userStatus = {status: ['Active', 'Expired', 'Disabled'], user: 'subbed'}
+  const userStatus = {status: ['Active', 'Canceled', 'Disabled'], user: 'subbed'}
   const tab = ref();
   const slideshow = ref(null);
   const showModal = ref({show: false, id:'', abort: false});

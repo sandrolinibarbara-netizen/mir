@@ -29,7 +29,7 @@ const headers = [
     }
     return data.type
     }},
-  {title: 'Subscription status', key: "subStatus"},
+  // {title: 'Subscription status', key: "subStatus"},
   {title: 'Created', key: 'createdAt', value: (data:any) => {
     const date = useDateFormat(data.userInfo.createdAt, 'DD/MM/YYYY');
     return date.value
@@ -79,14 +79,14 @@ function status(data:any) {
               ></v-chip>
             </div>
           </template>
-          <template v-slot:item.subStatus="{item}">
-            <div>
-                <v-chip
-                    :text="item.isActive ? '&or;' : '&times;'"
-                    :color="item.isActive ? '#4ade80' : '#f87171'"
-                ></v-chip>
-            </div>
-          </template>
+<!--          <template v-slot:item.subStatus="{item}">-->
+<!--            <div>-->
+<!--                <v-chip-->
+<!--                    :text="item.isActive ? '&or;' : '&times;'"-->
+<!--                    :color="item.isActive ? '#4ade80' : '#f87171'"-->
+<!--                ></v-chip>-->
+<!--            </div>-->
+<!--          </template>-->
         <template v-slot:item.actions="{item}">
             <div>
               <NuxtLink :to="`/personal-area/user/${item.userInfo.objectId}`">

@@ -1,4 +1,6 @@
 import Stripe from 'stripe';
+import Parse from "~/parseClient";
+import {status} from "~/composables/statusIds";
 
 export default defineEventHandler(async(e) => {
     const {subscriptionId} = await readBody(e);
@@ -13,6 +15,17 @@ export default defineEventHandler(async(e) => {
             //     prorate: true
             // }
         );
+
+        const Sub = Parse.Object.extend('Subscription');
+        const querySub = new Parse.Query(Sub)
+        querySub.include("userStatus");
+        querySub.equalTo('user', {className: "_User", objectId: user.id, __type: "Pointer"})
+        const sub = await querySub.find();
+        if(sub.length > 0) {
+            sub[0].set("isActive", false);
+            sub[0].set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
+            await sub[0].save();
+        }
 
         return { subscription: deletedSubscription };
     } catch (error) {

@@ -83,10 +83,11 @@ export const useAllUsersStore = defineStore('allUserStore', {
             this.isLoading = true;
             const singleUser = this.users.filter(el => el.user.objectId === id)[0];
             const index = this.users.indexOf(singleUser);
+            console.log(singleUser)
             try {
                 const {subscriptions} = await $fetch('/api/subscription/getAllSubs', {
                     method: 'POST',
-                    body: {customerId: singleUser.stripeID}
+                    body: {customerId: singleUser.user.stripeID}
                 });
 
                 this.users[index].subs = subscriptions.data;

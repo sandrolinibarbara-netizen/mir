@@ -9,15 +9,16 @@ export default defineEventHandler(async () => {
     try {
         const users = await querySub.find();
         // sub validity check
-        const now = new Date()
-        const expiredSubs = users.filter(el => el.get('endDate') <= now && el.get('isActive') === true)
-        if(expiredSubs.length > 0) {
-            expiredSubs.forEach(el => {
-                el.set("isActive", false);
-                el.set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
-            })
-            await Parse.Object.saveAll(expiredSubs);
-        }
+        // const now = new Date();
+        //
+        // const expiredSubs = users.filter(el => el.get('endDate') <= now && el.get('isActive') === true)
+        // if(expiredSubs.length > 0) {
+        //     expiredSubs.forEach(el => {
+        //         el.set("isActive", false);
+        //         el.set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
+        //     })
+        //     await Parse.Object.saveAll(expiredSubs);
+        // }
         const Instrument = Parse.Object.extend('Instrument');
         const queryItem = new Parse.Query(Instrument);
         queryItem.include("status");

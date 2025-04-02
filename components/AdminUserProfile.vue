@@ -18,7 +18,7 @@ const userStatus = ref(singleUser.userStatus.name === 'Pending'
     ? {status: ['Approved', 'Rejected', 'Pending'], user: 'temporary'}
     : singleUser.userStatus.name === 'Approved' || singleUser.userStatus.name === 'Rejected'
         ? {status: [singleUser.userStatus.name], user: 'deliberated'}
-        : {status: ['Active', 'Expired', 'Disabled'], user: 'subbed'})
+        : {status: ['Active', 'Canceled', 'Disabled'], user: 'subbed'})
 
 const accountStatus = ref(singleUser.userStatus.name);
 

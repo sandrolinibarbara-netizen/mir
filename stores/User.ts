@@ -140,13 +140,17 @@ export const useUserStore = defineStore('userStore', {
                 querySub.equalTo('user', {className: "_User", objectId: user.id, __type: "Pointer"})
                 const sub = await querySub.find();
                 if(sub.length > 0) {
-                    const now = new Date();
-                    if(sub[0].get('endDate') <= now) {
+                    const stripeId = this.getStripeId();
+                    const {subscriptions} = await $fetch('/api/subscription/getActiveSubs', {
+                        method: 'POST',
+                        body: {customerId: stripeId}
+                    });
+                    if(subscriptions.data.length === 0) {
                         sub[0].set("isActive", false);
                         sub[0].set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
                         await sub[0].save();
                     }
-                    this.currentUser.sub = {isActive: sub[0].get("isActive"), endDate: sub[0].get('endDate'), stripeSubID: sub[0].get('stripeSubID')};
+                    this.currentUser.sub = {isActive: sub[0].get("isActive"), stripeSubID: sub[0].get('stripeSubID')};
                 }
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
@@ -246,9 +250,14 @@ export const useUserStore = defineStore('userStore', {
         async getAllUserInfo(id:string) {
             this.isLoading = true;
             try {
+                const stripeId = this.getStripeId();
                 const [user, instruments, socialMedia] = await $fetch(`/api/user/${id}`, {
-                    method: 'post',
+                    method: 'POST',
                     body: {sessionToken: this.currentUser.token}
+                });
+                const {subscriptions} = await $fetch('/api/subscription/getAllSubs', {
+                    method: 'POST',
+                    body: {customerId: stripeId}
                 });
                 user.instruments = [];
                 for(let j = 0; j < instruments.length; j++) {
@@ -259,7 +268,8 @@ export const useUserStore = defineStore('userStore', {
                     user.socialMedia.push(socialMedia[j]);
                 }
                 this.userData = user;
-                await this.getOldSubs(id);
+                this.userData.subs = subscriptions.data;
+                // await this.getOldSubs(id);
                 this.userData.updatedInfo = {
                     name: this.userData.user.name,
                     lastname: this.userData.user.lastname,
@@ -541,7 +551,6 @@ export const useUserStore = defineStore('userStore', {
             }
 
         },
-
         async renewSub() {
             if(!this.currentUser.id) return;
             Parse.enableEncryptedUser();
@@ -1164,24 +1173,24 @@ export const useUserStore = defineStore('userStore', {
                 this.errorMessage = error.message
             }
         },
-        async getOldSubs(id:string) {
-            try {
-                const oldSubs = await $fetch(`/api/user/oldSubs/${id}`);
-                if(oldSubs.length > 0) {
-                    oldSubs.forEach(el => {
-                        el.status = 'Expired'
-                    });
-                }
-                this.userData.subs = [{startDate: this.userData.startDate, endDate: this.userData.endDate, type: this.userData.type, status: this.userData.userStatus.name}]
-                if(oldSubs.length > 0) {
-                    this.userData.subs.push(...oldSubs);
-                }
-
-            } catch(error) {
-                this.errorMessage = error.message;
-                console.log(error.message)
-            }
-        },
+        // async getOldSubs(id:string) {
+        //     try {
+        //         const oldSubs = await $fetch(`/api/user/oldSubs/${id}`);
+        //         if(oldSubs.length > 0) {
+        //             oldSubs.forEach(el => {
+        //                 el.status = 'Expired'
+        //             });
+        //         }
+        //         this.userData.subs = [{startDate: this.userData.startDate, endDate: this.userData.endDate, type: this.userData.type, status: this.userData.userStatus.name}]
+        //         if(oldSubs.length > 0) {
+        //             this.userData.subs.push(...oldSubs);
+        //         }
+        //
+        //     } catch(error) {
+        //         this.errorMessage = error.message;
+        //         console.log(error.message)
+        //     }
+        // },
         async updateUserData(arrayMap) {
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';

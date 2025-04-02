@@ -15,6 +15,9 @@ export default defineEventHandler(async(e) => {
             }],
             payment_behavior: 'default_incomplete',
             expand: ['latest_invoice.payment_intent'],
+            metadata: {
+                sub_name: 'Instrument Maker'
+            }
         });
 
         return {

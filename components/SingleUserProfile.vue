@@ -46,9 +46,7 @@
     {title: 'Actions', key:'actions'}
   ]
   const headersSub = [
-    {title: 'Name', key:'subType', value: (data:any) => {
-        return data.type
-      }},
+    {title: 'Name', key:'subType'},
     {title: 'Start', key: 'start'},
     {title: 'End', key: 'end'},
     {title: 'Status', key: 'status', value: 'status'},
@@ -58,7 +56,7 @@
   function selectStatusColor(status:string, index:number) {
     switch(index) {
       case 0:
-        if(status === 'Expired') {
+        if(status === 'canceled' || status === 'unpaid') {
           return '#f87171'
         } else {
           return '#38bdf8'
@@ -338,33 +336,33 @@
                             :items="userData.subs">
                 <template v-slot:item.subType="{item, index}">
                   <div>
-                    <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">{{ item.type === 'Constructor' ? 'Maker' : item.type }}</p>
+                    <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">{{ item.metadata.sub_name }}</p>
                   </div>
                 </template>
                 <template v-slot:item.start="{item, index}">
                   <div>
-                    <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">{{ useDateFormat(item.startDate.iso, 'DD/MM/YYYY').value }}</p>
+                    <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">{{ useDateFormat(new Date(item.current_period_start * 1000), 'DD/MM/YYYY').value }}</p>
                   </div>
                 </template>
                 <template v-slot:item.end="{item, index}">
                   <div>
-                    <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">{{ useDateFormat(item.endDate.iso, 'DD/MM/YYYY').value }}</p>
+                    <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">{{ useDateFormat(new Date(item.current_period_end * 1000), 'DD/MM/YYYY').value }}</p>
                   </div>
                 </template>
                 <template v-slot:item.status="{item, index}">
                   <div>
                     <v-chip
-                        :text="item.status"
+                        :text="capitalFirst(item.status)"
                         :color="selectStatusColor(item.status, index)"
                     ></v-chip>
                   </div>
                 </template>
                 <template v-slot:item.actions="{item, index}">
-                  <div v-if="index === 0 && item.status === 'Expired'">
+                  <div v-if="index === 0 && item.status === 'active'">
                     <div v-if="isLoading === true">
                       <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
                     </div>
-                    <button v-else @click="userStore.renewSub" class="bg-sky-600 text-white text-sm px-2 py-1 rounded">Update</button>
+                    <button v-else @click="userStore.renewSub" class="bg-red-500 text-white text-sm px-2 py-1 rounded">Cancel</button>
                   </div>
                 </template>
               </v-data-table>

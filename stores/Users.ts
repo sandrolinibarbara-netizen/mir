@@ -79,22 +79,39 @@ export const useAllUsersStore = defineStore('allUserStore', {
             const indexInstrument = this.users[index].instruments.indexOf(singleInstrument);
             this.users[index].instruments[indexInstrument].process = process;
         },
-        async getOldSubs(id:string) {
+        async getUserSubs(id:string) {
             this.isLoading = true;
+            const singleUser = this.users.filter(el => el.user.objectId === id)[0];
+            const index = this.users.indexOf(singleUser);
             try {
-                const oldSubs = await $fetch(`/api/user/oldSubs/${id}`);
-                oldSubs.forEach(el => {
-                    el.status = 'Expired'
+                const {subscriptions} = await $fetch('/api/subscription/getAllSubs', {
+                    method: 'POST',
+                    body: {customerId: singleUser.stripeID}
                 });
-                const singleUser = this.users.filter(el => el.user.objectId === id)[0];
-                const index = this.users.indexOf(singleUser);
-                this.users[index].subs = [{startDate: singleUser.startDate, endDate: singleUser.endDate, type: singleUser.type, status: singleUser.userStatus.name}, ...oldSubs ]
+
+                this.users[index].subs = subscriptions.data;
                 this.isLoading = false;
             } catch(error) {
                 this.errorMessage = error.message;
                 console.log(error.message)
             }
         },
+        // async getOldSubs(id:string) {
+        //     this.isLoading = true;
+        //     try {
+        //         const oldSubs = await $fetch(`/api/user/oldSubs/${id}`);
+        //         oldSubs.forEach(el => {
+        //             el.status = 'Expired'
+        //         });
+        //         const singleUser = this.users.filter(el => el.user.objectId === id)[0];
+        //         const index = this.users.indexOf(singleUser);
+        //         this.users[index].subs = [{startDate: singleUser.startDate, endDate: singleUser.endDate, type: singleUser.type, status: singleUser.userStatus.name}, ...oldSubs ]
+        //         this.isLoading = false;
+        //     } catch(error) {
+        //         this.errorMessage = error.message;
+        //         console.log(error.message)
+        //     }
+        // },
         async deleteInstrument(id: string, userId:string) {
             try {
                 await $fetch(`/api/instruments/destroy/${id}`);

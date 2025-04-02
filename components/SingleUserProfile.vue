@@ -333,7 +333,8 @@
                             width="100%"
                             :items-per-page=10
                             :headers="headersSub"
-                            :items="userData.subs">
+                            :items="userData.subs"
+              class="px-4">
                 <template v-slot:item.subType="{item, index}">
                   <div>
                     <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">{{ item.metadata.sub_name }}</p>

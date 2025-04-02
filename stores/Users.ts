@@ -4,13 +4,15 @@ import {status} from "~/composables/statusIds";
 type UsersList = {
     users: any[],
     isLoading: boolean,
-    errorMessage: string
+    errorMessage: string,
+    hasMore: boolean
 }
 export const useAllUsersStore = defineStore('allUserStore', {
     state: ():UsersList => ({
         users:[],
         isLoading: false,
-        errorMessage: ''
+        errorMessage: '',
+        hasMore: false
     }),
 
     actions: {
@@ -89,7 +91,7 @@ export const useAllUsersStore = defineStore('allUserStore', {
                     method: 'POST',
                     body: {customerId: singleUser.user.stripeID}
                 });
-
+                console.log(subscriptions)
                 this.users[index].subs = subscriptions.data;
                 this.isLoading = false;
             } catch(error) {
@@ -132,6 +134,35 @@ export const useAllUsersStore = defineStore('allUserStore', {
                 this.users[userIndex].instruments = newInstruments;
             } catch (error) {
                 console.log(error.message)
+            }
+        },
+        async getAllUsers(page: 'next' | 'prev' | undefined) {
+            this.isLoading = true;
+            let startAfter: string;
+            let endBefore: string;
+            if(page === 'next' && this.hasMore) {
+                startAfter = this.users[this.users.length - 1].id;
+                endBefore = null;
+            } else if(page === 'prev') {
+                endBefore = this.users[0].id;
+                startAfter = null;
+            }
+            try {
+                const activeSubs = await $fetch('/api/users/getAllSubs', {
+                    method: 'POST',
+                    body: {
+                        startAfter,
+                        endBefore
+                    }
+                });
+                this.users = activeSubs.data;
+                console.log(this.users)
+                this.hasMore = activeSubs.has_more;
+                this.isLoading = false;
+
+            } catch(error) {
+                console.log(error.message);
+                this.isLoading = false;
             }
         }
     }

@@ -6,13 +6,13 @@ definePageMeta({
     middleware: 'admin'
 })
 const allUsersStore = useAllUsersStore();
-const {isLoading, users, errorMessage} = storeToRefs(allUsersStore);
+const {isLoading, users, errorMessage, hasMore} = storeToRefs(allUsersStore);
 
 const itemsPerPage = ref(10);
+const page = ref(1);
 
-
-allUsersStore.fetchAllUsers();
-
+// allUsersStore.fetchAllUsers();
+allUsersStore.getAllUsers();
 
 const headers = [
   {title: '', key: 'avatar'},
@@ -47,6 +47,19 @@ function status(data:any) {
   }
   return "-"
 }
+
+function prev() {
+  if(page.value === 1) return;
+  page.value -= 1;
+  allUsersStore.getAllUsers('prev');
+}
+
+function next() {
+  if(!hasMore.value) return;
+  page.value += 1;
+  allUsersStore.getAllUsers('next');
+}
+
 </script>
 
 <template>
@@ -56,29 +69,31 @@ function status(data:any) {
     <div v-if="isLoading === true" class="text-9xl text-h-orange flex align-center justify-center pt-32 font-regular">
       <Loader/>
     </div>
-    <div v-else class="rounded pb-16">
-        <v-data-table
-            width="100%"
-            :items-per-page="itemsPerPage"
-            :headers="headers"
-            :items="users">
-          <template v-slot:item.avatar="{item}">
-            <div class="w-[50px] h-[50px] my-2">
-              <img class="w-[50px] h-[50px] rounded object-cover" :src="item.userInfo.avatar.url" :alt="item.userInfo.avatar.name"/>
-            </div>
-          </template>
-          <template v-slot:item.status="{item}">
-            <div>
-              <v-chip v-if="item.instruments.filter(el => el.deletionRequest === true).length === 0"
-                  :text="status(item)"
-                  :color="status(item) === '-' ? '#38bdf8' : '#f87171'"
-              ></v-chip>
-              <v-chip v-else
-                      text="Deletion Request"
-                      color="#f87171"
-              ></v-chip>
-            </div>
-          </template>
+    <button @click="prev">Prev</button>
+    <button @click="next">Next</button>
+<!--    <div v-else class="rounded pb-16">-->
+<!--        <v-data-table-->
+<!--            width="100%"-->
+<!--            :items-per-page="itemsPerPage"-->
+<!--            :headers="headers"-->
+<!--            :items="users">-->
+<!--          <template v-slot:item.avatar="{item}">-->
+<!--            <div class="w-[50px] h-[50px] my-2">-->
+<!--              <img class="w-[50px] h-[50px] rounded object-cover" :src="item.userInfo.avatar.url" :alt="item.userInfo.avatar.name"/>-->
+<!--            </div>-->
+<!--          </template>-->
+<!--          <template v-slot:item.status="{item}">-->
+<!--            <div>-->
+<!--              <v-chip v-if="item.instruments.filter(el => el.deletionRequest === true).length === 0"-->
+<!--                  :text="status(item)"-->
+<!--                  :color="status(item) === '-' ? '#38bdf8' : '#f87171'"-->
+<!--              ></v-chip>-->
+<!--              <v-chip v-else-->
+<!--                      text="Deletion Request"-->
+<!--                      color="#f87171"-->
+<!--              ></v-chip>-->
+<!--            </div>-->
+<!--          </template>-->
 <!--          <template v-slot:item.subStatus="{item}">-->
 <!--            <div>-->
 <!--                <v-chip-->
@@ -87,17 +102,17 @@ function status(data:any) {
 <!--                ></v-chip>-->
 <!--            </div>-->
 <!--          </template>-->
-        <template v-slot:item.actions="{item}">
-            <div>
-              <NuxtLink :to="`/personal-area/user/${item.userInfo.objectId}`">
-                <v-chip>
-                  &rarr;
-                </v-chip>
-              </NuxtLink>
-            </div>
-        </template>
-        </v-data-table>
-      </div>
+<!--        <template v-slot:item.actions="{item}">-->
+<!--            <div>-->
+<!--              <NuxtLink :to="`/personal-area/user/${item.userInfo.objectId}`">-->
+<!--                <v-chip>-->
+<!--                  &rarr;-->
+<!--                </v-chip>-->
+<!--              </NuxtLink>-->
+<!--            </div>-->
+<!--        </template>-->
+<!--        </v-data-table>-->
+<!--      </div>-->
   </div>
 </template>
 

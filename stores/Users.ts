@@ -3,6 +3,7 @@ import {status} from "~/composables/statusIds";
 
 type UsersList = {
     users: any[],
+    displayedUsers: any[],
     isLoading: boolean,
     errorMessage: string,
     hasMore: boolean
@@ -10,6 +11,7 @@ type UsersList = {
 export const useAllUsersStore = defineStore('allUserStore', {
     state: ():UsersList => ({
         users:[],
+        displayedUsers:[],
         isLoading: false,
         errorMessage: '',
         hasMore: false
@@ -136,32 +138,40 @@ export const useAllUsersStore = defineStore('allUserStore', {
                 console.log(error.message)
             }
         },
-        async getAllUsers(page: 'next' | 'prev' | undefined) {
+        async getAllUsers(page: 'next' | 'prev' | undefined, resToShow: number | undefined) {
             this.isLoading = true;
-            let startAfter: string;
-            let endBefore: string;
-            if(page === 'next' && this.hasMore) {
-                startAfter = this.users[this.users.length - 1].id;
-                endBefore = null;
-            } else if(page === 'prev') {
-                endBefore = this.users[0].id;
-                startAfter = null;
-            }
-            try {
-                const activeSubs = await $fetch('/api/users/getAllSubs', {
-                    method: 'POST',
-                    body: {
-                        startAfter,
-                        endBefore
-                    }
-                });
-                this.users = activeSubs.data;
-                console.log(this.users)
-                this.hasMore = activeSubs.has_more;
-                this.isLoading = false;
+            console.log(resToShow, this.users.length)
+            if(!resToShow || resToShow >= this.users.length){
+                let startAfter: string | null;
+                if (page === 'next' && this.hasMore) {
+                    startAfter = this.users[this.users.length - 1].id;
+                }
+                try {
+                    const [activeSubs, users] = await $fetch('/api/users/getAllSubs', {
+                        method: 'POST',
+                        body: {
+                            startAfter
+                        }
+                    });
+                    this.displayedUsers = [];
+                    activeSubs.data.forEach(el => {
+                        this.users.push(el);
+                        this.displayedUsers.push(el)
+                    });
+                    console.log(this.users, this.displayedUsers)
+                    this.hasMore = activeSubs.has_more;
+                    this.isLoading = false;
 
-            } catch(error) {
-                console.log(error.message);
+                } catch (error) {
+                    console.log(error.message);
+                    this.isLoading = false;
+                }
+            } else {
+                this.displayedUsers = [];
+                for(let i = 10; i > 0; i--) {
+                    this.displayedUsers.push(this.users[resToShow - i])
+                }
+                console.log(this.users, this.displayedUsers)
                 this.isLoading = false;
             }
         }

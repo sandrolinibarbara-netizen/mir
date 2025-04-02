@@ -51,13 +51,13 @@ function status(data:any) {
 function prev() {
   if(page.value === 1) return;
   page.value -= 1;
-  allUsersStore.getAllUsers('prev');
+  allUsersStore.getAllUsers('prev', page.value * itemsPerPage.value);
 }
 
 function next() {
   if(!hasMore.value) return;
   page.value += 1;
-  allUsersStore.getAllUsers('next');
+  allUsersStore.getAllUsers('next', page.value * itemsPerPage.value);
 }
 
 </script>

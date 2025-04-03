@@ -23,10 +23,33 @@ export default defineEventHandler(async (e) => {
         query.containedIn("userStatus", userStatusIds.map(id => {
             return {className: "UserStatus", objectId: id, __type: "Pointer"}
         }));
+
         if(getTotal) {
             return await query.count();
         } else {
-            return await query.find({json:true})
+            const Instrument = Parse.Object.extend('Instrument');
+            const queryInstrument = new Parse.Query(Instrument);
+            queryInstrument.include('status');
+            queryInstrument.include('type');
+            queryInstrument.include('owner');
+
+            const UserSocialMedia = Parse.Object.extend('UserSocialMedia');
+            const querySocialMedia = new Parse.Query(UserSocialMedia);
+            querySocialMedia.include('user');
+
+            const users = await query.find({json:true});
+
+            const userIds = users.map(el => el.user.objectId);
+            queryInstrument.containedIn("owner", userIds.map(id => {
+                return {className: "_User", objectId: id, __type: "Pointer"}
+            }));
+            querySocialMedia.containedIn("user", userIds.map(id => {
+                return {className: "_User", objectId: id, __type: "Pointer"}
+            }));
+
+            const instruments = await queryInstrument.find({json:true});
+            const socialMedia = await querySocialMedia.find({json:true});
+            return await Promise.all([users, instruments, socialMedia]);
         }
 
     } catch(error: any) {

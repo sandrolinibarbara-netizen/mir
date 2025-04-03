@@ -52,34 +52,34 @@ export const useAllUsersStore = defineStore('allUserStore', {
                 this.errorMessage = "";
             }
         },
-        async fetchAllUsers() {
-            this.isLoading = true;
-            try {
-                const [users, instruments, socialMedia] = await $fetch('/api/users/all');
-                for(let i = 0; i < users.length; i++) {
-                    users[i].userInfo = Object.assign({}, users[i].user);
-                    users[i].instruments = [];
-                    for(let j = 0; j < instruments.length; j++) {
-                        if(instruments[j].owner?.objectId === users[i].user?.objectId) {
-                            users[i].instruments.push(instruments[j]);
-                        }
-                    }
-
-                    users[i].socialMedia = [];
-                    for(let j = 0; j < socialMedia.length; j++) {
-                        if(socialMedia[j].user?.objectId === users[i].user?.objectId) {
-                            users[i].socialMedia.push(socialMedia[j]);
-                        }
-                    }
-                }
-                const finalUsers = users.filter(el => el.userInfo.name)
-                this.users = finalUsers;
-                console.log(finalUsers)
-                this.isLoading = false;
-            } catch(error) {
-                console.error(error.message)
-            }
-        },
+        // async fetchAllUsers() {
+        //     this.isLoading = true;
+        //     try {
+        //         const [users, instruments, socialMedia] = await $fetch('/api/users/all');
+        //         for(let i = 0; i < users.length; i++) {
+        //             users[i].userInfo = Object.assign({}, users[i].user);
+        //             users[i].instruments = [];
+        //             for(let j = 0; j < instruments.length; j++) {
+        //                 if(instruments[j].owner?.objectId === users[i].user?.objectId) {
+        //                     users[i].instruments.push(instruments[j]);
+        //                 }
+        //             }
+        //
+        //             users[i].socialMedia = [];
+        //             for(let j = 0; j < socialMedia.length; j++) {
+        //                 if(socialMedia[j].user?.objectId === users[i].user?.objectId) {
+        //                     users[i].socialMedia.push(socialMedia[j]);
+        //                 }
+        //             }
+        //         }
+        //         const finalUsers = users.filter(el => el.userInfo.name)
+        //         this.users = finalUsers;
+        //         console.log(finalUsers)
+        //         this.isLoading = false;
+        //     } catch(error) {
+        //         console.error(error.message)
+        //     }
+        // },
         updateInstrumentStatus(userId:string, instrumentId:string, statusName:string) {
             const singleUser = this.users.filter(el => el.user.objectId === userId)[0];
             const index = this.users.indexOf(singleUser);
@@ -176,12 +176,29 @@ export const useAllUsersStore = defineStore('allUserStore', {
                     startAfter = this.users.active.infos[this.users.active.infos.length - 1].id;
                 }
                 try {
-                    const [activeSubs, users] = await $fetch('/api/users/getActiveSubs', {
+                    const [activeSubs, users, instruments, socialMedia] = await $fetch('/api/users/getActiveSubs', {
                         method: 'POST',
                         body: {
                             startAfter
                         }
                     });
+
+                    for(let i = 0; i < users.length; i++) {
+                        users[i].instruments = [];
+                        for(let j = 0; j < instruments.length; j++) {
+                            if(instruments[j].owner?.objectId === users[i].objectId) {
+                                users[i].instruments.push(instruments[j]);
+                            }
+                        }
+
+                        users[i].socialMedia = [];
+                        for(let j = 0; j < socialMedia.length; j++) {
+                            if(socialMedia[j].user?.objectId === users[i].objectId) {
+                                users[i].socialMedia.push(socialMedia[j]);
+                            }
+                        }
+                    }
+
                     activeSubs.data.forEach(el => {
                         for(let i = 0; i < users.length; i++) {
                             if(el.customer === users[i].stripeID) {
@@ -228,13 +245,30 @@ export const useAllUsersStore = defineStore('allUserStore', {
                 }
 
                 if((move === 'next' && this.users[status].infos.length < this.users[status].total) || move === undefined) {
-                    const users = await $fetch('/api/users/getInactiveUsers', {
+                    const [users, instruments, socialMedia] = await $fetch('/api/users/getInactiveUsers', {
                         method: 'POST',
                         body: {
                             userStatus: status,
                             page, limit
                         }
                     });
+                    console.log(instruments)
+                    for(let i = 0; i < users.length; i++) {
+                        users[i].instruments = [];
+                        for(let j = 0; j < instruments.length; j++) {
+                            if(instruments[j].owner?.objectId === users[i].user.objectId) {
+                                users[i].instruments.push(instruments[j]);
+                            }
+                        }
+
+                        users[i].socialMedia = [];
+                        for(let j = 0; j < socialMedia.length; j++) {
+                            if(socialMedia[j].user?.objectId === users[i].user.objectId) {
+                                users[i].socialMedia.push(socialMedia[j]);
+                            }
+                        }
+                    }
+
                     if(status === 'pending') this.displayedPendingUsers = [];
                     if(status === 'canceled') this.displayedCanceledUsers = [];
                     users.forEach(el => {

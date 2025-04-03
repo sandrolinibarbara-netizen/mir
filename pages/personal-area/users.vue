@@ -6,10 +6,15 @@ definePageMeta({
     middleware: 'admin'
 })
 const allUsersStore = useAllUsersStore();
-const {isLoading, users, errorMessage, hasMore} = storeToRefs(allUsersStore);
+const {isLoading, users, errorMessage, displayedActiveUsers, displayedPendingUsers, displayedCanceledUsers} = storeToRefs(allUsersStore);
 
+const tab = ref();
 const itemsPerPage = ref(10);
-const page = ref(1);
+const page = ref({
+  active: 1,
+  pending: 1,
+  canceled: 1
+});
 
 // allUsersStore.fetchAllUsers();
 allUsersStore.getAllUsers();
@@ -49,15 +54,30 @@ function status(data:any) {
 }
 
 function prev() {
-  if(page.value === 1) return;
-  page.value -= 1;
-  allUsersStore.getAllUsers('prev', page.value * itemsPerPage.value);
+  if(page.value.active === 1) return;
+  page.value.active -= 1;
+  allUsersStore.getAllUsers('prev', page.value.active * itemsPerPage.value);
 }
 
 function next() {
-  if(!hasMore.value) return;
-  page.value += 1;
-  allUsersStore.getAllUsers('next', page.value * itemsPerPage.value);
+  if(!users.value.active.hasMore) return;
+  page.value.active += 1;
+  allUsersStore.getAllUsers('next', page.value.active * itemsPerPage.value);
+}
+
+function fetchInactiveUsers(status: 'pending'|'canceled') {
+  allUsersStore.fetchInactiveUsers(status, page.value[status] - 1, itemsPerPage.value);
+}
+
+function prevInactive(status: 'pending'|'canceled') {
+  if(page.value[status] === 1) return;
+  page.value[status] -= 1;
+}
+
+function nextInactive(status: 'pending'|'canceled') {
+  if(users.value[status].total <= page.value[status] * itemsPerPage.value) return;
+  page.value[status] += 1;
+  console.log(users.value[status].infos)
 }
 
 </script>
@@ -66,11 +86,59 @@ function next() {
 
   <div class="flex flex-col gap-4 py-16">
     <h3 class="font-regular text-3xl pb-4 pl-2">USERS LIST</h3>
-    <div v-if="isLoading === true" class="text-9xl text-h-orange flex align-center justify-center pt-32 font-regular">
-      <Loader/>
-    </div>
-    <button @click="prev">Prev</button>
-    <button @click="next">Next</button>
+    <v-tabs
+        v-model="tab"
+        align-tabs="start"
+        class="mt-4"
+    >
+      <v-tab :value="1">Active users</v-tab>
+      <v-tab :value="2" @click="fetchInactiveUsers('pending')">Pending users</v-tab>
+      <v-tab :value="3" @click="fetchInactiveUsers('canceled')">Canceled users</v-tab>
+    </v-tabs>
+
+    <v-tabs-window v-model="tab" class="min-[840px]:w-2/3 w-full">
+      <v-tabs-window-item :value=1>
+        <div v-if="isLoading === true" class="text-9xl text-h-orange flex align-center justify-center pt-32 font-regular">
+          <Loader/>
+        </div>
+        <div v-else class="w-full">
+          <div>{{ displayedActiveUsers }}</div>
+          <button @click="prev">Prev</button>
+          <button @click="next">Next</button>
+        </div>
+      </v-tabs-window-item>
+
+      <v-tabs-window-item :value=2>
+        <div v-if="isLoading === true" class="text-9xl text-h-orange flex align-center justify-center pt-32 font-regular">
+          <Loader/>
+        </div>
+        <div v-else>
+          <div>
+            <p v-for="userSub in displayedPendingUsers" :key="userSub.user.objectId">
+              {{ userSub.user.name }} {{ userSub.user.lastname }}
+            </p>
+            <button @click="prevInactive('pending')">Prev</button>
+            <button @click="nextInactive('pending')">Next</button>
+          </div>
+        </div>
+      </v-tabs-window-item>
+
+      <v-tabs-window-item :value=3>
+        <div v-if="isLoading === true" class="text-9xl text-h-orange flex align-center justify-center pt-32 font-regular">
+          <Loader/>
+        </div>
+        <div v-else>
+            <div>
+              <p v-for="userSub in displayedCanceledUsers" :key="userSub.user.objectId">
+                {{ userSub.user.name }} {{ userSub.user.lastname }}
+              </p>
+            </div>
+          <button @click="prevInactive('canceled')">Prev</button>
+          <button @click="nextInactive('canceled')">Next</button>
+          </div>
+      </v-tabs-window-item>
+    </v-tabs-window>
+
 <!--    <div v-else class="rounded pb-16">-->
 <!--        <v-data-table-->
 <!--            width="100%"-->

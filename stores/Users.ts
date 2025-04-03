@@ -2,19 +2,48 @@ import { defineStore } from 'pinia';
 import {status} from "~/composables/statusIds";
 
 type UsersList = {
-    users: any[],
-    displayedUsers: any[],
+    users: {
+        active: {
+            infos: any[],
+            hasMore: boolean
+        },
+        pending: {
+            infos: any[],
+            total: number | null
+        },
+        canceled: {
+            infos: any[],
+            total: number | null
+        }
+    },
+    displayedActiveUsers: any[],
+    displayedPendingUsers: any[],
+    displayedCanceledUsers: any[],
     isLoading: boolean,
     errorMessage: string,
-    hasMore: boolean
+
 }
 export const useAllUsersStore = defineStore('allUserStore', {
     state: ():UsersList => ({
-        users:[],
-        displayedUsers:[],
+        users: {
+            active: {
+                infos: [],
+                hasMore: false
+            },
+            pending: {
+                infos: [],
+                total: null
+            },
+            canceled: {
+                infos: [],
+                total: null
+            }
+        },
+        displayedActiveUsers: [],
+        displayedPendingUsers: [],
+        displayedCanceledUsers: [],
         isLoading: false,
         errorMessage: '',
-        hasMore: false
     }),
 
     actions: {
@@ -140,11 +169,11 @@ export const useAllUsersStore = defineStore('allUserStore', {
         },
         async getAllUsers(page: 'next' | 'prev' | undefined, resToShow: number | undefined) {
             this.isLoading = true;
-            console.log(resToShow, this.users.length)
-            if(!resToShow || resToShow >= this.users.length){
+
+            if(!resToShow || resToShow >= this.users.active.infos.length){
                 let startAfter: string | null;
-                if (page === 'next' && this.hasMore) {
-                    startAfter = this.users[this.users.length - 1].id;
+                if (page === 'next' && this.users.active.hasMore) {
+                    startAfter = this.users.active.infos[this.users.active.infos.length - 1].id;
                 }
                 try {
                     const [activeSubs, users] = await $fetch('/api/users/getAllSubs', {
@@ -153,13 +182,13 @@ export const useAllUsersStore = defineStore('allUserStore', {
                             startAfter
                         }
                     });
-                    this.displayedUsers = [];
+                    this.displayedActiveUsers = [];
                     activeSubs.data.forEach(el => {
-                        this.users.push(el);
-                        this.displayedUsers.push(el)
+                        this.users.active.infos.push(el);
+                        this.displayedActiveUsers.push(el)
                     });
-                    console.log(this.users, this.displayedUsers)
-                    this.hasMore = activeSubs.has_more;
+
+                    this.users.active.hasMore = activeSubs.has_more;
                     this.isLoading = false;
 
                 } catch (error) {
@@ -167,13 +196,44 @@ export const useAllUsersStore = defineStore('allUserStore', {
                     this.isLoading = false;
                 }
             } else {
-                this.displayedUsers = [];
+                this.displayedActiveUsers = [];
                 for(let i = 10; i > 0; i--) {
-                    this.displayedUsers.push(this.users[resToShow - i])
+                    this.displayedActiveUsers.push(this.users.active.infos[resToShow - i])
                 }
-                console.log(this.users, this.displayedUsers)
+                console.log(this.users.active.infos, this.displayedActiveUsers)
                 this.isLoading = false;
             }
-        }
+        },
+        async fetchInactiveUsers(status: 'pending' | 'canceled', page: number, limit: number) {
+            this.isLoading = true;
+            try {
+                if((status === 'pending' && this.users.pending.total === null) || ((status === 'canceled' && this.users.canceled.total === null))) {
+                    const total = await $fetch('/api/users/getInactiveUsers', {
+                        method: 'POST',
+                        body: {
+                            userStatus: status,
+                            getTotal: true
+                        }
+                    });
+                    this.users[status].total = total;
+                    console.log(this.users);
+                }
+                // next (se il totale e maggiore dell'attuale numero di elementi in this.user.infos) e prev
+                const users = await $fetch('/api/users/getInactiveUsers', {
+                    method: 'POST',
+                    body: {
+                        userStatus: status,
+                        page, limit
+                    }
+                });
+                this.users[status].infos = users;
+                if(status === 'pending') this.displayedPendingUsers = users;
+                if(status === 'canceled') this.displayedCanceledUsers = users;
+                this.isLoading = false;
+            } catch(error) {
+                console.log(error.message);
+                this.isLoading = false;
+            }
+        },
     }
 })

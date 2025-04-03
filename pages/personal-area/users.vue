@@ -17,7 +17,7 @@ const page = ref({
 });
 
 // allUsersStore.fetchAllUsers();
-allUsersStore.getAllUsers();
+allUsersStore.fetchActiveUsers();
 
 const headers = [
   {title: '', key: 'avatar'},
@@ -56,28 +56,30 @@ function status(data:any) {
 function prev() {
   if(page.value.active === 1) return;
   page.value.active -= 1;
-  allUsersStore.getAllUsers('prev', page.value.active * itemsPerPage.value);
+  allUsersStore.fetchActiveUsers('prev', page.value.active * itemsPerPage.value);
 }
 
 function next() {
   if(!users.value.active.hasMore) return;
   page.value.active += 1;
-  allUsersStore.getAllUsers('next', page.value.active * itemsPerPage.value);
+  allUsersStore.fetchActiveUsers('next', page.value.active * itemsPerPage.value);
 }
 
 function fetchInactiveUsers(status: 'pending'|'canceled') {
+  if((status === 'pending' && displayedPendingUsers.value.length > 0) || (status === 'canceled' && displayedCanceledUsers.value.length > 0)) return;
   allUsersStore.fetchInactiveUsers(status, page.value[status] - 1, itemsPerPage.value);
 }
 
 function prevInactive(status: 'pending'|'canceled') {
   if(page.value[status] === 1) return;
   page.value[status] -= 1;
+  allUsersStore.fetchInactiveUsers(status, page.value[status] - 1, itemsPerPage.value, 'prev');
 }
 
 function nextInactive(status: 'pending'|'canceled') {
   if(users.value[status].total <= page.value[status] * itemsPerPage.value) return;
   page.value[status] += 1;
-  console.log(users.value[status].infos)
+  allUsersStore.fetchInactiveUsers(status, page.value[status] - 1, itemsPerPage.value, 'next');
 }
 
 </script>
@@ -102,7 +104,11 @@ function nextInactive(status: 'pending'|'canceled') {
           <Loader/>
         </div>
         <div v-else class="w-full">
-          <div>{{ displayedActiveUsers }}</div>
+          <div>
+            <p v-for="userSub in displayedActiveUsers" :key="userSub.userInfo.objectId">
+              {{ userSub.userInfo.name }} {{ userSub.userInfo.lastname }}
+            </p>
+          </div>
           <button @click="prev">Prev</button>
           <button @click="next">Next</button>
         </div>

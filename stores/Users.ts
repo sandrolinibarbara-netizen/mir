@@ -167,21 +167,29 @@ export const useAllUsersStore = defineStore('allUserStore', {
                 console.log(error.message)
             }
         },
-        async getAllUsers(page: 'next' | 'prev' | undefined, resToShow: number | undefined) {
+        async fetchActiveUsers(page: 'next' | 'prev' | undefined, resToShow: number | undefined) {
             this.isLoading = true;
 
-            if(!resToShow || resToShow >= this.users.active.infos.length){
+            if(!resToShow || (resToShow > this.users.active.infos.length && this.users.active.hasMore)){
                 let startAfter: string | null;
-                if (page === 'next' && this.users.active.hasMore) {
+                if (page === 'next') {
                     startAfter = this.users.active.infos[this.users.active.infos.length - 1].id;
                 }
                 try {
-                    const [activeSubs, users] = await $fetch('/api/users/getAllSubs', {
+                    const [activeSubs, users] = await $fetch('/api/users/getActiveSubs', {
                         method: 'POST',
                         body: {
                             startAfter
                         }
                     });
+                    activeSubs.data.forEach(el => {
+                        for(let i = 0; i < users.length; i++) {
+                            if(el.customer === users[i].stripeID) {
+                                el.userInfo = users[i];
+                            }
+                        }
+                    })
+
                     this.displayedActiveUsers = [];
                     activeSubs.data.forEach(el => {
                         this.users.active.infos.push(el);
@@ -200,11 +208,11 @@ export const useAllUsersStore = defineStore('allUserStore', {
                 for(let i = 10; i > 0; i--) {
                     this.displayedActiveUsers.push(this.users.active.infos[resToShow - i])
                 }
-                console.log(this.users.active.infos, this.displayedActiveUsers)
+
                 this.isLoading = false;
             }
         },
-        async fetchInactiveUsers(status: 'pending' | 'canceled', page: number, limit: number) {
+        async fetchInactiveUsers(status: 'pending' | 'canceled', page: number, limit: number, move: 'next'|'prev'|undefined) {
             this.isLoading = true;
             try {
                 if((status === 'pending' && this.users.pending.total === null) || ((status === 'canceled' && this.users.canceled.total === null))) {
@@ -216,19 +224,50 @@ export const useAllUsersStore = defineStore('allUserStore', {
                         }
                     });
                     this.users[status].total = total;
-                    console.log(this.users);
+                    console.log('getTotal: ', this.users);
                 }
-                // next (se il totale e maggiore dell'attuale numero di elementi in this.user.infos) e prev
-                const users = await $fetch('/api/users/getInactiveUsers', {
-                    method: 'POST',
-                    body: {
-                        userStatus: status,
-                        page, limit
+
+                if((move === 'next' && this.users[status].infos.length < this.users[status].total) || move === undefined) {
+                    const users = await $fetch('/api/users/getInactiveUsers', {
+                        method: 'POST',
+                        body: {
+                            userStatus: status,
+                            page, limit
+                        }
+                    });
+                    if(status === 'pending') this.displayedPendingUsers = [];
+                    if(status === 'canceled') this.displayedCanceledUsers = [];
+                    users.forEach(el => {
+                        this.users[status].infos.push(el);
+                        if(status === 'pending') {
+                            this.displayedPendingUsers.push(el);
+                        } else if(status === 'canceled') {
+                            this.displayedCanceledUsers.push(el);
+                        }
+                    })
+                    console.log('fetchNew: ', this.users);
+                } else {
+                    if(status === 'pending') {
+                        this.displayedPendingUsers = [];
+                        for (let i = 10; i > 0; i--) {
+                            if(this.users.pending.infos[((page + 1) * limit) - i] === undefined) {
+                                continue;
+                            }
+                            this.displayedPendingUsers.push(this.users.pending.infos[((page + 1) * limit) - i])
+                        }
+                    } else if(status === 'canceled') {
+                        this.displayedCanceledUsers = [];
+                        for (let i = 10; i > 0; i--) {
+                            if(this.users.canceled.infos[((page + 1) * limit) - i] === undefined) {
+                                continue;
+                            }
+                            this.displayedCanceledUsers.push(this.users.canceled.infos[((page + 1) * limit) - i])
+                        }
                     }
-                });
-                this.users[status].infos = users;
-                if(status === 'pending') this.displayedPendingUsers = users;
-                if(status === 'canceled') this.displayedCanceledUsers = users;
+                    console.log(this.displayedPendingUsers)
+                    console.log('findOld: ', this.users);
+                }
+
                 this.isLoading = false;
             } catch(error) {
                 console.log(error.message);

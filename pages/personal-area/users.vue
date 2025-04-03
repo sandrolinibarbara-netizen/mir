@@ -19,20 +19,17 @@ const page = ref({
 // allUsersStore.fetchAllUsers();
 allUsersStore.fetchActiveUsers();
 
-const headers = [
+const headersActive = [
   {title: '', key: 'avatar'},
   {title: 'Name', key: 'fullName', value: (data:any) => {
-    if(data.type === 'Collector') {
+    if(data.metadata.sub_name === 'Collector') {
       return `${data.userInfo.company}`
     } else {
       return `${data.userInfo.name + " " + data.userInfo.lastname}`
     }
     }},
   {title: 'Subscription', key:'subName', value: (data:any) => {
-    if(data.type === 'Constructor') {
-      return 'Instrument Maker'
-    }
-    return data.type
+    return data.metadata.sub_name
     }},
   // {title: 'Subscription status', key: "subStatus"},
   {title: 'Created', key: 'createdAt', value: (data:any) => {
@@ -41,7 +38,27 @@ const headers = [
     }},
   {title: 'Instruments status', key: 'status'},
   {title: 'Actions', key:'actions'}
+]
 
+const headersInactive = [
+  {title: '', key: 'avatar'},
+  {title: 'Name', key: 'fullName', value: (data:any) => {
+      if(data.type === 'Collector') {
+        return `${data.user.company}`
+      } else {
+        return `${data.user.name + " " + data.user.lastname}`
+      }
+    }},
+  {title: 'Subscription', key:'subName', value: (data:any) => {
+      return data.type
+    }},
+  // {title: 'Subscription status', key: "subStatus"},
+  {title: 'Created', key: 'createdAt', value: (data:any) => {
+      const date = useDateFormat(data.user.createdAt, 'DD/MM/YYYY');
+      return date.value
+    }},
+  {title: 'Instruments status', key: 'status'},
+  {title: 'Actions', key:'actions'}
 ]
 
 function status(data:any) {
@@ -60,8 +77,9 @@ function prev() {
 }
 
 function next() {
-  if(!users.value.active.hasMore) return;
+  if(!users.value.active.hasMore && users.value.active.infos.length <= page.value.active * itemsPerPage.value) return;
   page.value.active += 1;
+  console.log(page.value.active);
   allUsersStore.fetchActiveUsers('next', page.value.active * itemsPerPage.value);
 }
 
@@ -98,34 +116,103 @@ function nextInactive(status: 'pending'|'canceled') {
       <v-tab :value="3" @click="fetchInactiveUsers('canceled')">Canceled users</v-tab>
     </v-tabs>
 
-    <v-tabs-window v-model="tab" class="min-[840px]:w-2/3 w-full">
+    <v-tabs-window v-model="tab" class="w-full">
       <v-tabs-window-item :value=1>
         <div v-if="isLoading === true" class="text-9xl text-h-orange flex align-center justify-center pt-32 font-regular">
           <Loader/>
         </div>
-        <div v-else class="w-full">
-          <div>
-            <p v-for="userSub in displayedActiveUsers" :key="userSub.userInfo.objectId">
-              {{ userSub.userInfo.name }} {{ userSub.userInfo.lastname }}
-            </p>
-          </div>
-          <button @click="prev">Prev</button>
-          <button @click="next">Next</button>
-        </div>
+        <div v-else class="rounded pb-16 w-full">
+                    <v-data-table
+                        width="100%"
+                        :items-per-page="itemsPerPage"
+                        :headers="headersActive"
+                        :items="displayedActiveUsers"
+                        :hide-default-footer="true"
+                    >
+                      <template v-slot:item.avatar="{item}">
+                        <div class="w-[50px] h-[50px] my-2">
+                          <img class="w-[50px] h-[50px] rounded object-cover" :src="item.userInfo.avatar.url" :alt="item.userInfo.avatar.name"/>
+                        </div>
+                      </template>
+                      <template v-slot:item.status="{item}">
+                        <div>
+                          <v-chip v-if="item.userInfo.instruments.filter(el => el.deletionRequest === true).length === 0"
+                              :text="status(item.userInfo)"
+                              :color="status(item.userInfo) === '-' ? '#38bdf8' : '#f87171'"
+                          ></v-chip>
+                          <v-chip v-else
+                                  text="Deletion Request"
+                                  color="#f87171"
+                          ></v-chip>
+                        </div>
+                      </template>
+
+                      <template v-slot:item.actions="{item}">
+                          <div>
+                            <NuxtLink :to="`/personal-area/user/${item.userInfo.objectId}`">
+                              <v-chip>
+                                &rarr;
+                              </v-chip>
+                            </NuxtLink>
+                          </div>
+                      </template>
+                      <template v-slot:bottom>
+                        <div class="p-7 flex gap-8 align-center justify-end w-full rounded-b">
+                          <button @click="prev">Prev</button>
+                          <button @click="next">Next</button>
+                        </div>
+                      </template>
+                    </v-data-table>
+                </div>
       </v-tabs-window-item>
 
       <v-tabs-window-item :value=2>
         <div v-if="isLoading === true" class="text-9xl text-h-orange flex align-center justify-center pt-32 font-regular">
           <Loader/>
         </div>
-        <div v-else>
-          <div>
-            <p v-for="userSub in displayedPendingUsers" :key="userSub.user.objectId">
-              {{ userSub.user.name }} {{ userSub.user.lastname }}
-            </p>
-            <button @click="prevInactive('pending')">Prev</button>
-            <button @click="nextInactive('pending')">Next</button>
-          </div>
+        <div v-else-if="tab !== 2"></div>
+        <div v-else class="rounded pb-16 w-full">
+          <v-data-table
+              width="100%"
+              :items-per-page="itemsPerPage"
+              :headers="headersInactive"
+              :items="displayedPendingUsers"
+              :hide-default-footer="true"
+          >
+            <template v-slot:item.avatar="{item}">
+              <div class="w-[50px] h-[50px] my-2">
+                <img class="w-[50px] h-[50px] rounded object-cover" :src="item.user.avatar.url" :alt="item.user.avatar.name"/>
+              </div>
+            </template>
+            <template v-slot:item.status="{item}">
+              <div>
+                <v-chip v-if="item.instruments.filter(el => el.deletionRequest === true).length === 0"
+                        :text="status(item)"
+                        :color="status(item) === '-' ? '#38bdf8' : '#f87171'"
+                ></v-chip>
+                <v-chip v-else
+                        text="Deletion Request"
+                        color="#f87171"
+                ></v-chip>
+              </div>
+            </template>
+
+            <template v-slot:item.actions="{item}">
+              <div>
+                <NuxtLink :to="`/personal-area/user/${item.user.objectId}`">
+                  <v-chip>
+                    &rarr;
+                  </v-chip>
+                </NuxtLink>
+              </div>
+            </template>
+            <template v-slot:bottom>
+              <div class="p-7 w-full flex gap-8 align-center justify-end rounded-b">
+                <button @click="prevInactive('pending')">Prev</button>
+                <button @click="nextInactive('pending')">Next</button>
+              </div>
+            </template>
+          </v-data-table>
         </div>
       </v-tabs-window-item>
 
@@ -133,60 +220,52 @@ function nextInactive(status: 'pending'|'canceled') {
         <div v-if="isLoading === true" class="text-9xl text-h-orange flex align-center justify-center pt-32 font-regular">
           <Loader/>
         </div>
-        <div v-else>
-            <div>
-              <p v-for="userSub in displayedCanceledUsers" :key="userSub.user.objectId">
-                {{ userSub.user.name }} {{ userSub.user.lastname }}
-              </p>
-            </div>
-          <button @click="prevInactive('canceled')">Prev</button>
-          <button @click="nextInactive('canceled')">Next</button>
-          </div>
+        <div v-else-if="tab !== 3"></div>
+        <div v-else class="rounded pb-16 w-full">
+          <v-data-table
+              width="100%"
+              :items-per-page="itemsPerPage"
+              :headers="headersInactive"
+              :items="displayedCanceledUsers"
+              :hide-default-footer="true"
+          >
+            <template v-slot:item.avatar="{item}">
+              <div class="w-[50px] h-[50px] my-2">
+                <img class="w-[50px] h-[50px] rounded object-cover" :src="item.user.avatar.url" :alt="item.user.avatar.name"/>
+              </div>
+            </template>
+            <template v-slot:item.status="{item}">
+              <div>
+                <v-chip v-if="item.instruments.filter(el => el.deletionRequest === true).length === 0"
+                        :text="status(item)"
+                        :color="status(item) === '-' ? '#38bdf8' : '#f87171'"
+                ></v-chip>
+                <v-chip v-else
+                        text="Deletion Request"
+                        color="#f87171"
+                ></v-chip>
+              </div>
+            </template>
+
+            <template v-slot:item.actions="{item}">
+              <div>
+                <NuxtLink :to="`/personal-area/user/${item.user.objectId}`">
+                  <v-chip>
+                    &rarr;
+                  </v-chip>
+                </NuxtLink>
+              </div>
+            </template>
+            <template v-slot:bottom>
+              <div class="p-7 w-full flex gap-8 align-center justify-end rounded-b">
+                <button @click="prevInactive('canceled')">Prev</button>
+                <button @click="nextInactive('canceled')">Next</button>
+              </div>
+            </template>
+          </v-data-table>
+        </div>
       </v-tabs-window-item>
     </v-tabs-window>
-
-<!--    <div v-else class="rounded pb-16">-->
-<!--        <v-data-table-->
-<!--            width="100%"-->
-<!--            :items-per-page="itemsPerPage"-->
-<!--            :headers="headers"-->
-<!--            :items="users">-->
-<!--          <template v-slot:item.avatar="{item}">-->
-<!--            <div class="w-[50px] h-[50px] my-2">-->
-<!--              <img class="w-[50px] h-[50px] rounded object-cover" :src="item.userInfo.avatar.url" :alt="item.userInfo.avatar.name"/>-->
-<!--            </div>-->
-<!--          </template>-->
-<!--          <template v-slot:item.status="{item}">-->
-<!--            <div>-->
-<!--              <v-chip v-if="item.instruments.filter(el => el.deletionRequest === true).length === 0"-->
-<!--                  :text="status(item)"-->
-<!--                  :color="status(item) === '-' ? '#38bdf8' : '#f87171'"-->
-<!--              ></v-chip>-->
-<!--              <v-chip v-else-->
-<!--                      text="Deletion Request"-->
-<!--                      color="#f87171"-->
-<!--              ></v-chip>-->
-<!--            </div>-->
-<!--          </template>-->
-<!--          <template v-slot:item.subStatus="{item}">-->
-<!--            <div>-->
-<!--                <v-chip-->
-<!--                    :text="item.isActive ? '&or;' : '&times;'"-->
-<!--                    :color="item.isActive ? '#4ade80' : '#f87171'"-->
-<!--                ></v-chip>-->
-<!--            </div>-->
-<!--          </template>-->
-<!--        <template v-slot:item.actions="{item}">-->
-<!--            <div>-->
-<!--              <NuxtLink :to="`/personal-area/user/${item.userInfo.objectId}`">-->
-<!--                <v-chip>-->
-<!--                  &rarr;-->
-<!--                </v-chip>-->
-<!--              </NuxtLink>-->
-<!--            </div>-->
-<!--        </template>-->
-<!--        </v-data-table>-->
-<!--      </div>-->
   </div>
 </template>
 

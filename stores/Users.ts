@@ -169,8 +169,10 @@ export const useAllUsersStore = defineStore('allUserStore', {
         },
         async fetchActiveUsers(page: 'next' | 'prev' | undefined, resToShow: number | undefined) {
             this.isLoading = true;
-
             if(!resToShow || (resToShow > this.users.active.infos.length && this.users.active.hasMore)){
+                console.log('!resToShow: ', !resToShow, 'resToShowValue: ', resToShow)
+                console.log('resToShow > users.length: ', resToShow > this.users.active.infos.length, 'users.length: ',this.users.active.infos.length)
+                console.log('initialHasMore: ', this.users.active.hasMore)
                 let startAfter: string | null;
                 if (page === 'next') {
                     startAfter = this.users.active.infos[this.users.active.infos.length - 1].id;
@@ -212,7 +214,7 @@ export const useAllUsersStore = defineStore('allUserStore', {
                         this.users.active.infos.push(el);
                         this.displayedActiveUsers.push(el)
                     });
-
+                    console.log('Quaso: ', this.displayedActiveUsers)
                     this.users.active.hasMore = activeSubs.has_more;
                     this.isLoading = false;
 
@@ -223,11 +225,15 @@ export const useAllUsersStore = defineStore('allUserStore', {
             } else {
                 this.displayedActiveUsers = [];
                 for(let i = 10; i > 0; i--) {
+                    if(this.users.active.infos[resToShow - i] === undefined) {
+                        continue;
+                    }
                     this.displayedActiveUsers.push(this.users.active.infos[resToShow - i])
                 }
-
+                console.log('Halo: ', this.displayedActiveUsers)
                 this.isLoading = false;
             }
+            console.log('finalHasMore: ', this.users.active.hasMore)
         },
         async fetchInactiveUsers(status: 'pending' | 'canceled', page: number, limit: number, move: 'next'|'prev'|undefined) {
             this.isLoading = true;

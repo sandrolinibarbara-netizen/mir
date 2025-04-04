@@ -9,11 +9,13 @@ type UsersList = {
         },
         pending: {
             infos: any[],
-            total: number | null
+            total: number | null,
+            currentPage: number
         },
         canceled: {
             infos: any[],
-            total: number | null
+            total: number | null,
+            currentPage: number
         }
     },
     displayedActiveUsers: any[],
@@ -32,11 +34,13 @@ export const useAllUsersStore = defineStore('allUserStore', {
             },
             pending: {
                 infos: [],
-                total: null
+                total: null,
+                currentPage: 1
             },
             canceled: {
                 infos: [],
-                total: null
+                total: null,
+                currentPage: 1
             }
         },
         displayedActiveUsers: [],
@@ -112,18 +116,38 @@ export const useAllUsersStore = defineStore('allUserStore', {
             const indexInstrument = this.users[index].instruments.indexOf(singleInstrument);
             this.users[index].instruments[indexInstrument].process = process;
         },
-        async getUserSubs(id:string) {
+        async getUserSubs(id:string, query:'active'|'pending'|'canceled') {
             this.isLoading = true;
-            const singleUser = this.users.filter(el => el.user.objectId === id)[0];
-            const index = this.users.indexOf(singleUser);
-            console.log(singleUser)
+            let userGroup;
+            let singleUser;
+            let stripeID;
+            switch(query) {
+                case 'active':
+                    userGroup = this.users.active.infos;
+                    singleUser = userGroup.filter(el => el.userInfo.objectId === id)[0];
+                    stripeID = singleUser.userInfo.stripeID
+                    break;
+                case 'pending':
+                    userGroup = this.users.pending.infos;
+                    singleUser = userGroup.filter(el => el.user.objectId === id)[0];
+                    stripeID = singleUser.user.stripeID;
+                    break;
+                case 'canceled':
+                    userGroup = this.users.canceled.infos;
+                    singleUser = userGroup.filter(el => el.user.objectId === id)[0];
+                    stripeID = singleUser.user.stripeID;
+                    break;
+            }
+
+            const index = userGroup.indexOf(singleUser);
+            console.log('user backend', singleUser)
             try {
                 const {subscriptions} = await $fetch('/api/subscription/getAllSubs', {
                     method: 'POST',
-                    body: {customerId: singleUser.user.stripeID}
+                    body: {customerId: stripeID}
                 });
                 console.log(subscriptions)
-                this.users[index].subs = subscriptions.data;
+                userGroup[index].subs = subscriptions.data;
                 this.isLoading = false;
             } catch(error) {
                 this.errorMessage = error.message;
@@ -169,10 +193,9 @@ export const useAllUsersStore = defineStore('allUserStore', {
         },
         async fetchActiveUsers(page: 'next' | 'prev' | undefined, resToShow: number | undefined) {
             this.isLoading = true;
+            if(!resToShow) this.users.active.infos = [];
             if(!resToShow || (resToShow > this.users.active.infos.length && this.users.active.hasMore)){
-                console.log('!resToShow: ', !resToShow, 'resToShowValue: ', resToShow)
-                console.log('resToShow > users.length: ', resToShow > this.users.active.infos.length, 'users.length: ',this.users.active.infos.length)
-                console.log('initialHasMore: ', this.users.active.hasMore)
+
                 let startAfter: string | null;
                 if (page === 'next') {
                     startAfter = this.users.active.infos[this.users.active.infos.length - 1].id;
@@ -258,7 +281,7 @@ export const useAllUsersStore = defineStore('allUserStore', {
                             page, limit
                         }
                     });
-                    console.log(instruments)
+
                     for(let i = 0; i < users.length; i++) {
                         users[i].instruments = [];
                         for(let j = 0; j < instruments.length; j++) {
@@ -307,6 +330,7 @@ export const useAllUsersStore = defineStore('allUserStore', {
                     console.log(this.displayedPendingUsers)
                     console.log('findOld: ', this.users);
                 }
+                this.users[status].currentPage = page + 1
 
                 this.isLoading = false;
             } catch(error) {

@@ -316,6 +316,8 @@ export const useUserStore = defineStore('userStore', {
         async getSub(id:string) {
             this.isLoading = true;
             this.currentUser.sub = await $fetch(`/api/subscription/${id}`);
+            const plans = await $fetch('/api/getAllPlans');
+            console.log(this.currentUser.sub, plans)
             this.isLoading = false;
         },
         async subscribe(infos:Subscription) {

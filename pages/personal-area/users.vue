@@ -12,8 +12,8 @@ const tab = ref();
 const itemsPerPage = ref(10);
 const page = ref({
   active: 1,
-  pending: 1,
-  canceled: 1
+  pending: users.value.pending.currentPage,
+  canceled: users.value.canceled.currentPage
 });
 
 // allUsersStore.fetchAllUsers();
@@ -91,12 +91,14 @@ function fetchInactiveUsers(status: 'pending'|'canceled') {
 function prevInactive(status: 'pending'|'canceled') {
   if(page.value[status] === 1) return;
   page.value[status] -= 1;
+  console.log(page.value[status])
   allUsersStore.fetchInactiveUsers(status, page.value[status] - 1, itemsPerPage.value, 'prev');
 }
 
 function nextInactive(status: 'pending'|'canceled') {
   if(users.value[status].total <= page.value[status] * itemsPerPage.value) return;
   page.value[status] += 1;
+  console.log(page.value[status])
   allUsersStore.fetchInactiveUsers(status, page.value[status] - 1, itemsPerPage.value, 'next');
 }
 
@@ -149,7 +151,7 @@ function nextInactive(status: 'pending'|'canceled') {
 
                       <template v-slot:item.actions="{item}">
                           <div>
-                            <NuxtLink :to="`/personal-area/user/${item.userInfo.objectId}`">
+                            <NuxtLink :to="`/personal-area/user/${item.userInfo.objectId}?status=active`">
                               <v-chip>
                                 &rarr;
                               </v-chip>
@@ -199,7 +201,7 @@ function nextInactive(status: 'pending'|'canceled') {
 
             <template v-slot:item.actions="{item}">
               <div>
-                <NuxtLink :to="`/personal-area/user/${item.user.objectId}`">
+                <NuxtLink :to="`/personal-area/user/${item.user.objectId}?status=pending`">
                   <v-chip>
                     &rarr;
                   </v-chip>
@@ -249,7 +251,7 @@ function nextInactive(status: 'pending'|'canceled') {
 
             <template v-slot:item.actions="{item}">
               <div>
-                <NuxtLink :to="`/personal-area/user/${item.user.objectId}`">
+                <NuxtLink :to="`/personal-area/user/${item.user.objectId}?status=canceled`">
                   <v-chip>
                     &rarr;
                   </v-chip>

@@ -344,7 +344,12 @@
               class="px-4">
                 <template v-slot:item.subType="{item, index}">
                   <div>
-                    <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">{{ item.metadata.sub_name }}</p>
+                    <p :class="`${index === 0 ? 'text-slate-950' : 'text-slate-300'}`">
+                      {{ item.metadata.sub_name }}
+                      <span v-if="item.metadata.sub_name === 'Visitor'">
+                         ({{item.plan.interval}}ly)
+                      </span>
+                    </p>
                   </div>
                 </template>
                 <template v-slot:item.start="{item, index}">
@@ -370,8 +375,11 @@
                     <div v-if="isLoading === true">
                       <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
                     </div>
-                    <button v-else @click="() => showCancelSubModal = true" class="bg-red-500 text-white text-sm px-2 py-1 rounded">Cancel</button>
-                  </div>
+                    <div v-else class="flex gap-2">
+                      <button v-if="item.metadata.sub_name === 'Visitor'" @click="() => showCancelSubModal = true" class="bg-sky-500 text-white text-sm px-2 py-1 rounded">Update</button>
+                      <button @click="() => showCancelSubModal = true" class="bg-red-500 text-white text-sm px-2 py-1 rounded">Cancel</button>
+                    </div>
+                    </div>
                 </template>
               </v-data-table>
             </v-card>

@@ -181,8 +181,8 @@
         <div class="flex gap-4">
           <img class="h-24 w-24 object-cover rounded" :src="userData.user.avatar?.url ? userData.user.avatar.url : defaultPic" alt="user-avatar"/>
           <div>
-            <h4 class="font-bold pt-2">{{userData.type === 'Constructor' ? userData.user.name + " " + userData.user.lastname : userData.user.company}}</h4>
-            <p class="text-sm">{{userData.type === 'Constructor' ? 'Maker' : userData.type}}</p>
+            <h4 class="font-bold pt-2">{{userData.type === 'Constructor' || userData.type === 'Visitor' ? userData.user.name + " " + userData.user.lastname : userData.user.company}}</h4>
+            <p class="text-sm">{{userData.type === 'Constructor' ? 'Instrument Maker' : userData.type}}</p>
           </div>
         </div>
         <v-tabs

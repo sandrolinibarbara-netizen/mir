@@ -313,11 +313,19 @@ export const useUserStore = defineStore('userStore', {
                 this.isLoading = false;
             }
         },
-        async getSub(id:string) {
+        async getSub(id:string, getPlans:boolean = false) {
             this.isLoading = true;
             this.currentUser.sub = await $fetch(`/api/subscription/${id}`);
-            const plans = await $fetch('/api/getAllPlans');
-            console.log(this.currentUser.sub, plans)
+            if(getPlans) {
+                const plans = await $fetch('/api/getAllPlans');
+                this.currentUser.sub[0].type === 'Constructor' ? this.currentUser.sub[0].type = 'Instrument Maker' : null;
+                if(this.currentUser.sub[0].type === 'Visitor') {
+                    this.currentUser.sub[0].chosenPlan = plans.data.filter(el => el.product.name === this.currentUser.sub[0].type);
+                    console.log(this.currentUser.sub[0].chosenPlan);
+                } else {
+                    this.currentUser.sub[0].chosenPlan = plans.data.filter(el => el.product.name === this.currentUser.sub[0].type)[0];
+                }
+            }
             this.isLoading = false;
         },
         async subscribe(infos:Subscription) {

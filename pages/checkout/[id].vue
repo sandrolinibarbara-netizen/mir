@@ -4,9 +4,10 @@ definePageMeta({
 })
 
 const router = useRoute();
-const id = router.params.id;
+const id = router.params.id as string;
 const userStore = useUserStore();
 const {isLoading, currentUser} = storeToRefs(userStore);
+console.log(currentUser.value);
 
 const bulletPoints = [
   'Ability to browse the portal without any limitations',
@@ -15,33 +16,49 @@ const bulletPoints = [
   'May apply for TAGs to be included in instruments or within insurance certificates',
 ]
 
-userStore.getSub(id);
+userStore.getSub(id, true);
 
 const planDetails = computed(() => {
-    if(currentUser.value.sub.type === 'Visitor') {
+    if(currentUser.value.sub[0].type === 'Visitor') {
       return {
-        subPrice: 120,
         checked: 2
       }
-    } else if(currentUser.value.sub.type === 'Constructor') {
+    } else if(currentUser.value.sub[0].type === 'Instrument Maker') {
       return {
-        subPrice: 120,
         checked: 4
       }
     } else {
       return {
-        subPrice: 120,
         checked: 4
       }
     }
-  })
+  });
 const notChecked = computed(() => {
   if(planDetails.value.checked) {
     return bulletPoints.length - planDetails.value.checked
   } else {
     return bulletPoints.length
   }
+});
+const visitorChosenPlan = ref('');
+const planArr = computed(() => {
+  if(currentUser.value.sub[0].type === 'Visitor') {
+    return currentUser.value.sub[0].chosenPlan[visitorChosenPlan.value]
+  } else {
+    return currentUser.value.sub[0].chosenPlan
+  }
 })
+
+function choosePlan(e) {
+  visitorChosenPlan.value = e.currentTarget.value;
+  console.log(visitorChosenPlan.value)
+}
+
+function changeRecurrence() {
+  visitorChosenPlan.value === '0'
+      ? visitorChosenPlan.value = '1'
+      : visitorChosenPlan.value = '0'
+}
 </script>
 
 <template>
@@ -49,11 +66,25 @@ const notChecked = computed(() => {
   <section class="w-screen h-screen flex align-center justify-center">
     <div v-if="isLoading === true"><Loader/></div>
     <div v-else class="w-[90%] p-7 flex gap-8 justify-between bg-white rounded">
-      <div class="w-[49.9%]">
+      <div v-if="currentUser.sub[0].type === 'Visitor' && visitorChosenPlan === ''" class="w-[49.9%]">
+        <div class="flex flex-col align-center justify-center w-full gap-4">
+          <button v-for="(option, index) in currentUser.sub[0].chosenPlan" :value="index" :key="option.product.id" type="button"
+                  @click="(e) => choosePlan(e)"
+                  class="w-full flex align-center justify-between p-7 rounded border hover:bg-visitor hover:text-white"
+          >
+            <span class="text-regular">Visitor {{capitalFirst(option.recurring.interval)}}ly</span>
+            <span>{{(option.unit_amount/100).toFixed(2)}}€ / {{option.recurring.interval}}</span>
+          </button>
+        </div>
+      </div>
+      <div v-else class="w-[49.9%]">
         <h2 class="font-bold text-0.5lg text-regular">Cart</h2>
         <div class="mb-4 mt-8 flex justify-between align-baseline">
           <div class="flex flex-col w-3/4">
-            <p><em>{{currentUser.sub.type === 'Constructor'? 'Instrument Maker' : currentUser.sub.type}}</em> Plan</p>
+            <p>
+              <em v-if="currentUser.sub[0].type === 'Visitor'">{{currentUser.sub[0].type}} {{capitalFirst(planArr.recurring.interval)}}ly Plan</em>
+              <em v-else>{{currentUser.sub[0].type}} Plan</em>
+            </p>
             <ul class="py-6">
               <li v-for="n in planDetails.checked" :key="n" class="text-sm flex gap-2 text-start">
                 <Check width="24px" height="24px" class="pb-1"/>
@@ -67,19 +98,33 @@ const notChecked = computed(() => {
               </li>
             </ul>
           </div>
-          <p class="text-lg">{{planDetails.subPrice}}€</p>
+          <p class="text-lg">{{(planArr.unit_amount / 100).toFixed(2)}}€</p>
         </div>
         <v-divider :thickness="1" :opacity="100"></v-divider>
         <div class="my-4 flex justify-between align-baseline">
           <p class="font-semibold text-0.5lg">Total</p>
-          <p class="text-xl font-semibold">{{planDetails.subPrice}}€</p>
+          <p class="text-xl font-semibold">{{(planArr.unit_amount / 100).toFixed(2)}}€</p>
+        </div>
+        <div v-if="currentUser.sub[0].type === 'Visitor'">
+          <button @click="changeRecurrence" class="w-full p-4 rounded border hover:bg-visitor hover:text-white">
+            Change payment recurrence
+          </button>
         </div>
       </div>
 
       <v-divider :vertical=true :thickness="1" :opacity="100"></v-divider>
 
       <div class="w-[49.9%]">
-        <Checkout :price=planDetails.subPrice id="#paymentEl"/>
+        <div v-if="currentUser.sub[0].type === 'Visitor' && visitorChosenPlan === ''" class="p-7 w-full text-center">
+          Please choose a plan
+        </div>
+        <Checkout v-else
+                  :price=planArr.unit_amount
+                  :sub-id="planArr.product.id"
+                  :sub-type="currentUser.sub[0].type"
+                  :interval="planArr.recurring.interval"
+                  id="#paymentEl"
+        />
       </div>
     </div>
   </section>

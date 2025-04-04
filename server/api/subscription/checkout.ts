@@ -1,22 +1,24 @@
 import Stripe from "stripe";
 
 export default defineEventHandler(async(e) => {
-    const {productID, customerID} = await readBody(e);
+    const {productID, customerID, subType, interval} = await readBody(e);
     const stripe = new Stripe(process.env.NUXT_STRIPE_SECRET as string);
-    const {data} = await stripe.prices.list({
-        product: productID
-    })
 
     try {
+        const {data} = await stripe.prices.list({
+            product: productID
+        })
+        const plan = data.filter(el => el.recurring.interval === interval);
+
         const subscription = await stripe.subscriptions.create({
             customer: customerID,
             items: [{
-                price: data[0].id,
+                price: plan[0].id,
             }],
             payment_behavior: 'default_incomplete',
             expand: ['latest_invoice.payment_intent'],
             metadata: {
-                sub_name: 'Instrument Maker'
+                sub_name: subType
             }
         });
 

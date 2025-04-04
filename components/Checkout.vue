@@ -3,6 +3,9 @@ import {loadStripe, type Stripe, type StripeElements} from "@stripe/stripe-js";
 
   type SubType = {
     price: number,
+    subId: string,
+    subType: string,
+    interval: string,
     id: string
   }
 
@@ -34,13 +37,18 @@ async function handleSubmit() {
     if(!stripe || !elements) return;
     loadingStripe.value = true;
 
+    console.log(props.subId, props.subType)
+
     try {
       const stripeId = userStore.getStripeId();
+
       const {subscriptionId, clientSecret} = await $fetch('/api/subscription/checkout', {
         method: 'POST',
         body: {
-          productID: 'prod_S2kYLZJg4uKUT6',
-          customerID: stripeId
+          productID: props.subId,
+          customerID: stripeId,
+          subType: props.subType,
+          interval: props.interval
         }
       })
 

@@ -315,18 +315,22 @@ export const useUserStore = defineStore('userStore', {
         },
         async getSub(id:string, getPlans:boolean = false) {
             this.isLoading = true;
-            this.currentUser.sub = await $fetch(`/api/subscription/${id}`);
-            if(getPlans) {
-                const plans = await $fetch('/api/getAllPlans');
-                this.currentUser.sub[0].type === 'Constructor' ? this.currentUser.sub[0].type = 'Instrument Maker' : null;
-                if(this.currentUser.sub[0].type === 'Visitor') {
-                    this.currentUser.sub[0].chosenPlan = plans.data.filter(el => el.product.name === this.currentUser.sub[0].type);
-                    console.log(this.currentUser.sub[0].chosenPlan);
-                } else {
-                    this.currentUser.sub[0].chosenPlan = plans.data.filter(el => el.product.name === this.currentUser.sub[0].type)[0];
+            try {
+                this.currentUser.sub = await $fetch(`/api/subscription/${id}`);
+                if(getPlans) {
+                    const plans = await $fetch('/api/getAllPlans');
+                    this.currentUser.sub[0].type === 'Constructor' ? this.currentUser.sub[0].type = 'Instrument Maker' : null;
+                    if(this.currentUser.sub[0].type === 'Visitor') {
+                        this.currentUser.sub[0].chosenPlan = plans.data.filter(el => el.product.name === this.currentUser.sub[0].type);
+                        console.log(this.currentUser.sub[0].chosenPlan);
+                    } else {
+                        this.currentUser.sub[0].chosenPlan = plans.data.filter(el => el.product.name === this.currentUser.sub[0].type)[0];
+                    }
                 }
+                this.isLoading = false;
+            } catch(error) {
+                console.log(error.message);
             }
-            this.isLoading = false;
         },
         async subscribe(infos:Subscription) {
             if(infos.plan === 0) {
@@ -512,13 +516,15 @@ export const useUserStore = defineStore('userStore', {
             user.setACL(acl);
 
             try {
-
                 if(!this.currentUser.sub) {
                     this.currentUser.sub = await this.getSub(this.currentUser.id)
                 }
+                this.isLoading = true;
+
+                const subType = this.currentUser.sub[0].type === 'Instrument Maker' ? 'Constructor' : this.currentUser.sub[0].type
 
                 const roleQuery = new Parse.Query(Parse.Role);
-                roleQuery.equalTo('name', this.currentUser.sub[0].type);
+                roleQuery.equalTo('name', subType);
                 const role = await roleQuery.first();
                 const relationRole = role.relation('users');
                 relationRole.add(user);
@@ -526,40 +532,36 @@ export const useUserStore = defineStore('userStore', {
                 await role.save();
 
                 this.currentUser.role = this.currentUser.sub[0].type;
-                console.log(this.currentUser.role)
+                console.log('role: ', this.currentUser.role)
 
                 const userRelation = user.relation('role');
                 userRelation.add(role);
 
                 await user.save();
 
-                const startDate = new Date();
-                const now = new Date();
-                const endDate = new Date(now.setMonth(now.getMonth() + 1));
                 const Sub = Parse.Object.extend('Subscription');
                 const querySub = new Parse.Query(Sub)
                 querySub.equalTo("objectId", this.currentUser.sub[0].objectId);
-                const sub = await querySub.first();
-                sub.set('isActive', true);
-                sub.set('userStatus', {className: "UserStatus", objectId: status.user.active, __type: "Pointer"});
-                sub.set('startDate', startDate);
-                sub.set('endDate', endDate);
-                sub.set('stripeSubID', stripeSubID);
+                const sub = await querySub.find();
 
-                await sub.save();
+                sub[0].set('isActive', true);
+                sub[0].set('userStatus', {className: "UserStatus", objectId: status.user.active, __type: "Pointer"});
+                sub[0].set('stripeSubID', stripeSubID);
+
+                await sub[0].save();
 
                 if(user.get('name') !== undefined) {
                     this.fullName = user.get('name') + " " + user.get('lastname');
                 }
 
-                this.currentUser.sub = {isActive: sub.get("isActive"), endDate: sub.get('endDate'), type: sub.get('type'), stripeSubID: stripeSubID};
+                this.currentUser.sub = {isActive: sub[0].get("isActive"), type: sub[0].get('type'), stripeSubID: stripeSubID};
+                await getAllUserInfo(this.currentUser.id);
                 this.isLoading = false;
             } catch(error) {
                 console.log(error.message);
                 this.isLoading = false;
                 await navigateTo('/subscription/error')
             }
-
         },
         // async renewSub() {
         //     if(!this.currentUser.id) return;
@@ -1260,14 +1262,18 @@ export const useUserStore = defineStore('userStore', {
                 console.log(error.message)
             }
         },
-        async cancelSub() {
+        async cancelSub(id:string) {
             const subscriptionId = this.currentUser.sub.stripeSubID;
             try {
-                const {subscription} = await $fetch('/api/subscription/deleteSub', {
+                const sub = await $fetch('/api/subscription/deleteSub', {
                     method: 'POST',
-                    body: {subscriptionId}
+                    body: {
+                        subscriptionId,
+                        userId: id
+                    }
                 });
-                return subscription;
+                console.log(id, subscriptionId, sub)
+                // return subscription;
             } catch(error) {
                 this.errorMessage = 'Something went wrong: ' + error.message + ' Please, try again later.'
                 console.log(error.message)

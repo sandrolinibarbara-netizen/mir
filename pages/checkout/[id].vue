@@ -7,7 +7,6 @@ const router = useRoute();
 const id = router.params.id as string;
 const userStore = useUserStore();
 const {isLoading, currentUser} = storeToRefs(userStore);
-console.log(currentUser.value);
 
 const bulletPoints = [
   'Ability to browse the portal without any limitations',
@@ -17,6 +16,7 @@ const bulletPoints = [
 ]
 
 userStore.getSub(id, true);
+console.log(currentUser.value.sub[0]);
 
 const planDetails = computed(() => {
     if(currentUser.value.sub[0].type === 'Visitor') {

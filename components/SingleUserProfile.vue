@@ -164,10 +164,11 @@
   }
   function cancelSubscription() {
     isSending.value = true;
-    userStore.cancelSub();
+    userStore.cancelSub(id);
     isSending.value = false;
     if(errorMessage.value === '') {
       updatePlanSent.value = true;
+      userStore.getAllUserInfo(id);
     }
   }
   function updateSubscription() {
@@ -176,6 +177,7 @@
     isSending.value = false;
     if(errorMessage.value === '') {
       updatePlanSent.value = true;
+      userStore.getAllUserInfo(id);
     }
   }
   function close(type: 'update'|'delete') {
@@ -399,7 +401,15 @@
                       <button v-if="item.metadata.sub_name === 'Visitor'" @click="() => showUpdateSubModal = true" class="bg-sky-500 text-white text-sm px-2 py-1 rounded">Update</button>
                       <button @click="() => showCancelSubModal = true" class="bg-red-500 text-white text-sm px-2 py-1 rounded">Cancel</button>
                     </div>
+                  </div>
+                  <div v-else-if="index === 0 && (item.status === 'canceled' || item.status === 'expired'|| item.status === 'incomplete_expired')">
+                    <div v-if="isLoading === true">
+                      <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
                     </div>
+                    <div v-else>
+                      <NuxtLink :to="`/checkout/${id}`" class="bg-sky-500 text-white text-sm px-2 py-1 rounded">Renew</NuxtLink>
+                    </div>
+                  </div>
                 </template>
               </v-data-table>
             </v-card>
@@ -585,7 +595,7 @@
         <div v-if="isSending" class="flex align-center justify-center gap-2">
           <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
         </div>
-        <div v-else class="flex align-center justify-end gap-2">
+        <div v-else class="flex align-center justify-center gap-2">
           <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="() => showCancelSubModal = false">Back</button>
           <button class="px-2 py-1 bg-red-500 rounded text-white" @click="cancelSubscription">Cancel subscription</button>
         </div>

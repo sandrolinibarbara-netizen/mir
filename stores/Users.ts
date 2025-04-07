@@ -85,36 +85,39 @@ export const useAllUsersStore = defineStore('allUserStore', {
         //     }
         // },
         updateInstrumentStatus(userId:string, instrumentId:string, statusName:string) {
-            const singleUser = this.users.filter(el => el.user.objectId === userId)[0];
-            const index = this.users.indexOf(singleUser);
-            const singleInstrument = this.users[index].instruments.filter(el => el.objectId === instrumentId)[0];
-            const indexInstrument = this.users[index].instruments.indexOf(singleInstrument);
-            this.users[index].instruments[indexInstrument].status.name = statusName;
+            const userGroup = this.users.active.infos;
+            const singleUser = userGroup.filter(el => el.userInfo.objectId === userId)[0];
+            const index = userGroup.indexOf(singleUser);
+            const activeSingleInstrument = userGroup[index].userInfo.instruments.filter(el => el.objectId === instrumentId)[0];
+            const indexActiveInstrument = userGroup[index].userInfo.instruments.indexOf(activeSingleInstrument);
+            userGroup[index].userInfo.instruments[indexActiveInstrument].status.name = statusName;
             switch (statusName) {
                 case 'Pending':
-                    this.users[index].instruments[indexInstrument].status.objectId = status.instrument.pending;
+                    userGroup[index].userInfo.instruments[indexActiveInstrument].status.objectId = status.instrument.pending;
                     break;
                 case 'Approved':
-                    this.users[index].instruments[indexInstrument].status.objectId = status.instrument.approved;
+                    userGroup[index].userInfo.instruments[indexActiveInstrument].status.objectId = status.instrument.approved;
                     break;
                 case 'Published':
-                    this.users[index].instruments[indexInstrument].status.objectId = status.instrument.published;
+                    userGroup[index].userInfo.instruments[indexActiveInstrument].status.objectId = status.instrument.published;
                     break;
             }
         },
         storeInstrumentMedia(userId:string, instrumentId:string, media:any) {
-            const singleUser = this.users.filter(el => el.user.objectId === userId)[0];
-            const index = this.users.indexOf(singleUser);
-            const singleInstrument = this.users[index].instruments.filter(el => el.objectId === instrumentId)[0];
-            const indexInstrument = this.users[index].instruments.indexOf(singleInstrument);
-            this.users[index].instruments[indexInstrument].media = media;
+            const userGroup = this.users.active.infos;
+            const singleUser = userGroup.filter(el => el.userInfo.objectId === userId)[0];
+            const index = userGroup.indexOf(singleUser);
+            const activeSingleInstrument = userGroup[index].userInfo.instruments.filter(el => el.objectId === instrumentId)[0];
+            const indexActiveInstrument = userGroup[index].userInfo.instruments.indexOf(activeSingleInstrument);
+            userGroup[index].userInfo.instruments[indexActiveInstrument].media = media;
         },
         storeApprovalProcess(userId:string, instrumentId:string, process:any) {
-            const singleUser = this.users.filter(el => el.user.objectId === userId)[0];
-            const index = this.users.indexOf(singleUser);
-            const singleInstrument = this.users[index].instruments.filter(el => el.objectId === instrumentId)[0];
-            const indexInstrument = this.users[index].instruments.indexOf(singleInstrument);
-            this.users[index].instruments[indexInstrument].process = process;
+            const userGroup = this.users.active.infos;
+            const singleUser = userGroup.filter(el => el.userInfo.objectId === userId)[0];
+            const index = userGroup.indexOf(singleUser);
+            const activeSingleInstrument = userGroup[index].userInfo.instruments.filter(el => el.objectId === instrumentId)[0];
+            const indexActiveInstrument = userGroup[index].userInfo.instruments.indexOf(activeSingleInstrument);
+            userGroup[index].userInfo.instruments[indexActiveInstrument].process = process;
         },
         async getUserSubs(id:string, query:'active'|'pending'|'canceled') {
             this.isLoading = true;

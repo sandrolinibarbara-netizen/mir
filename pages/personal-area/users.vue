@@ -40,7 +40,27 @@ const headersActive = [
   {title: 'Actions', key:'actions'}
 ]
 
-const headersInactive = [
+const headersPending = [
+  {title: '', key: 'avatar'},
+  {title: 'Name', key: 'fullName', value: (data:any) => {
+      if(data.type === 'Collector') {
+        return `${data.user.company}`
+      } else {
+        return `${data.user.name + " " + data.user.lastname}`
+      }
+    }},
+  {title: 'Subscription', key:'subName', value: (data:any) => {
+      return data.type
+    }},
+  {title: 'Created', key: 'createdAt', value: (data:any) => {
+      const date = useDateFormat(data.user.createdAt, 'DD/MM/YYYY');
+      return date.value
+    }},
+  {title: 'User status', key: 'userStatus'},
+  {title: 'Actions', key:'actions'}
+]
+
+const headersCanceled = [
   {title: '', key: 'avatar'},
   {title: 'Name', key: 'fullName', value: (data:any) => {
       if(data.type === 'Collector') {
@@ -177,7 +197,7 @@ function nextInactive(status: 'pending'|'canceled') {
           <v-data-table
               width="100%"
               :items-per-page="itemsPerPage"
-              :headers="headersInactive"
+              :headers="headersPending"
               :items="displayedPendingUsers"
               :hide-default-footer="true"
           >
@@ -186,15 +206,19 @@ function nextInactive(status: 'pending'|'canceled') {
                 <img class="w-[50px] h-[50px] rounded object-cover" :src="item.user.avatar.url" :alt="item.user.avatar.name"/>
               </div>
             </template>
-            <template v-slot:item.status="{item}">
+            <template v-slot:item.userStatus="{item}">
               <div>
-                <v-chip v-if="item.instruments.filter(el => el.deletionRequest === true).length === 0"
-                        :text="status(item)"
-                        :color="status(item) === '-' ? '#38bdf8' : '#f87171'"
+                <v-chip v-if="item.userStatus.name === 'Pending'"
+                        text="Pending"
+                        color="#38bdf8"
+                ></v-chip>
+                <v-chip v-else-if="item.userStatus.name === 'Rejected'"
+                        text="Rejected"
+                        color="#f87171"
                 ></v-chip>
                 <v-chip v-else
-                        text="Deletion Request"
-                        color="#f87171"
+                        text="Approved"
+                        color="#4ade80"
                 ></v-chip>
               </div>
             </template>
@@ -227,7 +251,7 @@ function nextInactive(status: 'pending'|'canceled') {
           <v-data-table
               width="100%"
               :items-per-page="itemsPerPage"
-              :headers="headersInactive"
+              :headers="headersCanceled"
               :items="displayedCanceledUsers"
               :hide-default-footer="true"
           >

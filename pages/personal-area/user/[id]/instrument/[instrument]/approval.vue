@@ -16,8 +16,8 @@ const {users} = storeToRefs(allUsersStore);
 const userStore = useUserStore();
 const {currentUser, processTurn, isLoading} = storeToRefs(userStore);
 
-const singleUser = users.value.filter(el => el.user.objectId === userId)[0];
-const instrument = singleUser.instruments.filter(el => el.objectId === instrumentId)[0];
+const singleUser = users.value.active.infos.filter(el => el.userInfo.objectId === userId)[0];
+const instrument = singleUser.userInfo.instruments.filter(el => el.objectId === instrumentId)[0];
 
 const instrumentMap = new Map(Object.entries(instrument));
 instrumentMap.delete('name');

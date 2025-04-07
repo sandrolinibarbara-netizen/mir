@@ -11,12 +11,36 @@ definePageMeta({
 const router = useRoute();
 const userId = router.params.id;
 const instrumentId = router.params.instrument;
+const query = router.query.status;
 
 const userStore = useUserStore();
 const allUsersStore = useAllUsersStore();
 const {currentUser} = storeToRefs(userStore);
 
 const {users} = storeToRefs(allUsersStore);
+
+let singleUser;
+let instruments;
+let infos;
+
+switch(query) {
+  case 'active':
+    singleUser = users.value.active.infos.filter(el => el.userInfo.objectId === userId)[0];
+    infos = singleUser.userInfo;
+    instruments = singleUser.userInfo.instruments;
+    break;
+  case 'pending':
+    singleUser = users.value.pending.infos.filter(el => el.user.objectId === userId)[0];
+    infos = singleUser.user;
+    instruments = singleUser.instruments;
+    break;
+  case 'canceled':
+    singleUser = users.value.canceled.infos.filter(el => el.user.objectId === userId)[0];
+    infos = singleUser.user;
+    instruments = singleUser.instruments;
+    break;
+}
+
 const links = ref([]);
 const pics = ref([]);
 const audios = ref([]);
@@ -27,9 +51,7 @@ const toggleModal = (i:number) => {
   slideshow.value.toggleModal(i)
 }
 
-const singleUser = users.value.filter(el => el.user.objectId === userId)[0];
-const instrument = singleUser.instruments.filter(el => el.objectId === instrumentId)[0];
-
+const instrument = instruments.filter(el => el.objectId === instrumentId)[0];
 const instrumentMap = new Map(Object.entries(instrument));
 
 instrumentMap.delete('name');
@@ -92,7 +114,7 @@ const {data: approval, status: approvalStatus} = useLazyFetch(`/api/instruments/
         actions: el[1]
       })
     })
-    allUsersStore.storeApprovalProcess(userId, instrumentId, steps)
+    allUsersStore.storeApprovalProcess(userId, instrumentId, steps);
     return steps;
   }
 })
@@ -114,7 +136,7 @@ const status = ['Approved', 'Pending', 'Action Requested']
         <img class="w-24 h-24 rounded object-cover" :src="instrument.previewImage ? instrument.previewImage.url : defaultPic" alt="instrument-preview"/>
         <div>
           <h4 class="font-bold pt-2">{{instrument.name}}</h4>
-          <p class="text-sm">{{singleUser.type === 'Collector' ? singleUser.user.company : singleUser.user.name + " " + singleUser.user.lastname}}</p>
+          <p class="text-sm">{{singleUser.type === 'Collector' ? infos.company : infos.name + " " + infos.lastname}}</p>
         </div>
       </div>
       <v-tabs

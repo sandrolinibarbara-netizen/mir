@@ -1053,7 +1053,7 @@ export const useUserStore = defineStore('userStore', {
 
             try {
                 await action.save();
-                if(allUserStore.users.filter(el => el.user.objectId === userId)[0].user.notifications) {
+                if(allUserStore.users.active.infos.filter(el => el.userInfo.objectId === userId)[0].userInfo.notifications) {
                     await $fetch('/api/users/approvalNewStep', {
                         method: 'post',
                         body: {
@@ -1095,7 +1095,8 @@ export const useUserStore = defineStore('userStore', {
                     }
 
                 })
-                if(allUserStore.users.filter(el => el.user.objectId === userId)[0].user.notifications) {
+
+                if(allUserStore.users.active.infos.filter(el => el.userInfo.objectId === userId)[0].userInfo.notifications) {
                     await $fetch('/api/users/approvalNewStep', {
                         method: 'post',
                         body: {

@@ -189,7 +189,7 @@ function confirmDeletion(id:string, user:string) {
           class="mt-4"
       >
         <v-tab :value="1">Profile</v-tab>
-        <v-tab v-if="subType !== 'Visitor'" :value="2">Instruments list</v-tab>
+        <v-tab v-if="subType !== 'Visitor' && (accountStatus !== 'Approved' && accountStatus !== 'Pending' && accountStatus !== 'Rejected')" :value="2">Instruments list</v-tab>
         <v-tab v-if="accountStatus !== 'Approved' && accountStatus !== 'Pending' && accountStatus !== 'Rejected'" :value="3">Subscription</v-tab>
       </v-tabs>
     </v-card>
@@ -321,8 +321,8 @@ function confirmDeletion(id:string, user:string) {
                   </div>
                 </template>
                 <template v-slot:item.actions="{item}">
-                  <div class="flex gap-2">
-                    <NuxtLink :to="`/personal-area/user/${id}/instrument/${item.objectId}`">
+                  <div v-if="query === 'active'" class="flex gap-2">
+                    <NuxtLink :to="`/personal-area/user/${id}/instrument/${item.objectId}?status=active`">
                       <v-chip>
                         &rarr;
                       </v-chip>

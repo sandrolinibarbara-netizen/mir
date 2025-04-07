@@ -6,7 +6,7 @@
   const id = router.params.id;
 
   const userStore = useUserStore();
-  const {userData, isLoading} = storeToRefs(userStore);
+  const {userData, isLoading, errorMessage} = storeToRefs(userStore);
   console.log(userData)
   userStore.getAllUserInfo(id);
   const saveInfoDisabled = ref(true);
@@ -19,8 +19,10 @@
   const slideshow = ref(null);
   const showModal = ref({show: false, id:'', abort: false});
   const showCancelSubModal = ref(false);
+  const showUpdateSubModal = ref(false);
   const isSending = ref(false);
   const requestSent = ref(false);
+  const updatePlanSent = ref(false);
   const deletionMessage = ref('');
   const toggleModal = (i:number) => {
     slideshow.value.toggleModal(i)
@@ -164,7 +166,25 @@
     isSending.value = true;
     userStore.cancelSub();
     isSending.value = false;
-    showCancelSubModal.value = false;
+    if(errorMessage.value === '') {
+      updatePlanSent.value = true;
+    }
+  }
+  function updateSubscription() {
+    isSending.value = true;
+    userStore.updatePlan(userData.value.subs[0].id, userData.value.subs[0].plan.product, userData.value.subs[0].plan.interval);
+    isSending.value = false;
+    if(errorMessage.value === '') {
+      updatePlanSent.value = true;
+    }
+  }
+  function close(type: 'update'|'delete') {
+    updatePlanSent.value = false;
+    if(type === 'update') {
+      showUpdateSubModal.value = false;
+    } else {
+      showCancelSubModal.value = false;
+    }
   }
 
 </script>
@@ -376,7 +396,7 @@
                       <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
                     </div>
                     <div v-else class="flex gap-2">
-                      <button v-if="item.metadata.sub_name === 'Visitor'" @click="() => showCancelSubModal = true" class="bg-sky-500 text-white text-sm px-2 py-1 rounded">Update</button>
+                      <button v-if="item.metadata.sub_name === 'Visitor'" @click="() => showUpdateSubModal = true" class="bg-sky-500 text-white text-sm px-2 py-1 rounded">Update</button>
                       <button @click="() => showCancelSubModal = true" class="bg-red-500 text-white text-sm px-2 py-1 rounded">Cancel</button>
                     </div>
                     </div>
@@ -553,17 +573,62 @@
 
   <div id="cancel-sub-modal" :class="`${showCancelSubModal ? '' : 'hidden'} w-full h-full flex flex-col align-center justify-center fixed top-0 left-0 bg-slate-800/50`" style="z-index:90">
     <div class="rounded bg-white shadow-lg p-8 w-[600px] mx-auto flex flex-col align-center justify-center">
-        <h5 class="mb-2 text-lg">You are about to cancel your subscription.</h5>
-        <p class="mb-6">No refund will be provided. Are you sure to proceed?</p>
-      <div v-if="isSending" class="flex align-center justify-center gap-2">
-        <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
+      <div v-if="!updatePlanSent && errorMessage !== ''">
+        <p class="mb-2 text-lg">{{errorMessage}}</p>
+        <div class="flex align-center justify-center w-full gap-2">
+          <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="close('delete')">Ok</button>
+        </div>
       </div>
-      <div v-else class="flex align-center justify-end gap-2">
-        <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="() => showCancelSubModal = false">Back</button>
-        <button class="px-2 py-1 bg-red-500 rounded text-white" @click="cancelSubscription">Cancel subscription</button>
+      <div v-else-if="!updatePlanSent">
+        <h5 class="mb-2 text-lg">You are about to cancel your subscription.</h5>
+          <p class="mb-6">No refund will be provided. Are you sure to proceed?</p>
+        <div v-if="isSending" class="flex align-center justify-center gap-2">
+          <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
+        </div>
+        <div v-else class="flex align-center justify-end gap-2">
+          <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="() => showCancelSubModal = false">Back</button>
+          <button class="px-2 py-1 bg-red-500 rounded text-white" @click="cancelSubscription">Cancel subscription</button>
+        </div>
+      </div>
+      <div v-else>
+        <p class="mb-2 text-lg">Your subscription plan was canceled successfully!</p>
+        <div class="flex align-center justify-center w-full gap-2">
+          <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="close('delete')">Ok</button>
+        </div>
       </div>
     </div>
   </div>
+
+  <div id="update-sub-modal" :class="`${showUpdateSubModal ? '' : 'hidden'} w-full h-full flex flex-col align-center justify-center fixed top-0 left-0 bg-slate-800/50`" style="z-index:90">
+    <div class="rounded bg-white shadow-lg p-8 w-[600px] mx-auto flex flex-col align-center justify-center">
+      <div v-if="!updatePlanSent && errorMessage !== ''">
+        <p class="mb-2 text-lg">{{errorMessage}}</p>
+        <div class="flex align-center justify-center w-full gap-2">
+          <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="close('update')">Ok</button>
+        </div>
+      </div>
+      <div v-else-if="!updatePlanSent">
+        <p class="mb-2 text-lg">By updating your subscription, your billing plan will be modified as follows:</p>
+        <p v-if="showUpdateSubModal && userData.subs[0].plan.interval === 'year'" class="mb-4 text-lg">120.00€ / year &rarr; 20.00€ / month</p>
+        <p v-else class="mb-4 text-lg">20.00€ / month &rarr; 120.00€ / year</p>
+        <p class="mb-6">Upgrades will be prorated, while downgrades will generate a credit that is applied to the next invoice. Are you sure to proceed?</p>
+        <div v-if="isSending" class="flex align-center justify-center gap-2">
+          <v-progress-circular size="18" indeterminate="disable-shrink"></v-progress-circular>
+        </div>
+        <div v-else class="flex align-center justify-end w-full gap-2">
+          <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="() => showUpdateSubModal = false">Back</button>
+          <button class="px-2 py-1 bg-sky-500 rounded text-white" @click="updateSubscription">Update subscription</button>
+        </div>
+      </div>
+      <div v-else>
+        <p class="mb-2 text-lg">Your subscription plan was updated successfully!</p>
+        <div class="flex align-center justify-center w-full gap-2">
+          <button class="px-2 py-1 bg-slate-200 rounded text-slate-950" @click="close('update')">Ok</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </template>
 
 <style scoped lang="scss">

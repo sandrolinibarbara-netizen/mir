@@ -1261,12 +1261,29 @@ export const useUserStore = defineStore('userStore', {
             }
         },
         async cancelSub() {
-            const subscriptionId = this.currentUser.sub.stripeSubID
-            const {subscription} = await $fetch('/api/subscription/deleteSub', {
-                method: 'POST',
-                body: {subscriptionId}
-            });
-            return subscription;
+            const subscriptionId = this.currentUser.sub.stripeSubID;
+            try {
+                const {subscription} = await $fetch('/api/subscription/deleteSub', {
+                    method: 'POST',
+                    body: {subscriptionId}
+                });
+                return subscription;
+            } catch(error) {
+                this.errorMessage = 'Something went wrong: ' + error.message + ' Please, try again later.'
+                console.log(error.message)
+            }
+        },
+        async updatePlan(subscriptionId: string, productId: string, interval: string) {
+            try {
+                const {subscription} = await $fetch('/api/subscription/updateSub', {
+                    method: 'POST',
+                    body: {subscriptionId, productId, interval}
+                });
+                return subscription;
+            } catch(error) {
+                this.errorMessage = 'Something went wrong: ' + error.message + ' Please, try again later.'
+                console.log(error.message)
+            }
         }
     },
     persist: {

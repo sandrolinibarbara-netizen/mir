@@ -516,13 +516,11 @@ export const useUserStore = defineStore('userStore', {
             user.setACL(acl);
 
             try {
-                if(!this.currentUser.sub) {
-                    this.currentUser.sub = await this.getSub(this.currentUser.id)
-                }
-                this.isLoading = true;
 
+                this.currentUser.sub = await $fetch(`/api/subscription/${this.currentUser.id}`);
+
+                console.log('sub', this.currentUser.sub[0])
                 const subType = this.currentUser.sub[0].type === 'Instrument Maker' ? 'Constructor' : this.currentUser.sub[0].type
-
                 const roleQuery = new Parse.Query(Parse.Role);
                 roleQuery.equalTo('name', subType);
                 const role = await roleQuery.first();
@@ -531,7 +529,7 @@ export const useUserStore = defineStore('userStore', {
 
                 await role.save();
 
-                this.currentUser.role = this.currentUser.sub[0].type;
+                this.currentUser.role = subType;
                 console.log('role: ', this.currentUser.role)
 
                 const userRelation = user.relation('role');
@@ -555,7 +553,7 @@ export const useUserStore = defineStore('userStore', {
                 }
 
                 this.currentUser.sub = {isActive: sub[0].get("isActive"), type: sub[0].get('type'), stripeSubID: stripeSubID};
-                await getAllUserInfo(this.currentUser.id);
+                await this.getAllUserInfo(this.currentUser.id);
                 this.isLoading = false;
             } catch(error) {
                 console.log(error.message);

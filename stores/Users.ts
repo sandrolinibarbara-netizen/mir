@@ -5,7 +5,8 @@ type UsersList = {
     users: {
         active: {
             infos: any[],
-            hasMore: boolean
+            hasMore: boolean,
+            db: any[]
         },
         pending: {
             infos: any[],
@@ -30,7 +31,8 @@ export const useAllUsersStore = defineStore('allUserStore', {
         users: {
             active: {
                 infos: [],
-                hasMore: false
+                hasMore: false,
+                db: []
             },
             pending: {
                 infos: [],

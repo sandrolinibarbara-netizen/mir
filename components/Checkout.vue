@@ -18,6 +18,7 @@ import {loadStripe, type Stripe, type StripeElements} from "@stripe/stripe-js";
   const errorMessage = ref('')
 
   const userStore = useUserStore();
+  const {currentUser} = storeToRefs(userStore)
 
   onMounted(async() => {
     loadingStripe.value = true;
@@ -52,7 +53,9 @@ async function handleSubmit() {
         }
       })
 
-      window.sessionStorage.setItem('subscriptionId', subscriptionId);
+      userStore.setSubId(subscriptionId);
+      console.log(subscriptionId);
+      console.log(currentUser.value.subscriptionId)
 
       const {error: submitError} = await elements.submit();
       if(submitError) {

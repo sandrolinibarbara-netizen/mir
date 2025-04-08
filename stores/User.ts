@@ -92,6 +92,7 @@ type Instrument = {
 
 type User = {
     id?: string,
+    subscriptionId?: string,
     token?: string,
     role?: string,
     sub?: any,
@@ -269,6 +270,7 @@ export const useUserStore = defineStore('userStore', {
                 }
                 this.userData = user;
                 this.userData.subs = subscriptions.data;
+                console.log('Subs: ', this.userData.subs);
                 // await this.getOldSubs(id);
                 this.userData.updatedInfo = {
                     name: this.userData.user.name,
@@ -503,13 +505,16 @@ export const useUserStore = defineStore('userStore', {
                 this.errorMessage = error.message
             }
         },
+        setSubId(id: string) {
+            this.currentUser.subscriptionId = id;
+        },
         async updateSub() {
             if(!this.currentUser.id) return;
             this.isLoading = true;
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
             const user = Parse.User.current();
-            const stripeSubID = window.sessionStorage.getItem('subscriptionId');
+            const stripeSubID = this.currentUser.subscriptionId;
 
             const acl = new Parse.ACL();
             acl.setPublicReadAccess(true);
@@ -1046,7 +1051,7 @@ export const useUserStore = defineStore('userStore', {
             const Action = Parse.Object.extend('ActionHystory');
             const action = new Action();
             action.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
-            action.set('agent', user);
+            action.set('agent', {className: "_User", objectId: user.id, __type: "Pointer"});
             action.set('action', {className: "ActionType", objectId: status.actions.editRequest, __type: "Pointer"});
             action.set('request', request);
             action.set('operationId', useUUID());
@@ -1080,7 +1085,7 @@ export const useUserStore = defineStore('userStore', {
             const Action = Parse.Object.extend('ActionHystory');
             const action = new Action();
             action.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
-            action.set('agent', user);
+            action.set('agent', {className: "_User", objectId: user.id, __type: "Pointer"});
             action.set('action', {className: "ActionType", objectId: status.actions.approval, __type: "Pointer"});
             action.set('operationId', useUUID());
 
@@ -1280,11 +1285,10 @@ export const useUserStore = defineStore('userStore', {
         },
         async updatePlan(subscriptionId: string, productId: string, interval: string) {
             try {
-                const {subscription} = await $fetch('/api/subscription/updateSub', {
+                await $fetch('/api/subscription/updateSub', {
                     method: 'POST',
                     body: {subscriptionId, productId, interval}
                 });
-                return subscription;
             } catch(error) {
                 this.errorMessage = 'Something went wrong: ' + error.message + ' Please, try again later.'
                 console.log(error.message)

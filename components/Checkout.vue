@@ -41,7 +41,7 @@ async function handleSubmit() {
     console.log(props.subId, props.subType)
 
     try {
-      const stripeId = userStore.getStripeId();
+      const stripeId = currentUser.value.stripeID;
 
       const {subscriptionId, clientSecret} = await $fetch('/api/subscription/checkout', {
         method: 'POST',
@@ -53,10 +53,6 @@ async function handleSubmit() {
         }
       })
 
-      userStore.setSubId(subscriptionId);
-      console.log(subscriptionId);
-      console.log(currentUser.value.subscriptionId)
-
       const {error: submitError} = await elements.submit();
       if(submitError) {
         return;
@@ -66,7 +62,7 @@ async function handleSubmit() {
         elements,
         clientSecret,
         confirmParams: {
-          return_url: 'http://localhost:3000/subscription/success'
+          return_url: "http://localhost:3000/subscription/success"
         }
       })
 

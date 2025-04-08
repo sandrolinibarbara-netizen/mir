@@ -92,7 +92,6 @@ type Instrument = {
 
 type User = {
     id?: string,
-    subscriptionId?: string,
     token?: string,
     role?: string,
     sub?: any,
@@ -111,7 +110,7 @@ export const useUserStore = defineStore('userStore', {
         isLoadingUser: false,
         isLoading: false,
         processTurn: false,
-        isLoggingOut: false
+        isLoggingOut: false,
     }),
 
     actions: {
@@ -141,7 +140,7 @@ export const useUserStore = defineStore('userStore', {
                 querySub.equalTo('user', {className: "_User", objectId: user.id, __type: "Pointer"})
                 const sub = await querySub.find();
                 if(sub.length > 0) {
-                    const stripeId = this.getStripeId();
+                    const stripeId = sub[0].attributes.user.get('stripeID');
                     const {subscriptions} = await $fetch('/api/subscription/getAllSubs', {
                         method: 'POST',
                         body: {customerId: stripeId}
@@ -152,6 +151,7 @@ export const useUserStore = defineStore('userStore', {
                         await sub[0].save();
                     }
                     this.currentUser.sub = {isActive: sub[0].get("isActive"), stripeSubID: sub[0].get('stripeSubID')};
+                    this.currentUser.stripeID = stripeId;
                 }
                 this.currentUser.id = user.id;
                 this.currentUser.token = token;
@@ -242,23 +242,16 @@ export const useUserStore = defineStore('userStore', {
                 this.errorMessage = "";
             }
         },
-        getStripeId() {
-            Parse.enableEncryptedUser();
-            Parse.secret = 'QUASO';
-            const user = Parse.User.current();
-            return user.get('stripeID');
-        },
         async getAllUserInfo(id:string) {
             this.isLoading = true;
             try {
-                const stripeId = this.getStripeId();
                 const [user, instruments, socialMedia] = await $fetch(`/api/user/${id}`, {
                     method: 'POST',
                     body: {sessionToken: this.currentUser.token}
                 });
                 const {subscriptions} = await $fetch('/api/subscription/getAllSubs', {
                     method: 'POST',
-                    body: {customerId: stripeId}
+                    body: {customerId: this.currentUser.stripeID}
                 });
                 user.instruments = [];
                 for(let j = 0; j < instruments.length; j++) {
@@ -505,26 +498,27 @@ export const useUserStore = defineStore('userStore', {
                 this.errorMessage = error.message
             }
         },
-        setSubId(id: string) {
-            this.currentUser.subscriptionId = id;
-        },
         async updateSub() {
             if(!this.currentUser.id) return;
+
             this.isLoading = true;
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
             const user = Parse.User.current();
-            const stripeSubID = this.currentUser.subscriptionId;
-
             const acl = new Parse.ACL();
             acl.setPublicReadAccess(true);
             user.setACL(acl);
 
             try {
-
+                console.log(this.currentUser.stripeID)
                 this.currentUser.sub = await $fetch(`/api/subscription/${this.currentUser.id}`);
-
-                console.log('sub', this.currentUser.sub[0])
+                const updatedSub = await $fetch("/api/subscription/getActiveSub", {
+                    method: 'POST',
+                    body: {
+                        customerId: this.currentUser.stripeID
+                    }
+                });
+                const newSubId = updatedSub.subscriptions.data[0].id;
                 const subType = this.currentUser.sub[0].type === 'Instrument Maker' ? 'Constructor' : this.currentUser.sub[0].type
                 const roleQuery = new Parse.Query(Parse.Role);
                 roleQuery.equalTo('name', subType);
@@ -549,7 +543,7 @@ export const useUserStore = defineStore('userStore', {
 
                 sub[0].set('isActive', true);
                 sub[0].set('userStatus', {className: "UserStatus", objectId: status.user.active, __type: "Pointer"});
-                sub[0].set('stripeSubID', stripeSubID);
+                sub[0].set('stripeSubID', newSubId);
 
                 await sub[0].save();
 
@@ -557,7 +551,7 @@ export const useUserStore = defineStore('userStore', {
                     this.fullName = user.get('name') + " " + user.get('lastname');
                 }
 
-                this.currentUser.sub = {isActive: sub[0].get("isActive"), type: sub[0].get('type'), stripeSubID: stripeSubID};
+                this.currentUser.sub = {isActive: sub[0].get("isActive"), type: sub[0].get('type'), stripeSubID: newSubId};
                 await this.getAllUserInfo(this.currentUser.id);
                 this.isLoading = false;
             } catch(error) {

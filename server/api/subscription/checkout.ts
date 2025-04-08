@@ -21,7 +21,7 @@ export default defineEventHandler(async(e) => {
                 sub_name: subType
             }
         });
-        console.log('Secret: ', subscription.latest_invoice.payment_intent.client_secret)
+
         return {
             subscriptionId: subscription.id,
             clientSecret: subscription.latest_invoice.payment_intent.client_secret,

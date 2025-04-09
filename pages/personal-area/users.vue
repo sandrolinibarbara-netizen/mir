@@ -180,8 +180,8 @@ function nextInactive(status: 'pending'|'canceled') {
                       </template>
                       <template v-slot:bottom>
                         <div class="p-7 flex gap-8 align-center justify-end w-full rounded-b">
-                          <button @click="prev">Prev</button>
-                          <button @click="next">Next</button>
+                          <button @click="prev"><Previous/></button>
+                          <button @click="next"><Next/></button>
                         </div>
                       </template>
                     </v-data-table>
@@ -234,8 +234,8 @@ function nextInactive(status: 'pending'|'canceled') {
             </template>
             <template v-slot:bottom>
               <div class="p-7 w-full flex gap-8 align-center justify-end rounded-b">
-                <button @click="prevInactive('pending')">Prev</button>
-                <button @click="nextInactive('pending')">Next</button>
+                <button @click="prevInactive('pending')"><Previous/></button>
+                <button @click="nextInactive('pending')"><Next/></button>
               </div>
             </template>
           </v-data-table>
@@ -284,8 +284,8 @@ function nextInactive(status: 'pending'|'canceled') {
             </template>
             <template v-slot:bottom>
               <div class="p-7 w-full flex gap-8 align-center justify-end rounded-b">
-                <button @click="prevInactive('canceled')">Prev</button>
-                <button @click="nextInactive('canceled')">Next</button>
+                <button @click="prevInactive('canceled')"><Previous/></button>
+                <button @click="nextInactive('canceled')"><Next/></button>
               </div>
             </template>
           </v-data-table>

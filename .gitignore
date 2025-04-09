@@ -49,8 +49,8 @@ Thumbs.db
 *.wmv
 
 # Individual files
-composables/statusIds.ts
-composables/instrumentIds.ts
-parseClient.ts
+#composables/statusIds.ts
+#composables/instrumentIds.ts
+#parseClient.ts
 
 

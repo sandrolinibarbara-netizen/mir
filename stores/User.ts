@@ -1273,7 +1273,7 @@ export const useUserStore = defineStore('userStore', {
                         userId: this.currentUser.id
                     }
                 });
-                console.log(url);
+                await navigateTo(url, { external: true });
             } catch(error) {
                 console.log(error.message)
             }

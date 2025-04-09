@@ -358,7 +358,7 @@
                 <template v-slot:item.status="{item, index}">
                   <div>
                     <v-chip
-                        :text="capitalFirst(item.status)"
+                        :text="propertyName(item.status, '_')"
                         :color="selectStatusColor(item.status, index)"
                     ></v-chip>
                   </div>
@@ -372,7 +372,7 @@
                       <button @click="userStore.retrieveConfigs" class="bg-sky-500 text-white text-sm px-2 py-1 rounded">Manage</button>
                     </div>
                   </div>
-                  <div v-else-if="index === 0 && (item.status === 'canceled' || item.status === 'expired'|| item.status === 'incomplete_expired')">
+                  <div v-else-if="index === 0 && (item.status === 'canceled' || item.status === 'unpaid'|| item.status === 'incomplete_expired')">
                     <div v-if="isLoading === true">
                       <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
                     </div>

@@ -1260,31 +1260,21 @@ export const useUserStore = defineStore('userStore', {
                 console.log(error.message)
             }
         },
-        async cancelSub(id:string) {
-            const subscriptionId = this.currentUser.sub.stripeSubID;
+        async retrieveConfigs() {
             try {
-                const sub = await $fetch('/api/subscription/deleteSub', {
+                const configs = await $fetch('/api/manage-sub/retrieve');
+                const role = this.currentUser.role === 'Constructor' ? 'Instrument Maker' : this.currentUser.role
+                const configId = configs.data.filter(el => el.metadata.sub_name === role)[0].id;
+                const {url} = await $fetch('/api/manage-sub/create-portal-session', {
                     method: 'POST',
                     body: {
-                        subscriptionId,
-                        userId: id
+                        configurationId: configId,
+                        customerId: this.currentUser.stripeID,
+                        userId: this.currentUser.id
                     }
                 });
-                console.log(id, subscriptionId, sub)
-                // return subscription;
+                console.log(url);
             } catch(error) {
-                this.errorMessage = 'Something went wrong: ' + error.message + ' Please, try again later.'
-                console.log(error.message)
-            }
-        },
-        async updatePlan(subscriptionId: string, productId: string, interval: string) {
-            try {
-                await $fetch('/api/subscription/updateSub', {
-                    method: 'POST',
-                    body: {subscriptionId, productId, interval}
-                });
-            } catch(error) {
-                this.errorMessage = 'Something went wrong: ' + error.message + ' Please, try again later.'
                 console.log(error.message)
             }
         }

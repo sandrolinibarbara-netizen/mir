@@ -14,6 +14,7 @@ const props = defineProps<Instrument>();
 const instrumentMap = new Map(Object.entries(props.instrument));
 
 instrumentMap.delete('name');
+instrumentMap.delete('ACL');
 instrumentMap.delete('info');
 if(instrumentMap.has('year')) {
   instrumentMap.delete('year')

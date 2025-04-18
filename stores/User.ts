@@ -148,7 +148,7 @@ export const useUserStore = defineStore('userStore', {
                     if(subscriptions.data.length > 0 && subscriptions.data[0].status !== 'active') {
                         sub[0].set("isActive", false);
                         sub[0].set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
-                        await sub[0].save();
+                        await sub[0].save(null, {sessionToken: this.currentUser.token});
                     }
                     this.currentUser.sub = {isActive: sub[0].get("isActive"), stripeSubID: sub[0].get('stripeSubID')};
                     this.currentUser.stripeID = stripeId;
@@ -319,7 +319,12 @@ export const useUserStore = defineStore('userStore', {
         async getSub(id:string, getPlans:boolean = false) {
             this.isLoading = true;
             try {
-                this.currentUser.sub = await $fetch(`/api/subscription/${id}`);
+                this.currentUser.sub = await $fetch(`/api/subscription/${id}`, {
+                    method: 'POST',
+                    body: {
+                        sessionToken: this.currentUser.token
+                    }
+                });
                 if(getPlans) {
                     const plans = await $fetch('/api/getAllPlans');
                     this.currentUser.sub[0].type === 'Constructor' ? this.currentUser.sub[0].type = 'Instrument Maker' : null;
@@ -384,19 +389,9 @@ export const useUserStore = defineStore('userStore', {
             Parse.secret = 'QUASO';
             const user = Parse.User.current();
 
-            const Role = Parse.Object.extend('_Role');
-            const query = new Parse.Query(Role);
-            query.equalTo('name', 'Admin');
             try {
-                const adminRole = await query.first();
-                const admins = adminRole.relation("users");
-                const res = await admins.query().find();
                 const acl = new Parse.ACL();
-                for(let i = 0; i < res.length; i++) {
-                    acl.setWriteAccess(res[i].id, true);
-                }
                 acl.setPublicReadAccess(true);
-                acl.setReadAccess(this.currentUser.id, true);
                 acl.setWriteAccess(this.currentUser.id, true);
 
                 user.setACL(acl);
@@ -473,7 +468,7 @@ export const useUserStore = defineStore('userStore', {
                         socialMediaArr.push(userSocialMedia);
                     })
 
-                    await Parse.Object.saveAll(socialMediaArr)
+                    await Parse.Object.saveAll(socialMediaArr, {sessionToken: this.currentUser.token})
                 }
 
                 const Sub = Parse.Object.extend('Subscription');
@@ -488,12 +483,13 @@ export const useUserStore = defineStore('userStore', {
                     sub.set('userStatus', {className: "UserStatus", objectId: status.user.pending, __type: "Pointer"})
                 }
 
+                await sub.save(null, {sessionToken: this.currentUser.token});
+
                 const aclSub = new Parse.ACL();
                 aclSub.setPublicReadAccess(true);
                 aclSub.setPublicWriteAccess(true);
-                sub.setACL(aclSub)
+                sub.setACL(aclSub);
 
-                await sub.save();
                 this.currentUser.stripeID = customer.id;
 
                 if(infos.plan === 1) {
@@ -513,9 +509,6 @@ export const useUserStore = defineStore('userStore', {
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
             const user = Parse.User.current();
-            const acl = new Parse.ACL();
-            acl.setPublicReadAccess(true);
-            user.setACL(acl);
 
             try {
                 console.log(this.currentUser.stripeID)
@@ -534,7 +527,7 @@ export const useUserStore = defineStore('userStore', {
                 const relationRole = role.relation('users');
                 relationRole.add(user);
 
-                await role.save();
+                await role.save(null, {sessionToken: this.currentUser.token});
 
                 this.currentUser.role = subType;
                 console.log('role: ', this.currentUser.role)
@@ -553,7 +546,7 @@ export const useUserStore = defineStore('userStore', {
                 sub[0].set('userStatus', {className: "UserStatus", objectId: status.user.active, __type: "Pointer"});
                 sub[0].set('stripeSubID', newSubId);
 
-                await sub[0].save();
+                await sub[0].save(null, {sessionToken: this.currentUser.token});
 
                 if(user.get('name') !== undefined) {
                     this.fullName = user.get('name') + " " + user.get('lastname');
@@ -844,7 +837,7 @@ export const useUserStore = defineStore('userStore', {
             console.log(instrument)
             try {
 
-                await instrument.save();
+                await instrument.save(null, {sessionToken: this.currentUser.token});
 
                 const Action = Parse.Object.extend('ActionHystory');
                 const action = new Action();
@@ -852,7 +845,7 @@ export const useUserStore = defineStore('userStore', {
                 action.set('agent', user);
                 action.set('action', {className: "ActionType", objectId: status.actions.creation, __type: "Pointer"});
                 action.set('operationId', useUUID());
-                await action.save();
+                await action.save(null, {sessionToken: this.currentUser.token});
 
                 const mediaArr:any[] = [];
                 const Media = Parse.Object.extend('InstrumentMedia');
@@ -890,7 +883,7 @@ export const useUserStore = defineStore('userStore', {
                     })
                 }
 
-                await Parse.Object.saveAll(mediaArr);
+                await Parse.Object.saveAll(mediaArr, {sessionToken: this.currentUser.token});
 
                 await navigateTo(`/personal-area/profile/${this.currentUser.id}`)
             } catch(error) {
@@ -927,7 +920,7 @@ export const useUserStore = defineStore('userStore', {
                         instrument.set(el.column, el.value);
                         addAction(el);
                     })
-                    await instrument.save();
+                    await instrument.save(null, {sessionToken: this.currentUser.token});
 
                 } catch(error) {
                     this.errorMessage = error.message;
@@ -1001,7 +994,7 @@ export const useUserStore = defineStore('userStore', {
 
             if(mediaArr.length > 0) {
                 try {
-                    await Parse.Object.saveAll(mediaArr);
+                    await Parse.Object.saveAll(mediaArr, {sessionToken: this.currentUser.token});
                 } catch(error) {
                     this.errorMessage = error.message;
                     console.log(error.message)
@@ -1017,7 +1010,7 @@ export const useUserStore = defineStore('userStore', {
                     el.set('isActive', false)
                 })
                 try {
-                    await Parse.Object.saveAll(oldMedia);
+                    await Parse.Object.saveAll(oldMedia, {sessionToken: this.currentUser.token});
                 } catch(error) {
                     this.errorMessage = error.message;
                     console.log(error.message)
@@ -1026,7 +1019,7 @@ export const useUserStore = defineStore('userStore', {
 
             if(actionsArr.length > 0) {
                 try {
-                    await Parse.Object.saveAll(actionsArr);
+                    await Parse.Object.saveAll(actionsArr, {sessionToken: this.currentUser.token});
                 } catch(error) {
                     this.errorMessage = error.message;
                     console.log(error.message)
@@ -1059,7 +1052,7 @@ export const useUserStore = defineStore('userStore', {
             action.set('operationId', useUUID());
 
             try {
-                await action.save();
+                await action.save(null, {sessionToken: this.currentUser.token});
                 if(allUserStore.users.active.infos.filter(el => el.userInfo.objectId === userId)[0].userInfo.notifications) {
                     await $fetch('/api/users/approvalNewStep', {
                         method: 'post',
@@ -1092,7 +1085,7 @@ export const useUserStore = defineStore('userStore', {
             action.set('operationId', useUUID());
 
             try {
-                await action.save();
+                await action.save(null, {sessionToken: this.currentUser.token});
                 await $fetch('/api/instruments/confirmStatus', {
                     method: 'post',
                     body: {
@@ -1186,7 +1179,7 @@ export const useUserStore = defineStore('userStore', {
                     }
                 })
 
-                await Parse.Object.saveAll(instruments);
+                await Parse.Object.saveAll(instruments, {sessionToken: this.currentUser.token});
             } catch(error) {
                 this.errorMessage = error.message
             }

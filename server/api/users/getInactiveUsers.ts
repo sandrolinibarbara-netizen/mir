@@ -2,7 +2,7 @@ import Parse from "~/parseServer";
 import {status} from "~/composables/statusIds";
 
 export default defineEventHandler(async (e) => {
-    const {userStatus, page, limit, getTotal} = await readBody(e)
+    const {sessionToken, userStatus, page, limit, getTotal} = await readBody(e)
     const Sub = Parse.Object.extend('Subscription');
     const query = new Parse.Query(Sub);
     query.include('user');
@@ -25,7 +25,7 @@ export default defineEventHandler(async (e) => {
         }));
 
         if(getTotal) {
-            return await query.count();
+            return await query.count({sessionToken});
         } else {
             const Instrument = Parse.Object.extend('Instrument');
             const queryInstrument = new Parse.Query(Instrument);
@@ -37,7 +37,7 @@ export default defineEventHandler(async (e) => {
             const querySocialMedia = new Parse.Query(UserSocialMedia);
             querySocialMedia.include('user');
 
-            const users = await query.find({json:true});
+            const users = await query.find({sessionToken, json:true});
 
             const userIds = users.map(el => el.user.objectId);
             queryInstrument.containedIn("owner", userIds.map(id => {

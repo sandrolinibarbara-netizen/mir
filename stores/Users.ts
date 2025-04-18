@@ -176,8 +176,14 @@ export const useAllUsersStore = defineStore('allUserStore', {
         //     }
         // },
         async deleteInstrument(id: string, userId:string) {
+            const userStore = useUserStore();
             try {
-                await $fetch(`/api/instruments/destroy/${id}`);
+                await $fetch(`/api/instruments/destroy/${id}`, {
+                    method: 'POST',
+                   body: {
+                        sessionToken: userStore.currentUser.token
+                   }
+                });
                 let index;
                 let userIndex;
                 const user = this.users.filter((el, i) => {
@@ -264,12 +270,14 @@ export const useAllUsersStore = defineStore('allUserStore', {
             console.log('finalHasMore: ', this.users.active.hasMore)
         },
         async fetchInactiveUsers(status: 'pending' | 'canceled', page: number, limit: number, move: 'next'|'prev'|undefined) {
+            const userStore = useUserStore();
             this.isLoading = true;
             try {
                 if((status === 'pending' && this.users.pending.total === null) || ((status === 'canceled' && this.users.canceled.total === null))) {
                     const total = await $fetch('/api/users/getInactiveUsers', {
                         method: 'POST',
                         body: {
+                            sessionToken: userStore.currentUser.token,
                             userStatus: status,
                             getTotal: true
                         }
@@ -282,6 +290,7 @@ export const useAllUsersStore = defineStore('allUserStore', {
                     const [users, instruments, socialMedia] = await $fetch('/api/users/getInactiveUsers', {
                         method: 'POST',
                         body: {
+                            sessionToken: userStore.currentUser.token,
                             userStatus: status,
                             page, limit
                         }

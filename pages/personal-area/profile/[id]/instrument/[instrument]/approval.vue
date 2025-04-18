@@ -18,6 +18,7 @@ const instrument = userData.value.instruments.filter(el => el.objectId === instr
 const instrumentMap = new Map(Object.entries(instrument));
 
 instrumentMap.delete('name');
+instrumentMap.delete('ACL');
 instrumentMap.delete('info');
 if(instrumentMap.has('year')) {
   instrumentMap.delete('year')

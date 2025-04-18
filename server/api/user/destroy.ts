@@ -14,12 +14,6 @@ export default defineEventHandler(async (event) => {
             querySocialMedia.equalTo('user', {className: "_User", objectId: body.userId, __type: "Pointer"});
             const socialMedia = await querySocialMedia.find();
 
-            // search for oldSubs
-            const OldSubs = Parse.Object.extend('OldSubscriptions');
-            const queryOldSubs = new Parse.Query(OldSubs)
-            queryOldSubs.equalTo('user', {className: "_User", objectId: body.userId, __type: "Pointer"});
-            const oldSubs = await queryOldSubs.find();
-
             // search for active sub
             const Sub = Parse.Object.extend('Subscription');
             const querySub = new Parse.Query(Sub)
@@ -49,10 +43,9 @@ export default defineEventHandler(async (event) => {
             queryActions.containedIn("instrument", instrumentsIds.map(id => {
                 return {className: "Instrument", objectId: id, __type: "Pointer"}
             }));
-            const actions = await queryActions.find();
+            const actions = await queryActions.find({sessionToken: body.sessionToken});
 
             if(socialMedia.length > 0) await Parse.Object.destroyAll(socialMedia, {useMasterKey:true});
-            if(oldSubs.length > 0) await Parse.Object.destroyAll(oldSubs, {useMasterKey:true});
             if(sub.length > 0) await Parse.Object.destroyAll(sub, {useMasterKey:true});
             if(instruments.length > 0) await Parse.Object.destroyAll(instruments, {useMasterKey:true});
             if(instrumentsMedia.length > 0) await Parse.Object.destroyAll(instrumentsMedia, {useMasterKey:true});

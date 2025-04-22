@@ -74,7 +74,7 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
 const {data: approval, status: approvalStatus} = useLazyFetch(`/api/instruments/approval/${id}`, {
   method: 'POST',
   body: {
-    sessionToken: currentUser.value.token
+    sessionToken: currentUser.value.token,
   },
   transform: (data) => {
     const steps:any[] = [];
@@ -95,7 +95,8 @@ const {data: approval, status: approvalStatus} = useLazyFetch(`/api/instruments/
         actions: el[1]
       })
     })
-    userStore.storeApprovalProcess(id, steps)
+    userStore.storeApprovalProcess(id, steps);
+    console.log(steps)
     return steps;
   }
 })

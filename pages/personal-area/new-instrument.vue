@@ -387,6 +387,27 @@
     console.log(links.value)
   }
 
+  function admitsFloats(e, key) {
+      ((selectedType.value === 'Violin' || selectedType.value === 'Viola' || selectedType.value === 'Cello' || selectedType.value === 'Double Bass')
+          && (key !== 'name' && key !== 'model' && key !== 'wood' && key !== 'varnish' && key !== 'sound' && key !== 'year-of-construction'))
+          || (selectedType.value === 'Bow' && (key === 'length-of-stick' || key === 'diameter-of-the-ivory-circles' || key === 'diameter-of-the-mother-of-pearl-eyes'))
+            ? ['e', 'E', '+', '-'].includes(e.key) && e.preventDefault()
+            : ((selectedType.value === 'Violin' || selectedType.value === 'Viola' || selectedType.value === 'Cello' || selectedType.value === 'Double Bass' || selectedType.value === 'Bow')
+              && key === 'year-of-construction')
+              || ((selectedType.value === 'Electric Guitar' || selectedType.value === 'Acoustic Guitar') && key === 'year')
+                ? ['e', 'E', '+', '-', '.', ','].includes(e.key) && e.preventDefault()
+                : null
+  }
+
+  function calcStep(key) {
+    if(((selectedType.value === 'Violin' || selectedType.value === 'Viola' || selectedType.value === 'Cello' || selectedType.value === 'Double Bass')
+        && (key !== 'name' && key !== 'model' && key !== 'wood' && key !== 'varnish' && key !== 'sound' && key !== 'year-of-construction'))
+    || (selectedType.value === 'Bow' && (key === 'length-of-stick' || key === 'diameter-of-the-ivory-circles' || key === 'diameter-of-the-mother-of-pearl-eyes'))) {
+      return 0.1
+    }
+    return 1;
+  }
+
   async function submit() {
     disableButton.value = true;
     if(chosenType().name === '') {
@@ -453,6 +474,7 @@
     await userStore.createInstrument(chosenType());
     disableButton.value = false;
   }
+
 </script>
 
 <template>
@@ -511,18 +533,13 @@
                   || (selectedType === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
                 "> (mm)</span>
               </span>
-              <input :id="key[0]" :type="`${((selectedType === 'Violin' || selectedType === 'Viola' || selectedType === 'Cello' || selectedType === 'Double Bass')
+              <input v-if="((selectedType === 'Violin' || selectedType === 'Viola' || selectedType === 'Cello' || selectedType === 'Double Bass')
                   && (key[0] !== 'name' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
                   || (selectedType === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes' || key[0] === 'year-of-construction'))
-                  || ((selectedType === 'Electric Guitar' || selectedType === 'Acoustic Guitar') && key[0] === 'year')
-                  ? 'number' : 'text'}`" class="rounded bg-white p-2" v-model="chosenType()[key[0]]" @keydown="(e) => {
-                    ((selectedType === 'Violin' || selectedType === 'Viola' || selectedType === 'Cello' || selectedType === 'Double Bass')
-                  && (key[0] !== 'name' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
-                  || (selectedType === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes' || key[0] === 'year-of-construction'))
-                  || ((selectedType === 'Electric Guitar' || selectedType === 'Acoustic Guitar') && key[0] === 'year')
-                  ? ['e', 'E', '+', '-', '.', ','].includes(e.key) && e.preventDefault()
-                  : null
-                  }" @input="clearError"/>
+                  || ((selectedType === 'Electric Guitar' || selectedType === 'Acoustic Guitar') && key[0] === 'year')"
+                  :id="key[0]" type="number" class="rounded bg-white p-2" v-model="chosenType()[key[0]]" @keydown="(e) => admitsFloats(e, key[0])" :step="calcStep(key[0])"
+                  @input="clearError"/>
+              <input v-else :id="key[0]" type="text" class="rounded bg-white p-2" v-model="chosenType()[key[0]]" @input="clearError"/>
             </label>
             <label v-if="selectedType" for="bio" class="flex flex-col gap-1 w-full mt-4">Info
               <textarea @input="clearError" id="bio" type="text" class="rounded bg-white p-2 h-[200px]" v-model="chosenType()['info']"/>

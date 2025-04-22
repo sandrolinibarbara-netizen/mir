@@ -55,7 +55,7 @@ export default defineEventHandler(async(e) => {
                 if(sub.length > 0) {
                     sub[0].set("isActive", false);
                     sub[0].set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
-                    await sub[0].save();
+                    await sub[0].save(null, {useMasterKey: true});
                 }
                 break;
 

@@ -14,6 +14,7 @@ export default defineEventHandler(async(e) => {
     // Create a new customer object
     const customer = await stripe.customers.create({
         email: email,
+        name: body.name
     });
 
     // Save the customer.id in your database alongside your user.

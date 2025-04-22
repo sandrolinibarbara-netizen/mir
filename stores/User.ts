@@ -450,7 +450,8 @@ export const useUserStore = defineStore('userStore', {
                 const {customer} = await $fetch('/api/subscription/createCustomer', {
                     method: 'POST',
                     body: {
-                        userId: user.id
+                        userId: user.id,
+                        name: infos.name + " " + infos.surname
                     }
                 });
                 console.log(customer.id);
@@ -461,14 +462,20 @@ export const useUserStore = defineStore('userStore', {
                 if(infos['social-media'].length > 0) {
                     const socialMediaArr = [];
                     const UserSocialMedia = Parse.Object.extend('UserSocialMedia');
-                    infos['social-media'].forEach(el => {
+                    infos['social-media'].forEach((el:string) => {
                         const userSocialMedia = new UserSocialMedia();
                         userSocialMedia.set('link', el);
                         userSocialMedia.set('user', user);
+
+                        const acl = new Parse.ACL();
+                        acl.setPublicReadAccess(true);
+                        acl.setWriteAccess(this.currentUser.id, true);
+                        userSocialMedia.setACL(acl);
+
                         socialMediaArr.push(userSocialMedia);
                     })
 
-                    await Parse.Object.saveAll(socialMediaArr, {sessionToken: this.currentUser.token})
+                    await Parse.Object.saveAll(socialMediaArr, {sessionToken: this.currentUser.token});
                 }
 
                 const Sub = Parse.Object.extend('Subscription');
@@ -478,17 +485,21 @@ export const useUserStore = defineStore('userStore', {
                 sub.set('isActive', false);
                 if(infos.plan === 1) {
                     sub.set('userStatus', {className: "UserStatus", objectId: status.user.approved, __type: "Pointer"})
-
                 } else {
                     sub.set('userStatus', {className: "UserStatus", objectId: status.user.pending, __type: "Pointer"})
                 }
 
+                const subAcl = new Parse.ACL();
+                subAcl.setPublicReadAccess(false);
+                subAcl.setPublicWriteAccess(false);
+                subAcl.setReadAccess(this.currentUser.id, true);
+                subAcl.setWriteAccess(this.currentUser.id, true);
+                subAcl.setRoleReadAccess('Admin', true);
+                subAcl.setRoleWriteAccess('Admin', true);
+                sub.setACL(subAcl);
+
                 await sub.save(null, {sessionToken: this.currentUser.token});
 
-                const aclSub = new Parse.ACL();
-                aclSub.setPublicReadAccess(true);
-                aclSub.setPublicWriteAccess(true);
-                sub.setACL(aclSub);
 
                 this.currentUser.stripeID = customer.id;
 
@@ -512,7 +523,13 @@ export const useUserStore = defineStore('userStore', {
 
             try {
                 console.log(this.currentUser.stripeID)
-                this.currentUser.sub = await $fetch(`/api/subscription/${this.currentUser.id}`);
+                this.currentUser.sub = await $fetch(`/api/subscription/${this.currentUser.id}`,
+                    {
+                        method: 'POST',
+                        body: {
+                            sessionToken: this.currentUser.token
+                        }
+                    });
                 const updatedSub = await $fetch("/api/subscription/getActiveSub", {
                     method: 'POST',
                     body: {
@@ -540,7 +557,7 @@ export const useUserStore = defineStore('userStore', {
                 const Sub = Parse.Object.extend('Subscription');
                 const querySub = new Parse.Query(Sub)
                 querySub.equalTo("objectId", this.currentUser.sub[0].objectId);
-                const sub = await querySub.find();
+                const sub = await querySub.find(null, );
 
                 sub[0].set('isActive', true);
                 sub[0].set('userStatus', {className: "UserStatus", objectId: status.user.active, __type: "Pointer"});

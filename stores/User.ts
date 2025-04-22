@@ -469,6 +469,7 @@ export const useUserStore = defineStore('userStore', {
 
                         const acl = new Parse.ACL();
                         acl.setPublicReadAccess(true);
+                        acl.setPublicWriteAccess(false);
                         acl.setWriteAccess(this.currentUser.id, true);
                         userSocialMedia.setACL(acl);
 
@@ -851,7 +852,16 @@ export const useUserStore = defineStore('userStore', {
 
             instrument.set('type', {className: "InstrumentType", objectId: infos.type, __type: "Pointer"})
             instrument.set('status', {className: "InstrumentStatus", objectId: status.instrument.pending, __type: "Pointer"});
-            console.log(instrument)
+
+            const acl = new Parse.ACL();
+            acl.setPublicReadAccess(true);
+            acl.setPublicWriteAccess(false);
+            acl.setWriteAccess(this.currentUser.id, true);
+            acl.setRoleWriteAccess('Admin', true);
+            instrument.setACL(acl);
+
+            console.log(instrument);
+
             try {
 
                 await instrument.save(null, {sessionToken: this.currentUser.token});
@@ -862,6 +872,14 @@ export const useUserStore = defineStore('userStore', {
                 action.set('agent', user);
                 action.set('action', {className: "ActionType", objectId: status.actions.creation, __type: "Pointer"});
                 action.set('operationId', useUUID());
+
+                const actionAcl = new Parse.ACL();
+                actionAcl.setPublicReadAccess(false);
+                actionAcl.setPublicWriteAccess(false);
+                actionAcl.setWriteAccess(this.currentUser.id, true);
+                actionAcl.setRoleWriteAccess('Admin', true);
+                action.setACL(actionAcl);
+
                 await action.save(null, {sessionToken: this.currentUser.token});
 
                 const mediaArr:any[] = [];
@@ -874,6 +892,12 @@ export const useUserStore = defineStore('userStore', {
                         link.set('display', el.display);
                         link.set('type', 'link')
                         link.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
+
+                        const linkAcl = new Parse.ACL();
+                        linkAcl.setPublicReadAccess(true);
+                        linkAcl.setWriteAccess(this.currentUser.id, true);
+                        link.setACL(linkAcl);
+
                         mediaArr.push(link);
                     })
                 }
@@ -885,6 +909,12 @@ export const useUserStore = defineStore('userStore', {
                         pic.set('file', parseFile);
                         pic.set('type', 'image')
                         pic.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
+
+                        const picAcl = new Parse.ACL();
+                        picAcl.setPublicReadAccess(true);
+                        picAcl.setWriteAccess(this.currentUser.id, true);
+                        pic.setACL(picAcl);
+
                         mediaArr.push(pic);
                     })
                 }
@@ -896,13 +926,20 @@ export const useUserStore = defineStore('userStore', {
                         audio.set('file', parseFile);
                         audio.set('type', 'audio')
                         audio.set('instrument', {className: "Instrument", objectId: instrument.id, __type: "Pointer"});
+
+                        const audioAcl = new Parse.ACL();
+                        audioAcl.setPublicReadAccess(true);
+                        audioAcl.setWriteAccess(this.currentUser.id, true);
+                        audio.setACL(audioAcl);
+
                         mediaArr.push(audio);
                     })
                 }
 
                 await Parse.Object.saveAll(mediaArr, {sessionToken: this.currentUser.token});
 
-                await navigateTo(`/personal-area/profile/${this.currentUser.id}`)
+                await navigateTo(`/personal-area/profile/${this.currentUser.id}`);
+
             } catch(error) {
                 this.errorMessage = error.message;
                 console.log(error.message)
@@ -935,7 +972,7 @@ export const useUserStore = defineStore('userStore', {
                     const instrument = await queryInstrument.first();
                     updatedData.forEach(el => {
                         instrument.set(el.column, el.value);
-                        addAction(el);
+                        addAction(el, this.currentUser.id as string);
                     })
                     await instrument.save(null, {sessionToken: this.currentUser.token});
 
@@ -962,8 +999,14 @@ export const useUserStore = defineStore('userStore', {
                     link.set('display', el.newDisplay);
                     link.set('type', 'link')
                     link.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
+
+                    const linkAcl = new Parse.ACL();
+                    linkAcl.setPublicReadAccess(true);
+                    linkAcl.setWriteAccess(this.currentUser.id, true);
+                    link.setACL(linkAcl);
+
                     mediaArr.push(link);
-                    addAction(el);
+                    addAction(el, this.currentUser.id as string);
                     if(el.oldObjectId !== undefined) oldObjectsIds.push(el.oldObjectId);
                 })
             }
@@ -975,8 +1018,14 @@ export const useUserStore = defineStore('userStore', {
                     pic.set('file', parseFile);
                     pic.set('type', 'image')
                     pic.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
+
+                    const picAcl = new Parse.ACL();
+                    picAcl.setPublicReadAccess(true);
+                    picAcl.setWriteAccess(this.currentUser.id, true);
+                    pic.setACL(picAcl);
+
                     mediaArr.push(pic);
-                    addAction(el);
+                    addAction(el, this.currentUser.id as string);
                     if(el.oldObjectId !== undefined) oldObjectsIds.push(el.oldObjectId);
                 })
             }
@@ -988,15 +1037,21 @@ export const useUserStore = defineStore('userStore', {
                     audio.set('file', parseFile);
                     audio.set('type', 'audio')
                     audio.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
+
+                    const audioAcl = new Parse.ACL();
+                    audioAcl.setPublicReadAccess(true);
+                    audioAcl.setWriteAccess(this.currentUser.id, true);
+                    audio.setACL(audioAcl);
+
                     mediaArr.push(audio);
-                    addAction(el);
+                    addAction(el, this.currentUser.id as string);
                     if(el.oldObjectId !== undefined) oldObjectsIds.push(el.oldObjectId)
                 })
             }
             if(deletedMedia.length > 0) {
                 deletedMedia.forEach(el => {
                     oldObjectsIds.push(el.oldObjectId);
-                    addAction(el);
+                    addAction(el, this.currentUser.id as string);
                 })
             }
             if(requestMessage.request !== '') {
@@ -1006,6 +1061,14 @@ export const useUserStore = defineStore('userStore', {
                 action.set('action', {className: "ActionType", objectId: requestMessage.actionType, __type: "Pointer"});
                 action.set('request',requestMessage.request);
                 action.set('operationId', operationId);
+
+                const actionAcl = new Parse.ACL();
+                actionAcl.setPublicReadAccess(false);
+                actionAcl.setPublicWriteAccess(false);
+                actionAcl.setWriteAccess(this.currentUser.id, true);
+                actionAcl.setRoleWriteAccess('Admin', true);
+                action.setACL(actionAcl);
+
                 actionsArr.push(action);
             }
 
@@ -1042,13 +1105,21 @@ export const useUserStore = defineStore('userStore', {
                     console.log(error.message)
                 }
             }
-            function addAction(el:any) {
+            function addAction(el:any, userId:string) {
                 const action = new Action();
                 action.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
                 action.set('agent', user);
                 action.set('action', {className: "ActionType", objectId: el.actionType, __type: "Pointer"});
                 action.set('updates', el.update);
                 action.set('operationId', operationId);
+
+                const actionAcl = new Parse.ACL();
+                actionAcl.setPublicReadAccess(false);
+                actionAcl.setPublicWriteAccess(false);
+                actionAcl.setWriteAccess(userId, true);
+                actionAcl.setRoleWriteAccess('Admin', true);
+                action.setACL(actionAcl);
+
                 actionsArr.push(action);
             }
 
@@ -1067,6 +1138,13 @@ export const useUserStore = defineStore('userStore', {
             action.set('action', {className: "ActionType", objectId: status.actions.editRequest, __type: "Pointer"});
             action.set('request', request);
             action.set('operationId', useUUID());
+
+            const actionAcl = new Parse.ACL();
+            actionAcl.setPublicReadAccess(false);
+            actionAcl.setPublicWriteAccess(false);
+            actionAcl.setWriteAccess(userId, true);
+            actionAcl.setRoleWriteAccess('Admin', true);
+            action.setACL(actionAcl);
 
             try {
                 await action.save(null, {sessionToken: this.currentUser.token});
@@ -1100,6 +1178,13 @@ export const useUserStore = defineStore('userStore', {
             action.set('agent', {className: "_User", objectId: user.id, __type: "Pointer"});
             action.set('action', {className: "ActionType", objectId: status.actions.approval, __type: "Pointer"});
             action.set('operationId', useUUID());
+
+            const actionAcl = new Parse.ACL();
+            actionAcl.setPublicReadAccess(false);
+            actionAcl.setPublicWriteAccess(false);
+            actionAcl.setWriteAccess(userId, true);
+            actionAcl.setRoleWriteAccess('Admin', true);
+            action.setACL(actionAcl);
 
             try {
                 await action.save(null, {sessionToken: this.currentUser.token});

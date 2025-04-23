@@ -35,6 +35,8 @@ instrumentMap.delete('status');
 instrumentMap.delete('description');
 instrumentMap.delete('topInstrument');
 instrumentMap.delete('pics');
+instrumentMap.delete('deletionRequest');
+instrumentMap.delete('deletionMessage');
 
 </script>
 

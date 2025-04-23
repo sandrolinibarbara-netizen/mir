@@ -20,7 +20,7 @@ export default defineEventHandler(async (event) => {
     try {
         const sub = await query.find({sessionToken: body.sessionToken, useMasterKey:true});
         sub[0].set('userStatus', {className: "UserStatus", objectId: statusIds[body.status], __type: "Pointer"});
-        sub[0].save({sessionToken: body.sessionToken});
+        sub[0].save(null, {sessionToken: body.sessionToken});
         const user = sub[0].get('user');
         const email = user.get('email');
         return sendMail({ subject: 'MIR subscription request', text: message, to: email })

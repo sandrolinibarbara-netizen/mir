@@ -40,6 +40,8 @@ instrumentMap.delete('previewImage');
 instrumentMap.delete('status');
 instrumentMap.delete('topInstrument');
 instrumentMap.delete('deletionRequest');
+instrumentMap.delete('deletionMessage');
+instrumentMap.delete('className');
 
 const lastAction = instrument.process[instrument.process.length - 1];
 if(!lastAction.agent.name) {

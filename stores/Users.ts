@@ -184,20 +184,18 @@ export const useAllUsersStore = defineStore('allUserStore', {
                         sessionToken: userStore.currentUser.token
                    }
                 });
+
+                const userGroup = this.users.active.infos;
+                const singleUser = userGroup.filter(el => el.userInfo.objectId === userId)[0];
+
                 let index;
-                let userIndex;
-                const user = this.users.filter((el, i) => {
-                    userIndex = i;
-                    return el.user.objectId === userId
-                })[0];
-                user.instruments.forEach((el, i) => {
+
+                singleUser.userInfo.instruments.forEach((el, i) => {
                     if(el.objectId === id) {
                         index = i
                     }
                 })
-                const newInstruments = user.instruments;
-                newInstruments.splice(index, 1);
-                this.users[userIndex].instruments = newInstruments;
+                singleUser.userInfo.instruments.splice(index, 1);
             } catch (error) {
                 console.log(error.message)
             }

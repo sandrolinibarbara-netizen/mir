@@ -75,6 +75,8 @@ instrumentMap.delete('status');
 instrumentMap.delete('description');
 instrumentMap.delete('topInstrument');
 instrumentMap.delete('deletionRequest');
+instrumentMap.delete('deletionMessage');
+instrumentMap.delete('className');
 
 const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/${instrumentId}`, {
   transform: (data) => {

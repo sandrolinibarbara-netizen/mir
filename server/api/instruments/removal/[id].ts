@@ -11,18 +11,17 @@ export default defineEventHandler(async (event) => {
     query.include("owner");
     query.equalTo("objectId", id);
     try {
-        const instrument = await query.first();
+        const instrument = await query.first({sessionToken: body.sessionToken});
         instrument.set('deletionRequest', true);
         instrument.set('deletionMessage', body.message);
-        await instrument.save();
+        await instrument.save(null, {sessionToken: body.sessionToken});
 
         return sendMail({
             to: 'barbara.sandrolini@gmail.com',
             subject: 'Hey MIR, you have a deletion request',
-            text: 'Quaso wants to delete an instrument'
-            // html: `<p>${instrument.owner.get('name') + " " + instrument.owner.get('lastname')} would like to remove
-            // <em>${instrument.get('name') + ", " + instrument.get('year') ?? instrument.get('yearOfConstruction')}</em>
-            // from the archive. Here's the reason of the request: ${body.message._value}</p>`,
+            html: `<p>${body.user} would like to remove
+            <em>${body.instrument}</em>
+            from the archive. Here's the reason of the request: ${body.message}</p>`,
         })
     } catch(error: any) {
         return error.message

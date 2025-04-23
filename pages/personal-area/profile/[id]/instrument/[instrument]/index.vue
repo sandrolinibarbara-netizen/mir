@@ -48,6 +48,8 @@ instrumentMap.delete('status');
 instrumentMap.delete('description');
 instrumentMap.delete('topInstrument');
 instrumentMap.delete('deletionRequest');
+instrumentMap.delete('deletionMessage');
+instrumentMap.delete('className');
 
 const instrumentStatus = ref(instrument.status.name)
 const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/${id}`, {
@@ -107,7 +109,7 @@ async function publish() {
       method: 'post',
       body: {
         instrumentId: id,
-        sessionToken: userStore.currentUser.token,
+        sessionToken: currentUser.value.token,
       }
     })
     instrumentStatus.value = 'Published';

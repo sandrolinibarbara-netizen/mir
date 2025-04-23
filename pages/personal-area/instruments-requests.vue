@@ -42,7 +42,7 @@ const headers = [
             </template>
             <template v-slot:item.actions="{item}">
               <div>
-                <NuxtLink :to="`/personal-area/user/${item.owner.objectId}/instrument/${item.objectId}`">
+                <NuxtLink :to="`/personal-area/user/${item.owner.objectId}/instrument/${item.objectId}?status=active`">
                   <v-chip>
                     &rarr;
                   </v-chip>

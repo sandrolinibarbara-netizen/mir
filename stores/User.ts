@@ -1133,26 +1133,25 @@ export const useUserStore = defineStore('userStore', {
         },
         async editRequest(instrumentId:string, instrumentName:string, request:string, userId:string) {
             const allUserStore = useAllUsersStore();
-            Parse.enableEncryptedUser();
-            Parse.secret = 'QUASO';
-            const user = Parse.User.current();
 
             const Action = Parse.Object.extend('ActionHystory');
             const action = new Action();
             action.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
-            action.set('agent', {className: "_User", objectId: user.id, __type: "Pointer"});
+            action.set('agent', {className: "_User", objectId: this.currentUser.id, __type: "Pointer"});
             action.set('action', {className: "ActionType", objectId: status.actions.editRequest, __type: "Pointer"});
             action.set('request', request);
             action.set('operationId', useUUID());
+            console.log('quaso')
 
             const actionAcl = new Parse.ACL();
             actionAcl.setPublicReadAccess(false);
             actionAcl.setPublicWriteAccess(false);
-            actionAcl.setReadAccess(this.currentUser.id, true);
+            actionAcl.setReadAccess(userId, true);
             actionAcl.setRoleReadAccess('Admin', true);
             actionAcl.setWriteAccess(userId, true);
             actionAcl.setRoleWriteAccess('Admin', true);
             action.setACL(actionAcl);
+            console.log('halo')
 
             try {
                 await action.save(null, {sessionToken: this.currentUser.token});
@@ -1160,11 +1159,11 @@ export const useUserStore = defineStore('userStore', {
                     await $fetch('/api/users/approvalNewStep', {
                         method: 'post',
                         body: {
-                            userId: userId,
+                            userId,
                             sessionToken: this.currentUser.token,
                             action: 'Request',
                             instrument: instrumentName,
-                            request: request
+                            request
                         }
                     })
                 }
@@ -1176,14 +1175,11 @@ export const useUserStore = defineStore('userStore', {
         },
         async approveInstrument(userId:string, instrumentId:string, instrumentName:string) {
             const allUserStore = useAllUsersStore();
-            Parse.enableEncryptedUser();
-            Parse.secret = 'QUASO';
-            const user = Parse.User.current();
 
             const Action = Parse.Object.extend('ActionHystory');
             const action = new Action();
             action.set('instrument', {className: "Instrument", objectId: instrumentId, __type: "Pointer"});
-            action.set('agent', {className: "_User", objectId: user.id, __type: "Pointer"});
+            action.set('agent', {className: "_User", objectId: this.currentUser.id, __type: "Pointer"});
             action.set('action', {className: "ActionType", objectId: status.actions.approval, __type: "Pointer"});
             action.set('operationId', useUUID());
 
@@ -1205,14 +1201,13 @@ export const useUserStore = defineStore('userStore', {
                         sessionToken: this.currentUser.token,
                         status: 'Approved'
                     }
-
                 })
 
                 if(allUserStore.users.active.infos.filter(el => el.userInfo.objectId === userId)[0].userInfo.notifications) {
                     await $fetch('/api/users/approvalNewStep', {
                         method: 'post',
                         body: {
-                            userId: userId,
+                            userId,
                             sessionToken: this.currentUser.token,
                             action: 'Approval',
                             instrument: instrumentName,
@@ -1352,22 +1347,32 @@ export const useUserStore = defineStore('userStore', {
         },
         async sendDeletion(id: string, message: string) {
             try {
+                const instrument = this.userData.instruments.filter(el => el.objectId === id);
                 await $fetch(`/api/instruments/removal/${id}`, {
                     method: 'post',
                     body: {
-                        message
+                        message,
+                        sessionToken: this.currentUser.token,
+                        user: this.userData.user.name + ' ' + this.userData.user.lastname,
+                        instrument: instrument[0].name + ', ' + (instrument[0].year ?? instrument[0].yearOfConstruction)
                     }
                 })
-                const instrument = this.userData.instruments.filter(el => el.objectId === id);
                 instrument[0].deletionRequest = true;
             } catch (error) {
                 console.log(error.message)
             }
         },
-        async abortDeletion(id: string) {
+        async abortDeletion(id: string)         {
             try {
-                await $fetch(`/api/instruments/abort/${id}`)
                 const instrument = this.userData.instruments.filter(el => el.objectId === id);
+                await $fetch(`/api/instruments/abort/${id}`, {
+                    method: 'post',
+                    body: {
+                        sessionToken: this.currentUser.token,
+                        user: this.userData.user.name + ' ' + this.userData.user.lastname,
+                        instrument: instrument[0].name + ', ' + (instrument[0].year ?? instrument[0].yearOfConstruction)
+                    }
+                })
                 instrument[0].deletionRequest = false;
             } catch (error) {
                 console.log(error.message)

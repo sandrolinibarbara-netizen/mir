@@ -11,11 +11,13 @@ export default defineEventHandler(async (event) => {
 
     const Instrument = Parse.Object.extend('Instrument');
     const query = new Parse.Query(Instrument);
-    query.equalTo('objectId', body.instrumentId)
+    query.equalTo('objectId', body.instrumentId);
+    query.include('status');
     try {
-        const instrument = await query.find({sessionToken: body.sessionToken, useMasterKey:true});
-        instrument[0].set('status', {className: "InstrumentStatus", objectId: statusIds[body.status], __type: "Pointer"});
-        return await instrument[0].save();
+        const instrument = await query.first({sessionToken: body.sessionToken});
+        instrument.set('status', {className: "InstrumentStatus", objectId: statusIds[body.status], __type: "Pointer"});
+        await instrument.save(null, {sessionToken: body.sessionToken});
+        return instrument;
     } catch(error: any) {
         return error.message
     }

@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
     queryInstrument.equalTo('objectId', id)
     try {
             // search for the instrument
-            const instrument = await queryInstrument.first();
+            const instrument = await queryInstrument.first({sessionToken});
 
             // search for all instrument media
             const InstrumentsMedia = Parse.Object.extend('InstrumentMedia');
@@ -23,8 +23,8 @@ export default defineEventHandler(async (event) => {
             queryActions.equalTo("instrument", instrument.id);
             const actions = await queryActions.find({sessionToken});
 
-            await instrument.destroy({useMasterKey:true});
-            if(instrumentMedia.length > 0) await Parse.Object.destroyAll(instrumentMedia, {useMasterKey:true});
+            await instrument.destroy({sessionToken, useMasterKey:true});
+            if(instrumentMedia.length > 0) await Parse.Object.destroyAll(instrumentMedia, {sessionToken, useMasterKey:true});
             await Parse.Object.destroyAll(actions, {sessionToken, useMasterKey:true});
 
     } catch(error: any) {

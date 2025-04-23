@@ -45,19 +45,19 @@ export default defineEventHandler(async (event) => {
             }));
             const actions = await queryActions.find({sessionToken: body.sessionToken});
 
-            if(socialMedia.length > 0) await Parse.Object.destroyAll(socialMedia, {useMasterKey:true});
-            if(sub.length > 0) await Parse.Object.destroyAll(sub, {useMasterKey:true});
-            if(instruments.length > 0) await Parse.Object.destroyAll(instruments, {useMasterKey:true});
-            if(instrumentsMedia.length > 0) await Parse.Object.destroyAll(instrumentsMedia, {useMasterKey:true});
-            if(actions.length > 0) await Parse.Object.destroyAll(actions, {useMasterKey:true});
+            if(socialMedia.length > 0) await Parse.Object.destroyAll(socialMedia, {sessionToken: body.sessionToken, useMasterKey:true});
+            if(sub.length > 0) await Parse.Object.destroyAll(sub, {sessionToken: body.sessionToken, useMasterKey:true});
+            if(instruments.length > 0) await Parse.Object.destroyAll(instruments, {sessionToken: body.sessionToken, useMasterKey:true});
+            if(instrumentsMedia.length > 0) await Parse.Object.destroyAll(instrumentsMedia, {sessionToken: body.sessionToken, useMasterKey:true});
+            if(actions.length > 0) await Parse.Object.destroyAll(actions, {sessionToken: body.sessionToken, useMasterKey:true});
 
         const Session = Parse.Object.extend('_Session');
         const querySession = new Parse.Query(Session);
         querySession.equalTo('user', {className: "_User", objectId: body.userId, __type: "Pointer"})
-        const session = await querySession.find({useMasterKey:true});
+        const session = await querySession.find({sessionToken: body.sessionToken, useMasterKey:true});
 
-        if(session.length > 0) await Parse.Object.destroyAll(session, {useMasterKey:true});
-        return await user.destroy({useMasterKey:true});
+        if(session.length > 0) await Parse.Object.destroyAll(session, {sessionToken: body.sessionToken, useMasterKey:true});
+        return await user.destroy({sessionToken: body.sessionToken, useMasterKey:true});
 
     } catch(error: any) {
         return error.message

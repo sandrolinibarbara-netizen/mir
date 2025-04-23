@@ -399,7 +399,7 @@
       } else if(chosenType()[key].toString().split('.').length === 2 || chosenType()[key].toString().split(',').length === 2) {
         ['e', 'E', '+', '-', '.', ',', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(e.key) && e.preventDefault();
       } else {
-        ['e', 'E', '+', '-'].includes(e.key) && e.preventDefault()
+        ['e', 'E', '+', '-', ','].includes(e.key) && e.preventDefault();
       }
     } else if(((selectedType.value === 'Violin' || selectedType.value === 'Viola' || selectedType.value === 'Cello' || selectedType.value === 'Double Bass' || selectedType.value === 'Bow')
             && key === 'year-of-construction')

@@ -37,6 +37,8 @@ instrumentMap.delete('previewImage');
 instrumentMap.delete('status');
 instrumentMap.delete('topInstrument');
 instrumentMap.delete('deletionRequest');
+instrumentMap.delete('deletionMessage');
+instrumentMap.delete('className');
 
 const instrumentObj = {};
 instrumentMap.forEach((value, key) => {
@@ -261,6 +263,31 @@ function toggleModal() {
   }
 }
 
+function admitsFloats(e, key) {
+  if(((instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass')
+          && (key !== 'name' && key !== 'model' && key !== 'wood' && key !== 'varnish' && key !== 'sound' && key !== 'year-of-construction'))
+      || (instrument.type.name === 'Bow' && (key === 'length-of-stick' || key === 'diameter-of-the-ivory-circles' || key === 'diameter-of-the-mother-of-pearl-eyes'))) {
+    if(!instrumentRef.value[key]) {
+      ['e', 'E', '+', '-', '.', ',', '0'].includes(e.key) && e.preventDefault();
+    } else if(Number(instrumentRef.value[key].toString() + e.key) > 10000) {
+      e.preventDefault();
+    } else if(instrumentRef.value[key].toString().split('.').length === 2 || instrumentRef.value[key].toString().split(',').length === 2) {
+      ['e', 'E', '+', '-', '.', ',', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(e.key) && e.preventDefault();
+    } else {
+      ['e', 'E', '+', '-', ','].includes(e.key) && e.preventDefault();
+    }
+  }
+}
+
+function calcStep(key) {
+  if(((instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass')
+          && (key !== 'name' && key !== 'model' && key !== 'wood' && key !== 'varnish' && key !== 'sound' && key !== 'year-of-construction'))
+      || (instrument.type.name === 'Bow' && (key === 'length-of-stick' || key === 'diameter-of-the-ivory-circles' || key === 'diameter-of-the-mother-of-pearl-eyes'))) {
+    return 0.1
+  }
+  return 1;
+}
+
 </script>
 
 <template>
@@ -337,18 +364,17 @@ function toggleModal() {
                   || (instrument.type.name === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
                 "> (mm)</span>
               </td>
-              <td class="py-3"><input :type="`${((instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass')
+              <td class="py-3">
+                <input v-if="((instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass')
                   && (key[0] !== 'name' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
-                  || (instrument.type.name === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
-                  ? 'number' : 'text'}`"
-                  @keydown="(e) => {
-                    ((instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass')
-                  && (key[0] !== 'name' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
-                  || (instrument.type.name === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes'))
-                  ? ['e', 'E', '+', '-', '.', ','].includes(e.key) && e.preventDefault()
-                  : null
-                  }"
-                  class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef[key[0]]" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
+                  || (instrument.type.name === 'Bow' && (key[0] === 'length-of-stick' || key[0] === 'diameter-of-the-ivory-circles' || key[0] === 'diameter-of-the-mother-of-pearl-eyes' || key[0] === 'year-of-construction'))
+                  || ((instrument.type.name === 'Electric Guitar' || instrument.type.name === 'Acoustic Guitar') && key[0] === 'year')"
+                       :id="key[0]" type="number" class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]"
+                       v-model="instrumentRef[key[0]]" @keydown="(e) => admitsFloats(e, key[0])" :step="calcStep(key[0])"
+                       @input="clearError" :disabled="submittingUpdates === 'sent' || !processTurn"/>
+                <input v-else :id="key[0]" type="text" class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]"
+                       v-model="instrumentRef[key[0]]" @input="clearError" :disabled="submittingUpdates === 'sent' || !processTurn"/>
+              </td>
             </tr>
           <tr class="row flex flex-col min-[600px]:flex-row align-start">
             <td class="row-name px-3 w-[200px]">Info</td>

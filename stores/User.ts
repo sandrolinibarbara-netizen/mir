@@ -876,6 +876,8 @@ export const useUserStore = defineStore('userStore', {
                 const actionAcl = new Parse.ACL();
                 actionAcl.setPublicReadAccess(false);
                 actionAcl.setPublicWriteAccess(false);
+                actionAcl.setReadAccess(this.currentUser.id, true);
+                actionAcl.setRoleReadAccess('Admin', true);
                 actionAcl.setWriteAccess(this.currentUser.id, true);
                 actionAcl.setRoleWriteAccess('Admin', true);
                 action.setACL(actionAcl);
@@ -1065,6 +1067,8 @@ export const useUserStore = defineStore('userStore', {
                 const actionAcl = new Parse.ACL();
                 actionAcl.setPublicReadAccess(false);
                 actionAcl.setPublicWriteAccess(false);
+                actionAcl.setReadAccess(this.currentUser.id, true);
+                actionAcl.setRoleReadAccess('Admin', true);
                 actionAcl.setWriteAccess(this.currentUser.id, true);
                 actionAcl.setRoleWriteAccess('Admin', true);
                 action.setACL(actionAcl);
@@ -1116,6 +1120,8 @@ export const useUserStore = defineStore('userStore', {
                 const actionAcl = new Parse.ACL();
                 actionAcl.setPublicReadAccess(false);
                 actionAcl.setPublicWriteAccess(false);
+                actionAcl.setReadAccess(userId, true);
+                actionAcl.setRoleReadAccess('Admin', true);
                 actionAcl.setWriteAccess(userId, true);
                 actionAcl.setRoleWriteAccess('Admin', true);
                 action.setACL(actionAcl);
@@ -1142,6 +1148,8 @@ export const useUserStore = defineStore('userStore', {
             const actionAcl = new Parse.ACL();
             actionAcl.setPublicReadAccess(false);
             actionAcl.setPublicWriteAccess(false);
+            actionAcl.setReadAccess(this.currentUser.id, true);
+            actionAcl.setRoleReadAccess('Admin', true);
             actionAcl.setWriteAccess(userId, true);
             actionAcl.setRoleWriteAccess('Admin', true);
             action.setACL(actionAcl);
@@ -1182,6 +1190,8 @@ export const useUserStore = defineStore('userStore', {
             const actionAcl = new Parse.ACL();
             actionAcl.setPublicReadAccess(false);
             actionAcl.setPublicWriteAccess(false);
+            actionAcl.setReadAccess(userId, true);
+            actionAcl.setRoleReadAccess('Admin', true);
             actionAcl.setWriteAccess(userId, true);
             actionAcl.setRoleWriteAccess('Admin', true);
             action.setACL(actionAcl);

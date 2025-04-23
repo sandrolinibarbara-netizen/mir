@@ -388,15 +388,29 @@
   }
 
   function admitsFloats(e, key) {
-      ((selectedType.value === 'Violin' || selectedType.value === 'Viola' || selectedType.value === 'Cello' || selectedType.value === 'Double Bass')
-          && (key !== 'name' && key !== 'model' && key !== 'wood' && key !== 'varnish' && key !== 'sound' && key !== 'year-of-construction'))
-          || (selectedType.value === 'Bow' && (key === 'length-of-stick' || key === 'diameter-of-the-ivory-circles' || key === 'diameter-of-the-mother-of-pearl-eyes'))
-            ? ['e', 'E', '+', '-'].includes(e.key) && e.preventDefault()
-            : ((selectedType.value === 'Violin' || selectedType.value === 'Viola' || selectedType.value === 'Cello' || selectedType.value === 'Double Bass' || selectedType.value === 'Bow')
-              && key === 'year-of-construction')
-              || ((selectedType.value === 'Electric Guitar' || selectedType.value === 'Acoustic Guitar') && key === 'year')
-                ? ['e', 'E', '+', '-', '.', ','].includes(e.key) && e.preventDefault()
-                : null
+    if(((selectedType.value === 'Violin' || selectedType.value === 'Viola' || selectedType.value === 'Cello' || selectedType.value === 'Double Bass')
+            && (key !== 'name' && key !== 'model' && key !== 'wood' && key !== 'varnish' && key !== 'sound' && key !== 'year-of-construction'))
+            || (selectedType.value === 'Bow' && (key === 'length-of-stick' || key === 'diameter-of-the-ivory-circles' || key === 'diameter-of-the-mother-of-pearl-eyes'))) {
+      console.log(chosenType()[key])
+      if(!chosenType()[key]) {
+        ['e', 'E', '+', '-', '.', ',', '0'].includes(e.key) && e.preventDefault();
+      } else if(Number(chosenType()[key].toString() + e.key) > 10000) {
+        e.preventDefault();
+      } else if(chosenType()[key].toString().split('.').length === 2 || chosenType()[key].toString().split(',').length === 2) {
+        ['e', 'E', '+', '-', '.', ',', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(e.key) && e.preventDefault();
+      } else {
+        ['e', 'E', '+', '-'].includes(e.key) && e.preventDefault()
+      }
+    } else if(((selectedType.value === 'Violin' || selectedType.value === 'Viola' || selectedType.value === 'Cello' || selectedType.value === 'Double Bass' || selectedType.value === 'Bow')
+            && key === 'year-of-construction')
+        || ((selectedType.value === 'Electric Guitar' || selectedType.value === 'Acoustic Guitar') && key === 'year')) {
+      if(Number(chosenType()[key].toString() + e.key) > new Date().getFullYear()) {
+        errorMessage.value = "The instrument's year of construction cannot be greater than the current year."
+        e.preventDefault();
+      } else {
+        ['e', 'E', '+', '-', '.', ','].includes(e.key) && e.preventDefault()
+      }
+    }
   }
 
   function calcStep(key) {

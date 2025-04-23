@@ -96,6 +96,10 @@ const {data: media, status: mediaStatus} = useLazyFetch(`/api/instruments/media/
   }
 })
 const {data: approval, status: approvalStatus} = useLazyFetch(`/api/instruments/approval/${instrumentId}`, {
+  method: 'POST',
+  body: {
+    sessionToken: currentUser.value.token,
+  },
   transform: (data) => {
     const steps:any[] = [];
     const operations = Object.groupBy(data, ({operationId}) => operationId);

@@ -6,7 +6,7 @@ export default defineNuxtRouteMiddleware((to, from) => {
     if (currentUser.value.role !== 'Admin') {
         return navigateTo('/permission-denied')
     } else {
-        if(users.value.length === 0 && (to.path !== '/personal-area/users' && to.path !== '/personal-area/instruments-requests')) {
+        if(users.value.active.infos.length === 0 && (to.path !== '/personal-area/users' && to.path !== '/personal-area/instruments-requests')) {
             return navigateTo('/personal-area/users')
         }
     }

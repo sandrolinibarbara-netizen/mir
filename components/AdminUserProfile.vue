@@ -174,7 +174,8 @@ function confirmDeletion(id:string, user:string) {
     </div>
     <h3 class="font-regular text-3xl pb-4 pl-2">
       <button @click="$router.back()">&lt;</button>
-      {{subType.toUpperCase()}} LIST / {{subType === 'Collector' ? companyName : fullName}}</h3>
+      {{subType.toUpperCase()}} LIST / {{subType === 'Collector' ? companyName : fullName}}
+    </h3>
     <v-card class="w-full px-8 py-8 font-regular">
       <div class="flex gap-4">
         <img class="h-24 w-24 object-cover rounded" :src="infos.avatar?.url ? infos.avatar.url : defaultPic" alt="user-avatar"/>

@@ -7,7 +7,7 @@
 
   const userStore = useUserStore();
   const {userData, isLoading, errorMessage} = storeToRefs(userStore);
-  console.log(userData)
+  console.log(userData);
   userStore.getAllUserInfo(id);
   const saveInfoDisabled = ref(true);
   const saveNotificationsDisabled = ref(true);
@@ -71,6 +71,17 @@
     userData.value.updatedInfo.displayPic.name = file.name;
     userData.value.updatedInfo.avatar = file;
     console.log(userData.value.updatedInfo.avatar)
+    console.log(userData.value.updatedInfo.displayPic)
+
+    saveInfoDisabled.value = false;
+  }
+  function updateLogo(e) {
+    const [file] = e.target.files;
+    userData.value.updatedInfo.displayLogo.url = URL.createObjectURL(file);
+    userData.value.updatedInfo.displayLogo.name = file.name;
+    userData.value.updatedInfo.logo = file;
+    console.log(userData.value.updatedInfo.logo)
+    console.log(userData.value.updatedInfo.displayLogo)
     saveInfoDisabled.value = false;
   }
   function submit(data: 'info' | 'notifications') {
@@ -78,6 +89,7 @@
     switch(data) {
       case 'info':
         const infosMap = new Map(Object.entries(userData.value.updatedInfo));
+        console.log(infosMap)
         for (let [key, value] of infosMap.entries()) {
           if(value === "") {
             infosMap.set(key, undefined);
@@ -87,9 +99,13 @@
             infosMap.delete(key);
           }
 
+          if(key === 'logo' && (userData.value.user.logo && value.url === userData.value.user.logo.url)) {
+            infosMap.delete(key);
+          }
+
           if(value === userData.value.user[key]
               || (key === 'birthday' && new Date(value).toISOString() === userData.value.user.birthday.iso)
-              || key === 'displayPic') {
+              || key === 'displayPic' || key === 'displayLogo') {
             infosMap.delete(key);
           }
           if(key === 'birthday' && new Date(value).toISOString() !== userData.value.user.birthday.iso) {
@@ -203,18 +219,19 @@
                 <tbody class="text-sm">
                 <tr>
                   <td class="px-6">Picture</td>
-                  <td>
+                  <td class="flex gap-2 py-4">
                     <button @click="toggleModal(2)">
                       <img class="h-12 w-12 object-cover rounded" :src="userData.user.avatar.url ?? defaultPic" alt="user-avatar"/>
                     </button>
                   </td>
                 </tr>
-                <tr v-if="userData.user.logo">
+                <tr v-if="userData.type !== 'Visitor'">
                   <td class="px-6">Logo</td>
-                  <td>
-                    <button @click="toggleModal(3)">
+                  <td class="flex gap-2 py-4">
+                    <button v-if="userData.user.logo" @click="toggleModal(3)">
                       <img class="h-12 w-12 object-cover rounded" :src="userData.user.logo.url" alt="company-logo"/>
                     </button>
+                    <p v-else>No logo was provided</p>
                   </td>
                 </tr>
                 <tr>
@@ -230,12 +247,22 @@
                 </tr>
                 <tr>
                   <td class="px-6">Subscription</td>
-                  <td class="py-4">{{userData.type === 'Constructor' ? 'Maker' : userData.type}}</td>
+                  <td class="py-4">{{userData.type === 'Constructor' ? 'Instrument Maker' : userData.type}}</td>
                 </tr>
                 <tr>
                   <td class="px-6">Name</td>
                   <td class="py-4">{{
                       userData.type === 'Constructor' || userData.type === 'Visitor'
+                          ?  userData.user.name + " " + userData.user.lastname
+                          : userData.user.company
+                    }}</td>
+                </tr>
+                <tr>
+                  <td v-if="userData.type !== 'Visitor'" class="px-6">
+                    {{userData.type === 'Constructor' ? 'Workshop' : 'Representative'}}
+                  </td>
+                  <td class="py-4">{{
+                      userData.type === 'Collector'
                           ?  userData.user.name + " " + userData.user.lastname
                           : userData.user.company
                     }}</td>
@@ -402,6 +429,28 @@
                         <input id="pic-profile" type="file" @change="updatePic" accept="image/*" :disabled="isSubmitting"/>
                       </td>
                     </tr>
+                    <tr v-if="userData.type !== 'Visitor'">
+                      <td class="px-6">Logo picture</td>
+                      <td class="py-3">
+                        <label v-if="userData.updatedInfo.displayLogo.name !== ''" for="pic-logo" id="label-pic-logo" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
+                          <img id="preview-pic-logo" class="rounded w-[200px] h-[200px] object-cover" :alt="userData.updatedInfo.displayLogo.name" :src="userData.updatedInfo.displayLogo.url"/>
+                          <span class="absolute top-0 right-0 mt-2 mr-2 flex gap-2 bg-slate-50 rounded p-1">
+                              <Update/>
+                        </span>
+                        </label>
+                        <label v-else for="pic-logo" id="label-pic-logo" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
+                          <span id="preview-pic-logo" class="rounded w-[200px] h-[200px] object-cover block bg-white">
+                            <span class="absolute top-0 right-0 mt-2 mr-2 flex gap-2 bg-slate-50 rounded p-1">
+                                <Update/>
+                            </span>
+                            <span class="text-center block flex align-center justify-center h-full">
+                                No logo was provided
+                            </span>
+                          </span>
+                        </label>
+                        <input id="pic-logo" type="file" @change="updateLogo" accept="image/*" :disabled="isSubmitting"/>
+                      </td>
+                    </tr>
                     <tr>
                       <td class="px-6">Username</td>
                       <td class="py-3">{{userData.user.username}}</td>
@@ -411,15 +460,15 @@
                       <td class="py-3">{{userData.user.email}}</td>
                     </tr>
                     <tr>
-                      <td class="px-6">Name</td>
+                      <td class="px-6">{{userData.type === 'Collector' ? 'Representative name' : 'Name'}}</td>
                       <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.name" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
                     <tr>
-                      <td class="px-6">Last name</td>
+                      <td class="px-6">{{userData.type === 'Collector' ? 'Representative last name' : 'Last name'}}</td>
                       <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.lastname" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
-                    <tr>
-                      <td class="px-6">Company</td>
+                    <tr v-if="userData.type !== 'Visitor'">
+                      <td class="px-6">{{userData.type === 'Collector' ? 'Collection' : 'Workshop'}}</td>
                       <td class="py-3"><input class="bg-slate-50 p-1 rounded w-full" v-model="userData.updatedInfo.company" @input="saveInfoDisabled = false" :disabled="isSubmitting"/></td>
                     </tr>
                     <tr>

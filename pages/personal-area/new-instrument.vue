@@ -540,7 +540,7 @@
           <div v-if="selectedType" class="flex gap-[4%] w-full flex-wrap overflow-auto">
             <label v-for="key in mapInstrument(chosenType(), true)" :key="key[0]" :for="key" class="flex flex-col gap-1 w-[48%] mt-4">
               <span>
-                <span>{{propertyName(key[0], '-')}}</span>
+                <span>{{key[0] === 'name' ? 'Type' : propertyName(key[0], '-')}}</span>
                 <span v-if="
                   ((selectedType === 'Violin' || selectedType === 'Viola' || selectedType === 'Cello' || selectedType === 'Double Bass')
                   && (key[0] !== 'name' && key[0] !== 'year-of-construction' && key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
@@ -643,14 +643,14 @@
             <v-card-item>
               <ul>
                 <li class="flex align-center pb-2" style="border-bottom: #94a3b8 solid 1px">
-                  <p class="w-[175px] inline-block">Immagini</p>
+                  <p class="w-[175px] inline-block">Pictures</p>
                   <div class="flex gap-2 pb-2">
                     <img v-if="picsFiles.length > 0" :id="img.file.name" :src="img.url" alt="instrument-photo" class="w-[50px] h-[50px] object-cover rounded" v-for="img in picsFiles"/>
                     <p v-else class="inline-block">No pictures were provided</p>
                   </div>
                 </li>
                 <li v-for="(value, key) in instrumentMap" :key="key" style="border-bottom: #94a3b8 solid 1px" class="py-2">
-                  <p class="w-[175px] inline-block">{{propertyName(value[0], '-')}}</p>
+                  <p class="w-[175px] inline-block">{{value[0] === 'name' ? 'Type' : propertyName(value[0], '-')}}</p>
                   <p class="inline-block">{{value[1] === '' ? '-' : value[1]}}</p>
                 </li>
               </ul>

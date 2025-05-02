@@ -21,6 +21,11 @@ onMounted(() => {
   const img = document.getElementById('img-preview');
   img.addEventListener('load', () => {
     console.log('load', img.getBoundingClientRect().width)
+  });
+  window.addEventListener('keydown', (e) => {
+    if(showFullPicModal.value === true && e.code === 'Escape') {
+      closeModal();
+    }
   })
 })
 function toggleModal(i:number) {

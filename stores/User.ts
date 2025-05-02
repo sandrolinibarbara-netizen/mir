@@ -276,7 +276,6 @@ export const useUserStore = defineStore('userStore', {
                 this.userData.updatedInfo = {
                     name: this.userData.user.name,
                     lastname: this.userData.user.lastname,
-                    company: this.userData.user.company,
                     birthday: useDateFormat(this.userData.user.birthday.iso, 'YYYY-MM-DD').value,
                     vat: this.userData.user.vat,
                     fiscalCode: this.userData.user.fiscalCode,
@@ -293,6 +292,18 @@ export const useUserStore = defineStore('userStore', {
                     avatar: {
                         name: this.userData.user.avatar.name,
                         url: this.userData.user.avatar.url
+                    }
+                }
+
+                if(this.userData.type !== 'Visitor') {
+                    this.userData.updatedInfo.company = this.userData.user.company;
+                    this.userData.updatedInfo.displayLogo = {
+                        name: this.userData.user.logo?.name ?? '',
+                        url: this.userData.user.logo?.url ?? ''
+                    };
+                    this.userData.updatedInfo.logo = {
+                        name: this.userData.user.logo?.name ?? '',
+                        url: this.userData.user.logo?.url ?? ''
                     }
                 }
                 this.isLoading = false;
@@ -1313,19 +1324,35 @@ export const useUserStore = defineStore('userStore', {
             Parse.enableEncryptedUser();
             Parse.secret = 'QUASO';
             const user = Parse.User.current();
+            console.log(arrayMap)
 
             for (let [key, value] of arrayMap.entries()) {
                 if(key === 'avatar') {
                     const avatarFile = new Parse.File(createCorrectFilename(value.name), value);
                     user.set('avatar', avatarFile);
+                    console.log(user)
+                } else if(key === 'logo') {
+                    const logoFile = new Parse.File(createCorrectFilename(value.name), value);
+                    user.set('logo', logoFile);
                 } else {
                     user.set(key, value);
                 }
-                if(key !== 'birthday' && key !== 'avatar') {
+
+                if(key !== 'birthday' && key !== 'avatar' && key !== 'logo') {
                     this.userData.user[key] = this.userData.updatedInfo[key]
                 } else if(key === 'avatar') {
                     this.userData.user.avatar.name = this.userData.updatedInfo.avatar.name;
                     this.userData.user.avatar.url = URL.createObjectURL(this.userData.updatedInfo.avatar);
+                } else if(key === 'logo') {
+                    if(this.userData.user.logo) {
+                        this.userData.user.logo.name = this.userData.updatedInfo.logo.name;
+                        this.userData.user.logo.url = URL.createObjectURL(this.userData.updatedInfo.logo);
+                    } else {
+                        this.userData.user.logo = {
+                            name: this.userData.updatedInfo.logo.name,
+                            url: URL.createObjectURL(this.userData.updatedInfo.logo)
+                        }
+                    }
                 } else {
                     this.userData.user.birthday.iso = new Date(this.userData.updatedInfo.birthday).toISOString()
                 }

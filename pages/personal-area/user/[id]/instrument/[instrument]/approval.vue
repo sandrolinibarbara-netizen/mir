@@ -154,7 +154,7 @@ function downloadPic(picName:string, url:string) {
         <table class="w-full">
           <tbody class="text-sm">
           <tr>
-            <td class="px-6 w-[124px] min-[600px]:w-[200px]">Name</td>
+            <td class="px-6 w-[124px] min-[600px]:w-[200px]">Type</td>
             <td class="py-4">{{instrument.name}}</td>
           </tr>
           <tr>

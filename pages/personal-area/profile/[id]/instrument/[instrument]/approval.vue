@@ -344,7 +344,7 @@ function calcStep(key) {
         <table class="w-full">
           <tbody class="text-sm">
           <tr class="row flex flex-col min-[600px]:flex-row align-start">
-            <td class="row-name px-3 w-[200px]">Name</td>
+            <td class="row-name px-3 w-[200px]">Type</td>
             <td class="py-3"><input class="bg-slate-50 p-1 rounded min-[600px]:w-[35vw] min-[750px]:w-[45vw] w-[60vw]" v-model="instrumentRef.name" :disabled="submittingUpdates === 'sent' || !processTurn"/></td>
           </tr>
           <tr v-if="instrument.type.name === 'Violin' || instrument.type.name === 'Viola' || instrument.type.name === 'Cello' || instrument.type.name === 'Double Bass' || instrument.type.name === 'Bow'" class="row flex flex-col min-[600px]:flex-row align-start">

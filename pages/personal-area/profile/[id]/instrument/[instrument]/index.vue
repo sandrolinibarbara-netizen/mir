@@ -184,7 +184,7 @@ async function publish() {
                 </td>
               </tr>
               <tr>
-                <td class="px-6">Name</td>
+                <td class="px-6">Type</td>
                 <td class="py-4">{{instrument.name}}</td>
               </tr>
               <tr>

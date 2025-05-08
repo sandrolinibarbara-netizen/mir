@@ -212,7 +212,7 @@ export const useUserStore = defineStore('userStore', {
                 await Parse.User.logOut();
                 await $fetch('/api/user/destroy', {
                     method: 'post',
-                    body: {sessionToken: this.currentUser.token, userId: this.currentUser.id}
+                    body: {sessionToken: this.currentUser.token, userId: this.currentUser.id, role: this.currentUser.role}
                 });
 
                 await navigateTo('/account-deleted');

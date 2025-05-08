@@ -135,14 +135,7 @@ function changeSelect(reset = false) {
 }
 async function confirmStatus() {
   disableButton.value = true;
-  await $fetch('/api/users/confirmStatus', {
-    method: 'post',
-    body: {
-      userId: id,
-      sessionToken: userStore.currentUser.token,
-      status: accountStatus.value
-    }
-  })
+  allUsersStore.confirmStatus(id, accountStatus.value);
   updateMessage.value = false;
   disableButton.value = false;
   userStatus.value.user = 'deliberated';

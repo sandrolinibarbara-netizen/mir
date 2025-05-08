@@ -350,5 +350,23 @@ export const useAllUsersStore = defineStore('allUserStore', {
                 this.isLoading = false;
             }
         },
+        async confirmStatus(userId:string, statusName:string) {
+            const userStore = useUserStore();
+            try {
+                await $fetch('/api/users/confirmStatus', {
+                    method: 'post',
+                    body: {
+                        userId: userId,
+                        sessionToken: userStore.currentUser.token,
+                        status: statusName
+                    }
+                });
+                const user = this.users.pending.infos.filter(el => el.user.objectId === userId)[0];
+                user.userStatus.objectId = status.user[statusName.toLowerCase()];
+                user.userStatus.name = statusName;
+            } catch(error) {
+                console.log(error.message);
+            }
+        }
     }
 })

@@ -4,7 +4,7 @@ export default defineEventHandler(async (event) => {
 
     try {
         return sendMail({
-            to: 'barbara.sandrolini@gmail.com',
+            to: 'info@mirweb.it',
             replyTo: body.email,
             subject: 'Hey MIR, you have a new request!',
             html: "<p>" + body.nameSurname._value + " has written a message to you:<br/>" + body.message._value + "</p>",

@@ -162,15 +162,15 @@ export default defineNuxtConfig({
     '@unlok-co/nuxt-stripe'
   ],
 
-  stripe: {
-    key: process.env.NUXT_ENV_STRIPE_SECRET_KEY
-  },
-
   nodemailer: {
-    from: '"MIR" <hello@kapeeto.com>',
-    host: 'mail.kapeeto.com',
-    port: 587,
-    secure: false,
+    // from: '"MIR" <hello@kapeeto.com>',
+    // host: 'mail.kapeeto.com',
+    // port: 587,
+    // secure: false,
+    from: '"MIR" <info@mirweb.it>',
+    host: 'mail.mirweb.it',
+    port: 465,
+    secure: true,
     auth: {
       user: process.env.NUXT_ENV_NODEMAILER_USER,
       pass: process.env.NUXT_ENV_NODEMAILER_AUTH_PASS,

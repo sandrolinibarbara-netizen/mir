@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
         await instrument.save(null, {sessionToken: body.sessionToken});
 
         return sendMail({
-            to: 'barbara.sandrolini@gmail.com',
+            to: 'info@mirweb.it',
             subject: 'Hey MIR, you have a deletion request',
             html: `<p>${body.user} would like to remove
             <em>${body.instrument}</em>

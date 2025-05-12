@@ -3,13 +3,14 @@
   const username = ref('');
   const password = ref('');
   const email = ref('');
+  const closedBetaID = ref('');
   const privacy = ref(false);
   const disableButton = ref(false)
   const {errorMessage} = storeToRefs(userStore);
 
-  async function signup(username:string, password:string, email:string, privacy:boolean) {
+  async function signup(username:string, password:string, email:string, privacy:boolean, closedBetaID: string) {
     disableButton.value = true;
-    await userStore.signup(username, password, email, privacy)
+    await userStore.signup(username, password, email, privacy, closedBetaID)
     disableButton.value = false;
   }
 </script>
@@ -19,7 +20,7 @@
   <div class="w-[50%] text-center">
     <H2 title-italic="Sign" title-reg="up" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
   </div>
-  <form class="w-[50%]" @submit.prevent="signup(username, password, email, privacy)">
+  <form class="w-[50%]" @submit.prevent="signup(username, password, email, privacy, closedBetaID)">
     <div class="flex flex-col gap-4">
       <div class="flex flex-col">
         <label for="username" class="text-slate-950 font-light pl-1">Username</label>
@@ -32,6 +33,10 @@
       <div class="flex flex-col">
         <label for="password" class="text-slate-950 font-light pl-1">Password</label>
         <input @input="userStore.clearError" type="password" id="password" class="p-2 rounded bg-white" v-model="password"/>
+      </div>
+      <div class="flex flex-col">
+        <label for="closedBetaID" class="text-slate-950 font-light pl-1">Closed Beta ID</label>
+        <input @input="userStore.clearError" type="text" id="closedBetaID" class="p-2 rounded bg-white" v-model="closedBetaID"/>
       </div>
       <div class="flex flex-col mt-4 px-2">
         <label class="text-sm flex align-center gap-2">

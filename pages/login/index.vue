@@ -4,13 +4,14 @@
   const userStore = useUserStore();
   const username = ref('');
   const password = ref('');
+  const closedBetaID = ref('');
   const {errorMessage} = storeToRefs(userStore);
 
   const disableButton = ref(false)
 
-  async function login(username:string, password:string) {
+  async function login(username:string, password:string, closedBetaID:string) {
     disableButton.value = true;
-    await userStore.login(username, password);
+    await userStore.login(username, password, closedBetaID);
     disableButton.value = false;
   }
 
@@ -21,7 +22,7 @@
     <div>
       <H2 title-italic="Login" title-reg="" class="pt-8 pb-12" color-italic="slate-950" color-reg="slate-950"/>
     </div>
-    <form class=" w-[80%] min-[500px]:w-[40%] flex flex-col justify-center align-center mb-4" @submit.prevent="login(username, password)">
+    <form class=" w-[80%] min-[500px]:w-[40%] flex flex-col justify-center align-center mb-4" @submit.prevent="login(username, password, closedBetaID)">
       <div class="flex flex-col gap-4 w-full">
         <div class="flex flex-col">
           <label for="username" class="text-slate-950 font-light pl-1">Username</label>
@@ -30,6 +31,10 @@
         <div class="flex flex-col">
           <label for="password" class="text-slate-950 font-light pl-1">Password</label>
           <input @input="userStore.clearError" type="password" id="password" class="p-2 rounded bg-white" placeholder="Password" v-model="password"/>
+        </div>
+        <div class="flex flex-col">
+          <label for="closedBetaID" class="text-slate-950 font-light pl-1">Closed Beta ID</label>
+          <input @input="userStore.clearError" type="text" id="closedBetaID" class="p-2 rounded bg-white" placeholder="Closed Beta ID" v-model="closedBetaID"/>
         </div>
       </div>
       <div class="py-8 w-full text-end">

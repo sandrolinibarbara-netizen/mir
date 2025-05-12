@@ -114,89 +114,135 @@ export const useUserStore = defineStore('userStore', {
     }),
 
     actions: {
-        async login(username:string, password:string) {
-            Parse.enableEncryptedUser();
-            Parse.secret = 'QUASO';
+        async login(username:string, password:string, closedBetaID:string) {
 
             try {
-                await Parse.User.logIn(username, password);
-                const user = Parse.User.current();
-                const token = user.getSessionToken();
-
-                const roleQuery = new Parse.Query(Parse.Role);
-                roleQuery.equalTo('users', user);
-                const userRole = await roleQuery.find({sessionToken: token});
-                let role;
-                if(userRole.length > 0) {
-                    role = userRole[0].get('name')
-                } else {
-                    role = undefined;
-                }
-
-                const Sub = Parse.Object.extend('Subscription');
-                const querySub = new Parse.Query(Sub)
-                querySub.include("user");
-                querySub.include("userStatus");
-                querySub.equalTo('user', {className: "_User", objectId: user.id, __type: "Pointer"})
-                const sub = await querySub.find();
-                if(sub.length > 0) {
-                    const stripeId = sub[0].attributes.user.get('stripeID');
-                    const {subscriptions} = await $fetch('/api/subscription/getAllSubs', {
-                        method: 'POST',
-                        body: {customerId: stripeId}
-                    });
-                    if(subscriptions.data.length > 0 && subscriptions.data[0].status !== 'active') {
-                        sub[0].set("isActive", false);
-                        sub[0].set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
-                        await sub[0].save(null, {sessionToken: this.currentUser.token});
+                const match = await $fetch('/api/closedBetaIds', {
+                    method: 'POST',
+                    body: {
+                        closedBetaID
                     }
-                    this.currentUser.sub = {isActive: sub[0].get("isActive"), stripeSubID: sub[0].get('stripeSubID')};
-                    this.currentUser.stripeID = stripeId;
-                }
-                this.currentUser.id = user.id;
-                this.currentUser.token = token;
-                this.currentUser.role = role;
-                this.currentUser.createdAt = user.get('createdAt');
-                console.log(this.currentUser)
-                if(user.get('name') !== undefined) {
-                    this.fullName = user.get('name') + " " + user.get('lastname');
+                });
+
+                if(match) {
+
+                    Parse.enableEncryptedUser();
+                    Parse.secret = 'QUASO';
+                    await Parse.User.logIn(username, password);
+                    const user = Parse.User.current();
+                    const token = user.getSessionToken();
+
+                    const roleQuery = new Parse.Query(Parse.Role);
+                    roleQuery.equalTo('users', user);
+                    const userRole = await roleQuery.find({sessionToken: token});
+                    let role;
+                    if(userRole.length > 0) {
+                        role = userRole[0].get('name')
+                    } else {
+                        role = undefined;
+                    }
+
+                    const Sub = Parse.Object.extend('Subscription');
+                    const querySub = new Parse.Query(Sub)
+                    querySub.include("user");
+                    querySub.include("userStatus");
+                    querySub.equalTo('user', {className: "_User", objectId: user.id, __type: "Pointer"})
+                    const sub = await querySub.find();
+                    if(sub.length > 0) {
+                        const stripeId = sub[0].attributes.user.get('stripeID');
+                        const {subscriptions} = await $fetch('/api/subscription/getAllSubs', {
+                            method: 'POST',
+                            body: {customerId: stripeId}
+                        });
+                        if(subscriptions.data.length > 0 && subscriptions.data[0].status !== 'active') {
+                            sub[0].set("isActive", false);
+                            sub[0].set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
+                            await sub[0].save(null, {sessionToken: this.currentUser.token});
+                        }
+                        this.currentUser.sub = {isActive: sub[0].get("isActive"), stripeSubID: sub[0].get('stripeSubID')};
+                        this.currentUser.stripeID = stripeId;
+                    }
+                    this.currentUser.id = user.id;
+                    this.currentUser.token = token;
+                    this.currentUser.role = role;
+                    this.currentUser.createdAt = user.get('createdAt');
+                    console.log(this.currentUser)
+                    if(user.get('name') !== undefined) {
+                        this.fullName = user.get('name') + " " + user.get('lastname');
+                    } else {
+                        this.fullName = user.get('username');
+                    }
+                    this.isLogged = true;
+                    await navigateTo('/login/success');
+                    console.log(this.currentUser);
                 } else {
-                    this.fullName = user.get('username')
+                    this.errorMessage = 'Invalid Closed Beta ID'
                 }
-                this.isLogged = true;
-                await navigateTo('/login/success')
-                console.log(this.currentUser)
             } catch(error) {
                 this.errorMessage = error.message;
             }
         },
-        async signup(username:string, password:string, email:string, privacy:boolean ) {
-            console.log(username)
-            if(privacy) {
-                Parse.enableEncryptedUser();
-                Parse.secret = 'QUASO';
+        async signup(username:string, password:string, email:string, privacy:boolean, closedBetaID:string ) {
 
-                const user = new Parse.User();
-                user.set("username", username);
-                user.set("password", password);
-                user.set("email", email);
+            if(privacy && username && password && email && closedBetaID) {
                 try {
-                    await user.signUp();
-                    console.log(user)
-                    const loggedUser = Parse.User.current();
-                    const token = loggedUser.getSessionToken();
-                    this.currentUser.id = loggedUser.id;
-                    this.currentUser.token = token;
-                    this.currentUser.createdAt = new Date(Date.now());
-                    this.fullName = username;
-                    this.isLogged = true;
-                    await navigateTo('/signup/success')
+                    const match = await $fetch('/api/closedBetaIds', {
+                        method: 'POST',
+                        body: {
+                            closedBetaID
+                        }
+                    });
+
+                    if(match) {
+                        Parse.enableEncryptedUser();
+                        Parse.secret = 'QUASO';
+
+                        const user = new Parse.User();
+                        user.set("username", username);
+                        user.set("password", password);
+                        user.set("email", email);
+                        await user.signUp();
+                        console.log(user);
+                        const loggedUser = Parse.User.current();
+                        const token = loggedUser.getSessionToken();
+                        this.currentUser.id = loggedUser.id;
+                        this.currentUser.token = token;
+                        this.currentUser.createdAt = new Date(Date.now());
+                        this.fullName = username;
+                        this.isLogged = true;
+                        await navigateTo('/signup/success');
+                    } else {
+                        this.errorMessage = 'Invalid Closed Beta ID'
+                    }
 
                 } catch (error) {
                     this.errorMessage = error.message;
                 }
             } else {
-                this.errorMessage = "Privacy policy has to be accepted before proceeding."
+                if(!username || !password || !email || !closedBetaID) {
+                    const missingInputs = []
+                    this.errorMessage = "In order to proceed, you must provide ";
+                    if(!username) missingInputs.push('a username');
+                    if(!password) missingInputs.push('a password');
+                    if(!email) missingInputs.push('an email');
+                    if(!closedBetaID) missingInputs.push('a closed beta id');
+                    if(missingInputs.length === 1) {
+                        this.errorMessage += missingInputs[0] + '.';
+                    } else {
+                        const s = missingInputs.join(',-').split('-');
+                        s[s.length - 2] = s[s.length - 2].slice(0, -1);
+                        s.splice(-1, 0, 'and');
+                        this.errorMessage += s.join(' ') + '.';
+                    }
+
+                }
+                if(!privacy) {
+                    if(this.errorMessage === '') {
+                        this.errorMessage = "Privacy policy has to be accepted before proceeding";
+                    } else {
+                        this.errorMessage += " Also, privacy policy has to be accepted before proceeding";
+                    }
+                }
             }
         },
         async resetPassword(email:string) {

@@ -246,7 +246,7 @@ importers:
         version: 7.18.0(eslint@8.57.0)(typescript@5.5.4)
       '@videojs-player/vue':
         specifier: 1.0.0
-        version: 1.0.0(@types/video.js@7.3.58)(video.js@8.6.0)(vue@3.3.13(typescript@5.5.4))
+        version: 1.0.0(@types/video.js@7.3.58)(video.js@7.9.7)(vue@3.3.13(typescript@5.5.4))
       '@vueuse/nuxt':
         specifier: 10.11.0
         version: 10.11.0(magicast@0.3.5)(nuxt@3.12.4(@parcel/watcher@2.5.0)(@types/node@22.0.0)(eslint@8.57.0)(idb-keyval@6.2.1)(ioredis@5.4.1)(magicast@0.3.5)(optionator@0.9.4)(rollup@4.28.1)(sass@1.76.0)(stylelint@16.8.0(typescript@5.5.4))(terser@5.37.0)(typescript@5.5.4)(vite@5.3.5(@types/node@22.0.0)(sass@1.76.0)(terser@5.37.0)))(rollup@4.28.1)(vue@3.3.13(typescript@5.5.4))
@@ -320,8 +320,8 @@ importers:
         specifier: 5.5.4
         version: 5.5.4
       video.js:
-        specifier: 8.6.0
-        version: 8.6.0
+        specifier: 7.9.7
+        version: 7.9.7
       vite:
         specifier: 5.3.5
         version: 5.3.5(@types/node@22.0.0)(sass@1.76.0)(terser@5.37.0)
@@ -2324,26 +2324,15 @@ packages:
       video.js: 7.x
       vue: 3.3.13
 
-  '@videojs/http-streaming@3.6.0':
-    resolution: {integrity: sha512-dK98DFM7D3j8BIGVk6Htaw5A32ciPLDiKyMlcQaxVbxDzH7DtLpkldIRlf92No8lbh0u6VS0EF9q2vv0nDwkOg==}
-    engines: {node: '>=8', npm: '>=5'}
-    peerDependencies:
-      video.js: ^7 || ^8
+  '@videojs/http-streaming@1.13.4':
+    resolution: {integrity: sha512-I/hWi0uiA8aRwB4tfK44FRaWEoOU3uyvjUJW4cNST3TsweuovGGoud7K09WUrlbN4U0EjQvDqNwwXNggNs3niw==}
 
-  '@videojs/vhs-utils@3.0.5':
-    resolution: {integrity: sha512-PKVgdo8/GReqdx512F+ombhS+Bzogiofy1LgAj4tN8PfdBx3HSS7V5WfJotKTqtOWGwVfSWsrYN/t09/DSryrw==}
+  '@videojs/vhs-utils@1.3.0':
+    resolution: {integrity: sha512-oiqXDtHQqDPun7JseWkirUHGrgdYdeF12goUut5z7vwAj4DmUufEPFJ4xK5hYGXGFDyDhk2rSFOR122Ze6qXyQ==}
     engines: {node: '>=8', npm: '>=5'}
 
-  '@videojs/vhs-utils@4.0.0':
-    resolution: {integrity: sha512-xJp7Yd4jMLwje2vHCUmi8MOUU76nxiwII3z4Eg3Ucb+6rrkFVGosrXlMgGnaLjq724j3wzNElRZ71D/CKrTtxg==}
-    engines: {node: '>=8', npm: '>=5'}
-
-  '@videojs/vhs-utils@4.1.1':
-    resolution: {integrity: sha512-5iLX6sR2ownbv4Mtejw6Ax+naosGvoT9kY+gcuHzANyUZZ+4NpeNdKMUhb6ag0acYej1Y7cmr/F2+4PrggMiVA==}
-    engines: {node: '>=8', npm: '>=5'}
-
-  '@videojs/xhr@2.6.0':
-    resolution: {integrity: sha512-7J361GiN1tXpm+gd0xz2QWr3xNWBE+rytvo8J3KuggFaLg+U37gZQ2BuPLcnkfGffy2e+ozY70RHC8jt7zjA6Q==}
+  '@videojs/xhr@2.5.1':
+    resolution: {integrity: sha512-wV9nGESHseSK+S9ePEru2+OJZ1jq/ZbbzniGQ4weAmTIepuBMSYPx5zrxxQA0E786T5ykpO8ts+LayV+3/oI2w==}
 
   '@vitejs/plugin-vue-jsx@4.1.1':
     resolution: {integrity: sha512-uMJqv/7u1zz/9NbWAD3XdjaY20tKTf17XVfQ9zq4wY1BjsB/PjpJPMe2xiG39QpP4ZdhYNhm4Hvo66uJrykNLA==}
@@ -2477,10 +2466,6 @@ packages:
   '@vueuse/shared@10.11.0':
     resolution: {integrity: sha512-fyNoIXEq3PfX1L3NkNhtVQUSRtqYwJtJg+Bp9rIzculIZWHTkKSysujrOk2J+NrRulLTQH9+3gGSfYLWSEWU1A==}
 
-  '@xmldom/xmldom@0.8.10':
-    resolution: {integrity: sha512-2WALfTl4xo2SkGCYRt6rDTFfk9R1czmBvUQy12gK2KuRKIpWEhcbbzy8EZXtz/jkRqHX8bFEc6FC1HjX4TUWYw==}
-    engines: {node: '>=10.0.0'}
-
   '@yr/monotone-cubic-spline@1.0.3':
     resolution: {integrity: sha512-FQXkOta0XBSUPHndIKON2Y9JeQz5ZeMqLYZVVK93FliNBFm7LNMIZmY6FrMEB9XPcDbE2bekMbZD6kzDkxwYjA==}
 
@@ -2516,11 +2501,8 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
-  aes-decrypter@4.0.1:
-    resolution: {integrity: sha512-H1nh/P9VZXUf17AA5NQfJML88CFjVBDuGkp5zDHa7oEhYN9TTpNLJknRY1ie0iSKWlDf6JRnJKaZVDSQdPy6Cg==}
-
-  aes-decrypter@4.0.2:
-    resolution: {integrity: sha512-lc+/9s6iJvuaRe5qDlMTpCFjnwpkeOXp8qP3oiZ5jsj1MRg+SBVUmmICrhxHvc8OELSmc+fEyyxAuppY6hrWzw==}
+  aes-decrypter@3.0.2:
+    resolution: {integrity: sha512-SBAfPQpGTbHbAR6qSybPjMio+MYuZwdD/a/ltOq6hj53vK94dphAm88rR3FNaZyEa/x3SobYmdT5f46qUwroLQ==}
 
   agent-base@7.1.3:
     resolution: {integrity: sha512-jRR5wdylq8CkOe6hei19GGZnxM6rBGwFl3Bg0YItGDimvjGtAvdZk4Pu6Cl4u4Igsws4a1fd1Vq3ezrhn4KmFw==}
@@ -3920,6 +3902,9 @@ packages:
     resolution: {integrity: sha512-awConJSVCHVGND6x3tmMaKcQvwXLhjdkmomy2W+Goaui8YPgYgXJZewhg3fWC+DlfqqQuWg8AwqjGTD2nAPVWg==}
     engines: {node: '>=6'}
 
+  global@4.3.2:
+    resolution: {integrity: sha512-/4AybdwIDU4HkCUbJkZdWpe4P6vuw/CUtu+0I1YlLIPe7OlUO7KNJ+q/rO70CW2/NW6Jc6I62++Hzsf5Alu6rQ==}
+
   global@4.4.0:
     resolution: {integrity: sha512-wv/LAoHdRE3BeTGz53FAamhGlPLhlssK45usmGFThIi4XqnBmjKQ16u+RNbP7WvigRZDxUsM0J3gcQ5yicaL0w==}
 
@@ -4592,11 +4577,8 @@ packages:
     resolution: {integrity: sha512-Jo6dJ04CmSjuznwJSS3pUeWmd/H0ffTlkXXgwZi+eq1UCmqQwCh+eLsYOYCwY991i2Fah4h1BEMCx4qThGbsiA==}
     engines: {node: '>=10'}
 
-  m3u8-parser@6.2.0:
-    resolution: {integrity: sha512-qlC00JTxYOxawcqg+RB8jbyNwL3foY/nCY61kyWP+RCuJE9APLeqB/nSlTjb4Mg0yRmyERgjswpdQxMvkeoDrg==}
-
-  m3u8-parser@7.2.0:
-    resolution: {integrity: sha512-CRatFqpjVtMiMaKXxNvuI3I++vUumIXVVT/JpCpdU/FynV/ceVw1qpPyyBNindL+JlPMSesx+WX1QJaZEJSaMQ==}
+  m3u8-parser@4.4.0:
+    resolution: {integrity: sha512-iH2AygTFILtato+XAgnoPYzLHM4R3DjATj7Ozbk7EHdB2XoLF2oyOUguM7Kc4UVHbQHHL/QPaw98r7PbWzG0gg==}
 
   magic-string-ast@0.6.3:
     resolution: {integrity: sha512-C9sgUzVZtUtzCBoMdYtwrIRQ4IucGRFGgdhkjL7PXsVfPYmTuWtewqzk7dlipaCMWH/gOYehW9rgMoa4Oebtpw==}
@@ -4768,9 +4750,8 @@ packages:
   mlly@1.7.3:
     resolution: {integrity: sha512-xUsx5n/mN0uQf4V548PKQ+YShA4/IW0KI1dZhrNrPCLG+xizETbHTkOa1f8/xut9JRPp8kQuMnz0oqwkTiLo/A==}
 
-  mpd-parser@1.3.1:
-    resolution: {integrity: sha512-1FuyEWI5k2HcmhS1HkKnUAQV7yFPfXPht2DnRRGtoiiAAW+ESTbtEXIDpRkwdU+XyrQuwrIym7UkoPKsZ0SyFw==}
-    hasBin: true
+  mpd-parser@0.10.0:
+    resolution: {integrity: sha512-eIqkH/2osPr7tIIjhRmDWqm2wdJ7Q8oPfWvdjealzsLV2D2oNe0a0ae2gyYYs1sw5e5hdssDA2V6Sz8MW+Uvvw==}
 
   mri@1.2.0:
     resolution: {integrity: sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA==}
@@ -4789,15 +4770,8 @@ packages:
   murmurhash-js@1.0.0:
     resolution: {integrity: sha512-TvmkNhkv8yct0SVBSy+o8wYzXjE4Zz3PCesbfs8HiCXXdcTuocApFv11UWlNFWKYsP2okqrhb7JNlSm9InBhIw==}
 
-  mux.js@6.3.0:
-    resolution: {integrity: sha512-/QTkbSAP2+w1nxV+qTcumSDN5PA98P0tjrADijIzQHe85oBK3Akhy9AHlH0ne/GombLMz1rLyvVsmrgRxoPDrQ==}
-    engines: {node: '>=8', npm: '>=5'}
-    hasBin: true
-
-  mux.js@7.0.0:
-    resolution: {integrity: sha512-DeZmr+3NDrO02k4SREtl4VB5GyGPCz2fzMjDxBIlamkxffSTLge97rtNMoonnmFHTp96QggDucUtKv3fmyObrA==}
-    engines: {node: '>=8', npm: '>=5'}
-    hasBin: true
+  mux.js@5.6.1:
+    resolution: {integrity: sha512-iIE3EJURbrPZ9Y4i9ADKTIvxGUcAEBOFhwWUOZGCiKlpXDZrqDgcJLDrOa0PenLhw6WYkOyl18kHFEvwm9JSpg==}
 
   mz@2.7.0:
     resolution: {integrity: sha512-z81GNO7nnYMEhrGh9LeymoE4+Yr0Wn5McHIZMK5cfQCl+NDX08sCZgUc9/6MHni9IWuFLm1Z3HTCXu2z9fN62Q==}
@@ -5515,6 +5489,10 @@ packages:
 
   process@0.11.10:
     resolution: {integrity: sha512-cdGef/drWFoydD1JsMzuFf8100nZl+GT+yacc2bEced5f9Rjk4z+WtFUTBu9PhOi9j/jfmBPu0mMEY4wIdAF8A==}
+    engines: {node: '>= 0.6.0'}
+
+  process@0.5.2:
+    resolution: {integrity: sha512-oNpcutj+nYX2FjdEW7PGltWhXulAnFlM0My/k48L90hARCOJtvBbQXc/6itV2jDvU5xAAtonP+r6wmQgCcbAUA==}
     engines: {node: '>= 0.6.0'}
 
   prompts@2.4.2:
@@ -6562,17 +6540,11 @@ packages:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
     engines: {node: '>= 0.8'}
 
-  video.js@8.6.0:
-    resolution: {integrity: sha512-uoX0Me0UyJuW3cB8IT0VLpEim5HwUutrXTxuQqYxPeahVr5EfFOP2IjUAlnvACpb6eA/pbmO6d4TpZXuXD+blQ==}
+  video.js@7.9.7:
+    resolution: {integrity: sha512-vbeWndPCNuTdxcN3AeihuJiP0IvKijwBC62brn3Kt6zsKT0fT485E39lV158EHF5BA/aTmL4gTWo+vQbN4XcRg==}
 
-  videojs-contrib-quality-levels@4.0.0:
-    resolution: {integrity: sha512-u5rmd8BjLwANp7XwuQ0Q/me34bMe6zg9PQdHfTS7aXgiVRbNTb4djcmfG7aeSrkpZjg+XCLezFNenlJaCjBHKw==}
-    engines: {node: '>=14', npm: '>=6'}
-    peerDependencies:
-      video.js: ^8
-
-  videojs-font@4.1.0:
-    resolution: {integrity: sha512-X1LuPfLZPisPLrANIAKCknZbZu5obVM/ylfd1CN+SsCmPZQ3UMDPcvLTpPBJxcBuTpHQq2MO1QCFt7p8spnZ/w==}
+  videojs-font@3.2.0:
+    resolution: {integrity: sha512-g8vHMKK2/JGorSfqAZQUmYYNnXmfec4MLhwtEFS+mMs2IDY398GLysy6BH6K+aS1KMNu/xWZ8Sue/X/mdQPliA==}
 
   videojs-vtt.js@0.15.5:
     resolution: {integrity: sha512-yZbBxvA7QMYn15Lr/ZfhhLPrNpI/RmCSCqgIff57GC2gIrV5YfyzLfLyZMj0NnZSAz8syB4N0nHXpZg9MyrMOQ==}
@@ -6898,6 +6870,11 @@ packages:
   xml-name-validator@4.0.0:
     resolution: {integrity: sha512-ICP2e+jsHvAj2E2lIHxa5tjXRlKDJo4IdvPvCXbXQGdzSfmSpNVyIKMvoZHjDY9DP0zV17iI85o90vRFXNccRw==}
     engines: {node: '>=12'}
+
+  xmldom@0.1.31:
+    resolution: {integrity: sha512-yS2uJflVQs6n+CyjHoaBmVSqIDevTAWrzMmjG1Gc7h1qQ7uVozNhEPJAwZXWyGQ/Gafo3fCwrcaokezLPupVyQ==}
+    engines: {node: '>=0.1'}
+    deprecated: Deprecated due to CVE-2021-21366 resolved in 0.5.0
 
   xmlhttprequest@1.8.0:
     resolution: {integrity: sha512-58Im/U0mlVBLM38NdZjHyhuMtCqa61469k2YP/AaPbvCoV9aQGUpbJBj1QRm2ytRiVQBD/fsw7L2bJGDVQswBA==}
@@ -9249,41 +9226,29 @@ snapshots:
       - rollup
       - supports-color
 
-  '@videojs-player/vue@1.0.0(@types/video.js@7.3.58)(video.js@8.6.0)(vue@3.3.13(typescript@5.5.4))':
+  '@videojs-player/vue@1.0.0(@types/video.js@7.3.58)(video.js@7.9.7)(vue@3.3.13(typescript@5.5.4))':
     dependencies:
       '@types/video.js': 7.3.58
-      video.js: 8.6.0
+      video.js: 7.9.7
       vue: 3.3.13(typescript@5.5.4)
 
-  '@videojs/http-streaming@3.6.0(video.js@8.6.0)':
+  '@videojs/http-streaming@1.13.4':
     dependencies:
-      '@babel/runtime': 7.26.0
-      '@videojs/vhs-utils': 4.0.0
-      aes-decrypter: 4.0.1
+      aes-decrypter: 3.0.2
       global: 4.4.0
-      m3u8-parser: 7.2.0
-      mpd-parser: 1.3.1
-      mux.js: 7.0.0
-      video.js: 8.6.0
+      m3u8-parser: 4.4.0
+      mpd-parser: 0.10.0
+      mux.js: 5.6.1
+      url-toolkit: 2.2.5
+      video.js: 7.9.7
 
-  '@videojs/vhs-utils@3.0.5':
+  '@videojs/vhs-utils@1.3.0':
     dependencies:
       '@babel/runtime': 7.26.0
       global: 4.4.0
       url-toolkit: 2.2.5
 
-  '@videojs/vhs-utils@4.0.0':
-    dependencies:
-      '@babel/runtime': 7.26.0
-      global: 4.4.0
-      url-toolkit: 2.2.5
-
-  '@videojs/vhs-utils@4.1.1':
-    dependencies:
-      '@babel/runtime': 7.26.0
-      global: 4.4.0
-
-  '@videojs/xhr@2.6.0':
+  '@videojs/xhr@2.5.1':
     dependencies:
       '@babel/runtime': 7.26.0
       global: 4.4.0
@@ -9529,8 +9494,6 @@ snapshots:
       - '@vue/composition-api'
       - vue
 
-  '@xmldom/xmldom@0.8.10': {}
-
   '@yr/monotone-cubic-spline@1.0.3': {}
 
   abbrev@2.0.0: {}
@@ -9556,17 +9519,10 @@ snapshots:
 
   acorn@8.14.0: {}
 
-  aes-decrypter@4.0.1:
+  aes-decrypter@3.0.2:
     dependencies:
       '@babel/runtime': 7.26.0
-      '@videojs/vhs-utils': 3.0.5
-      global: 4.4.0
-      pkcs7: 1.0.4
-
-  aes-decrypter@4.0.2:
-    dependencies:
-      '@babel/runtime': 7.26.0
-      '@videojs/vhs-utils': 4.1.1
+      '@videojs/vhs-utils': 1.3.0
       global: 4.4.0
       pkcs7: 1.0.4
 
@@ -11284,6 +11240,11 @@ snapshots:
       kind-of: 6.0.3
       which: 1.3.1
 
+  global@4.3.2:
+    dependencies:
+      min-document: 2.19.0
+      process: 0.5.2
+
   global@4.4.0:
     dependencies:
       min-document: 2.19.0
@@ -12002,16 +11963,8 @@ snapshots:
     dependencies:
       yallist: 4.0.0
 
-  m3u8-parser@6.2.0:
+  m3u8-parser@4.4.0:
     dependencies:
-      '@babel/runtime': 7.26.0
-      '@videojs/vhs-utils': 3.0.5
-      global: 4.4.0
-
-  m3u8-parser@7.2.0:
-    dependencies:
-      '@babel/runtime': 7.26.0
-      '@videojs/vhs-utils': 4.1.1
       global: 4.4.0
 
   magic-string-ast@0.6.3:
@@ -12196,12 +12149,12 @@ snapshots:
       pkg-types: 1.2.1
       ufo: 1.5.4
 
-  mpd-parser@1.3.1:
+  mpd-parser@0.10.0:
     dependencies:
       '@babel/runtime': 7.26.0
-      '@videojs/vhs-utils': 4.0.0
-      '@xmldom/xmldom': 0.8.10
+      '@videojs/vhs-utils': 1.3.0
       global: 4.4.0
+      xmldom: 0.1.31
 
   mri@1.2.0: {}
 
@@ -12213,15 +12166,7 @@ snapshots:
 
   murmurhash-js@1.0.0: {}
 
-  mux.js@6.3.0:
-    dependencies:
-      '@babel/runtime': 7.26.0
-      global: 4.4.0
-
-  mux.js@7.0.0:
-    dependencies:
-      '@babel/runtime': 7.26.0
-      global: 4.4.0
+  mux.js@5.6.1: {}
 
   mz@2.7.0:
     dependencies:
@@ -13108,6 +13053,8 @@ snapshots:
   process-nextick-args@2.0.1: {}
 
   process@0.11.10: {}
+
+  process@0.5.2: {}
 
   prompts@2.4.2:
     dependencies:
@@ -14347,29 +14294,18 @@ snapshots:
 
   vary@1.1.2: {}
 
-  video.js@8.6.0:
+  video.js@7.9.7:
     dependencies:
       '@babel/runtime': 7.26.0
-      '@videojs/http-streaming': 3.6.0(video.js@8.6.0)
-      '@videojs/vhs-utils': 4.0.0
-      '@videojs/xhr': 2.6.0
-      aes-decrypter: 4.0.2
-      global: 4.4.0
+      '@videojs/http-streaming': 1.13.4
+      '@videojs/xhr': 2.5.1
+      global: 4.3.2
       keycode: 2.2.0
-      m3u8-parser: 6.2.0
-      mpd-parser: 1.3.1
-      mux.js: 6.3.0
       safe-json-parse: 4.0.0
-      videojs-contrib-quality-levels: 4.0.0(video.js@8.6.0)
-      videojs-font: 4.1.0
+      videojs-font: 3.2.0
       videojs-vtt.js: 0.15.5
 
-  videojs-contrib-quality-levels@4.0.0(video.js@8.6.0):
-    dependencies:
-      global: 4.4.0
-      video.js: 8.6.0
-
-  videojs-font@4.1.0: {}
+  videojs-font@3.2.0: {}
 
   videojs-vtt.js@0.15.5:
     dependencies:
@@ -14692,6 +14628,8 @@ snapshots:
   ws@8.18.0: {}
 
   xml-name-validator@4.0.0: {}
+
+  xmldom@0.1.31: {}
 
   xmlhttprequest@1.8.0: {}
 

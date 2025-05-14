@@ -62,6 +62,7 @@ async function handleSubmit() {
         elements,
         clientSecret,
         confirmParams: {
+          // return_url: "https://mirweb.it/subscription/success"
           // return_url: "http://localhost:3000/subscription/success"
           return_url: "https://mir-test.netlify.app/subscription/success"
         }

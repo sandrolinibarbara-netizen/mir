@@ -193,7 +193,7 @@ function downloadPic(picName:string, url:string) {
               </span>
               <img  class="h-[200px] w-[200px] object-cover rounded" :src="pic.file.url" alt="instrument-pic"/>
             </div>
-            <p class="w-[200px]">{{pic.name}}</p>
+            <p class="max-w-[200px] break-all">{{pic.name}}</p>
           </div>
           <p v-else>No images were provided</p>
         </div>

@@ -30,10 +30,12 @@ function deleteAccount() {
         <tr class="w-full" style="border-bottom: #020617 solid 1px">
           <td class="py-4 w-[25%]">Username</td>
           <td class="w-[45%]">{{userData.username}}</td>
+          <td class="w-[30%]"></td>
         </tr>
         <tr style="border-bottom: #020617 solid 1px">
           <td class="py-4">Email</td>
           <td>{{userData.email}}</td>
+          <td></td>
         </tr>
         <tr style="border-bottom: #020617 solid 1px">
           <td class="py-4">Password</td>

@@ -166,10 +166,6 @@ function prevPage() {
   <section class="bg-web-back pb-16 pt-20">
     <div class="w-[80vw] m-auto justify-center">
       <H2 title-italic="Subscription" title-reg="Plans" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
-      <p class="text-slate-950 w-full text-0.5xl font-light">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce a consequat sapien, at sodales augue. Nullam pellentesque non elit quis lobortis.
-        Praesent rhoncus metus porta sagittis lacinia. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-      </p>
       <div class="flex w-full justify-center gap-4 pt-16 flex-wrap">
         <SubPlan name="Visitor" :price=20 :checked=2 :month="true"/>
         <SubPlan name="Instrument Maker" :price=120 :checked=4 />

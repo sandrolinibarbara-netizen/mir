@@ -21,6 +21,11 @@ const instrument = computed(() => {
   }
   return null;
 })
+
+if(!instrument.value) {
+  await navigateTo('/')
+}
+
 const links = ref([]);
 const pics = ref([]);
 const audios = ref([]);
@@ -69,7 +74,7 @@ onMounted(() => {
   <Slideshow :data=pics type='instrument' ref="slideshow"/>
   <section>
     <div v-if="instrument === null" class="text-9xl h-screen text-slate-950 flex align-center justify-center pt-32 font-regular">No instrument was found.</div>
-    <div v-else class="w-[85vw] m-auto pt-16 pb-16">
+     <div v-else class="w-[85vw] m-auto pt-16 pb-16">
       <div class="w-full mt-8 relative z-50">
         <BackButton content="Back" :back="true"/>
       </div>

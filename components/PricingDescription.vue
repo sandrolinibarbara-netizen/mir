@@ -13,52 +13,31 @@ type Pricing = {
     <div class="min-[1084px]:w-2/3 w-full pt-4">
       <div v-if="type === 'visitor'">
         <p>
-          For those exclusively interested in the consultation, simply log in from the register
-          button and proceed to payment, in the form and manner
-          provided for and can be carried out either as an individual or as a legal person.
-          Once the payment is made, the visitor will be enabled by MIR. Access to the
-          consultation will automatically cease when the 30th day expires.
-          By registering, the visitor will be able to take advantage of the services offered by
-          MIR with particularly favorable rates such as:
+          If you are only interested in the consultation, simply log in via the <strong>REGISTER</strong> button and proceed to payment in the manner provided. This can be done either as an individual or as a legal entity. Once payment has been made, access to the consultation will be enabled by MIR. Access to the consultation will automatically expire after 30 days. By registering, visitors will be able to take advantage of MIR's services at particularly favourable rates, such as:
           </p>
         <ul class="list-disc margin-left">
-          <li>Cataloguing services for private and public collections for which we can
-            provide appraisals, estimates, photographs of instruments of all kinds;</li>
+          <li>Catalogue services for private and public collections, for which we can provide appraisals, estimates and photographs of instruments of all kinds;</li>
           <li>Consultations regarding the protection and maintenance of instruments;</li>
           <li>Insurance consulting.</li>
         </ul>
       </div>
       <div v-else-if="type === 'instrument maker'">
         <p>
-          Registration on the Portal of an instrument Maker can be done either as an
-          individual or as a legal entity.
-          Clicking on the <strong>SIGN UP</strong> button will activate the registration process, which will
-          end with the subscription confirmation provided by MIR. The subscription will be
-          <span class="underline">for one year</span> and will be renewable upon request.
-          By registering, the Builder will be able to take advantage of the services offered by
-          MIR with particularly favorable rates such as:
+          Registration on the Portal can be done either as an individual or as a legal entity. Clicking on the <strong>SIGN UP</strong> button will activate the registration process, which will end with subscription confirmation from MIR. The subscription lasts <span class="underline">for one year</span> and can be renewed upon request. Upon registration, the builder will be able to take advantage of MIR's services at particularly favourable rates, such as:
         </p>
         <ul class="list-disc margin-left">
-          <li>Cataloguing services for private and public collections for which we can
-            provide appraisals, estimates, photographs of instruments of all kinds;</li>
+          <li>Catalogue services for private and public collections, for which we can provide appraisals, estimates and photographs of instruments of all kinds;</li>
           <li>Consultations regarding the protection and maintenance of instruments;</li>
           <li>Insurance consulting.</li>
         </ul>
       </div>
       <div v-else-if="type === 'collector'">
         <p>
-          The registration on the Portal of a collector, activated by clicking on the <strong>SIGN UP</strong>
-        button, can be done either as an individual or as a legal entity, <span class="underline">either by private or
-          public collectors</span>. In the case of a public collector, a responsible person must be
-        indicated.
-          The subscription will be <span class="underline">for one year, for an unlimited number of instruments</span>, and
-        will be renewable upon request.
-        By registering, the Builder will be able to take advantage of the services offered by
-        MIR with particularly favorable rates such as:
+          Registration on the Portal can be done either as an individual or as a legal entity, <span class="underline">by either private or public collectors</span>
+          , by clicking on the <strong>SIGN UP</strong> button. In the case of a public collector, a responsible person must be specified. The subscription is valid <span class="underline">for one year</span> and covers an unlimited number of instruments. It can be renewed upon request. Upon registration, the builder will be able to take advantage of MIR's services at particularly favourable rates, such as:
         </p>
         <ul class="list-disc margin-left">
-        <li>Cataloguing services for private and public collections for which we can
-          provide appraisals, estimates, photographs of instruments of all kinds;</li>
+        <li>Catalogue services for private and public collections, for which we can provide appraisals, estimates and photographs of instruments of all kinds;</li>
         <li>Consultations regarding the protection and maintenance of instruments;</li>
         <li>Insurance consulting.</li>
         </ul>

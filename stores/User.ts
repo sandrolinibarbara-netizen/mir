@@ -423,6 +423,22 @@ export const useUserStore = defineStore('userStore', {
                 return;
             }
 
+            if((infos.userPics.avatar && infos.userPics.avatar.size > 1048576)
+                || (infos.userPics["id-front"] && infos.userPics["id-front"].size > 1048576)
+                || (infos.userPics["id-back"] && infos.userPics["id-back"].size > 1048576)
+                || (infos.userPics.logo && infos.userPics.logo.size > 1048576)) {
+                this.errorMessage = 'The files you chose are too big';
+                return;
+            }
+
+            if((infos.userPics.avatar && (infos.userPics.avatar.type !== "image/webp" && infos.userPics.avatar.type !== "image/png" && infos.userPics.avatar.type !== "image/png" && infos.userPics.avatar.type !== "image/jpeg"))
+                || (infos.userPics["id-front"] && (infos.userPics["id-front"].type !== "image/webp" && infos.userPics["id-front"].type !== "image/png" && infos.userPics["id-front"].type !== "image/png" && infos.userPics["id-front"].type !== "image/jpeg"))
+                || (infos.userPics["id-back"] && (infos.userPics["id-back"].type !== "image/webp" && infos.userPics["id-back"].type !== "image/png" && infos.userPics["id-back"].type !== "image/png" && infos.userPics["id-back"].type !== "image/jpeg"))
+                || (infos.userPics.logo && (infos.userPics.logo.type !== "image/webp" && infos.userPics.logo.type !== "image/png" && infos.userPics.logo.type !== "image/png" && infos.userPics.logo.type !== "image/jpeg"))) {
+                this.errorMessage = 'The files you chose are not supported';
+                return;
+            }
+
             if(infos.plan === 1 && !infos.userPics.avatar) {
                 this.errorMessage = 'Please choose an avatar image';
                 return;
@@ -462,10 +478,10 @@ export const useUserStore = defineStore('userStore', {
                     user.set('company', infos.company)
                 }
 
-                if(!infos.collectionType) {
+                if(infos.collectionType) {
                     if(infos.collectionType === 'public') {
                         user.set('collectionType', true);
-                    } else {
+                    } else if(infos.collectionType === 'private'){
                         user.set('collectionType', false)
                     }
                 }

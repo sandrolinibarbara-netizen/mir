@@ -63,14 +63,23 @@ const link = computed(() => {
     <div :class="`${color} rounded-t-[5px] p-4`">
       <h4 class="text-0.5xl text-menu font-italic">{{name}}</h4>
     </div>
-      <h5 class="text-braun font-regular p-4" style="border-bottom: #61524C solid 1px"><span class="text-0.5xl">€ {{price}},00 </span>
-        <span v-if="month" class="text-md">/ MONTH</span>
-        <span v-else class="text-md">/ YEAR</span>
-        <span class="text-sm"> (VAT excl.)</span>
+      <h5 v-if="name !== 'Collector'" class="text-braun font-regular p-4" style="border-bottom: #61524C solid 1px">
+        <span class="text-0.5xl line-through">€ {{price}},00 </span>
+        <span v-if="month" class="text-md line-through">/ MONTH</span>
+        <span v-else class="text-md line-through">/ YEAR</span>
+        <span class="text-md line-through"> (VAT excl.)</span>
+
         <br/>
-        <span v-if="name === 'Visitor'" class="pt-4 text-sm">or € 120,00 / year (VAT excl.)</span>
-        <span v-else class="pt-4 text-sm">only billed annually</span>
+
+        <span v-if="name === 'Visitor'" class="block pt-2 text-0.5xl">FIRST YEAR FREE</span>
+        <span v-else class="block pt-2 text-0.5xl">€ 60,00 <span class="text-md">FIRST YEAR</span></span>
+<!--        <span v-if="name === 'Visitor'" class="pt-4 text-sm  line-through"> or € 120,00 / year (VAT excl.)</span>-->
+<!--        <span v-else class="pt-4 text-sm  line-through"> only billed annually</span>-->
       </h5>
+    <h5 v-else class="text-braun font-regular p-4" style="border-bottom: #61524C solid 1px">
+      <br/>
+      <span class="pt-3 text-0.5xl block">PRICE UPON REQUEST</span>
+    </h5>
     <div class="p-6">
       <ul class="py-6">
         <li v-for="n in props.checked" :key="n" class="text-sm text-slate-950 flex gap-2 text-start">

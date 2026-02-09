@@ -5,7 +5,7 @@ const {instruments, isLoading} = storeToRefs(topStore);
 topStore.fetch();
 const currentPage = ref(1)
 const topDisplayed = computed(() => instruments.value.slice((currentPage.value-1)*4,(currentPage.value-1)*3+4))
-
+console.log(topDisplayed)
 const sectionTwo = ref(null);
 const sectionTwoSlide = ref(false);
 
@@ -134,7 +134,15 @@ function prevPage() {
             <Left/>
           </div>
           <ul id="topInstruments" class="flex gap-4 mt-16 w-full justify-start flex-wrap align-center">
-            <SliderItem v-for="instrument in topDisplayed" :id="instrument.owner.collectionType === true || instrument.owner.collectionType === false ? `/instrument/public/${instrument.objectId}?type=collectors` : `/instrument/public/${instrument.objectId}?type=constructors` " :url="instrument.previewImage.url" :instrument="instrument.name" :author="instrument.owner.collectionType === true || instrument.owner.collectionType === false ? instrument.owner.company : instrument.owner.name + ' ' + instrument.owner.lastname"/>
+            <SliderItem v-for="instrument in topDisplayed"
+                        :id="`/instrument/public/${instrument.objectId}`"
+                        :url="instrument.previewImage.url"
+                        :instrument="instrument.name"
+                        :author="instrument.owner.collectionType === true || instrument.owner.collectionType === false
+                          ? instrument.owner.company
+                          : instrument.owner.company
+                              ? instrument.owner.name + ' ' + instrument.owner.lastname + ', ' + instrument.owner.company
+                              : instrument.owner.name + ' ' + instrument.owner.lastname"/>
           </ul>
           <div v-if="instruments.length > 4" @click='nextPage' class="rounded-circle p-2 bg-white cursor-pointer">
             <Right/>

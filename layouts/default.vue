@@ -117,7 +117,7 @@ function logout() {
           <MenuLinkFront content="Terms & Conditions" to="/guide"/>
           <MenuLinkFront content="Contacts" to="/contacts"/>
         </div>
-        <div v-if="isLogged" class="user flex align-center gap-2 w-[200px] mb-4 ml-4">
+        <div v-if="isLogged" class="user flex align-center gap-2 mb-4 ml-4">
           <LinkWeb :content="`${fullName}`" color="grei" :to="`/personal-area/${link}`">
             <User width="20px" height="20px"/>
           </LinkWeb>

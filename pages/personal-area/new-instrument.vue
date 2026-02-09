@@ -429,11 +429,39 @@
       disableButton.value = false;
       return;
     }
+
+    if(links.value[0]) {
+      let error = false;
+      links.value.forEach(el => {
+        if(el.display === "") {
+          errorMessage.value = 'The links you provide must have a title';
+          return;
+        }
+      })
+      if(error) {
+        disableButton.value = false;
+        return;
+      }
+    }
+
     if(!picsFiles.value[0]) {
       errorMessage.value = 'You must provide at least one picture.';
       disableButton.value = false;
       return;
+    } else {
+      let error = false;
+      picsFiles.value.forEach(el => {
+        if(el.file.size > 1048576 || (el.file.type !== "image/webp" && el.file.type !== "image/png" && el.file.type !== "image/png" && el.file.type !== "image/jpeg")) {
+          errorMessage.value = 'Please upload images that respect the given size or format';
+          return;
+        }
+      })
+      if(error) {
+        disableButton.value = false;
+        return;
+      }
     }
+
     if((chosenType().year === '' || chosenType().year === undefined) && (chosenType()['year-of-construction'] === '' || chosenType()['year-of-construction'] === undefined)) {
       errorMessage.value = 'You must provide the instrument\'s year of construction.';
       disableButton.value = false;
@@ -443,6 +471,7 @@
     if(currentUser.value.role === 'Constructor' && (selectedType.value === 'Violin' || selectedType.value === 'Viola' || selectedType.value === 'Cello' || selectedType.value === 'Double Bass')) {
       const bowedInstruments = userData.value.instruments.filter(el => el.type.name === ('Violin' || 'Viola' || 'Cello' || 'Double Bass'));
       const instrumentYears: number[] = [];
+      let error = false;
       const yearsCount = {};
       bowedInstruments.forEach(el => instrumentYears.push(el.yearOfConstruction));
       instrumentYears.forEach(el => {
@@ -456,15 +485,22 @@
       const map = new Map(Object.entries(yearsCount));
       for (let [key, value] of map.entries()) {
         if(chosenType()['year-of-construction'] === key && value as number > 9) {
-          errorMessage.value = 'You have already uploaded 10 bowed instruments for the year ' + key + '.'
+          errorMessage.value = 'You have already uploaded 10 bowed instruments for the year ' + key + '.';
+          error = true;
           return;
         }
       }
+      if(error) {
+        disableButton.value = false;
+        return;
+      }
     }
+
     if(currentUser.value.role === 'Constructor' && selectedType.value === 'Bow') {
       const bows = userData.value.instruments.filter(el => el.type.name === 'Bow');
       const instrumentYears: number[] = [];
       const yearsCount = {};
+      let error = false;
       bows.forEach(el => instrumentYears.push(el.yearOfConstruction));
       instrumentYears.forEach(el => {
         if (!yearsCount[el]) {
@@ -480,6 +516,10 @@
           errorMessage.value = 'You have already uploaded 80 bows for the year ' + key + '.'
           return;
         }
+      }
+      if(error) {
+        disableButton.value = false;
+        return;
       }
     }
     chosenType().instrumentPics = picsFiles.value.map(el => el.file);
@@ -514,7 +554,10 @@
     <template v-slot:item.2>
       <div class="flex flex-col align-center justify-center gap-8">
         <h3 class="font-semibold text-xl font-regular">Instrument pictures</h3>
-        <p class="w-[80%] text-sm">Choose up to a <strong>maximum of 6 images</strong> of your instrument. Make sure they are of the highest possible quality to best showcase your instrument on MIR.</p>
+        <p class="w-[80%] text-sm">Choose up to a <strong>maximum of 6 images</strong> of your instrument. Make sure they are of the highest possible quality to best showcase your instrument on MIR.
+        </p>
+        <p class="w-[80%] text-start text-sm px-4 py-3 border bg-red-200 border-red-500 rounded">Images must be <strong>less than 1Mb</strong>. Accepted formats: <strong>.webp, .png, .jpg</strong></p>
+
         <ul class="flex flex-wrap gap-4">
           <li v-for="(pic, n) in picsFiles" :key="pic.file.name">
             <label :for="`pic-${n}`" :id="`label-pic-${n}`" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
@@ -525,7 +568,7 @@
                 </button>
               </span>
             </label>
-          <input :id="`pic-${n}`" type="file" @change="addPic" accept="image/*"/>
+          <input :id="`pic-${n}`" type="file" @change="addPic" accept=".png, .jpg, .jpeg, .webp"/>
           </li>
           <li>
             <label :for="`pic-${picsFiles.length}`" :id="`label-pic-${picsFiles.length}`" class="w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
@@ -536,7 +579,9 @@
           </li>
         </ul>
         <form @submit.prevent="submit()" id="instrument-data" class="w-[80%] flex flex-col align-center justify-center gap-8 shrink-0">
-          <h3 class="font-semibold text-xl font-regular">Instrument data</h3>
+          <h3 class="font-semibold text-xl font-regular mt-4">Instrument data</h3>
+          <p class="w-full text-sm px-4 py-3 border bg-red-200 border-red-500 rounded">Measures must be written in <strong>millimeters</strong></p>
+
           <div v-if="selectedType" class="flex gap-[4%] w-full flex-wrap overflow-auto">
             <label v-for="key in mapInstrument(chosenType(), true)" :key="key[0]" :for="key" class="flex flex-col gap-1 w-[48%] mt-4">
               <span>
@@ -570,11 +615,11 @@
           <li v-for="(link, n) in links" class="flex" :key="`link-${n}`">
             <div class="flex gap-2 w-full">
               <div class="w-2/4">
-                <label :for="`link-display-${n}`">Name to display</label>
+                <label :for="`link-display-${n}`">Name to display (*)</label>
                 <input placeholder="ex.: J.S. Bach: Partita for Violin Solo No. 1 in B Minor, BWV 1002 (@Barbican Centre, London - 26/10/2014)" class="rounded bg-white p-2 w-full" type="text" :id="`link-display-${n}`" v-model="links[n].display"/>
               </div>
               <div class="w-2/4 flex flex-col">
-                <label :for="`link-name-${n}`">Link</label>
+                <label :for="`link-name-${n}`">Link (*)</label>
                 <div class="w-full flex">
                   <input placeholder="ex.: https://www.google.com" class="rounded-l bg-white p-2 w-full" type="text" :id="`link-name-${n}`" v-model="links[n].name"/>
                   <button type="button" class="rounded-r bg-white py-2 px-4" :value="`link-${n}`" @click="removeLink">
@@ -689,7 +734,7 @@
         <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
       </button>
     </template>
-    <div class="w-[50%] mx-auto px-8 py-4 mb-4 bg-red-500 rounded text-white" style="border: #fca5a5 solid 1px" v-if="errorMessage !== ''">
+    <div class="w-[50%] mx-auto px-8 py-4 mb-8 bg-red-500 rounded text-white" style="border: #fca5a5 solid 1px" v-if="errorMessage !== ''">
       {{errorMessage}}
     </div>
   </v-stepper>

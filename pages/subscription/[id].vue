@@ -165,14 +165,14 @@ definePageMeta({
                 <Upload width="48px" height="48px"/>
                 Choose your profile picture
               </label>
-              <input id="avatar" type="file" @change="generateNewInput" accept="image/*"/>
+              <input id="avatar" type="file" @change="generateNewInput" accept=".png, .jpg, .jpeg, .webp"/>
             </div>
             <div v-if="selectedPlan.value !== 1">
               <label for="logo" id="label-logo" class="w-[200px] h-[200px] flex flex-col align-center justify-center text-center label inline-block bg-sky-200 rounded px-8 py-2 cursor-pointer flex flex-col align-center" style="border:#0ea5e9 dashed 2px">
                 <Upload width="48px" height="48px"/>
                 Choose your {{selectedPlan.value === 2 ? 'workshop' : 'collection'}} logo
               </label>
-              <input id="logo" type="file" @change="generateNewInput" accept="image/*"/>
+              <input id="logo" type="file" @change="generateNewInput" accept=".png, .jpg, .jpeg, .webp"/>
             </div>
           </div>
         </div>
@@ -188,7 +188,7 @@ definePageMeta({
                 <Upload width="48px" height="48px"/>
                 ID Front
               </label>
-              <input id="id-front" type="file" @change="generateNewInput" accept="image/*"/>
+              <input id="id-front" type="file" @change="generateNewInput" accept=".png, .jpg, .jpeg, .webp"/>
             </div>
             <div>
               <img class="d-none rounded w-[200px] h-[200px] object-cover" alt="instrument-pic" id="preview-id-back" src="#"/>
@@ -196,10 +196,12 @@ definePageMeta({
                 <Upload width="48px" height="48px"/>
                 ID Back
               </label>
-              <input id="id-back" type="file" @change="generateNewInput" accept="image/*"/>
+              <input id="id-back" type="file" @change="generateNewInput" accept=".png, .jpg, .jpeg, .webp"/>
             </div>
           </div>
         </div>
+
+        <p class="w-[50%] text-start text-sm mt-12 px-4 py-3 border bg-red-200 border-red-500 rounded">Images must be less than 1Mb. Accepted formats: .webp, .png, .jpg</p>
 
         <div class="w-[50%] text-start">
           <div class="mb-4 mt-12">
@@ -294,7 +296,7 @@ definePageMeta({
             <div>
               <ul class="flex flex-col w-full gap-2">
                 <li v-if="userInfo['social-media'].length > 0" v-for="(link, i) in userInfo['social-media']" :key="`social-media-${i}`" class="flex align-center justify-between">
-                  <input @input="userStore.clearError" :id="`link-${i}`" class="py-1 px-4 bg-white rounded-l w-full" v-model="userInfo['social-media'][i]"/>
+                  <input placeholder="Add a link to a social media" @input="userStore.clearError" :id="`link-${i}`" class="py-1 px-4 bg-white rounded-l w-full" v-model="userInfo['social-media'][i]"/>
                   <button type="button" class="rounded-r bg-white py-2 px-5" :value="`link-${i}`" @click="removeLink">
                     <Trash/>
                   </button>

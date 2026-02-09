@@ -9,8 +9,8 @@ export default defineEventHandler(async(e) => {
             customer: customerId,
             configuration: configurationId,
             // return_url: `https://mirweb.it/personal-area/profile/${userId}`,
-            // return_url: `http://localhost:3000/personal-area/profile/${userId}`,
-            return_url: `https://mir-test.netlify.app/personal-area/profile/${userId}`,
+            return_url: `http://localhost:3000/personal-area/profile/${userId}`,
+            // return_url: `https://mir-test.netlify.app/personal-area/profile/${userId}`,
         });
         return {url: session.url}
     } catch(error) {

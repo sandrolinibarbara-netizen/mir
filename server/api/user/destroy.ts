@@ -34,7 +34,6 @@ export default defineEventHandler(async (event) => {
             const instrumentsMedia = await queryInstrumentsMedia.find();
 
             // search for all actions
-        if(body.role) {
             const Actions = Parse.Object.extend('ActionHystory');
             const queryActions = new Parse.Query(Actions);
             queryActions.containedIn("instrument", instrumentsIds.map(id => {
@@ -51,13 +50,14 @@ export default defineEventHandler(async (event) => {
             if(actions.length > 0) await Parse.Object.destroyAll(actions, {sessionToken: body.sessionToken, useMasterKey:true});
             if(sub.length > 0) {
                 const subId = sub[0].get('stripeSubID')
-                const subscription = await stripe.subscriptions.retrieve(subId);
-                if(subscription) {
-                    await stripe.subscriptions.cancel(subId);
+                if(subId) {
+                    const subscription = await stripe.subscriptions.retrieve(subId);
+                    if(subscription) {
+                        await stripe.subscriptions.cancel(subId);
+                    }
                 }
                 await Parse.Object.destroyAll(sub, {sessionToken: body.sessionToken, useMasterKey: true});
             }
-        }
 
             if(socialMedia.length > 0) await Parse.Object.destroyAll(socialMedia, {sessionToken: body.sessionToken, useMasterKey:true});
             if(instruments.length > 0) await Parse.Object.destroyAll(instruments, {sessionToken: body.sessionToken, useMasterKey:true});

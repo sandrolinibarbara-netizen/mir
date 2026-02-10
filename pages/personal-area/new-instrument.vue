@@ -451,7 +451,7 @@
     } else {
       let error = false;
       picsFiles.value.forEach(el => {
-        if(el.file.size > 1048576 || (el.file.type !== "image/webp" && el.file.type !== "image/png" && el.file.type !== "image/png" && el.file.type !== "image/jpeg")) {
+        if(el.file.size > 8388608 || (el.file.type !== "image/webp" && el.file.type !== "image/png" && el.file.type !== "image/png" && el.file.type !== "image/jpeg")) {
           errorMessage.value = 'Please upload images that respect the given size or format';
           return;
         }
@@ -556,7 +556,7 @@
         <h3 class="font-semibold text-xl font-regular">Instrument pictures</h3>
         <p class="w-[80%] text-sm">Choose up to a <strong>maximum of 6 images</strong> of your instrument. Make sure they are of the highest possible quality to best showcase your instrument on MIR.
         </p>
-        <p class="w-[80%] text-start text-sm px-4 py-3 border bg-red-200 border-red-500 rounded">Images must be <strong>less than 1Mb</strong>. Accepted formats: <strong>.webp, .png, .jpg</strong></p>
+        <p class="w-[80%] text-start text-sm px-4 py-3 border bg-red-200 border-red-500 rounded">Images must be <strong>less than 8Mb</strong>. Accepted formats: <strong>.webp, .png, .jpg</strong></p>
 
         <ul class="flex flex-wrap gap-4">
           <li v-for="(pic, n) in picsFiles" :key="pic.file.name">

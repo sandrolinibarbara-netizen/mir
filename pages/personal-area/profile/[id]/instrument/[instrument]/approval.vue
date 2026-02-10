@@ -4,6 +4,7 @@ import {Trash} from "#components";
 import Slideshow from "@/components/Slideshow.vue";
 import {dbColumnFormat} from "@/composables/stringModders";
 import {status} from "~/composables/statusIds";
+import Error from "@/pages/subscription/error.vue";
 
 definePageMeta({
   layout: 'backoffice',
@@ -88,13 +89,14 @@ const deletedMedia = ref<DeletedMedia[]>([])
 const requestMessage = ref<Request>({request: request.value, actionType: status.actions.editRequest});
 const operationId = ref('');
 const slideshow = ref(null);
+const errorMessage = ref('');
+const errorLinkMessage = ref('');
 const toggleModalPic = (i:number) => {
   slideshow.value.toggleModal(i)
 }
 
 async function submitUpdates() {
   submittingUpdates.value = 'sending';
-  console.log(updatedData.value)
 
   await userStore.updateInstrument(
       instrumentId,
@@ -109,8 +111,12 @@ async function submitUpdates() {
 }
 
 function updatePic(e) {
+  errorMessage.value = '';
   const [file] = e.target.files;
-
+  if(file.size > 8388608) {
+    errorMessage.value = 'The images you\'re trying to upload are too big.';
+    return;
+  }
   const picsFilesPosition = Number(e.target.id.split('-')[1]);
   media.value.instrumentPics[picsFilesPosition] = {
     oldObjectId: media.value.instrumentPics[picsFilesPosition]?.objectId ?? undefined,
@@ -124,7 +130,14 @@ function updatePic(e) {
 }
 
 function updateMultiPic(e) {
+  errorMessage.value = '';
   const input = document.getElementById('pic-' + Number(e.target.id.split('-')[1]));
+  for(let file of input.files) {
+    if(file.size > 8388608) {
+      errorMessage.value = 'The images you\'re trying to upload are too big.';
+      return;
+    }
+  }
   for(let i = 0; i < input.files.length; i++) {
     const file = input.files[i]
     media.value.instrumentPics.push({
@@ -195,10 +208,17 @@ function removeLink(e) {
 
 function addLink() {
   media.value.instrumentLinks.push({objectId: undefined, oldName:'', name: '', display: '', newFile: true});
-  console.log(media.value.instrumentLinks)
 }
 
 function toggleModal() {
+  errorMessage.value = '';
+  errorLinkMessage.value = '';
+  for(let link of media.value.instrumentLinks) {
+    if(link.display === '') {
+      errorLinkMessage.value = 'All links must have a title to display.'
+      return;
+    }
+  }
   showRequestModal.value = !showRequestModal.value;
 
   if(showRequestModal.value) {
@@ -256,10 +276,8 @@ function toggleModal() {
         updatedAudios.value.push(media.value.instrumentAudios[i])
       }
     }
-    console.log(instrumentId, updatedAudios.value);
 
     operationId.value = useUUID();
-    console.log(operationId);
   }
 }
 
@@ -385,6 +403,8 @@ function calcStep(key) {
       </Accordion>
       <Accordion question="Images" item-classes="w-[95%] mx-auto bg-white rounded shadow-md p-4" body-classes="bg-menu rounded">
         <div class="flex flex-wrap gap-4">
+          <p class="w-full text-start text-sm px-4 py-3 border bg-red-200 border-red-500 rounded">Images must be <strong>less than 8Mb</strong>. Accepted formats: <strong>.webp, .png, .jpg</strong></p>
+          <p v-if="errorMessage !== ''" class="w-full text-start text-sm px-4 py-3 border bg-red-200 border-red-500 rounded">{{errorMessage}}</p>
           <div class="flex flex-col gap-2" v-if="media.instrumentPics.length > 0" v-for="(pic, i) in media.instrumentPics" :key="pic.name">
             <label :for="`pic-${i}`" :id="`label-pic-${i}`" class="relative w-[200px] h-[200px] flex flex-col align-center justify-center label inline-block rounded cursor-pointer flex flex-col align-center">
               <img :id="`preview-pic-${i}`" class="rounded w-[200px] h-[200px] object-cover" :alt="pic.name" :src="pic.file?.url ?? pic.localUrl"/>
@@ -400,7 +420,7 @@ function calcStep(key) {
                 </button>
               </span>
             </label>
-            <input :id="`pic-${i}`" type="file" @change="updatePic" accept="image/*" :disabled="submittingUpdates === 'sent' || !processTurn"/>
+            <input :id="`pic-${i}`" type="file" @change="updatePic" accept=".png, .jpg, .jpeg, .webp" :disabled="submittingUpdates === 'sent' || !processTurn"/>
             <p :id="`name-pic-${i}`" class="max-w-[200px] break-all">{{pic.name ?? pic.file.name}}</p>
           </div>
           <p v-else>No images were provided</p>
@@ -409,7 +429,7 @@ function calcStep(key) {
               <Upload width="48px" height="48px"/>
               Choose a photo
             </label>
-            <input :id="`pic-${media.instrumentPics.length}`" type="file" @change="updateMultiPic" accept="image/*" multiple/>
+            <input :id="`pic-${media.instrumentPics.length}`" type="file" @change="updateMultiPic" accept=".png, .jpg, .jpeg, .webp" multiple/>
           </div>
         </div>
       </Accordion>
@@ -418,11 +438,11 @@ function calcStep(key) {
           <li v-if="media.instrumentLinks.length > 0" v-for="(link, i) in media.instrumentLinks" :key="`input-link-${i}`" class="flex align-center justify-between">
               <div class="flex flex-col min-[640px]:flex-row gap-2 w-full">
                 <div class="w-full min-[640px]:w-2/4">
-                  <label :for="`link-display-${i}`">Name to display</label>
+                  <label :for="`link-display-${i}`">Name to display (*)</label>
                   <input placeholder="ex.: J.S. Bach: Partita for Violin Solo No. 1 in B Minor, BWV 1002 (@Barbican Centre, London - 26/10/2014)" class="rounded bg-white p-2 w-full" type="text" :id="`link-display-${i}`" v-model="media.instrumentLinks[i].display" :disabled="submittingUpdates === 'sent' || !processTurn"/>
                 </div>
                 <div class="w-full min-[640px]:w-2/4 flex flex-col">
-                  <label :for="`link-name-${i}`">Link</label>
+                  <label :for="`link-name-${i}`">Link (*)</label>
                   <div class="w-full flex">
                     <input placeholder="ex.: https://www.google.com" class="rounded-l bg-white p-2 w-full" type="text" :id="`link-name-${i}`" v-model="media.instrumentLinks[i].name" :disabled="submittingUpdates === 'sent' || !processTurn"/>
                     <button class="rounded-r bg-white py-2 px-4" :value="`link-${i}`" @click="removeLink">
@@ -482,6 +502,7 @@ function calcStep(key) {
 
         <textarea placeholder="If you are not sure on how to proceed, or have any doubt, do not hesitate to ask" v-model="request" class="bg-menu w-full rounded h-[175px] p-4" :disabled="submittingUpdates === 'sent'"></textarea>
       </Accordion>
+      <p v-if="errorLinkMessage !== ''" class="w-[95%] mx-auto text-start text-sm px-4 py-3 border bg-red-200 border-red-500 rounded">{{errorLinkMessage}}</p>
       <div class="w-full text-end mt-2">
         <button :class="`px-2 py-1 ${submittingUpdates === 'sent' ? 'text-slate-400' : 'text-sky-600'} rounded`" @click="toggleModal()" :style="submittingUpdates === 'sent' ? 'border: solid #94a3b8 1px' : 'border: solid #0284c7 1px'" :disabled="submittingUpdates === 'sent'">
           {{ submittingUpdates === 'sent' ? 'Updates sent!' : 'Send MIR your updates and / or questions' }}</button>

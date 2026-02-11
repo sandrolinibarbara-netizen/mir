@@ -9,6 +9,7 @@ export default defineEventHandler(async(e) => {
             product: productID
         })
         const plan = data.filter(el => el.recurring.interval === interval);
+        const trial = subType === 'Visitor' ? 365 : 0;
 
         const subscription = await stripe.subscriptions.create({
             customer: customerID,
@@ -19,12 +20,13 @@ export default defineEventHandler(async(e) => {
             expand: ['latest_invoice.payment_intent'],
             metadata: {
                 sub_name: subType
-            }
+            },
+            trial_period_days: trial,
         });
 
         return {
             subscriptionId: subscription.id,
-            clientSecret: subscription.latest_invoice.payment_intent.client_secret,
+            clientSecret: subType === 'Visitor' ? undefined : subscription.latest_invoice.payment_intent.client_secret,
         };
     } catch(error) {
         console.log((error as Error).message);

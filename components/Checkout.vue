@@ -56,22 +56,28 @@ async function handleSubmit() {
       const {error: submitError} = await elements.submit();
       if(submitError) {
         return;
+      } else {
+        if(props.subType === 'Visitor') {
+          await navigateTo('/subscription/success');
+        }
       }
 
-      const {error} = await stripe.confirmPayment({
-        elements,
-        clientSecret,
-        confirmParams: {
-          // return_url: "https://mirweb.it/subscription/success"
-          return_url: "http://localhost:3000/subscription/success"
-          // return_url: "https://mir-test.netlify.app/subscription/success"
+      if(props.subType !== 'Visitor') {
+        const {error} = await stripe.confirmPayment({
+          elements,
+          clientSecret,
+          confirmParams: {
+            // return_url: "https://mirweb.it/subscription/success"
+            return_url: "http://localhost:3000/subscription/success"
+            // return_url: "https://mir-test.netlify.app/subscription/success"
+          }
+        })
+        if(error.type === 'card_error' || error.type === 'validation_error') {
+          errorMessage.value = error.message as string;
+        } else {
+          console.log('yeeee')
         }
-      })
 
-      if(error.type === 'card_error' || error.type === 'validation_error') {
-        errorMessage.value = error.message as string;
-      } else {
-        console.log('yeeee')
       }
 
     } catch(error) {

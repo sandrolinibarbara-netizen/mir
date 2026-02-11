@@ -7,7 +7,7 @@ export default defineEventHandler(async(e)=> {
     try {
         const subscriptions = await stripe.subscriptions.list({
             customer: customerId,
-            status: 'active',
+            status: 'all',
             expand: ['data.default_payment_method'],
         });
 

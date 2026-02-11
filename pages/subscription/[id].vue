@@ -8,7 +8,7 @@ definePageMeta({
     {
       value: '1',
       name: 'Visitor',
-      price: 20,
+      price: 120,
       checked: 2,
       color: 'visitor'
     },
@@ -147,7 +147,15 @@ definePageMeta({
             <div :class="`${selectedPlan.color} rounded-t-[5px] p-4`">
               <h4 class="text-0.5xl text-menu font-italic">{{selectedPlan.name}}</h4>
             </div>
-            <h5 class="text-braun font-regular p-4"><span class="text-0.5xl">€ {{selectedPlan.price}},00 </span><span class="text-md">/ {{selectedPlan.price === 120 ? 'YEAR' : 'MONTH'}}</span></h5>
+            <h5 v-if="selectedPlan.value === 1" class="text-braun font-regular p-4">
+              <span class="text-0.5xl">FIRST YEAR FREE</span><span class="pl-2 text-md line-through">€ {{selectedPlan.price}}.00 / year</span>
+            </h5>
+            <h5 v-else-if="selectedPlan.value === 2" class="text-braun font-regular p-4">
+              <span class="text-0.5xl">€ 60.00 FIRST YEAR</span><span class="pl-2 text-md line-through">€ {{selectedPlan.price}}.00 / year</span>
+            </h5>
+            <h5 v-else class="text-braun font-regular p-4">
+              <span class="text-0.5xl">PRICE UPON REQUEST</span>
+            </h5>
           </div>
           <p v-else>No subscription plan has been chosen. In order to proceed, don't forget to select one.</p>
         </div>

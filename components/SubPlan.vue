@@ -65,8 +65,7 @@ const link = computed(() => {
     </div>
       <h5 v-if="name !== 'Collector'" class="text-braun font-regular p-4" style="border-bottom: #61524C solid 1px">
         <span class="text-0.5xl line-through">€ {{price}},00 </span>
-        <span v-if="month" class="text-md line-through">/ MONTH</span>
-        <span v-else class="text-md line-through">/ YEAR</span>
+        <span class="text-md line-through">/ YEAR</span>
         <span class="text-md line-through"> (VAT excl.)</span>
 
         <br/>

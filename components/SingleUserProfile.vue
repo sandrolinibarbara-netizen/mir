@@ -391,7 +391,7 @@
                   </div>
                 </template>
                 <template v-slot:item.actions="{item, index}">
-                  <div v-if="index === 0 && item.status === 'active'">
+                  <div v-if="index === 0 && (item.status === 'active' || item.status === 'trialing')">
                     <div v-if="isLoading === true">
                       <v-progress-circular size="15" indeterminate="disable-shrink"></v-progress-circular>
                     </div>

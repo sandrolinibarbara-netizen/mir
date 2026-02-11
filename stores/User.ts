@@ -383,15 +383,28 @@ export const useUserStore = defineStore('userStore', {
                     }
                 });
                 if(getPlans) {
-                    const plans = await $fetch('/api/getAllPlans');
+                    const activePlans = await $fetch('/api/getAllPlans');
+                    const plans = activePlans.data.filter(el => el.active);
+                    console.log(plans)
                     this.currentUser.sub[0].type === 'Constructor' ? this.currentUser.sub[0].type = 'Instrument Maker' : null;
-                    if(this.currentUser.sub[0].type === 'Visitor') {
-                        this.currentUser.sub[0].chosenPlan = plans.data.filter(el => el.product.name === this.currentUser.sub[0].type);
-                        console.log(this.currentUser.sub[0].chosenPlan);
-                    } else {
-                        this.currentUser.sub[0].chosenPlan = plans.data.filter(el => el.product.name === this.currentUser.sub[0].type)[0];
+
+                    switch(this.currentUser.sub[0].type) {
+                        case 'Visitor':
+                        case 'Instrument Maker':
+                            this.currentUser.sub[0].chosenPlan = plans.filter(el => el.product.name === this.currentUser.sub[0].type)[0];
+                            break;
+                        case 'Collector':
+                            this.currentUser.sub[0].chosenPlan = plans.data.filter(el => {
+                                if(el.product.metadata.customer) {
+                                    return el.product.metadata.customer.includes(this.currentUser.stripeID)
+                                } else {
+                                    return
+                                }
+                            })[0];
+                            break;
                     }
                 }
+
                 this.isLoading = false;
             } catch(error) {
                 console.log(error.message);
@@ -610,6 +623,7 @@ export const useUserStore = defineStore('userStore', {
                         customerId: this.currentUser.stripeID
                     }
                 });
+                console.log(updatedSub)
                 const newSubId = updatedSub.subscriptions.data[0].id;
                 const subType = this.currentUser.sub[0].type === 'Instrument Maker' ? 'Constructor' : this.currentUser.sub[0].type
                 const roleQuery = new Parse.Query(Parse.Role);

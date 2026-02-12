@@ -234,7 +234,7 @@
                     <p v-else>No logo was provided</p>
                   </td>
                 </tr>
-                <tr>
+                <tr v-if="userData.type !== 'Visitor'">
                   <td class="px-6">ID Card</td>
                   <td class="flex gap-2 py-4">
                     <button @click="toggleModal(0)">
@@ -257,8 +257,8 @@
                           : userData.user.company
                     }}</td>
                 </tr>
-                <tr>
-                  <td v-if="userData.type !== 'Visitor'" class="px-6">
+                <tr v-if="userData.type !== 'Visitor'">
+                  <td class="px-6">
                     {{userData.type === 'Constructor' ? 'Workshop' : 'Representative'}}
                   </td>
                   <td class="py-4">{{
@@ -287,7 +287,7 @@
                   <td class="px-6">Phone</td>
                   <td class="pt-4 pb-6">{{userData.user.phone ?? '-'}}</td>
                 </tr>
-                <tr>
+                <tr v-if="userData.type !== 'Visitor'">
                   <td class="px-6">Bio</td>
                   <td class="py-4 pr-6">{{userData.user.bio ?? '-'}}</td>
                 </tr>

@@ -154,7 +154,7 @@ export const useUserStore = defineStore('userStore', {
                             method: 'POST',
                             body: {customerId: stripeId}
                         });
-                        if(subscriptions.data.length > 0 && subscriptions.data[0].status !== 'active') {
+                        if(subscriptions.data.length > 0 && (subscriptions.data[0].status !== 'active' && subscriptions.data[0].status !== 'trialing')) {
                             sub[0].set("isActive", false);
                             sub[0].set("userStatus", {className: "UserStatus", objectId: status.user.expired, __type: "Pointer"})
                             await sub[0].save(null, {sessionToken: this.currentUser.token});
@@ -394,7 +394,7 @@ export const useUserStore = defineStore('userStore', {
                             this.currentUser.sub[0].chosenPlan = plans.filter(el => el.product.name === this.currentUser.sub[0].type)[0];
                             break;
                         case 'Collector':
-                            this.currentUser.sub[0].chosenPlan = plans.data.filter(el => {
+                            this.currentUser.sub[0].chosenPlan = plans.filter(el => {
                                 if(el.product.metadata.customer) {
                                     return el.product.metadata.customer.includes(this.currentUser.stripeID)
                                 } else {
@@ -645,7 +645,7 @@ export const useUserStore = defineStore('userStore', {
                 const Sub = Parse.Object.extend('Subscription');
                 const querySub = new Parse.Query(Sub)
                 querySub.equalTo("objectId", this.currentUser.sub[0].objectId);
-                const sub = await querySub.find(null, );
+                const sub = await querySub.find();
 
                 sub[0].set('isActive', true);
                 sub[0].set('userStatus', {className: "UserStatus", objectId: status.user.active, __type: "Pointer"});

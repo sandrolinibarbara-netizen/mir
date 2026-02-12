@@ -10,6 +10,7 @@ export default defineEventHandler(async(e) => {
         })
         const plan = data.filter(el => el.recurring.interval === interval);
         const trial = subType === 'Visitor' ? 365 : 0;
+        const coupon = subType === 'Instrument Maker' ? '7qX7i10z' : undefined
 
         const subscription = await stripe.subscriptions.create({
             customer: customerID,
@@ -22,6 +23,11 @@ export default defineEventHandler(async(e) => {
                 sub_name: subType
             },
             trial_period_days: trial,
+            discounts: [
+                {
+                    coupon: coupon,
+                },
+            ],
         });
 
         return {

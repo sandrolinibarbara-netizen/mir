@@ -8,6 +8,11 @@ type UsersList = {
             hasMore: boolean,
             db: any[]
         },
+        trialing: {
+            infos: any[],
+            hasMore: boolean,
+            db: any[]
+        },
         pending: {
             infos: any[],
             total: number | null,
@@ -20,6 +25,7 @@ type UsersList = {
         }
     },
     displayedActiveUsers: any[],
+    displayedTrialingUsers: any[],
     displayedPendingUsers: any[],
     displayedCanceledUsers: any[],
     isLoading: boolean,
@@ -30,6 +36,11 @@ export const useAllUsersStore = defineStore('allUserStore', {
     state: ():UsersList => ({
         users: {
             active: {
+                infos: [],
+                hasMore: false,
+                db: []
+            },
+            trialing: {
                 infos: [],
                 hasMore: false,
                 db: []
@@ -46,6 +57,7 @@ export const useAllUsersStore = defineStore('allUserStore', {
             }
         },
         displayedActiveUsers: [],
+        displayedTrialingUsers: [],
         displayedPendingUsers: [],
         displayedCanceledUsers: [],
         isLoading: false,
@@ -121,7 +133,7 @@ export const useAllUsersStore = defineStore('allUserStore', {
             const indexActiveInstrument = userGroup[index].userInfo.instruments.indexOf(activeSingleInstrument);
             userGroup[index].userInfo.instruments[indexActiveInstrument].process = process;
         },
-        async getUserSubs(id:string, query:'active'|'pending'|'canceled') {
+        async getUserSubs(id:string, query:'active'|'trialing'|'pending'|'canceled') {
             this.isLoading = true;
             let userGroup;
             let singleUser;
@@ -129,20 +141,20 @@ export const useAllUsersStore = defineStore('allUserStore', {
             switch(query) {
                 case 'active':
                     userGroup = this.users.active.infos;
-                    singleUser = userGroup.filter(el => el.userInfo.objectId === id)[0];
-                    stripeID = singleUser.userInfo.stripeID
+                    break;
+                case 'trialing':
+                    userGroup = this.users.trialing.infos;
                     break;
                 case 'pending':
                     userGroup = this.users.pending.infos;
-                    singleUser = userGroup.filter(el => el.user.objectId === id)[0];
-                    stripeID = singleUser.user.stripeID;
                     break;
                 case 'canceled':
                     userGroup = this.users.canceled.infos;
-                    singleUser = userGroup.filter(el => el.user.objectId === id)[0];
-                    stripeID = singleUser.user.stripeID;
                     break;
             }
+
+            singleUser = userGroup.filter(el => el.userInfo.objectId === id)[0];
+            stripeID = singleUser.userInfo.stripeID
 
             const index = userGroup.indexOf(singleUser);
             console.log('user backend', singleUser)
@@ -200,7 +212,7 @@ export const useAllUsersStore = defineStore('allUserStore', {
                 console.log(error.message)
             }
         },
-        async fetchActiveUsers(page: 'next' | 'prev' | undefined, resToShow: number | undefined) {
+        async fetchActiveUsers(page?: 'next' | 'prev' | undefined, resToShow?: number | undefined) {
             this.isLoading = true;
             if(!resToShow) this.users.active.infos = [];
             if(!resToShow || (resToShow > this.users.active.infos.length && this.users.active.hasMore)){
@@ -267,7 +279,58 @@ export const useAllUsersStore = defineStore('allUserStore', {
             }
             console.log('finalHasMore: ', this.users.active.hasMore)
         },
-        async fetchInactiveUsers(status: 'pending' | 'canceled', page: number, limit: number, move: 'next'|'prev'|undefined) {
+        async fetchTrialingUsers(page?: 'next' | 'prev' | undefined, resToShow?: number | undefined) {
+            this.isLoading = true;
+            if(!resToShow) this.users.trialing.infos = [];
+            if(!resToShow || (resToShow > this.users.trialing.infos.length && this.users.trialing.hasMore)){
+
+                let startAfter: string | null;
+                if (page === 'next') {
+                    startAfter = this.users.trialing.infos[this.users.trialing.infos.length - 1].id;
+                }
+                try {
+                    const [trialingSubs, users] = await $fetch('/api/users/getTrialingSubs', {
+                        method: 'POST',
+                        body: {
+                            startAfter
+                        }
+                    });
+
+                    trialingSubs.data.forEach(el => {
+                        for(let i = 0; i < users.length; i++) {
+                            if(el.customer === users[i].stripeID) {
+                                el.userInfo = users[i];
+                            }
+                        }
+                    })
+
+                    this.displayedTrialingUsers = [];
+                    trialingSubs.data.forEach(el => {
+                        this.users.trialing.infos.push(el);
+                        this.displayedTrialingUsers.push(el)
+                    });
+                    console.log('Quaso: ', this.displayedTrialingUsers)
+                    this.users.trialing.hasMore = trialingSubs.has_more;
+                    this.isLoading = false;
+
+                } catch (error) {
+                    console.log(error.message);
+                    this.isLoading = false;
+                }
+            } else {
+                this.displayedTrialingUsers = [];
+                for(let i = 10; i > 0; i--) {
+                    if(this.users.trialing.infos[resToShow - i] === undefined) {
+                        continue;
+                    }
+                    this.displayedTrialingUsers.push(this.users.trialing.infos[resToShow - i])
+                }
+                console.log('Halo: ', this.displayedTrialingUsers)
+                this.isLoading = false;
+            }
+            console.log('finalHasMore: ', this.users.trialing.hasMore)
+        },
+        async fetchInactiveUsers(status: 'pending' | 'canceled', page: number, limit: number, move?: 'next'|'prev'|undefined) {
             const userStore = useUserStore();
             this.isLoading = true;
             try {

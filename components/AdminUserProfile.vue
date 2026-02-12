@@ -22,6 +22,13 @@ switch(query) {
     subType = singleUser.metadata.sub_name;
     instruments = singleUser.userInfo.instruments;
     socialMedia = singleUser.userInfo.socialMedia;
+    console.log(singleUser)
+    break;
+  case 'trialing':
+    singleUser = users.value.trialing.infos.filter(el => el.userInfo.objectId === id)[0];
+    infos = singleUser.userInfo;
+    subType = singleUser.metadata.sub_name;
+    console.log(singleUser)
     break;
   case 'pending':
     singleUser = users.value.pending.infos.filter(el => el.user.objectId === id)[0];
@@ -50,14 +57,14 @@ const userStatus = ref(
           ? {status: [singleUser.userStatus.name], user: 'deliberated'}
           : {status: ['Canceled', 'Disabled'], user: 'subbed'})
 
-const accountStatus = ref(query === 'active' ? 'Active' : singleUser.userStatus.name);
+const accountStatus = ref((query === 'active' || query === 'trialing') ? 'Active' : singleUser.userStatus.name);
 
 const companyName = computed(() => infos.company ? infos.company.toUpperCase() : null)
 const fullName = computed(() => infos.name ? infos.name.toUpperCase() + " " + infos.lastname.toUpperCase() : null);
 const workshopRep = computed(() => {
   switch(subType) {
     case 'Constructor':
-    case 'InstrumenMaker':
+    case 'Instrument Maker':
       return {
         secondaryTitle: 'Workshop',
         secondaryData: infos.company ? infos.company : '-'
@@ -228,7 +235,7 @@ function confirmDeletion(id:string, user:string) {
                   </button>
                 </td>
               </tr>
-              <tr>
+              <tr v-if="subType !== 'Visitor'" >
                 <td class="px-6">ID Card</td>
                 <td class="flex gap-2 py-4">
                   <button @click="toggleModal(0)">
@@ -257,7 +264,7 @@ function confirmDeletion(id:string, user:string) {
               </tr>
               <tr>
                 <td class="px-6">Subscription</td>
-                <td class="py-4">{{subType === 'Constructor' ? 'Maker' : subType}}</td>
+                <td class="py-4">{{subType === 'Constructor' ? 'Instrument Maker' : subType}}</td>
               </tr>
               <tr>
                 <td class="px-6">Contact email</td>
@@ -275,14 +282,14 @@ function confirmDeletion(id:string, user:string) {
                 <td class="px-6">Phone</td>
                 <td class="py-4">{{infos.phone ?? '-'}}</td>
               </tr>
-              <tr>
+              <tr v-if="subType !== 'Visitor'" >
                 <td class="px-6">Bio</td>
                 <td class="py-4 pr-6">{{infos.bio ?? '-'}}</td>
               </tr>
               </tbody>
             </table>
           </v-card>
-          <v-card v-if="socialMedia.length > 0" title="Social media" class="mt-4">
+          <v-card v-if="socialMedia && socialMedia.length > 0" title="Social media" class="mt-4">
             <div class="flex flex-col px-6 pb-6">
               <NuxtLink v-for="socialMedia in socialMedia" :key="socialMedia.link" :to="socialMedia.link" class="" target="_blank">
                 {{socialMedia.link}}

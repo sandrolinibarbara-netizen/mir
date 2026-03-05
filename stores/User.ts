@@ -114,17 +114,9 @@ export const useUserStore = defineStore('userStore', {
     }),
 
     actions: {
-        async login(username:string, password:string, closedBetaID:string) {
+        async login(username:string, password:string) {
 
             try {
-                const match = await $fetch('/api/closedBetaIds', {
-                    method: 'POST',
-                    body: {
-                        closedBetaID
-                    }
-                });
-
-                if(match) {
 
                     Parse.enableEncryptedUser();
                     Parse.secret = 'QUASO';
@@ -175,25 +167,15 @@ export const useUserStore = defineStore('userStore', {
                     this.isLogged = true;
                     await navigateTo('/login/success');
                     console.log(this.currentUser);
-                } else {
-                    this.errorMessage = 'Invalid Closed Beta ID'
-                }
+
             } catch(error) {
                 this.errorMessage = error.message;
             }
         },
-        async signup(username:string, password:string, email:string, privacy:boolean, closedBetaID:string ) {
+        async signup(username:string, password:string, email:string, privacy:boolean) {
 
-            if(privacy && username && password && email && closedBetaID) {
+            if(privacy && username && password && email) {
                 try {
-                    const match = await $fetch('/api/closedBetaIds', {
-                        method: 'POST',
-                        body: {
-                            closedBetaID
-                        }
-                    });
-
-                    if(match) {
                         Parse.enableEncryptedUser();
                         Parse.secret = 'QUASO';
 
@@ -211,21 +193,19 @@ export const useUserStore = defineStore('userStore', {
                         this.fullName = username;
                         this.isLogged = true;
                         await navigateTo('/signup/success');
-                    } else {
-                        this.errorMessage = 'Invalid Closed Beta ID'
-                    }
+
 
                 } catch (error) {
                     this.errorMessage = error.message;
                 }
             } else {
-                if(!username || !password || !email || !closedBetaID) {
+                if(!username || !password || !email) {
                     const missingInputs = []
                     this.errorMessage = "In order to proceed, you must provide ";
                     if(!username) missingInputs.push('a username');
                     if(!password) missingInputs.push('a password');
                     if(!email) missingInputs.push('an email');
-                    if(!closedBetaID) missingInputs.push('a closed beta id');
+
                     if(missingInputs.length === 1) {
                         this.errorMessage += missingInputs[0] + '.';
                     } else {
@@ -1485,7 +1465,9 @@ export const useUserStore = defineStore('userStore', {
             try {
                 const configs = await $fetch('/api/manage-sub/retrieve');
                 const role = this.currentUser.role === 'Constructor' ? 'Instrument Maker' : this.currentUser.role
-                const configId = configs.data.filter(el => el.metadata.sub_name === role)[0].id;
+                // const configId = configs.data.filter(el => el.metadata.sub_name === role)[0].id;
+                const configId = configs.data[0].id;
+
                 const {url} = await $fetch('/api/manage-sub/create-portal-session', {
                     method: 'POST',
                     body: {

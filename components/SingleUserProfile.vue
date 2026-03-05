@@ -70,8 +70,7 @@
     userData.value.updatedInfo.displayPic.url = URL.createObjectURL(file);
     userData.value.updatedInfo.displayPic.name = file.name;
     userData.value.updatedInfo.avatar = file;
-    console.log(userData.value.updatedInfo.avatar)
-    console.log(userData.value.updatedInfo.displayPic)
+    console.log(userData.value.updatedInfo);
 
     saveInfoDisabled.value = false;
   }
@@ -89,7 +88,7 @@
     switch(data) {
       case 'info':
         const infosMap = new Map(Object.entries(userData.value.updatedInfo));
-        console.log(infosMap)
+        console.log('map: ', infosMap)
         for (let [key, value] of infosMap.entries()) {
           if(value === "") {
             infosMap.set(key, undefined);
@@ -99,7 +98,7 @@
             infosMap.delete(key);
           }
 
-          if(key === 'logo' && (userData.value.user.logo && value.url === userData.value.user.logo.url)) {
+          if(key === 'logo' && ((userData.value.user.logo && value.url === userData.value.user.logo.url) || value.url === '')) {
             infosMap.delete(key);
           }
 
@@ -112,6 +111,7 @@
             infosMap.set(key, new Date(value))
           }
         }
+        console.log('finalMap: ', infosMap)
         userStore.updateUserData(infosMap);
         saveInfoDisabled.value = true;
         isSubmitting.value = false;

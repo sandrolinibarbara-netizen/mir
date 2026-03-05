@@ -4,14 +4,14 @@
   const userStore = useUserStore();
   const username = ref('');
   const password = ref('');
-  const closedBetaID = ref('');
+
   const {errorMessage} = storeToRefs(userStore);
 
   const disableButton = ref(false)
 
-  async function login(username:string, password:string, closedBetaID:string) {
+  async function login(username:string, password:string) {
     disableButton.value = true;
-    await userStore.login(username, password, closedBetaID);
+    await userStore.login(username, password);
     disableButton.value = false;
   }
 
@@ -31,10 +31,6 @@
         <div class="flex flex-col">
           <label for="password" class="text-slate-950 font-light pl-1">Password</label>
           <input @input="userStore.clearError" type="password" id="password" class="p-2 rounded bg-white" placeholder="Password" v-model="password"/>
-        </div>
-        <div class="flex flex-col">
-          <label for="closedBetaID" class="text-slate-950 font-light pl-1">Closed Beta ID</label>
-          <input @input="userStore.clearError" type="text" id="closedBetaID" class="p-2 rounded bg-white" placeholder="Closed Beta ID" v-model="closedBetaID"/>
         </div>
       </div>
       <div class="py-8 w-full text-end">

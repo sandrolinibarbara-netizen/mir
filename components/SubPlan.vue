@@ -93,7 +93,9 @@ const link = computed(() => {
         </li>
       </ul>
       <div v-if="!selectable" class="text-end w-full">
-        <ButtonCta :to="`${link}`" class="text-small" :content="buttonText" color="braun" :border="true" :stay=true />
+        <ButtonCta v-if="name !== 'Collector'" :to="`${link}`" class="text-small" :content="buttonText" color="braun" :border="true" :stay=true />
+        <ButtonCta v-else :to="`mailto:info@mirweb.it`" class="text-small" :content="`REQUEST PRICE`" color="braun" :border="true" :stay=false />
+
       </div>
     </div>
   </div>

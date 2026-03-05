@@ -3,14 +3,13 @@
   const username = ref('');
   const password = ref('');
   const email = ref('');
-  const closedBetaID = ref('');
   const privacy = ref(false);
   const disableButton = ref(false)
   const {errorMessage} = storeToRefs(userStore);
 
-  async function signup(username:string, password:string, email:string, privacy:boolean, closedBetaID: string) {
+  async function signup(username:string, password:string, email:string, privacy:boolean) {
     disableButton.value = true;
-    await userStore.signup(username, password, email, privacy, closedBetaID)
+    await userStore.signup(username, password, email, privacy)
     disableButton.value = false;
   }
 </script>
@@ -33,10 +32,6 @@
       <div class="flex flex-col">
         <label for="password" class="text-slate-950 font-light pl-1">Password</label>
         <input @input="userStore.clearError" type="password" id="password" class="p-2 rounded bg-white" v-model="password"/>
-      </div>
-      <div class="flex flex-col">
-        <label for="closedBetaID" class="text-slate-950 font-light pl-1">Closed Beta ID</label>
-        <input @input="userStore.clearError" type="text" id="closedBetaID" class="p-2 rounded bg-white" v-model="closedBetaID"/>
       </div>
       <div class="flex flex-col mt-4 px-2">
         <label class="text-sm flex align-center gap-2">

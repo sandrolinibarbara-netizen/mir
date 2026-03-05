@@ -11,6 +11,7 @@ export default defineEventHandler(async (event) => {
         return await query.first();
 
     } catch(error: any) {
+        console.log(error.message)
         return error.message
     }
 

@@ -159,7 +159,7 @@ export default defineNuxtConfig({
     'pinia-plugin-persistedstate/nuxt',
     '@nuxtjs/tailwindcss',
     'nuxt-nodemailer',
-    '@unlok-co/nuxt-stripe'
+    '@unlok-co/nuxt-stripe',
   ],
 
   nodemailer: {

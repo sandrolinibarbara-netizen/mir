@@ -6,8 +6,15 @@
   <section class="w-[90vw] pt-24 m-auto pb-16">
     <H2 title-italic="What is a " title-reg="Tag" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
     <div class="wrapper">
-      <iframe class="rounded mx-auto max-h-[70vh]" src="https://www.youtube.com/embed/VJrqTx9iImk?si=zZ1mmcDkD_nY0k02" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <iframe class="rounded mx-auto max-h-[70vh]" src="https://www.youtube.com/embed/6rwsQIS7Ay8?si=PD6MMrx0qDciPoEV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
+
+    <div class="w-full flex justify-center gap-4 my-4">
+      <ButtonCta :to="`https://www.shopnfc.com/it/sticker-nfc/115-tag-nfc-ntag213-22mm.html`" class="text-small" :content="`BUY A TAG`" color="braun" :border="true" :stay=false />
+      <ButtonCta :to="`https://play.google.com/store/apps/details?id=com.wakdev.wdnfc&hl=it&pli=1`" class="text-small" :content="`DOWNLOAD APP FROM GOOGLE PLAY STORE`" color="braun" :border="true" :stay=false />
+      <ButtonCta :to="`https://apps.apple.com/it/app/nfc-tools/id1252962749`" class="text-small" :content="`DOWNLOAD APP FROM APPLE STORE`" color="braun" :border="true" :stay=false />
+    </div>
+
       <v-tabs
         v-model="tab"
         align-tabs="start"
@@ -41,20 +48,17 @@
           <p class="more-padd-left">One of the common problems with all NFC Tags is that they do not work when placed over a metal surface. For this, special tags, called shielded (or anti-metal) tags, have been made that can be applied to metal or any lat conductor.</p>
 
           <h4 class="sub mt-4">HOW AND WHERE CAN IT BE APPLIED?</h4>
-          <p class="padding-left">Tags are adhesive. They have adhesive that an anti-corrosive is particularly resistant to weather, humidity and temperature changes and are very easy to apply
-          </p>
+          <p class="padding-left">Tags are adhesive. They have adhesive that an anti-corrosive is particularly resistant to weather, humidity and temperature changes and are very easy to apply. For instruments, the TAG can be inserted either inside the instrument or on the certificate.
+            For bows, the TAG can be inserted in the frog and on the certificate.</p>
 
           <h4 class="sub mt-4">BY WHOM IT IS PROGRAMMED AND WHEN IT CAN BE ENTERED INTO THE INSTRUMENT</h4>
-          <p class="padding-left">The TAG is programmed by MIR and then we will be responsible for sending pre-programmed quantities to luthiers who have requested them at the time of registration on MIR. The luthier , when inserting the TAG into the instrument and consequently registering it on the portal, will have to scrupulously respect the chronology of TAGs received. Automatically , when the registration of the instrument on the portal is finished, the functionality can immediately be verified.
-          For those who will have requested it, the TAG can be placed also on the certificate that the luthier produces himself. The recommended location is under one of the photographs on the certificate that accompanies the (in label format) instrument. We send a pair with the same indicative code will, of course, as the one inserted in the instrument. Again, it is recommended that the chronology indicated by us be strictly adhered to.
-          </p>
+          <p class="padding-left">The TAG is programmed by the luthier himself once the specific instrument page has been created, following the video tutorial. Once the TAG password has been entered, the luthier must send it to the email address info@mirweb.it
+            to register it together with the digital identity of the site.</p>
 
           <h4 class="sub mt-4">PASSWORD LOCK</h4>
           <p class="padding-left">The Tag is also called "locked" and can no longer be overwritten. It is locked with a password and can be reprogrammed only by those who know the password.
           </p>
-          <h4 class="sub mt-4">HOW MUCH DOES A TAG COST (to be inserted in the instrument and/or on the certificate)</h4>
-          <p class="padding-left">The TAG already pre-set by MIR has a unit cost of € 20.00 (VAT EXCLUDED) per piece.
-          </p>
+
           <h4 class="sub mt-4">How to enable/disable NFC on my cell phone?</h4>
           <p class="padding-left">Normally all cell phones have NFC enabled by default. Otherwise, it takes only a few simple steps:</p>
           <ul class="padding-left">Android: Settings > Wireless and Networks > (Other) > NFC
@@ -65,6 +69,7 @@
           <p class="padding-left">For information on NFC Tag compatible Mobile Phones and Tablets ask MIR for information at <strong>info@mirweb.it</strong></p>
         </div>
       </v-tabs-window-item>
+
       <v-tabs-window-item :value=2>
         <div class="font-regular">
           <h4 class="sub">COSA È UN TAG NFC?</h4>
@@ -87,19 +92,17 @@
           <p class="more-padd-left">Uno dei problemi comuni a tutti i Tag NFC è che non funzionano se posizionati sopra una superficie metallica. Per questo, sono stati realizzati dei Tag appositi, chiamati schermati (o anti-metal), che possono essere applicati sul metallo o qualsiasi latro conduttore.</p>
 
           <h4 class="sub mt-4">COME E DOVE PUÒ ESSERE APPLICATO?</h4>
-          <p class="padding-left">I Tag sono adesivi. Sono sono dotati di una colla anticorrosiva particolarmente resistente alle intemperie, all’umidità e agli sbalzi di temperatura e sono di facilissima applicazione.</p>
+          <p class="padding-left">I Tag sono adesivi. Sono sono dotati di una colla anticorrosiva particolarmente resistente alle intemperie, all’umidità e agli sbalzi di temperatura e sono di facilissima applicazione.
+            Per gli strumenti il TAG può essere inserito sia all'interno dello strumento che sul certificato. Per gli archi il TAG può essere inserito nel nasetto e nel certificato.</p>
 
           <h4 class="sub mt-4">DA CHI È PROGRAMMATO E QUANDO PUÒ ESSERE INSERITO NELLO STRUMENTO</h4>
-          <p class="padding-left">Il TAG viene programmato da MIR e poi sarà nostra cura spedirne quantitativi già programmati ai liutai che ne hanno fatto richiesta al momento della iscrizione su MIR. Il liutaio , nel momento dell’inserimento del TAG nello strumento e di conseguenza dell’iscrizione dello stesso sul portale, dovrà scrupolosamente rispettare la cronologia dei TAG ricevuti. Automaticamente , finita la registrazione dello strumento sul portale, potrà immediatamente essere verificata la funzionalità.
-            Per chi ne avrà fatto richiesta, il TAG può essere inserito (in formato etichetta) anche sul certificato che il liutaio produce autonomamente. La posizione consigliata è sotto una delle fotografie del certificato che accompagna lo strumento. Ovviamente sarà nostra cura inviarne una coppia con lo stesso codice indicativo di quello inserito nello strumento. Anche in questo caso si consiglia di rispettare rigorosamente la cronologia da noi indicata.
-          </p>
+          <p class="padding-left">Il TAG viene programmato dal liutaio stesso una volta creata la pagina dello strumento specifico seguendo il tutorial video. Una volta inserita la password del TAG il liutaio dovrà inviarla all'indirizzo mail info@mirweb.it
+            per registrarla insieme all'identità digitale del sito.</p>
 
           <h4 class="sub mt-4">BLOCCO CON PASSWORD</h4>
           <p class="padding-left">Il Tag si dice anche “bloccato” e non può più essere sovrascritto. E’ bloccato con una password e può essere riprogrammato solo da chi conosce la password.
           </p>
-          <h4 class="sub mt-4">QUANTO COSTA UN TAG (da inserire nello strumento e/o sul certificato)</h4>
-          <p class="padding-left">Il TAG già preimpostato da MIR ha un costo unitario di € 20,00 (IVA ESCLUSA) al pezzo.
-          </p>
+
           <h4 class="sub mt-4">Come fare per attivare/disattivare l'NFC sul mio cellulare?</h4>
           <p class="padding-left">Normalmente tutti i cellulari hanno NFC attivato default. Altrimenti bastano pochi e semplici passaggi:</p>
           <ul class="padding-left">Android: Impostazioni > Wireless e Reti > (Altro) > NFC

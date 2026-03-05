@@ -249,6 +249,7 @@ export const useAllUsersStore = defineStore('allUserStore', {
                         for(let i = 0; i < users.length; i++) {
                             if(el.customer === users[i].stripeID) {
                                 el.userInfo = users[i];
+
                             }
                         }
                     })
@@ -256,7 +257,7 @@ export const useAllUsersStore = defineStore('allUserStore', {
                     this.displayedActiveUsers = [];
                     activeSubs.data.forEach(el => {
                         this.users.active.infos.push(el);
-                        this.displayedActiveUsers.push(el)
+                        this.displayedActiveUsers.push(el);
                     });
                     console.log('Quaso: ', this.displayedActiveUsers)
                     this.users.active.hasMore = activeSubs.has_more;

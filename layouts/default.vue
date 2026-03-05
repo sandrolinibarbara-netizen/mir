@@ -1,8 +1,27 @@
 <script lang="ts" setup>
-
 import {useUserStore} from "@/stores/User";
 import MenuLinkFront from "@/components/MenuLinkFront.vue";
 import checkTemp from "@/composables/checkDate";
+
+useHead({
+  script: [
+    {
+      src: 'https://cdn.iubenda.com/iubenda.js',
+      async: true,
+      type: 'text/javascript',
+    },
+    {
+      src: 'https://cdn.iubenda.com/iubenda.js',
+      async: true,
+      type: 'text/javascript',
+    },
+    {
+      src: 'https://embeds.iubenda.com/widgets/1ffdd3a0-f6be-4cd8-bbb9-6b06c44283ce.js',
+      async: true,
+      type: 'text/javascript',
+    }
+  ],
+})
 
 const userStore = useUserStore();
 const {currentUser, fullName, isLogged} = storeToRefs(userStore);
@@ -137,19 +156,30 @@ function logout() {
   <main class="bg-web-back">
   <slot />
   </main>
-  <footer class="footer min-[450px]:h-[40vh] m-auto bg-web-back w-full flex align-center flex-col min-[450px]:flex-row gap-4 px-12" style="border-top: #61524C solid 1px">
-    <NuxtLink to="/" class="pt-12 w-[200px]"><Logo class="h-16"/></NuxtLink>
-    <div class="footer-menu flex align-center flex-col font-regular font-light w-[calc(100%-200px)] pb-8 text-center">
-      <NuxtLink to="/who" class="pb-3 pt-1 text-braun">Who we are</NuxtLink>
-      <NuxtLink to="/makers" class="pb-3 text-braun">Makers</NuxtLink>
-      <NuxtLink to="/collectors" class="pb-3 text-braun">Collectors</NuxtLink>
-      <NuxtLink to="/pricing" class="pb-3 text-braun">Pricing</NuxtLink>
-      <NuxtLink to="/guide" class="pb-3 text-braun">Terms & Conditions</NuxtLink>
-      <NuxtLink to="/contacts" class="pb-3 text-braun">Contacts</NuxtLink>
+  <footer class="footer min-[450px]:h-[40vh] m-auto bg-web-back w-full flex align-center flex-col gap-4 px-12" style="border-top: #61524C solid 1px">
+
+    <div class="w-full flex min-[450px]:flex-row flex-col gap-4">
+        <NuxtLink to="/" class="pt-12 w-[200px]"><Logo class="h-16"/></NuxtLink>
+        <div class="footer-menu flex align-center flex-col font-regular font-light w-[calc(100%-200px)] pb-8 text-center">
+          <NuxtLink to="/who" class="pb-3 pt-1 text-braun">Who we are</NuxtLink>
+          <NuxtLink to="/makers" class="pb-3 text-braun">Makers</NuxtLink>
+          <NuxtLink to="/collectors" class="pb-3 text-braun">Collectors</NuxtLink>
+          <NuxtLink to="/pricing" class="pb-3 text-braun">Pricing</NuxtLink>
+          <NuxtLink to="/guide" class="pb-3 text-braun">Terms & Conditions</NuxtLink>
+          <NuxtLink to="/contacts" class="pb-3 text-braun">Contacts</NuxtLink>
+        </div>
+    </div>
+    <div class="w-full text-center mt-[-20px]">
+      <a href="https://www.iubenda.com/privacy-policy/23743347" class="iubenda-white iubenda-noiframe iubenda-embed" title="Privacy Policy ">Privacy Policy</a>
+      <a href="https://www.iubenda.com/privacy-policy/23743347/cookie-policy" class="iubenda-white iubenda-noiframe iubenda-embed" title="Cookie Policy ">Cookie Policy</a>
     </div>
   </footer>
 </template>
 <style lang="scss">
+  body {
+    background-color: #f8f2ef;
+  }
+
   .hover {
     background: #61524C;
     color: #F8F2EF;

@@ -6,15 +6,15 @@ import vuetify from 'vite-plugin-vuetify'
 export default defineNuxtConfig({
   app: {
     head: {
-      titleTemplate: '%s - NuxtJS Admin Template',
-      title: 'Vuexy',
+      titleTemplate: '%s - Musical Instruments Register',
+      title: 'MIR',
 
-      link: [{
-        rel: 'icon',
-        type: 'image/x-icon',
-        href: `${process.env.NUXT_APP_BASE_URL}/favicon.ico`,
-      }
-      ],
+      // link: [{
+      //   rel: 'icon',
+      //   type: 'image/x-icon',
+      //   href: `${process.env.NUXT_APP_BASE_URL}/favicon.ico`,
+      // }
+      // ],
       script: [
         {
           src: 'https://npmcdn.com/parse/dist/parse.min.js',
@@ -133,12 +133,14 @@ export default defineNuxtConfig({
   build: {
     transpile: ['vuetify'],
   },
+
   postcss: {
     plugins: {
       tailwindcss: {},
       autoprefixer: {},
     },
   },
+
   tailwindcss: {
     cssPath: ['~/assets/css/tailwind.css', { injectPosition: "first" }],
     configPath: 'tailwind.config',
@@ -148,10 +150,46 @@ export default defineNuxtConfig({
     config: {},
     viewer: true,
   },
-  modules: ['@vueuse/nuxt', '@nuxtjs/i18n', '@nuxtjs/device', '@pinia/nuxt', '@nuxtjs/tailwindcss'],
-  runtimeConfig: {
-    appId: process.env.APP_ID,
-    jsKey: process.env.JS_KEY
+
+  modules: [
+    '@vueuse/nuxt',
+    '@nuxtjs/i18n',
+    '@nuxtjs/device',
+    '@pinia/nuxt',
+    'pinia-plugin-persistedstate/nuxt',
+    '@nuxtjs/tailwindcss',
+    'nuxt-nodemailer',
+    '@unlok-co/nuxt-stripe',
+  ],
+
+  nodemailer: {
+    // from: '"MIR" <hello@kapeeto.com>',
+    // host: 'mail.kapeeto.com',
+    // port: 587,
+    // secure: false,
+    from: '"MIR" <info@mirweb.it>',
+    host: 'mail.mirweb.it',
+    port: 465,
+    secure: true,
+    auth: {
+      user: process.env.NUXT_ENV_NODEMAILER_USER,
+      pass: process.env.NUXT_ENV_NODEMAILER_AUTH_PASS,
+    },
+    tls: {
+      ciphers:'SSLv3'
+    }
   },
-  ssr: true
+
+  runtimeConfig: {
+    stripeSecret: process.env.NUXT_STRIPE_SECRET,
+    webhookSecret: process.env.NUXT_WEBHOOK_SECRET,
+    public: {
+      appId: process.env.NUXT_PUBLIC_APP_ID,
+      jsKey: process.env.NUXT_PUBLIC_JS_KEY,
+      stripePublic: process.env.NUXT_PUBLIC_STRIPE_KEY
+    }
+  },
+
+  ssr: true,
+  compatibilityDate: '2024-12-10'
 })

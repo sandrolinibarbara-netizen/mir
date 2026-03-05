@@ -1,135 +1,79 @@
 <script setup lang="ts">
-  const props = defineProps({
-    owner: {
-      default: 'Mario Rossi',
-      type: String
-    },
-    description: {
-      default: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam efficitur eros ante, vitae rutrum erat tristique nec.Sed efficitur elementum vehicula. Praesent a tortor ac sem gravida maximus ut nec dolor. nteger eu sem accumsan augue rutrum semper. Curabitur tellus metus, laoreet eget consequat ac, tempor non nisl.",
-      type: String
-    },
-    name: {
-      default: 'Violin',
-      type: String
-    },
-    widthSup: {
-      default: '##@#@##',
-      type: String
-    },
-    year: {
-      default: 1896,
-      type: Number
-    },
-    widthCentr: {
-      default: '##@#@##',
-      type: String
-    },
-    varnish: {
-      default: '##@#@##',
-      type: String
-    },
-    widthInf: {
-      default: '##@#@##',
-      type: String
-    },
-    board: {
-      default: '##@#@##',
-      type: String
-    },
-    widthTag: {
-      default: '##@#@##',
-      type: String
-    },
-    bottom: {
-      default: '##@#@##',
-      type: String
-    },
-    fork: {
-      default: '##@#@##',
-      type: String
-    },
-    strips: {
-      default: '##@#@##',
-      type: String
-    },
-    bridge: {
-      default: '##@#@##',
-      type: String
-    },
-    size: {
-      default: '##@#@## x ###@#@# x @#@#@#@#@',
-      type: String
-    },
-    color: {
-      default: 'braun',
-      type: String
-    }
-  })
+import {dbColumnFormat} from "@/composables/stringModders";
+
+type Instrument = {
+  width: string,
+  owner: string | undefined,
+  type: string | undefined,
+  instrument: any,
+  color?: 'braun' | 'h-orange' | 'slate-950'
+}
+
+const props = defineProps<Instrument>();
+
+const instrumentMap = new Map(Object.entries(props.instrument));
+
+instrumentMap.delete('name');
+instrumentMap.delete('ACL');
+instrumentMap.delete('info');
+if(instrumentMap.has('year')) {
+  instrumentMap.delete('year')
+}
+if(instrumentMap.has('yearOfConstruction')) {
+  instrumentMap.delete('yearOfConstruction')
+}
+instrumentMap.delete('className');
+instrumentMap.delete('createdAt');
+instrumentMap.delete('updatedAt');
+instrumentMap.delete('type');
+instrumentMap.delete('owner');
+instrumentMap.delete('media');
+instrumentMap.delete('objectId');
+instrumentMap.delete('process');
+instrumentMap.delete('previewImage');
+instrumentMap.delete('status');
+instrumentMap.delete('description');
+instrumentMap.delete('topInstrument');
+instrumentMap.delete('pics');
+instrumentMap.delete('deletionRequest');
+instrumentMap.delete('deletionMessage');
+
 </script>
 
 <template>
-  <img class="object-cover object-center h-[85%] w-[300px] rounded" src="@/assets/images/2a62f135df95431cd1d9bd9198447e1a.png" alt="subscribe-violin"/>
-  <div class="max-w-[640px]">
-    <H3 :title-italic="`${name}`" :title-reg="`${year}`" class="pt-2 pb-4" :color-italic="`${color}`" :color-reg="`${color}`"/>
-    <div class="flex gap-6 text-xs border-slate-950 py-2" style="border-bottom-width: 1px">
-      <p>Collezionista</p>
-      <p class="text-justify">
-        {{owner}}
+  <div :class="`${width} font-regular`">
+    <H3 :title-italic="`${instrument.name}`" :title-reg="`${instrument.year ?? instrument.yearOfConstruction}`" class="pt-2 pb-4" :color-italic="`${color}`" :color-reg="`${color}`"/>
+      <p class="w-full border-slate-950 row-fontSize py-2 flex min-[480px]:flex-row flex-col" style="border-bottom-width: 1px">
+        <span class="inline-block min-w-[72px] pb-1 info-padding">Info</span>
+        <span id='bio' class="min-[480px]:ml-4 inline-block text-justify">{{!instrument.info || instrument.info === '' ? '-' : instrument.info}}</span>
       </p>
-    </div>
-    <div class="flex gap-6 text-xs border-slate-950 py-2" style="border-bottom-width: 1px">
-      <p>Descrizione</p>
-      <p class="text-justify">
-        {{description}}
-      </p>
-    </div>
-    <table class="text-xs w-100">
-      <tbody>
-      <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Nome</td>
-        <td class="w-[72px]">{{name}}</td>
-        <td class="w-[104px]">Larghezza superiore</td>
-        <td>{{widthSup}}</td>
-      </tr>
-      <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Anno</td>
-        <td class="w-[72px]">{{year}}</td>
-        <td class="w-[104px]">Larghezza centrale</td>
-        <td>{{widthCentr}}</td>
-      </tr>
-      <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Vernice</td>
-        <td class="w-[72px]">{{varnish}}</td>
-        <td class="w-[104px]">Larghezza inferiore</td>
-        <td>{{widthInf}}</td>
-      </tr>
-      <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Tavola</td>
-        <td class="w-[72px]">{{board}}</td>
-        <td class="w-[104px]">Larghezza etichetta</td>
-        <td>{{widthTag}}</td>
-      </tr>
-      <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Fondo</td>
-        <td class="w-[72px]">{{bottom}}</td>
-        <td class="w-[104px]">Diapason</td>
-        <td>{{fork}}</td>
-      </tr>
-      <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Fasce a testa</td>
-        <td class="w-[72px]">{{strips}}</td>
-        <td class="w-[104px]">Ponticello</td>
-        <td>{{bridge}}</td>
-      </tr>
-      <tr class="flex gap-12 p-3 border-slate-950" style="border-bottom-width: 1px">
-        <td class="w-[72px]">Misure</td>
-        <td>{{size}}</td>
-      </tr>
-      </tbody>
-    </table>
+      <div class="flex flex-wrap">
+        <p  v-for="(key, i) in instrumentMap" :key="key[0]" :class="`w-full ${i === instrumentMap.size - 1 && instrumentMap.size % 2 !== 0 ? 'min-[480px]:w-full' : 'min-[480px]:w-[50%]'} border-slate-950 row-fontSize py-2 flex half-row`" style="border-bottom-width: 1px">
+          <span :class="`inline-block w-[136px] min-[480px]:w-[120px] ${i%2 === 0 ? '' : 'min-[480px]:ml-4 '}`">{{dbColumnFormat(key[0])}}</span>
+          <span class="inline-block ml-4">{{ key[1] !== 0 ? key[1] : '-' }}
+            <span v-if="
+             key[1] !== 0 && (((type === 'Violin' || type === 'Viola' || type === 'Cello' || type === 'Double Bass')
+              && (key[0] !== 'model' && key[0] !== 'wood' && key[0] !== 'varnish' && key[0] !== 'sound'))
+              || (type === 'Bow' && (key[0] === 'stickLength' || key[0] === 'diameterIvory' || key[0] === 'diameterEyes')))
+            "> mm</span>
+          </span>
+        </p>
+      </div>
   </div>
 </template>
 
 <style scoped lang="scss">
-
+    .row-fontSize {
+      font-size: 14px;
+      line-height: 1.25;
+    }
+  @media all and (min-width:480px) {
+    .info-padding {
+      padding-bottom: 0
+    }
+    .row-fontSize {
+      font-size: 11px;
+      line-height: 1.25;
+    }
+  }
 </style>

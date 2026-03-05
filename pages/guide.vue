@@ -1,90 +1,1117 @@
 <script setup lang="ts">
-
+  const tab = ref();
 </script>
 
 <template>
   <section class="w-[90vw] pt-24 m-auto pb-16">
-    <H2 title-italic="Guide &" title-reg="Rules" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
-    <div class="pb-12">
-      <p class="font-regular">
-        ART. 1<br/>
-        Il XVI Concorso Triennale Internazionale di Liuteria Antonio Stradivari ha la finalità di porre a confronto e di mettere degnamente
-        in risalto quanto di meglio esprime la liuteria contemporanea in tutto il mondo. Esso si ispira alla Liuteria Classica cremonese,
-        riconosciuta dall’UNESCO quale Patrimonio Immateriale dell’Umanità. Il Concorso avrà luogo a Cremona e si articolerà in quattro categorie:
-        a) violino b) viola c) violoncello d) contrabbasso Terminati i lavori della Giuria gli strumenti verranno esposti al pubblico secondo
-        insindacabile giudizio della Giuria medesima. L’esposizione si terrà presso il Museo del Violino, piazza Marconi 5, Cremona dal 23 settembre
-        al 10 ottobre 2021. Per tutto questo periodo gli strumenti non potranno essere ritirati o sostituiti.<br/>
-        <br/>
-        ART. 2<br/>
-        Possono partecipare al Concorso tutti coloro i quali esercitano continuativamente e professionalmente, in forma autonoma o dipendente,
-        l’attività di liutaio, senza distinzione di nazionalità, sesso ed età. Sono esclusi coloro che hanno rapporti di parentela o affinità entro
-        il 4° grado con un giurato o sono stati suoi dipendenti negli ultimi due anni. La domanda di partecipazione potrà essere presentata solamente
-        “on line” collegandosi alla pagina web triennale.museodelviolino.org entro il 31 maggio 2021. Se la domanda risulterà incompleta potrà non essere
-        accettata. La conferma dell’accettazione della domanda sarà inviata tramite email. La presentazione della domanda comporta l’accettazione delle
-        norme previste dal presente regolamento. La Fondazione Museo del Violino Antonio Stradivari si riserva tutte le verifiche del caso e
-        conseguenti possibili esclusioni. Eventuali irregolarità riscontrate rispetto alla posizione professionale dichiarata, oltre a determinare
-        l’esclusione dal Concorso, saranno segnalate alle autorità competenti. Entro il mese di giugno 2021 la Fondazione Museo del Violino provvederà
-        a comunicare all’interessato via email l’ammissione o meno al Concorso e la richiesta di eventuali chiarimenti.<br/>
-        <br/>
-        ART. 3<br/>
-        Ogni partecipante non potrà presentare più di due strumenti e non più di uno per categoria. Detti strumenti dovranno essere stati
-        costruiti dal 2018 in poi. I vincitori di medaglia d’oro in precedenti edizioni del Concorso non potranno presentare strumenti nella medesima
-        categoria.<br/>
-        <br/>
-        ART. 4<br/>
-        Contestualmente alla domanda, sempre attraverso la pagina web triennale.museodelviolino.org, andrà eseguito il pagamento
-        di € 170,00 al netto di eventuali costi del servizio bancario. Tale quota dà diritto alla presentazione di un solo strumento e ad una copia
-        del catalogo della mostra. Per l’eventuale secondo strumento dovranno essere versati ulteriori € 100,00 al netto delle spese bancarie. La tassa
-        di iscrizione non verrà restituita in caso di rinuncia dopo la comunicazione di ammissione da parte della Fondazione organizzatrice.
-        Le documentazioni incomplete non saranno accettate e le quote d’iscrizione non saranno restituite.<br/>
-        <br/>
-        ART. 5<br/>
-        La Giuria non ammetterà al Concorso strumenti che: <br/>
-        1) siano stati premiati in altri Concorsi nazionali o internazionali;<br/>
-        2) presentino caratteristiche di lavorazione meccanica o vernici spruzzate; <br/>
-        3) presentino forme eccentriche, decorazioni, colori o legni che si discostino dalla tradizione;<br/>
-        4) costituiscano imitazione di strumenti con invecchiamento artificiale del legno e della vernice;<br/>
-        5) presentino misure anormali. A questo riguardo si precisa che la lunghezza del corpo della viola non dovrà essere inferiore a 400 mm né
-        superiore a 420 mm e che la lunghezza della corda vibrante per i contrabbassi dovrà essere compresa tra cm 104 e cm 110;<br/>
-        6) presentino un doppio filetto o altri decori;<br/>
-        7) presentino loghi di fabbrica sul ponticello o altri accessori;<br/>
-        8) su parere scritto e motivato dalla Giuria stessa, siano unanimemente ritenuti incompatibili con il livello del Concorso.
-        Sarà invece ammesso l’uso di materiali tecnologici o compositi per tastiera, bottone, cordiera e puntale. È lasciata facoltà al concorrente
-        di montare corde che ritiene consone allo strumento in Concorso. I contrabbassi dovranno essere montati con corde da orchestra. Le opere
-        presentate al Concorso dovranno essere assolutamente anonime. Ogni strumento e relativo astuccio o cassetta che lo contiene dovrà essere
-        privo di segni o di elementi atti al riconoscimento o all’individuazione dell’autore. Etichette, eventuali timbri a fuoco, marchi o monogrammi
-        di qualsiasi genere non dovranno essere presenti sulle superfici visibili, interne o esterne, dello strumento anche se coperti. Gli strumenti
-        che non ottemperino a queste disposizioni verranno esclusi dal Concorso.
+    <H2 title-italic="Terms & " title-reg="Conditions" class="pt-8 pb-12" color-italic="braun" color-reg="braun"/>
+
+    <v-tabs
+        v-model="tab"
+        align-tabs="start"
+        class="mt-4"
+    >
+      <v-tab :value="1">English</v-tab>
+      <v-tab :value="2">Italiano</v-tab>
+    </v-tabs>
+
+    <v-tabs-window v-model="tab" class="w-full my-12 px-2">
+      <v-tabs-window-item :value=1>
+        <div class="font-regular">
+        <h3 class="section">A) VISITOR</h3>
+        <h4 class="sub">ACCESS TO ONLINE SERVICES OF THE PORTAL MIRWEB.IT CONTRACT</h4>
+        <h5 class="article">Art. 1 – Preamble</h5>
+        <ul class="padding-left">
+          <li>1.1. Registration on the mirweb.it website, via the procedure outlined therein, particularly the final 'I agree' option, and/or access to and use of the services provided by the mirweb.it portal, requires prior acceptance of the General Conditions outlined below. Therefore, by accessing the online services, the User/Visitor is deemed to have read, understood and accepted the conditions. If the personal data provided by the User/Visitor is found to be incorrect, incomplete, fictitious or non-existent, even after subsequent verification, MIR S.r.l. reserves the right to refuse to activate, suspend or terminate the service at any time without prior notice.</li>
+          <li>1.2. MIR S.r.l. and the newly registered user acknowledge and agree that the selected user identification and related password are the only appropriate means of identifying the User/Visitor when accessing the services, and this will remain the case for the entire duration of the Contract.</li>
+          <li>1.3. The User/Visitor is responsible for maintaining the confidentiality of their password for the entire duration of the Contract, and is solely responsible for any damage caused by any unauthorised access to or use of their password and/or user identification.</li>
+        </ul>
+
+      <h5 class="article">Art. 2 – Subject-matter</h5>
+      <ul class="padding-left">
+        <li>2.1. The terms and conditions described below concern the services provided by Musical Instruments Register S.R.L. (hereafter referred to as M.I.R. S.R.L.), a company incorporated under Italian law with a registered office at Viale Trento e Trieste n.148, 26100 Cremona, Italy. The company's VAT number, tax code and company registration number are: 01709200198, REA: CR – 195449.</li>
+      </ul>
+
+      <h5 class="article">Art. 3 – Description, nature and contents of the services provided</h5>
+      <ul class="padding-left">
+        <li>3.1. M.I.R. S.r.l. makes a database concerning the art of making instruments and, more generally, musical instruments available to its online users and visitors. Information provided by luthiers, musical instrument makers, and private and public collectors has been organised, catalogued, and incorporated into a specific database divided into different consultation sections.</li>
+        <li>3.2. M.I.R. S.r.l. does not guarantee the completeness, accuracy or reliability of the technical, aesthetic or descriptive content of the database. M.I.R. S.r.l. is only obliged to make the collected information available and undertakes only to verify the identity of those providing the information.</li>
+        <li>3.3. M.I.R. S.r.l. reserves the right, at its sole discretion, to refuse to make certain information available, and to delete information from the site without prior notice or explanation. M.I.R. S.r.l. will not consider any economic claims from Users and/or any other third party.</li>
+      </ul>
+
+      <h5 class="article">Art. 4 – Protection of intellectual and industrial property rights (copyright and related rights)</h5>
+      <ul class="padding-left">
+        <li>4.1. M.I.R. S.r.l. owns the copyright and any other intellectual and industrial property rights concerning the design, graphics, images, content, programmes for processing information, source codes and databases on the mirweb.it site, excluding licensed software.</li>
+        <li>4.2. The services provided by M.I.R. S.r.l. include content owned by M.I.R. S.r.l. and/or licensed by third parties that are expressly identified, and all of this content is protected by copyright, trademark and patent laws, as well as other specific legislation. M.I.R. S.r.l. owns all rights and/or is the sole licensee of the content and services on mirweb.it. It is categorically prohibited to modify, copy, publish, distribute, licence, sell, or exploit the contents of the mirweb.it site in any way, either directly or indirectly.</li>
+        <li>4.3. Through the services provided by M.I.R. S.r.l., users/visitors are permitted to view, copy and download database content from the website for personal use only, and solely to obtain specific information. Therefore, the User/Visitor is strictly prohibited from using the content taken from mirweb.it for commercial, business, promotional, professional and/or educational purposes, even if it is free of charge and/or non-profit.</li>
+        <li>4.4. Any total or partial reproduction, utilisation, copying or distribution of the contents of the mirweb.it site for any purpose that is inconsistent with the information contained in these General Conditions, whether free of charge or for commercial, professional or business purposes, is forbidden without the express authorisation of M.I.R. S.r.l.</li>
+        <li>4.5 All trade names, drawings, photographs, brands and distinctive symbols used on this website are the exclusive property of M.I.R. S.r.l. and may not be used without the prior written consent of M.I.R. S.r.l. The use of M.I.R. S.r.l.'s brand and/or distinctive symbols to create hyperlinks to this site is also prohibited without the prior written consent of M.I.R. S.r.l.</li>
+      </ul>
+
+      <h5 class="article">Art. 5 – Processing of personal data (privacy)</h5>
+      <ul class="padding-left">
+        <li>5.1. Consent
+        <br/>By using and consulting the mirweb.it website, the User/Visitor expressly approves this Privacy Policy and gives consent for their data to be processed for the purposes described below.
+        </li>
+        <li>5.2. Processing of personal data
+          <br/>This Privacy Policy ensures compliance with legal obligations concerning the protection of personal data, as set out in the General Data Protection Regulation (EU) 2016/679 (hereafter referred to as the 'GDPR'), and with the measures of the Personal Data Protection Supervisory Authority. Furthermore, M.I.R. S.r.l. believes that safeguarding the privacy of its users is fundamental to its business, and therefore wishes to provide interested parties with information to ensure the appropriate security of personal data and monitor its use.
+        </li>
+        <li>5.2.1. Data processing controller
+          <br/>The data controller is Musical Instruments Register S.r.l., a company incorporated under Italian law with a registered office at Viale Trento e Trieste n. 148, 26100 Cremona, Italy. The company's VAT number, tax code and company registration number are: 01709200198, REA: CR – 195449, represented by the legal representative pro tempore, who is domiciled at the company's registered office.
+        </li>
+        <li>5.2.2. Place of data processing
+          <br/>Data processing connected with the web services of the mirweb.it site takes place at the registered office of Musical Instruments Register S.r.l., Viale Trento e Trieste n. 148, 26100 Cremona, Italy. No data or information collected through consultation of the mirweb.it site will be communicated or shared with third parties. Personal data provided by users/visitors who request the dispatch of informative material is used only for the purpose indicated in point 5.
+        </li>
+        <li>5.2.3. Purposes and methods of data processing
+        <br/>Personal data provided by the User/Visitor is used to fulfil their requests and requirements. Data is also used to deal with registration, consultations, purchases and use of the services provided by M.I.R. S.r.l. While browsing our website, you may have access to online services and be required to enter personal data via electronic forms. This personal data may only be used for the purpose of fulfilling the requested service. The computer systems and software procedures used to operate this website acquire some personal data during their normal operation, whose transmission is implicit in the use of Internet communication protocols. This category of data includes:
+          <ul class="padding-left">
+          <li>- IP addresses;</li>
+          <li>- URI (Uniform Resource Identifier) addresses of the requested resources;</li>
+          <li>- the operating system used by the User/Visitor;</li>
+          <li>- other parameters relating to the user’s IT environment.</li>
+        </ul>
+          This data is only used to obtain anonymous statistical information on site usage and to ensure the site is functioning correctly. The data could be used to ascertain responsibility in the event of hypothetical cybercrime against the site.
+        </li>
+        <li>5.2.4. Data provided voluntarily by the User/Visitor
+          <br/>While browsing our website, you may be asked to provide personal data in order to access the requested services, for example by sending an email or making a contact request. The sender's email address and any other personal data provided will subsequently be acquired by M.I.R. S.r.l. and processed in order to reply to requests or provide the requested service. Personal data provided by the User/Visitor will only be transferred to third parties if necessary to comply with the user’s requests.
+        </li>
+        <li>5.2.5. Cookies
+          <br/>While browsing our website, technical cookies may be installed on the user's device to optimise navigation and site performance.
+        </li>
+        <li>5.2.6. Rights of interested parties
+          <br/>Pursuant to European legislation 679/2016 (GDPR) and Art. 7 of Legislative Decree 30 June 2003, within the limits and in accordance with the procedures laid down by the legislation, the user has the right to:
+          <ul class="padding-left">
+          <li>- object, in whole or in part, for legitimate reasons, to the processing of personal data concerning the user for the purposes of commercial information, sending advertising materials, direct sales, or market research or commercial communication;</li>
+          <li>- request access to their personal data;</li>
+          <li>- know the origin of the personal data;</li>
+          <li>- receive such data in an intelligible form;</li>
+          <li>- receive information about the logic applied to the processing of data, as well as the purposes and methods of processing;</li>
+          <li>- request the correction, rectification, updating or integration of your data, or its erasure or transformation into an anonymous form, or request the blocking of data processed in violation of the law, including data whose retention is unnecessary for the purposes for which it was collected or subsequently processed;</li>
+          <li>- obtain, at your own cost, your personal data provided to a data controller in a structured, commonly used and automatically readable form, in the event of consent-based processing;</li>
+          <li>- lodge a complaint with the Supervisory Authority (the Privacy Guarantor) in the event of any alleged violation of the Regulation;</li>
+          <li>- more generally, you have the right to enforce any other rights recognised by the current legal regulations.
+          </li>
+        </ul>
+          When processing personal data based on legitimate interests, the rights of data subjects must be respected (except the right to data portability, which is not provided for by the regulations), particularly the right to object to processing, which can be exercised by sending a request to the data controller. All requests should be addressed to the Data Controller as indicated above.
+        </li>
+      </ul>
+
+      <h5 class="article">Art. 6 – Contract duration and termination</h5>
+      <p class="padding-left">
+        The Contract shall enter into force when M.I.R. S.R.L. grants access to the services provided on the mirweb.it website, in accordance with the procedures set out herein.
       </p>
-    </div>
-    <div class="flex gap-4">
-      <div class="w-2/4">
-        <Accordion question="Come faccio a iscrivermi?" width="w-full">
-          <p>1. Accesso al sito web: Prima di tutto, è necessario accedere al sito web del circolo. Questo può essere fatto digitando l'URL del sito nel browser web o seguendo un link fornito tramite email o sui social media del circolo.
-          <br/>2. Navigazione alla pagina di registrazione o di tesseramento: Una volta sul sito web del circolo, cerca un link o un pulsante che ti permetta di registrarti come nuovo membro o di tesserarti. Questo link potrebbe essere collocato nel menu principale del sito o in una sezione dedicata come "Iscriviti" o "Tesseramento"
-          <br/>3. Compilazione del modulo di registrazione: Una volta trovata la pagina di registrazione o di tesseramento, sarai probabilmente guidato attraverso un modulo online da compilare. Questo modulo potrebbe richiedere informazioni personali come nome, cognome, data di nascita, indirizzo email, numero di telefono, e altri dettagli pertinenti. Potresti anche essere tenuto a fornire informazioni aggiuntive, come il tipo di tessera che desideri (se il circolo offre più opzioni di adesione) e le modalità di pagamento.
-          </p>
-        </Accordion>
 
-        <Accordion question="Perchè serve un approvazione per iscriversi al sito?" width="w-full">
-          <p>1. Accesso al sito web: Prima di tutto, è necessario accedere al sito web del circolo. Questo può essere fatto digitando l'URL del sito nel browser web o seguendo un link fornito tramite email o sui social media del circolo.
-            <br/>2. Navigazione alla pagina di registrazione o di tesseramento: Una volta sul sito web del circolo, cerca un link o un pulsante che ti permetta di registrarti come nuovo membro o di tesserarti. Questo link potrebbe essere collocato nel menu principale del sito o in una sezione dedicata come "Iscriviti" o "Tesseramento"
-            <br/>3. Compilazione del modulo di registrazione: Una volta trovata la pagina di registrazione o di tesseramento, sarai probabilmente guidato attraverso un modulo online da compilare. Questo modulo potrebbe richiedere informazioni personali come nome, cognome, data di nascita, indirizzo email, numero di telefono, e altri dettagli pertinenti. Potresti anche essere tenuto a fornire informazioni aggiuntive, come il tipo di tessera che desideri (se il circolo offre più opzioni di adesione) e le modalità di pagamento.
-          </p>
-        </Accordion>
-      </div>
+      <h5 class="article">Art. 7– Limitation of liability</h5>
+      <ul class="padding-left">
+        <li>7.1. M.I.R. S.r.l. shall not be liable for any delay or failure to perform the terms of the Contract, whether caused wholly or partly by unforeseeable events or force majeure.</li>
+        <li>7.2. M.I.R. S.r.l. shall not be liable to the User/Visitor for any delay or failure relating to the use of the Internet, unless caused by fraud or gross negligence, and unless such delay or failure is caused by events beyond its or its providers' control.</li>
+        <li>7.3. M.I.R. S.r.l. shall not be liable for any damage, loss or costs incurred by the User/Visitor as a result of non-performance of the Contract due to reasons beyond the control of M.I.R. S.r.l. In this case, the User/Visitor shall be entitled to a full refund of the payment made, including any additional charges.</li>
+      </ul>
 
-      <Accordion question="Come faccio a pagare?" width="w-2/4">
-        <p>1. Accesso al sito web: Prima di tutto, è necessario accedere al sito web del circolo. Questo può essere fatto digitando l'URL del sito nel browser web o seguendo un link fornito tramite email o sui social media del circolo.
-          <br/>2. Navigazione alla pagina di registrazione o di tesseramento: Una volta sul sito web del circolo, cerca un link o un pulsante che ti permetta di registrarti come nuovo membro o di tesserarti. Questo link potrebbe essere collocato nel menu principale del sito o in una sezione dedicata come "Iscriviti" o "Tesseramento"
-          <br/>3. Compilazione del modulo di registrazione: Una volta trovata la pagina di registrazione o di tesseramento, sarai probabilmente guidato attraverso un modulo online da compilare. Questo modulo potrebbe richiedere informazioni personali come nome, cognome, data di nascita, indirizzo email, numero di telefono, e altri dettagli pertinenti. Potresti anche essere tenuto a fornire informazioni aggiuntive, come il tipo di tessera che desideri (se il circolo offre più opzioni di adesione) e le modalità di pagamento.
-        </p>
-      </Accordion>
+      <h5 class="article">Art. 8 – Right of withdrawal</h5>
+      <ul class="padding-left">
+        <li>8.1. The user has the right to cancel the Contract within 14 days of being granted access to the online services provided on the mirweb.it website, provided the procedures described herein are followed.</li>
+        <li>8.2. Notification of withdrawal must be delivered to M.I.R. S.r.l. within the specified time period in order to start the withdrawal period. In order to exercise the right of withdrawal, an explicit declaration must be provided.</li>
+        <li>8.3. Upon receipt of the withdrawal communication sent by the user, the parties will be released from their mutual obligations.</li>
+      </ul>
+
+      <h5 class="article">Art. 9 – Notifications and claims</h5>
+      <ul class="padding-left">
+        <li>9.1. Any written notifications or claims addressed to M.I.R. S.r.l. shall only be considered valid if they are sent to the following address: M.I.R. S.r.l., Viale Trento e Trieste 148, 26100 Cremona, Italy, or by email to info@mirweb.it.</li>
+        <li>9.2. When registering, the User/Visitor is required to provide their domicile or residence, phone number, and email address for receiving notifications from M.I.R. S.r.l.</li>
+      </ul>
+
+      <h5 class="article">Art. 10 – Transferability</h5>
+      <p class="padding-left">
+        This Contract may not be transferred by the User/Visitor without the prior written consent of M.I.R. S.r.l. Any transfer or assignment made without prior written consent shall be null and void.
+      </p>
+
+      <h5 class="article">Art. 11 – Applicable law and original version</h5>
+      <p class="padding-left">
+        This Contract is governed by Italian law, and the Italian text shall constitute the sole authentic text, even if it has also been translated into other languages for the convenience of the User/Visitor.
+      </p>
+
+      <h5 class="article">Art. 12 – Competent Court</h5>
+      <p class="padding-left">
+        Both parties agree and acknowledge that any disputes arising from or relating to this Contract shall be finally settled in accordance with the rules of the Court of Cremona (Italy).
+      </p>
+
+      <h3 class="section mt-8">B) INSTRUMENT MAKER - COLLECTOR</h3>
+      <h4 class="sub">SERVICE CONTRACT FOR EXHIBITORS ON THE PORTAL MIRWEB.IT</h4>
+      <h5 class="article">Art. 1 - Subject matter</h5>
+      <p class="padding-left">
+        1.1. This Contract applies to the business relationship between M.I.R. S.r.l. and the Exhibitors (see article 2.2) regarding the entry and processing of data on the database published on the website mirweb.it (see article 2.1).
+      </p>
+
+      <h5 class="article">Art. 2 - Terms</h5>
+      <ul class="padding-left">
+        <li>2.1. M.I.R. is the database on the mirweb.it website related to the manufacture of musical instruments and, more generally, the musical instrument market. It is managed by Musical Instruments Register S.r.l., also known by the acronym M.I.R. S.r.l., a company incorporated under Italian law with a registered office at Viale Trento e Trieste n. 148, 26100 Cremona, Italy. The company's VAT number, tax code and company registration number are: 01709200198, REA: CR – 195449.</li>
+        <li>2.2. The Exhibitor is authorised to insert instruments into the M.I.R. database in order to publish them on the Mirweb.it portal, provided they are registered. The following categories of subjects are entitled to become Exhibitors:</li>
+        <li>
+          <ul class="padding-left">
+            <li>2.2.1 Bowed and plucked string instrument luthier
+              <p class="padding-left">Experienced professionals with proven experience who have:</p>
+              <ul class="padding-left">
+                <li>- The documentation required by the country in which they have their workshop/studio (e.g. a VAT number and registration with the Italian Chamber of Commerce, or the equivalent for other European and non-European countries);</li>
+                <li>- Membership of professional associations or registers in countries where the above documentation is not required.</li>
+              </ul>
+            </li>
+
+            <li>2.2.2 Guitar and bass guitar luthiers
+              <p class="padding-left">Experienced professionals with the proven expertise outlined in the previous section (Bowed String/String Instrument Luthiers).</p>
+            </li>
+
+            <li>2.2.3. Other instrument makers (wind instruments, keyboard instruments, etc.)
+            <p class="padding-left">Experienced professionals with proven experience who have:</p>
+              <ul class="padding-left">
+                <li>- The documentation required by the country in which they have their workshop/studio (e.g. a VAT number and registration with the Italian Chamber of Commerce, or the equivalent for other European and non-European countries);</li>
+                <li>- Membership of professional associations or registers in countries where the above documentation is not required.</li>
+              </ul>
+            </li>
+
+            <li>2.2.4. Conservatories, foundations, collectors
+              <p class="padding-left">The owner (whether public or private) must be in possession of an authenticity certificate or letter for each instrument in the collection, stating the origin and authenticity of the instrument in question. In the absence of such documentation:</p>
+              <ul class="padding-left">
+                <li>- MIR experts will work to provide an evaluation/cataloguing of the instruments;</li>
+                <li>- MIR reserves the right to accept the registration.</li>
+              </ul>
+              <p class="padding-left">
+                If required, the ownership of the instruments can remain anonymous, and MIR undertakes to preserve the strictest confidentiality.
+              </p>
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h5 class="article">Art. – 3. Description, nature and contents of the provided services</h5>
+      <ul class="padding-left">
+        <li>
+          3.1. M.I.R. S.r.l. provides Exhibitors with a space in a database concerning the art of making instruments, and musical instruments in general. The Exhibitor shall provide personal and professional data, a picture of the instruments, their origin, technical and aesthetic features, and any other information useful for identifying the exhibited instruments, and this information shall be accessible to the Visitor.
+        </li>
+        <li>
+          3.2. MIR S.r.l.'s role is limited to processing information provided by Exhibitors, organising it, cataloguing it and incorporating it into a specific database divided into different consultation sections.
+        </li>
+        <li>
+          3.3. M.I.R. S.r.l. does not guarantee the completeness, accuracy or reliability of the technical, aesthetic or descriptive content of the database information. MIR S.r.l. is only obliged to make the collected information available and undertakes only to verify the identity of those providing the information. Therefore, the Exhibitor is solely responsible for the correctness, authenticity and veracity of the information provided, which must be attributed only to the Exhibitor.
+        </li>
+        <li>
+          3.4. M.I.R. S.r.l. reserves the right, at its sole discretion, to refuse to make certain information available and to delete information from the site without prior notice or explanation. M.I.R. S.r.l. will not consider any economic claims from Exhibitors and/or any other third party.
+        </li>
+      </ul>
+
+      <h5 class="article">Art. – 4 How to register as an Exhibitor</h5>
+      <ul class="padding-left">
+        <li>4.1. Registration of Exhibitors on the mirweb.it site takes place via the procedure outlined below.
+          Accessing and using the services provided by the mirweb.it portal requires prior acceptance of the General Conditions set out below. Therefore, the User/Visitor is deemed to have read, understood and accepted these conditions. If the personal data provided by the Exhibitor is found to be incorrect, incomplete, fictitious or non-existent, even after subsequent checks, MIR S.r.l. reserves the right to not activate, suspend or terminate the service at any time without prior notice. This does not affect the right to seek a judicial review to protect their own rights and interests.
+        </li>
+        <li>4.2. MIR S.r.l. and the newly registered Exhibitor acknowledge and agree that the selected Exhibitor identification and related password are the only appropriate means of identifying the Exhibitor when accessing the online services.</li>
+        <li>4.3. The Exhibitor is responsible for maintaining the confidentiality of their password throughout the Contract and is solely responsible for any damage caused by unauthorised access to or use of their password and/or user identification.</li>
+        <li>4.4. Registration as a 'new user' on the portal can be carried out by natural and legal persons.</li>
+        <li>4.5. The Exhibitor responsible for registration is requested to click on the 'SIGN UP' button, select the correct category in the dialogue box and complete the registration form. The Exhibitor is then required to confirm:
+          <ul class="padding-left">
+            <li>- their approval of the privacy regulations;</li>
+            <li>- that they have read the “Terms and Conditions”, “Registration Requirements” and “How to Register” in full.</li>
+          </ul>
+        </li>
+        <li>
+          In the registration form
+          <br/>Natural persons are required to insert the following:
+          <ul class="padding-left">
+            <li>- an identification document (e.g. identity card, passport or driving license);</li>
+            <li>- a profile picture;</li>
+            <li>- a short CV for their profile.</li>
+          </ul>
+        </li>
+
+        <li>Legal persons are required to insert:
+          <ul class="padding-left">
+            <li>- the company and/or firm’s logo;</li>
+            <li>- a company registration document from the Chamber of Commerce and/or an equivalent document;</li>
+            <li>- a short CV for the profile.</li>
+          </ul>
+        </li>
+
+        <li>4.6. Once the completed forms and required information have been received, M.I.R. S.r.l. will send the Exhibitor an email authorising access to the portal within one working day, enabling them to register the instruments on the portal.</li>
+        <li>4.7. The Exhibitor will be given a reasonable amount of time to register instruments built in previous years. Once this time has elapsed, the annual limit will apply according to the category, and instruments must be registered as detailed below.</li>
+      </ul>
+
+      <h5 class="article">Art. 5 – Inserting data into the “Bowed/plucked string instrument luthiers” category</h5>
+          <ul class="padding-left">
+          <li>5.1. For each instrument, please insert three high-definition photos (front, back and headstock) to enable unequivocal identification and appreciation of the construction qualities. MIR cannot guarantee the correct printing of the certificate or an appropriate view on the portal if the photos are of low resolution.</li>
+          <li>5.2. Concerning instruments added by a luthier, the instruments must comply with the deontological principles of handcrafted manufacturing. For the registration of new instruments, luthiers are obliged to respect the following annual limits:
+            <ul>
+              <li>- 12 violins and violas</li>
+              <li>- 10 cellos</li>
+              <li>- 8 double basses</li>
+              <li>- 15 guitars</li>
+              <li>- 80 bows</li>
+            </ul>
+          </li>
+          <li>If instruments belonging to two or more categories are constructed in the same year, this limit shall not exceed 10 instruments.</li>
+      </ul>
+
+      <h5 class="article">Art. 6 –   Inserting data into the “Guitar/bass guitar luthiers” category</h5>
+      <p class="padding-left">
+          6.1. For each instrument, it is requested that three high-definition photos with the same features as specified above in the bowed/plucked string instruments section are inserted, in order to recognise it unequivocally and appreciate its construction qualities. The maximum limit is 15 instruments per year.
+      </p>
+
+      <h5 class="article">Art. 7 – How to insert data into the “Other instrument makers” category (wind instruments and keyboards)</h5>
+      <p class="padding-left">
+        7.1. For each instrument, please insert three high-definition photos to enable unequivocal identification and appreciation of the construction qualities. The maximum limit is 20 instruments per year of construction.
+      </p>
+
+      <h5 class="article">Art. 8 – Inserting data into the “Musicians, Conservatories, Foundations, Collectors” category</h5>
+      <p class="padding-left">
+        8.1. For each instrument, please insert three high-definition photos to enable unequivocal identification and appreciation of the construction qualities. Also provide an authenticity certificate and documentation proving the times and methods of acquisition. The maximum limit is 20 instruments per year of construction.
+      </p>
+
+      <h5 class="article">Art. 9 – Protection of intellectual and industrial property rights (copyright and related rights)</h5>
+      <ul class="padding-left">
+        <li>9.1. Exhibitors are required to release MIR S.r.l. from any liability related to copyright and any other intellectual or industrial property rights concerning the design, graphics, images, texts, sources and content of the information provided. Therefore, Exhibitors must either hold the aforementioned rights or be free to dispose of them.</li>
+        <li>9.2. By signing this Contract, Exhibitors grant M.I.R. S.r.l. a licence to use the copyright and any intellectual or industrial property rights relating to the design, graphics, images, texts, sources and content of the information provided for the purpose of storing them in the database beyond the duration of this Contract. Therefore, Exhibitors declare that they are aware that third parties will be permitted to refer to the information they have provided, even after the Contract has ended, provided that a fee is paid exclusively to M.I.R. S.r.l. Exhibitors also declare that they will not make any economic requests or claims in this regard.</li>
+        <li>9.3. M.I.R. S.r.l. ensures that authorised visitors to the mirweb.it portal are only permitted to view, copy and download the website's database contents for personal use and to obtain specific information. Therefore, Users/Visitors are strictly prohibited from using the contents of the mirweb.it site for commercial, business, promotional, professional and/or educational purposes, even if they are free of charge and/or non-profit-making. Any total or partial reproduction, utilisation, copying or distribution of contents from the mirweb.it site, whether free of charge or for commercial, professional or business purposes, is forbidden.</li>
+      </ul>
+
+      <h5 class="article">Art. 10- Processing of personal data (privacy)</h5>
+      <ul class="padding-left">
+        <li>10.1. Consent
+        <br/>Using the services provided on the mirweb.it site implies approval of this Privacy Policy and consent to processing data for the purposes described below.</li>
+        <li>10.2. - Processing of personal data
+        <br/>This Privacy Policy ensures compliance with legal obligations concerning the protection of personal data, as set out in the General Data Protection Regulation (EU) 2016/679 (hereafter referred to as the 'GDPR'), and with the measures of the Personal Data Protection Supervisor Authority. Furthermore, M.I.R. S.r.l. believes that safeguarding the privacy of its users is fundamental to its business, and therefore wishes to provide interested parties with any information necessary to ensure the appropriate security of personal data and monitor its use.</li>
+        <li>
+          <ul class="padding-left">
+            <li>
+              10.2.1. Data processing controller
+              <br/>The data controller is Musical Instruments Register S.r.l., a company incorporated under Italian law with a registered office at Viale Trento e Trieste n. 148, 26100 Cremona, Italy. The company's VAT number, tax code and company registration number are: 01709200198, REA: CR – 195449, represented by the legal representative pro tempore, who is domiciled at the company's registered office.
+            </li>
+            <li>10.2.2. Place of data processing
+              <br/>Data processing connected with the web services of the mirweb.it site takes place at the registered office of Musical Instruments Register S.r.l., Viale Trento e Trieste n. 148, 26100 Cremona, Italy. Personal data provided by the Exhibitor when using the services on the mirweb.it website are used solely to provide the requested service and will only be communicated to and/or shared with third parties if necessary for this purpose. Personal data are processed by automated systems. M.I.R. S.r.l. shall take appropriate safety measures to prevent the loss of data, its illegal or improper use, and unauthorised access.
+            </li>
+            <li>
+              10.2.3. Purposes and methods of data processing
+        <br/>Personal data provided by Exhibitors is used to fulfil their requests and requirements. Data is also used to deal with registration, consultation, purchase and use of the services provided by M.I.R. S.r.l. While browsing our website, you may have access to online services and be required to enter personal data via electronic forms. Personal data may only be used for the purpose of fulfilling the requested service. The computer systems and software procedures used to operate this website acquire some personal data during their normal operation, whose transmission is implicit in the use of Internet communication protocols. This category of data includes:<ul class="padding-left">
+          <li>- IP addresses;</li>
+          <li>- URI (Uniform Resource Identifier) addresses of the requested resources;</li>
+          <li>- the operating system used by the User/Visitor;</li>
+          <li>- other parameters relating to the user’s IT environment.</li>
+        </ul>
+              This data is only used to obtain anonymous statistical information on site usage and to ensure the site is functioning correctly. The data could be used to ascertain responsibility in the event of hypothetical cybercrime against the site.
+            </li>
+            <li>
+              10.2.4. Data provided voluntarily by the Exhibitor
+              <br/>While browsing our website, the Exhibitor may provide personal data in order to access the requested services, for example by sending an email or making a contact/service request. The sender's email address or other personal data will subsequently be acquired by M.I.R. S.r.l. and processed in order to respond to requests or provide the requested service. Personal data provided by the Exhibitor will only be transferred to third parties if necessary to comply with the user's requests.
+            </li>
+            <li>
+              10.2.5. Cookies
+              <br/>While browsing our website, technical cookies may be installed on the Exhibitor's device to optimise navigation and site operation, as well as database entry.
+            </li>
+            <li>
+              10.2.6.  Rights of the interested parties
+        <br/>Pursuant to European legislation 679/2016 (GDPR) and Art. 7 of Legislative Decree 30 June 2003, within the limits and in accordance with the procedures laid down by the legislation, the user has the right to:
+              <ul class="padding-left">
+          <li>- object, in whole or in part, for legitimate reasons, to the processing of personal data concerning the user, where this is for the purposes of commercial information, sending advertising materials, direct sales, or market research or commercial communication;</li>
+          <li>- request access to their personal data;</li>
+          <li>- know the origin of the personal data;</li>
+          <li>- receive such data in an intelligible form;</li>
+          <li>- receive information about the logic applied to the processing of data, as well as the purposes and methods of processing;</li>
+          <li>- request the correction, rectification, updating or integration of your data, or its erasure or transformation into an anonymous form, or request the blocking of data processed in violation of the law, including data whose retention is unnecessary for the purposes for which it was collected or subsequently processed;</li>
+          <li>- obtain, at your own cost, your personal data provided to a data controller in a structured, commonly used and automatically readable form, in the event of consent-based processing;</li>
+          <li>- lodge a complaint with the Supervisory Authority (the Privacy Guarantor) in the event of any alleged violation of the Regulation;</li>
+          <li>- more generally, to enforce the rights recognised by the current legal regulations.</li>
+        </ul>
+              When processing personal data on the basis of legitimate interests, the rights of data subjects should be ensured, except for the right to data portability, which is not provided for in the regulations. In particular, data subjects have the right to object to processing, which can be exercised by sending a request to the data controller. These requests should be addressed to the data controller as indicated above.
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h5 class="article">Art. 11–  Contract duration and termination</h5>
+      <p class="padding-left">
+        The Contract shall enter into force when M.I.R. S.r.l. grants the Exhibitor access to the services provided on the mirweb.it website, in accordance with the procedures described herein.
+      </p>
+
+      <h5 class="article">Art. 12 – Limitation of liability</h5>
+      <ul class="padding-left">
+        <li>12.1. M.I.R. S.r.l. shall not be liable for any delay or failure to perform the terms of the Contract, whether caused wholly or partly by unforeseeable events or force majeure.</li>
+        <li>12.2. M.I.R. S.r.l. shall not be liable to the Exhibitor for any delay or failure relating to the use of the Internet, unless caused by fraud or gross negligence, or due to events beyond its or its providers' control.</li>
+        <li>12.3. M.I.R. S.r.l. shall not be responsible for any damage, loss or costs incurred by the Exhibitor as a result of non-performance of the Contract due to reasons beyond the control of M.I.R. S.r.l. In this case, the Exhibitor shall be entitled to a full refund of any payments made, including any additional charges.</li>
+      </ul>
+
+      <h5 class="article">Art. 13 - Right of withdrawal</h5>
+      <ul class="padding-left">
+        <li>13.1. The Exhibitor has the right to cancel the Contract within 14 days of being granted access to the online services provided on the mirweb.it website, provided the procedures described herein are followed.</li>
+        <li>13.2. Notification of withdrawal must be delivered to M.I.R. S.r.l. within the specified time period in order to initiate the withdrawal process. In order to exercise the right of withdrawal, an explicit declaration must be provided.</li>
+        <li>13.3. Upon receiving the Exhibitor's withdrawal notice, the parties will be released from their mutual obligations.</li>
+      </ul>
+
+      <h5 class="article">Art. 14 – Notifications and claims</h5>
+      <ul class="padding-left">
+        <li>14.1. Any written notifications or claims addressed to M.I.R. S.r.l. shall only be considered valid if they are sent to the following address: M.I.R. S.r.l., Viale Trento e Trieste n. 148, 26100 Cremona, Italy, or submitted by email to info@mirweb.it.</li>
+        <li>14.2. The Exhibitor is required to provide their domicile or residence, phone number, and email address on the registration form to receive any notifications from M.I.R. S.r.l.</li>
+      </ul>
+
+      <h5 class="article">Art. 15 – Transferability</h5>
+      <p class="padding-left">
+        This Contract may not be transferred by the Exhibitor without the prior written consent of M.I.R. S.r.l. Any transfer or assignment made without the prior written consent of M.I.R. S.r.l. shall be null and void.
+      </p>
+
+      <h5 class="article">Art. 16 – Applicable law and original version.</h5>
+      <p class="padding-left">
+        The Contract is governed by Italian law, and the Italian text shall constitute the sole authentic text, even if it has also been translated into other languages to facilitate consultation by Exhibitors.
+      </p>
+
+      <h5 class="article">Art. 17 – Competent Court</h5>
+      <p class="padding-left">
+        Both Parties agree and acknowledge that any disputes arising from or relating to this Contract shall be finally settled in accordance with the rules of the Cremona Court (Italy).
+      </p>
+
+      <h3 class="section mt-8">C) ANCILLARY SERVICES</h3>
+      <h4 class="sub">FURTHER SERVICES FOR ExhibitorS ON THE PORTAL MIRWEBSITE.EU</h4>
+      <p class="padding-left">
+        M.I.R. S.r.l. makes the following additional ancillary services available to Collectors and, more generally, to Exhibitors:
+      </p>
+      <ul class="padding-left">
+        <li>- support and generic advice for evaluating, identifying and cataloguing information, including graphic and photographic elements, to be published on the mirweb.it site;</li>
+        <li>- support for entering data and information directly provided by M.I.R. S.r.l. Each registered instrument will be assigned a unique ID (not replicable).</li>
+      </ul>
     </div>
+      </v-tabs-window-item>
+      <v-tabs-window-item :value=2>
+        <div class="font-regular">
+          <h3 class="section">A) VISITORE</h3>
+          <h4 class="sub">CONTRATTO DI ACCESSO AI SERVIZI ONLINE DEL PORTALE MIRWEB.IT</h4>
+          <h5 class="article">Art. 1 – Premesse</h5>
+          <ul class="padding-left">
+            <li>1.1. La registrazione sul sito www.mirweb.it, mediante la procedura ivi indicata ed, in
+              particolare, con la scelta dell’opzione finale “Accetto” e/o comunque, in ogni caso, l’accesso e
+              l’utilizzo dei servizi forniti dal portale www.mirweb.it, implica la completa approvazione
+              delle Condizioni Generali qui di seguito analiticamente elencate, che, pertanto, si ritengo
+              dall’Utente/Visitatore lette, comprese ed accettate e così determinandosi la
+              conclusione/perfezionamento del Contratto di accesso ai servizi erogati. Nell’ipotesi in cui i
+              dati personali obbligatori forniti dall'Utente/Visitatore risultassero, anche da un
+              controllo successivo, errati, non completi, fittizi o non esistenti, M.I.R. S.r.l. si riserva
+              la facoltà di non attivare, di sospendere o di terminare il Servizio in qualsiasi momento
+              senza alcun preavviso.</li>
+            <li>1.2. M.I.R. S.r.l. e l’Utente che si registra al servizio, accettando tutte le presenti
+              Condizioni Generali, riconoscono e convengono che l’UserID prescelto e la connessa
+              Password costituiscono i soli mezzi idonei a identificare l’Utente/Visitatore al momento
+              dell'accesso ai Servizi e per tutta la durata del Contratto.</li>
+            <li>1.3. L’Utente/Visitatore si assume l’obbligo di conservare la password con diligenza,
+              mantenendola segreta per tutta la durata dell'abbonamento e sarà, comunque, esclusivamente
+              responsabile di qualsiasi danno causato dalla conoscenza, ovvero dall'utilizzo, della password
+              e/o della UserID da parte di soggetti terzi.</li>
+          </ul>
+
+          <h5 class="article">Art. 2 – Oggetto</h5>
+          <ul class="padding-left">
+            <li>2.1. I termini e le condizioni qui di seguito descritte regolano la fornitura di servizi
+              erogati dalla Musical Instruments Register S.R.L.(per brevità anche indicata con il solo
+              acronimo M.I.R. S.R.L.), società di diritto italiano, con sede legale in (26100)
+              Cremona (Italia), Viale Trento e Trieste n.148 , P. IVA, Codice Fiscale e Numero di Iscrizione al
+              Registro delle Imprese: 01709200198, REA: CR – 195449.</li>
+          </ul>
+
+          <h5 class="article">Art. 3 – Descrizione, natura e contenuti dei servizi erogati</h5>
+          <ul class="padding-left">
+            <li>3.1. M.I.R. S.r.l. pone a disposizione dei propri Utenti/Visitatori online una banca dati attinente
+              alla liuteria e, più in generale, al mercato degli strumenti musicali. Tale servizio è reso possibile
+              mediante l’elaborazione di informazioni “grezze” - fornite da liutai, da costruttori di strumenti
+              musicali e da collezionisti (privati e pubblici) - che vengono solo organizzate, catalogate e
+              incorporate in uno specifico data base suddiviso nelle rispettive sezioni di consultazione.</li>
+            <li>3.2. M.I.R. S.r.l. non fornisce nessuna garanzia sulla veridicità, esattezza e completezza del
+              contenuto tecnico, estetico e descrittivo delle informazioni presenti nel proprio data base.
+              Limitandosi a fornire un’obbligazioni di mezzi che si sostanzia nella messa a disposizione delle
+              informazioni raccolte. M.I.R. S.r.l. si impegna esclusivamente ad operare un verifica
+              sull’identità dei soggetti che forniscono le informazioni oggetto di consultazione.</li>
+            <li>3.3. M.I.R. S.r.l. non solo si riserva il diritto di rifiutare la pubblicazione di determinate
+              informazioni ma anche, a suo insindacabile giudizio, di eliminare quelle già presenti nel proprio
+              sito, senza preavviso, senza dover addurre alcuna spiegazione e senza alcun riconoscimento di
+              eventuali pretese economiche o di altra natura provenienti dagli Utenti e/o comunque promosse
+              da qualsivoglia soggetto terzo.</li>
+          </ul>
+
+          <h5 class="article">Art. 4 – Tutela del Diritto Intellettuale e Industriale (Copyright e Diritto d’Autore)</h5>
+          <ul class="padding-left">
+            <li>4.1. La titolarità dei diritti d’autore e di ogni altro diritto della proprietà intellettuale o industriale,
+              ad esclusione dei software gestiti con licenza, applicabile sul design, sulla grafica, sulle
+              immagini, sugli scritti e sui contenuti, su tutti i programmi per elaboratore e sulla relativa
+              documentazione, sui codici sorgente nonché sulla banca dati del sito www.mirweb.it spettano a M.I.R. S.r.l.</li>
+            <li>4.2. I servizi erogati da M.I.R. S.r.l. prevedono contenuti di proprietà della stessa e/o ad essa
+              concessi in licenza da soggetti terzi espressamente identificati e sono tutti protetti da copyright,
+              dalla legge sui marchi commerciali, sui brevetti, sul diritto d’autore e da altre specifiche leggi.
+              M.I.R. S.r.l. possiede tutti i diritti e/o ne è esclusiva licenziataria sui contenuti e sui servizi del
+              sito www.mirweb.it. È assolutamente proibito modificare, riprodurre, alterare, pubblicare,
+              diffondere, distribuire, concedere in licenza, vendere e/o comunque direttamente o
+              indirettamente sfruttare in qualsiasi modo i contenuti del sito www.mirweb.it.</li>
+            <li>4.3. I servizi erogati da M.I.R. S.r.l. autorizzano l’Utente/Visitatore solo a prendere visione,
+              estrarne copia e scaricare i contenuti del data base presenti sul sito esclusivamente per un
+              utilizzo personale e al solo fine di ottenere specifiche informazioni. È pertanto fatto
+              assolutamente divieto 5/Visitatore di utilizzare i contenuti estratti dal sito www.mirweb.it
+              per scopi commerciali, imprenditoriali, pubblicitari, professionali e/o divulgativi anche se
+              effettuati a titolo gratuito e/o privo di lucro.</li>
+            <li>4.4. È altresì vietata qualsiasi riproduzione e/o uso, copia o ridistribuzione per qualsivoglia
+              utilizzo, sia a titolo gratuito che per finalità commerciali, professionali o imprenditoriali di tutto
+              o in parte il contenuto del sito www.mirweb.it effettuati in difformità alle prescrizioni tutte
+              contenute nelle presenti Condizioni Generali e, comunque, senza la preventiva autorizzazione
+              scritta di M.I.R. S.r.l.</li>
+            <li>4.5 I Marchi, i disegni, le riproduzioni fotografiche, i loghi e qualsiasi altro segno distintivo
+              contenuto ed utilizzato nel sito www.mirweb.it sono di esclusiva titolarità di M.I.R. S.r.l.
+              e non possono essere in alcun modo utilizzati senza la preventiva autorizzazione scritta di
+              quest’ultima. Sono altresì vietati qualsiasi tipologia di collegamenti ipertestuali c.d. “link” al
+              suddetto sito effettuati mediante riproposizione dei propri loghi e/o segni distintivi senza il
+              preventivo consenso scritto di M.I.R. S.r.l.</li>
+          </ul>
+
+          <h5 class="article">Art. 5 – Trattamento dei dati personali (Privacy)</h5>
+          <ul class="padding-left">
+            <li>5.1. Consenso
+              <br/>L’utilizzo e la consultazione del sito www.mirweb.it implica da parte degli
+              Utenti/Visitatori l’approvazione esplicita della presente informativa privacy ed il consenso al
+              trattamento dei loro dati personali secondo le modalità e le finalità di seguito descritte.
+            </li>
+            <li>5.2. Informativa sul trattamento dei dati personali
+              <br/>Questa informativa viene fornita non solo per adempiere agli obblighi previsti dalla normativa
+              in materia di protezione dei dati personali, ovvero: Regolamento UE 2016/679 (anche per
+              brevità indicato nel prosieguo come GDPR), D.lgs. 196/2003, cosi come aggiornato dal D.lgs.
+              101/2018 (Codice per la protezione dei dati personali) e i provvedimenti dell’Autorità Garante
+              per la protezione dei dati personali – ma anche perché M.I.R. S.r.l., titolare del trattamento,
+              crede che la tutela dei dati personali sia un valore fondamentale della propria attività e desidera
+              pertanto fornire ogni informazione all’interessato al fine di consentire una piena tutela della
+              propria riservatezza ed un effettivo controllo sull’utilizzo che vien fatto dei suoi dati personali.
+            </li>
+            <li>5.2.1. Titolare del trattamento
+              <br/>Il Titolare del trattamento è Musical Instruments Register S.r.l. (per brevità
+              anche indicata con il solo acronimo M.I.R. S.r.l.), società di diritto italiano,
+              con sede legale in (26100) Cremona (Italia), Viale Trento e Trieste n. 148, P. IVA, Codice
+              Fiscale e Numero di Iscrizione al Registro delle Imprese: 01709200198, REA:
+              CR – 195449 M.I.R. S.r.l. nella persona del legale rappresentante pro tempore
+              domiciliato per la carica presso la sede legale della società.
+            </li>
+            <li>5.2.2. Luogo del trattamento dati
+              <br/>I trattamenti dati connessi ai servizi web del sito www.mirweb.it, hanno
+              luogo e titolo presso la Sede Legale di Musical Instruments Register S.r.l., in
+              (26100) Cremona (Italia), Viale Trento e Trieste n. 148. Nessuna informazione/dato derivante
+              dall'utilizzo/consultazione del sito servizio web www.mirweb.it verrà
+              comunicato e/o diffuso. I dati personali forniti dagli Utenti/Visitatori che
+              inoltrano richieste di invio di materiale informativo sono utilizzati al solo fine  di eseguire il servizio o la prestazione richiesta e sono comunicati a terzi nel
+              solo caso in cui ciò sia a tal fine necessario. I dati personali sono trattati con
+              strumenti automatizzati, M.I.R. S.r.l. adotta tutte le adeguate misure di
+              sicurezza per prevenire la perdita dei dati, usi illeciti o e accessi non
+              autorizzati.
+            </li>
+            <li>5.2.3. Finalità e tipologia del Trattamento
+              <br/>I dati personali comunicati dagli Utenti/Visitatori sono trattati per soddisfare le
+              richieste dei medesimi attraverso la registrazione, l’iscrizione, la consultazione
+              e l’acquisto e l’utilizzo dei servizi erogati da M.I.R. S.r.l.
+              Durante l'utilizzo/consultazione del nostro sito web, è possibile usufruire di
+              servizi tramite l'inserimento di dati personali mediante moduli
+              elettronici, tratteremo questi dati solo per la finalità propria e strettamente
+              pertinente al servizio richiesto ed utilizzato. Di seguito le tipologie dei dati
+              trattati durante l'utilizzo del nostro sito web.
+              I sistemi informatici e le procedure software adottate per il funzionamento di
+              questo sito web, acquisiscono durante la normale navigazione/consultazione,
+              alcuni dati personali che vengono poi trasmessi implicitamente nell'uso dei
+              protocolli di comunicazione Internet. In questa categoria di dati rientrano:
+              <ul class="padding-left">
+                <li>- l'indirizzo IP;</li>
+                <li>- gli indirizzi in notazione URI (Uniform Resource Identifier);</li>
+                <li>- il sistema operativo utilizzato dall'utente/visitatore;</li>
+                <li>- altri parametri dell'ambiente informatico dell’utente/visitatore.</li>
+              </ul>
+              Questi dati vengono utilizzati a fini statistici sull'uso del nostro sito web da
+              parte degli Utenti/Visitatori mantenendone l'anonimato, ma gli stessi dati
+              potrebbero essere utilizzati per l’accertamento di responsabilità in caso di
+              ipotetici reati informatici ai danni del nostro sito web.
+            </li>
+            <li>5.2.4. Dati forniti volontariamente dagli Utenti/Visitatori
+              <br/>Gli Utenti/Visitatori, collegandosi al nostro sito web, possono inviare i propri
+              dati personali per accedere a determinati servizi. Possono, per esempio, effettuare
+              richieste in posta elettronica, richieste di contatto o richiesta di servizi; questo
+              comporta l’acquisizione da parte di M.I.R. S.r.l. dell’indirizzo del mittente
+              e/o di altri eventuali dati personali che verranno trattati esclusivamente per
+              rispondere alla richiesta effettuata o per la fornitura del servizio richiesto. I dati
+              personali forniti dagli Utenti/Visitatori verranno comunicati a terzi solo nel
+              caso in cui questo sia necessario per ottemperare alle richieste degli stessi
+              Utenti/Visitatori.
+            </li>
+            <li>5.2.5. Cookies
+              <br/>Durante la navigazione/consultazione del nostro sito web possono essere
+              installati alcuni cookies sul computer/device dell’Utente/Visitatore, tali cookies
+              sono esclusivamente di tipo tecnico, necessari per rendere migliore
+              l’esperienza di navigazione/consultazione.
+            </li>
+            <li>5.2.6. Diritti degli interessati
+              <br/>Ai sensi del Regolamento europeo 679/2016 (GDPR) e dell’art. 7 del D. Lgs. 30
+              giugno 2003, n.196, l’Utente può, secondo le modalità e nei limiti previsti dalla vigente
+              normativa, esercitare i seguenti diritti:
+              <ul class="padding-left">
+                <li>- opporsi in tutto o in parte, per motivi legittimi al trattamento dei dati personali che lo
+                  riguardano ai fini di invio di materiale pubblicitario o di vendita diretta o per il
+                  compimento di ricerche di mercato o di comunicazione commerciale;</li>
+                <li>- richiedere la conferma dell’esistenza di dati personali che lo riguardano (diritto di accesso);</li>
+                <li>- conoscerne l’origine;</li>
+                <li>- riceverne comunicazione intelligibile;</li>
+                <li>- avere informazioni circa la logica, le modalità e le finalità del trattamento;</li>
+                <li>- richiederne l’aggiornamento, la rettifica, l’integrazione, la cancellazione, la
+                  trasformazione in forma anonima, il blocco dei dati trattati in violazione di legge, ivi
+                  compresi quelli non più necessari al perseguimento degli scopi per i quali sono stati raccolti;</li>
+                <li>- nei casi di trattamento basato su consenso, ricevere al solo costo dell’eventuale
+                  supporto, i suoi dati forniti al titolare, in forma strutturata e leggibile da un elaboratore
+                  di dati e in un formato comunemente usato da un dispositivo elettronico;</li>
+                <li>- il diritto di presentare un reclamo all’Autorità di controllo (Garante Privacy);</li>
+                <li> - nonché, più in generale, esercitare tutti i diritti che gli sono riconosciuti dalle vigenti
+                  disposizioni di legge.</li>
+              </ul>
+              Nel caso in cui i dati siano trattati in base ai legittimi interessi sono comunque garantiti
+              i diritti degli interessati al trattamento (tranne il diritto alla portabilità che non è previsto
+              dalle norme), in particolare il diritto di opposizione al trattamento che può essere
+              esercitato inviando una richiesta al titolare del trattamento.
+              Le richieste vanno rivolte al Titolare del trattamento cosi come sopra identificato.
+            </li>
+          </ul>
+
+          <h5 class="article">Art. 6 – Durata e validità del contratto</h5>
+          <p class="padding-left">
+            Il presente contratto entra in vigore dal momento della registrazione presso il sito
+            www.mirwebsiteue.ue, secondo le modalità ivi descritte.
+          </p>
+
+          <h5 class="article">Art. 7 – Limitazione di responsabilità</h5>
+          <ul class="padding-left">
+            <li>7.1. M.I.R. S.r.l. non potrà ritenersi responsabile per eventuali disservizi, ritardi,
+              ovvero impossibilità di esecuzione del Contratto, in tutto o in parte derivanti dal caso
+              fortuito o da forza maggiore.</li>
+            <li>7.2. M.I.R. S.r.l. non potrà ritenersi responsabile verso l’Utente/Visitatore, salvo il caso
+              di dolo o colpa grave, per disservizi o malfunzionamenti conseguenti o connessi
+              all’utilizzo della rete internet al di fuori del controllo proprio o dei propri fornitori.</li>
+            <li>7.3. M.I.R. S.r.l. non sarà inoltre responsabile per gli eventuali danni, perdite e costi
+              subiti dall’Utente/Visitatore a seguito della mancata esecuzione del contratto per cause
+              non imputabili a M.I.R. S.r.l., avendo, in tal caso, l’Utente/Visitatore diritto
+              esclusivamente alla restituzione integrale del prezzo corrisposto e degli eventuali oneri
+              accessori sostenuti.</li>
+          </ul>
+
+          <h5 class="article">Art. 8 – Diritto di recesso</h5>
+          <ul class="padding-left">
+            <li>8.1. L’Utente/Visitatore ha il diritto di recedere dal Contratto, solo se rientra tra i
+              soggetti espressamente indicati dal Codice del Consumo (D.Lgs 206/2005), senza
+              alcuna penalità e senza specificarne il motivo, entro il termine di 14 (quattordici)
+              giorni, decorrenti dal giorno della conclusione dello stesso corrispondente alla data di
+              perfezionamento della registrazione del contratto secondo le modalità indicate nel
+              punto 1.1. Il diritto di recesso è escluso nel caso in cui il contratto sia stato eseguito
+              completamente da entrambe le parti, o anche solo da M.I.R. S.r.l., su espressa richiesta
+              dell’Utente/ Visitatore, anteriormente allo scadere del sopra indicato termine di
+              esercizio del suddetto diritto di recesso. Si intende eseguito il contratto nel momento di
+              inizio della consultazione e dell’utilizzo dei servizi erogati da M.I.R. S.r.l.</li>
+            <li>8.2. Il periodo di 14 giorni ha inizio dalla data di conclusione del contratto ai sensi
+              dell’art. 52 del D.Lgs 206/2005 (Codice del Consumo). Affinché il limite temporale
+              per il recesso possa essere considerato rispettato è necessario che la notifica di recesso
+              sia recapitata a M.I.R. S.r.l. entro la scadenza del sopra indicato termine di recesso.
+              L’esercizio del diritto di recesso dovrà avvenire mediante dichiarazione esplicita.</li>
+            <li>8.3. A seguito della ricezione della comunicazione di recesso da parte
+              dell’Utente/Visitatore, le parti del Contratto saranno sciolte dai reciprochi obblighi.</li>
+          </ul>
+
+          <h5 class="article">Art. 9 – Comunicazioni e Reclami</h5>
+          <ul class="padding-left">
+            <li>9.1. Le comunicazioni scritte dirette a M.I.R. S.r.l. e gli eventuali reclami saranno
+              ritenute valide unicamente ove inviate al seguente indirizzo: (26100) Cremona (Italia),
+              Viale Trento e Trieste n. 148., oppure tramite e-mail al seguente indirizzo: info@mirweb.it</li>
+            <li>9.2. L’Utente/Visitatore è tenuto ad indicare nel modulo di registrazione la propria
+              residenza o domicilio, il numero telefonico o l’indirizzo di posta elettronica al quale
+              richiede che vengano inviate le comunicazioni di M.I.R. S.r.l. indirizzate al medesimo,
+              ai fini della efficacia delle stesse.</li>
+          </ul>
+
+          <h5 class="article">Art. 10 – Cedibilità</h5>
+          <p class="padding-left">
+            Il Contratto non è cedibile da parte dell’Utente/ Visitatore se non con l’espresso,
+            preventivo, consenso scritto di M.I.R. S.r.l. La cessione avvenuta senza l’osservanza
+            di quanto prescritto nel presente punto resterà ad ogni effetto inefficace fra le parti.
+          </p>
+
+          <h5 class="article">Art. 11 – Legge Applicabile e versione originale</h5>
+          <p class="padding-left">
+            Il contratto è regolato dalla legge italiana e il testo in italiano è l’unico che farà fede,
+            anche se per comodità di consultazione dei Visitatori/Utenti il medesimo è stato
+            tradotto in altre lingue.
+          </p>
+
+          <h5 class="article">Art. 12 – Foro Competente</h5>
+          <p class="padding-left">
+            Per tutte le controversie relative al presente contratto le Parti stabiliscono e riconoscono la
+            competenza del Foro di Cremona.
+          </p>
+
+          <h3 class="section mt-8">B) COSTRUTTORE - COLLEZIONISTA</h3>
+          <h4 class="sub">CONTRATTO DI SERVIZI PER I SOGGETTI ESPOSITORI SUL PORTALE MIRWEB.IT</h4>
+          <h5 class="article">Art. 1 - Oggetto</h5>
+          <p class="padding-left">
+            1.1. Il presente contratto regola i rapporti tra M.I.R. S.r.l. e i soggetti espositori (art. 2.2) per
+            l’immissione e la gestione dei dati nella banca dati pubblicata sul portale www.mirweb.it
+            (art. 2.1).
+          </p>
+
+          <h5 class="article">Art. 2 - Definizioni</h5>
+          <ul class="padding-left">
+            <li>2.1. M.I.R. è la banca dati presente sul sito internet www.mirweb.it attinente alla liuteria e,
+              più in generale, al mercato degli strumenti musicali. È gestita da Musical Instruments Register
+              S.r.l. ovvero, per brevità, M.I.R. S.r.l., società di diritto italiano, con sede legale in (26100)
+              Cremona (Italia), Viale Trento e Trieste n. 148, P. IVA, Codice Fiscale e Numero di Iscrizione al Registro
+              delle Imprese: 01709200198, REA: CR – 195449.</li>
+            <li>2.2. Espositore è il soggetto che, attraverso la sottoscrizione di un abbonamento, è autorizzato a
+              immettere dati nella banca dati di MIR per la pubblicazione dei medesimi sul portale
+              www.mirweb.it. Sono abilitati a divenire espositori i soggetti rientranti nelle seguenti
+              categorie:</li>
+            <li>
+              <ul class="padding-left">
+                <li>2.2.1 Liutai ad arco/pizzico
+                  <p class="padding-left">Professionisti di comprovata esperienza in possesso di:</p>
+                  <ul class="padding-left">
+                    <li>- Documentazione richiesta nel paese di appartenenza dove è situato il
+                      laboratorio/atelier (ad es. partita IVA, numero di iscrizione alla Camera di Commercio
+                      in Italia, indicativo fiscale o equivalente per i paesi europei e/o extraeuropei);</li>
+                    <li>- Iscrizione ad associazioni o albo professionisti per paesi dove quanto sopra non è
+                      richiesto.</li>
+                  </ul>
+                </li>
+
+                <li>2.2.2 Liutai chitarre/bassi elettrici
+                  <p class="padding-left">Professionisti di comprovata e documentata esperienza, in linea con quanto previsto
+                    al punto precedente (liutai arco/pizzico).</p>
+                </li>
+
+                <li>2.2.3. Costruttori altri strumenti (fiati, tastiere ecc.)
+                  <p class="padding-left">Professionisti di comprovata esperienza in possesso di:</p>
+                  <ul class="padding-left">
+                    <li>- Documentazione richiesta nel paese di appartenenza dove hanno laboratorio/atelier
+                      (ad es. partita IVA, numero di iscrizione alla Camera di Commercio in Italia,
+                      indicativo fiscale o equivalente per i paesi europei e/o extraeuropei);</li>
+                    <li>- Iscrizione ad associazioni o albo professionisti per paesi dove quanto sopra non è
+                      richiesto.</li>
+                  </ul>
+                </li>
+
+                <li>2.2.4. Musicisti, Conservatori, Fondazioni, Collezionisti
+                  <p class="padding-left">Soggetti proprietari di strumenti musicali certificati compresi nelle categorie precedenti.</p>
+                  <p class="padding-left">Il proprietario (sia esso pubblico o privato) è tenuto a essere in possesso del certificato di autenticità oppure di una lettera o documentazione per ciascuno strumento della collezione che attesti con certezza la provenienza e l’autenticità dello strumento in questione.
+                    In assenza di tale documentazione:</p>
+                    <ul class="padding-left">
+                      <li>- gli esperti di MIR si occuperanno di fornire una valutazione/catalogazione degli strumenti;</li>
+                      <li>- MIR si riserva il diritto di accettare la registrazione.</li>
+                    </ul>
+                    <p class="padding-left">
+                      Se richiesto, la proprietà degli strumenti può rimanere anonima e MIR si impegna a garantire la massima riservatezza.
+                    </p>
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <h5 class="article">Art. – 3. Descrizione, natura e contenuti dei servizi erogati agli Espositori</h5>
+          <ul class="padding-left">
+            <li>
+              3.1. M.I.R. S.r.l. pone a disposizione degli Espositori uno spazio all’interno di una banca dati,
+              accessibile ai Visitatori, in cui inserire dati personali, professionali, fotografie di strumenti ed
+              ogni altro elemento che l’Espositore stesso ritenga utile e idoneo a identificare gli strumenti
+              esposti, la loro provenienza, le loro qualità tecniche ed estetiche.
+            </li>
+            <li>
+              3.2. MIR S.r.l. si limita all’elaborazione delle informazioni “grezze” fornite dagli Espositori,
+              che vengono solo organizzate, catalogate e incorporate in uno specifico data base suddiviso
+              nelle rispettive sezioni di consultazione.
+            </li>
+            <li>
+              3.3. M.I.R. non fornisce ai Visitatori nessuna garanzia sulla veridicità, esattezza e completezza
+              del contenuto tecnico, estetico e descrittivo delle informazioni presenti nel proprio data base.
+              Limitandosi a fornire un’obbligazione di mezzi che si sostanzia nella messa a disposizione delle
+              informazioni raccolte. Conseguentemente M.I.R. si impegna esclusivamente ad operare un
+              verifica sull’identità dei soggetti che forniscono le informazioni oggetto di consultazione.
+              Pertanto la correttezza, la genuinità e la veridicità delle informazioni fornite dagli Espositori
+              sono di esclusiva loro responsabilità e, solo ad essi, devono essere ricondotte e imputate.</li>
+            <li>
+              3.4. M.I.R. non solo si riserva il diritto di rifiutare la pubblicazione di determinate informazioni
+              ma anche, nell’ipotesi in cui le stesse risultino evidentemente false, artefatte, incomplete e/o non
+              corrette, di eliminare quelle già presenti nel proprio sito, senza preavviso, senza senza alcun
+              riconoscimento di eventuali pretese economiche o di altra natura provenienti dagli Espositori
+              e/o comunque promosse da qualsivoglia soggetto terzo.
+            </li>
+          </ul>
+
+          <h5 class="article">Art. – 4 Modalità di registrazione degli Espositori</h5>
+          <ul class="padding-left">
+            <li>4.1 La registrazione degli Espositori sul sito www.mirweb.it avviene mediante la procedura
+              di seguito indicata.
+              L’accesso e l’utilizzo dei servizi forniti dal portale www.mirweb.it implica la completa
+              approvazione delle Condizioni Generali del presente contratto che, pertanto, si ritengono
+              dall’Espositore lette, comprese ed accettate. Nell’ipotesi in cui i dati personali obbligatori forniti
+              dall'Espositore risultassero, anche da un controllo successivo, errati, non completi, fittizi o non
+              esistenti, M.I.R. S.r.l. si riserva la facoltà di non attivare, di sospendere o di terminare il Servizio
+              in qualsiasi momento senza alcun preavviso, fatta salva la possibilità di agire in qualsivoglia
+              sede giurisdizionale per la tutela dei propri diritti ed interessi.</li>
+            <li>4.2. M.I.R. S.r.l. e l’Espositore che si registra al servizio, accettando tutte le presenti Condizioni
+              Generali, riconoscono e convengono che l’UserID fornito e la connessa Password costituiscono
+              i soli mezzi idonei a identificare l’Espositore nel preciso momento in cui accede al servizio.</li>
+            <li>4.3. L’Espositore si assume l’obbligo di conservare la password con diligenza, mantenendola
+              segreta per tutta la durata dell'abbonamento e sarà, comunque, esclusivamente responsabile di
+              qualsiasi danno causato dalla conoscenza, ovvero dall'utilizzo, della password e/o della UserID
+              da parte di soggetti terzi.</li>
+            <li>4.4. La registrazione sul Portale di un “Nuovo Utente” può essere effettuata sia in qualità di
+              persona fisica che in qualità di persona giuridica.</li>
+ <li class="font-italic">4.5. L’Espositore interessato a effettuare la registrazione è invitato a cliccare sul pulsante “SIGN UP”, a scegliere nella finestra di dialogo la categoria corretta e a compilare il modulo di registrazione. Successivamente, all’Espositore è richiesto di confermare:
+              <ul class="padding-left">
+                <li>- l’accettazione delle norme sulla privacy;</li>
+                <li>- di aver letto integralmente i “Termini e condizioni”, i “Requisiti di registrazione” e la sezione “Come registrarsi”.</li>
+              </ul>
+            </li>
+            <li>
+             Nel form di registrazione
+              <br/>Le persone fisiche devono inserire:
+              <ul class="padding-left">
+                <li>- una foto di un documento (carta identità-passaporto);</li>
+                <li>- una foto da inserire nel profilo;</li>
+                <li>- un breve curriculum da inserire nel profilo.</li>
+              </ul>
+            </li>
+
+            <li>Le persone giuridiche devono inserire:
+              <ul class="padding-left">
+                <li>- il logo della società e/o dell’impresa;</li>
+                <li>- visura camerale dell’impresa e/o documento equipollente;</li>
+                <li>- a short CV for the profile.</li>
+              </ul>
+            </li>
+
+            <li>4.6. In seguito all’invio dei moduli e delle informazioni richieste, M.I.R. S.r.l., entro un giorno
+              lavorativo e tramite mail, invierà al richiedente Espositore l’autorizzazione a procedere al
+              versamento della quota relativa al servizio dal medesimo scelto ed indicato nel modulo di
+              adesione.</li>
+            <li>4.7. Dal momento dell’effettivo accredito del versamento della quota, l’Espositore sarà abilitato
+              ad accedere al portale per l’inserimento dei propri dati e, al medesimo, sarà inviata copia della
+              fattura elettronica relativa al pagamento effettuato. Più precisamente MIR fornirà all’Espositore
+              le credenziali di accesso allo spazio web del portale allo stesso dedicato ed egli dovrà procedere
+              personalmente all’inserimento dei propri dati, salvo che non intenda avvalersi del servizio di
+              assistenza di M.I.R. S.r.l.</li>
+          </ul>
+
+          <h5 class="article">Art. 5 – Modalità di inserimento dati relative alla sola categoria “Liutai ad arco/pizzico”</h5>
+          <ul class="padding-left">
+            <li>5.1. Per ogni singolo strumento dovranno essere inserite numero 3 immagini (fronte/retro/testa)
+              di qualità professionale, tale da acconsentirne un’inequivocabile riconoscimento ed un idoneo
+              apprezzamento delle qualità costruttive. Nell’ipotesi d’inserimento d’immagini aventi basse
+              risoluzioni e/o realizzate in modo non professionale, M.I.R. S.r.l. non potrà garantire una
+              corretta stampa del relativo certificato e neppure una corretta visone sul portale.</li>
+            <li>5.2. Per quanto attiene l’inserimento operato da Liutai Costruttori, l’iter costruttivo di ogni
+              strumento pubblicato dovrà rispettare i principi deontologici e qualitativi di una liuteria
+              artigianale. In particolare, ogni singolo liutaio, potrà inserire, per anno di costruzione, il
+              seguente numero di strumenti: - violini e viole n. 12 – violoncelli n. 10 – contrabassi n. 8 –
+              chitarre n. 15. Tale limite, nel caso di costruzione nel medesimo anno di strumenti appartenenti
+              a due o più delle categorie sopra indicate, non potrà superare il totale di n. 10.</li>
+          </ul>
+
+          <h5 class="article">Art. 6 –  Modalità di inserimento dati relative alla sola categoria “Liutai chitarre/bassi
+            elettrici”</h5>
+          <p class="padding-left">
+            6.1. Per ogni singolo strumento dovranno essere inserite numero 3 immagini
+            (fronte/retro/paletta) di qualità professionale, tale da acconsentirne un’inequivocabile
+            riconoscimento ed un idoneo apprezzamento delle qualità costruttive. Il limite massimo di
+            inserimento è pari a n. 15 strumenti per anno di costruzione.
+          </p>
+
+          <h5 class="article">Art. 7 – Modalità di inserimento dati relative alla sola categoria “Costruttori altri
+            strumenti (fiati, tastiere ecc.)”</h5>
+          <p class="padding-left">
+            7.1. Per ogni singolo strumento dovranno essere inserite numero 3 immagini di qualità
+            professionale, tale da acconsentirne un’inequivocabile riconoscimento ed un idoneo apprezzamento delle qualità costruttive. Il limite massimo d’inserimento è pari a n. 20 strumenti
+            per anno di costruzione.
+          </p>
+
+          <h5 class="article">Art. 8 – Modalità di inserimento dati relative alla sola categoria “Musicisti, Conservatori,
+            Fondazioni, Collezionisti”</h5>
+          <p class="padding-left">
+            8.1. Per ogni singolo strumento dovranno essere inseriti: numero 3 immagini di qualità
+            professionale, tale da acconsentirne un’inequivocabile riconoscimento ed un idoneo
+            apprezzamento delle qualità costruttive; un certificato di autenticità; la documentazione
+            comprovante i tempi e le modalità di acquisizione.
+          </p>
+
+          <h5 class="article">Art. 9 – Tutela e Licenza dei Diritti Intellettuali e Industriali (Copyright e Diritto d’Autore)</h5>
+          <ul class="padding-left">
+            <li>9.1. Gli Espositori, si obbligano a manlevare MIR S.r.l. in merito a qualsivoglia responsabilità
+              derivante dalla titolarità dei diritti d’autore e di ogni altro diritto della proprietà intellettuale o
+              industriale applicabile sul design, sulla grafica, sulle immagini, sugli scritti, sulle fonti e sui
+              contenuti delle informazioni da loro fornite. Pertanto gli Espositori dovranno essere
+              direttamente titolari dei diritti sopra descritti e/o averne la legittima e legale disponibilità.</li>
+            <li>9.2. Gli Espositori, con la sottoscrizione del presente contratto, si obbligano a concedere in
+              licenza a M.I.R. S.R.L. che, con la sua sottoscrizione, accetta, lo sfruttamento economico dei
+              diritti d’autore e di ogni altro diritto della proprietà intellettuale o industriale applicabile sul
+              design, sulla grafica, sulle immagini, sugli scritti, sulle fonti e sui contenuti delle informazioni
+              da loro fornite, limitatamente alla sola possibilità di mantenerle nel proprio data base anche
+              successivamente al termine di durata del presente contratto. Pertanto gli Espositori dichiarano
+              espressamente di essere edotti che la consultazione delle informazioni tutte da loro fornite sarà
+              accessibile da soggetti terzi previo pagamento di un corrispettivo di esclusiva pertinenza di
+              M.I.R. S.r.l., ciò anche successivamente al termine di durata del presente contratto,
+              rinunciando a qualsivoglia richiesta e pretesa economica a riguardo.</li>
+            <li>9.3. M.I.R. S.r.l. assicura che i Visitatori, abilitati ad accedere alle informazioni pubblicate sul
+              portale www.mirweb.it, potranno solo prendere visione, estrarne copia e scaricare i
+              contenuti del data base esclusivamente per un utilizzo personale e al solo fine di ottenere
+              specifiche informazioni. Pertanto è fatto assolutamente divieto per i Visitatori utilizzare i
+              contenuti estratti dal sito www.mirweb.it per scopi commerciali, imprenditoriali,
+              pubblicitari, professionali e/o divulgativi anche se effettuati a titolo gratuito e/o privo di lucro. È
+              altresì vietato ai Visitatori qualsiasi riproduzione e/o uso, copia o ridistribuzione per
+              qualsivoglia utilizzo, sia a titolo gratuito che per finalità commerciali, professionali o
+              imprenditoriali di tutto o in parte il contenuto del sito www.mirweb.it.</li>
+          </ul>
+
+          <h5 class="article">Art. 10- Trattamento dei dati personali (Privacy)</h5>
+          <ul class="padding-left">
+            <li>10.1. Consenso
+              <br/>La fruizione dei servizi erogati dal sito www.mirweb.it implica da parte degli Espositori
+              l’approvazione esplicita della presente informativa privacy ed il consenso al trattamento dei loro
+              dati personali secondo le modalità e le finalità di seguito descritte.</li>
+            <li>10.2. - Informativa sul trattamento dei dati personali
+              <br/>Questa informativa viene fornita non solo per adempiere agli obblighi previsti dalla normativa
+              in materia di protezione dei dati personali, ovvero: Regolamento UE 2016/679 (anche per
+              brevità indicato nel prosieguo come GDPR), D.lgs. 196/2003, cosi come aggiornato dal D.lgs.
+              101/2018 (Codice per la protezione dei dati personali) e i provvedimenti dell’Autorità Garante
+              per la protezione dei dati personali – ma anche perché M.I.R. S.r.l., titolare del trattamento,
+              crede che la tutela dei dati personali sia un valore fondamentale della propria attività e desidera
+              pertanto fornire ogni informazione all’interessato al fine di consentire una piena tutela della
+              propria riservatezza ed un effettivo controllo sull’utilizzo che vien fatto dei suoi dati personali.</li>
+            <li>
+              <ul class="padding-left">
+                <li>
+                  10.2.1. Titolare del trattamento
+                  <br/>Il Titolare del trattamento è Musical Instruments Register S.r.l. (per brevità
+                  anche indicata con il solo acronimo M.I.R. S.r.l.), società di diritto italiano,
+                  con sede legale in (26100) Cremona (Italia), Viale Trento e Trieste n. 148, P. IVA, Codice
+                  Fiscale e Numero di Iscrizione al Registro delle Imprese: 01709200198, REA:
+                  CR – 195449 M.I.R. S.r.l. nella persona del legale rappresentante pro tempore
+                  domiciliato per la carica presso la sede legale della società.
+                </li>
+                <li>10.2.2. Luogo del trattamento dati
+                  <br/>I trattamenti dati connessi ai servizi web del sito www.mirweb.it, hanno
+                  luogo e titolo presso la Sede Legale di Musical Instruments Register S.r.l., in
+                  (26100) Cremona (Italia), Viale Trento e Trieste n. 148.
+                  I dati personali forniti dagli Espositori che usufruiscono dei servizi erogati dal
+                  sito www.mirweb.it sono utilizzati al solo fine di eseguire il servizio o la
+                  prestazione richiesta e sono comunicati a terzi nel solo caso in cui ciò sia a tal
+                  fine necessario.
+                  I dati personali sono trattati con strumenti automatizzati, M.I.R. S.r.l. adotta
+                  tutte le adeguate misure di sicurezza per prevenire la perdita dei dati, usi illeciti
+                  o e accessi non autorizzati.</li>
+                <li>
+                  10.2.3. Finalità e tipologia del Trattamento
+                  <br/>I dati personali comunicati dagli Espositori sono trattati per soddisfare le
+                  richieste dei medesimi attraverso la registrazione, l’iscrizione, l’acquisto e
+                  l’utilizzo dei servizi erogati da M.I.R. S.r.l.
+                  Durante l'utilizzo/consultazione del nostro sito web, è possibile usufruire di
+                  servizi tramite l'inserimento di dati personali mediante moduli
+                  elettronici, tratteremo questi dati solo per la finalità propria e strettamente
+                  pertinente al servizio richiesto ed utilizzato. Di seguito le tipologie dei dati
+                  trattati durante l'utilizzo del nostro sito web.
+                  I sistemi informatici e le procedure software adottate per il funzionamento di
+                  questo sito web, acquisiscono durante la normale navigazione/consultazione,
+                  alcuni dati personali che vengono poi trasmessi implicitamente nell'uso dei
+                  protocolli di comunicazione Internet. In questa categoria di dati rientrano:<ul class="padding-left">
+                    <li>- l'indirizzo IP;</li>
+                    <li>- gli indirizzi in notazione URI (Uniform Resource Identifier);</li>
+                    <li>- il sistema operativo utilizzato dall'utente/visitatore;</li>
+                    <li>- altri parametri dell'ambiente informatico dell’utente/visitatore.</li>
+                  </ul>
+                  Questi dati vengono utilizzati a fini statistici sull'uso del nostro sito web da
+                  parte degli Espositori mantenendone l'anonimato, ma gli stessi dati
+                  potrebbero essere utilizzati per l’accertamento di responsabilità in caso di
+                  ipotetici reati informatici ai danni del nostro sito web.
+                </li>
+                <li>
+                  10.2.4. Dati forniti volontariamente dagli Espositori
+                  <br/>Gli Espositori, collegandosi al nostro sito web, possono inviare i propri dati
+                  personali per accedere a determinati servizi. Possono, per esempio, effettuare
+                  richieste in posta elettronica, richieste di contatto o richiesta di servizi; questo
+                  comporta l’acquisizione da parte di M.I.R. S.r.l. dell’indirizzo del mittente
+                  e/o di altri eventuali dati personali che verranno trattati esclusivamente per
+                  rispondere alla richiesta effettuata o per la fornitura del servizio richiesto. I dati
+                  personali forniti dagli Espositori verranno comunicati a terzi solo nel caso
+                  in cui questo sia necessario per ottemperare alle richieste degli stessi
+                  Espositori.
+                </li>
+                <li>
+                  10.2.5. Cookies
+                  <br/>Durante la navigazione/consultazione del nostro sito web possono essere
+                  installati alcuni cookies sul computer/device dell’Espositore, tali cookies
+                  sono esclusivamente di tipo tecnico, necessari per rendere migliore
+                  l’esperienza di navigazione/consultazione e/op di inserimento nel data base
+                  delle informazioni oggetto del servizio erogato.
+                </li>
+                <li>
+                  10.2.6. Diritti degli interessati
+                  <br/>Ai sensi del Regolamento europeo 679/2016 (GDPR) e dell’art. 7 del D. Lgs. 30
+                  giugno 2003, n.196, l’Utente può, secondo le modalità e nei limiti previsti dalla vigente
+                  normativa, esercitare i seguenti diritti:
+                  <ul class="padding-left">
+                    <li>- opporsi in tutto o in parte, per motivi legittimi al trattamento dei dati personali che lo
+                      riguardano ai fini di invio di materiale pubblicitario o di vendita diretta o per il
+                      compimento di ricerche di mercato o di comunicazione commerciale;</li>
+                    <li>- richiedere la conferma dell’esistenza di dati personali che lo riguardano (diritto di accesso);</li>
+                    <li>- conoscerne l’origine;</li>
+                    <li>- riceverne comunicazione intelligibile;</li>
+                    <li>- avere informazioni circa la logica, le modalità e le finalità del trattamento;</li>
+                    <li>- richiederne l’aggiornamento, la rettifica, l’integrazione, la cancellazione, la
+                      trasformazione in forma anonima, il blocco dei dati trattati in violazione di legge, ivi
+                      compresi quelli non più necessari al perseguimento degli scopi per i quali sono stati raccolti;</li>
+                    <li>- nei casi di trattamento basato su consenso, ricevere al solo costo dell’eventuale
+                      supporto, i suoi dati forniti al titolare, in forma strutturata e leggibile da un elaboratore
+                      di dati e in un formato comunemente usato da un dispositivo elettronico;</li>
+                    <li>- il diritto di presentare un reclamo all’Autorità di controllo (Garante Privacy);</li>
+                    <li> - nonché, più in generale, esercitare tutti i diritti che gli sono riconosciuti dalle vigenti
+                      disposizioni di legge.</li></ul>
+                  Nel caso in cui i dati siano trattati in base ai legittimi interessi sono comunque garantiti
+                  i diritti degli interessati al trattamento (tranne il diritto alla portabilità che non è previsto
+                  dalle norme), in particolare il diritto di opposizione al trattamento che può essere
+                  esercitato inviando una richiesta al titolare del trattamento.
+                  Le richieste vanno rivolte al Titolare del trattamento cosi come sopra indicato.
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <h5 class="article">Art. 11–  Durata e validità del contratto</h5>
+          <p class="padding-left">
+            Il presente contratto entra in vigore dal momento dell’autorizzazione da parte di M.I.R.
+            S.R.L. al versamento del corrispettivo previsto per consentire agli Espositori di accedere ai
+            servizi erogati dalsito www.mirwebsiteue.eu, secondo le modalità ivi descritte.
+          </p>
+
+          <h5 class="article">Art. 12 – Limitazione di responsabilità</h5>
+          <ul class="padding-left">
+            <li>12.1. M.I.R. S.r.l. non potrà ritenersi responsabile per eventuali disservizi, ritardi,
+              ovvero impossibilità di esecuzione del Contratto, in tutto o in parte derivanti dal caso
+              fortuito o da forza maggiore.</li>
+            <li>12.2. M.I.R. S.r.l. non potrà ritenersi responsabile verso l’Espositore, salvo il caso di
+              dolo o colpa grave, per disservizi o malfunzionamenti conseguenti o connessi
+              all’utilizzo della rete internet al di fuori del controllo proprio o dei propri fornitori.</li>
+            <li>12.3 M.I.R. S.r.l. non sarà inoltre responsabile per gli eventuali danni, perdite e costi
+              subiti dall’Espositore a seguito della mancata esecuzione del contratto per cause non
+              imputabili a M.I.R. S.r.l., avendo, in tal caso, l’Espositore diritto esclusivamente alla
+              restituzione integrale del prezzo corrisposto e degli eventuali oneri accessori sostenuti.</li>
+          </ul>
+
+          <h5 class="article">Art. 13 - Diritto di recesso</h5>
+          <ul class="padding-left">
+            <li>13.1. L’Espositore ha il diritto di recedere dal Contratto, esclusivamente se rientra tra i soggetti
+              espressamente indicati dal Codice del Consumo (D.Lgs 206/2005) e pertanto solo se soggetto
+              privato persona fisica che agisce per scopi estranei all’attività imprenditoriale,
+              commerciale, artigianale o professionale eventualmente svolta, senza alcuna penalità e
+              senza specificarne il motivo, entro il termine di 14 (quattordici) giorni, decorrenti dal giorno
+              della conclusione dello stesso corrispondente al momento dell’autorizzazione da parte di M.I.R. S.r.l. al versamento del corrispettivo previsto per consentire all’Espositore di accedere ai
+              servizi erogati dal sito www.mirwebsiteue.eu, secondo le modalità ivi descritte. Il diritto di
+              recesso è escluso nel caso in cui il contratto sia stato eseguito completamente da entrambe le
+              parti, o anche solo da M.I.R. S.r.l., su espressa richiesta dell’Espositore, anteriormente allo
+              scadere del sopra indicato termine di esercizio del suddetto diritto di recesso. Si intende eseguito
+              il contratto nel momento dell’abilitazione dell’Espositore all’inserimento delle informazioni.</li>
+            <li>13.2. Il periodo di 14 giorni ha inizio dalla data di conclusione del contratto ai sensi
+              dell’art. 52 del D.Lgs 206/2005 (Codice del Consumo). Affinché il limite temporale
+              per il recesso possa essere considerato rispettato è necessario che la notifica di recesso
+              sia recapitata a M.I.R. S.r.l. entro la scadenza del sopra indicato termine di recesso.
+              L’esercizio del diritto di recesso dovrà avvenire mediante dichiarazione esplicita.</li>
+            <li>13.3. A seguito della ricezione della comunicazione di recesso da parte dell’Espositore,
+              le parti del Contratto saranno sciolte dai reciprochi obblighi.</li>
+          </ul>
+
+          <h5 class="article">Art. 14 – Comunicazioni e Reclami</h5>
+          <ul class="padding-left">
+            <li>14.1. Le comunicazioni scritte dirette a M.I.R. S.r.l. e gli eventuali reclami saranno
+              ritenute valide unicamente ove inviate al seguente indirizzo: (26100) Cremona (Italia),
+              Viale Trento e Trieste n. 148., oppure tramite e-mail al seguente indirizzo: info@mirweb.it</li>
+            <li>14.2. L’Espositore è tenuto ad indicare nel modulo di registrazione la propria residenza
+              o domicilio, il numero telefonico o l’indirizzo di posta elettronica al quale richiede che
+              vengano inviate le comunicazioni di M.I.R. S.r.l. indirizzate al medesimo, ai fini della
+              efficacia delle stesse.</li>
+          </ul>
+
+          <h5 class="article">Art. 15 – Cedibilità</h5>
+          <p class="padding-left">
+            Il Contratto non è cedibile da parte dell’Espositore se non con l’espresso,
+            preventivo, consenso scritto di M.I.R. S.r.l. La cessione avvenuta senza l’osservanza
+            di quanto prescritto nel presente punto resterà ad ogni effetto inefficace fra le parti.
+          </p>
+
+          <h5 class="article">Art. 16 – Legge Applicabile e versione originale</h5>
+          <p class="padding-left">
+            Il contratto è regolato dalla legge italiana e il testo in italiano è l’unico che farà fede,
+            anche se per comodità di consultazione degli Espositori il medesimo è stato tradotto in
+            altre lingue.
+          </p>
+
+          <h5 class="article">Art. 17 – Foro Competente</h5>
+          <p class="padding-left">
+            Per tutte le controversie relative al presente contratto le Parti stabiliscono e riconoscono la
+            competenza del Foro di Cremona (Italia).
+          </p>
+
+          <h3 class="section mt-8">C) SERVIZI ACCESSORI</h3>
+          <h4 class="sub">ULTERIORI SERVIZI PER I SOGGETTI ESPOSITORI SUL PORTALE MIRWEB.IT</h4>
+          <p class="padding-left">
+            M.I.R. S.r.l. pone a disposizione dei Collezionisti e, più in generale, degli Espositori, alcuni
+            ulteriori servizi accessori che si sostanziano nelle seguenti attività:
+          </p>
+          <ul class="padding-left">
+            <li>- assistenza e consulenza generica nella valutazione, individuazione e catalogazione
+              delle informazioni, ivi comprese le componenti grafiche e fotografiche, oggetto di
+              pubblicazione sul sito mirweb.it;</li>
+            <li>- assistenza nell’inserimento dei dati e delle informazioni fornite dall’Espositore che sarà
+              dunque operato direttamente da M.I.R. S.r.l. che, ad ogni singolo strumento inserito,
+              assegnerà inoltre uno specifico ID identificativo (non replicabile).</li>
+          </ul>
+        </div>
+      </v-tabs-window-item>
+    </v-tabs-window>
+
+<!--    <div class="flex min-[840px]:flex-row flex-col double-accordion">-->
+<!--      <div class="min-[840px]:w-2/4 w-full">-->
+<!--        <Accordion question="How do I subscribe?" item-classes="pt-4 w-full" body-classes="pt-6" :border-bottom="true">-->
+<!--          <p>Duis congue enim vel sapien sagittis, quis ultricies sapien sagittis. Praesent eget eros eget massa blandit euismod nec sit amet libero. Pellentesque auctor vehicula turpis.-->
+<!--            Phasellus scelerisque turpis quis posuere ultrices. Sed accumsan, leo sit amet aliquam egestas, nisi lorem pulvinar turpis, in tempus tellus enim at sapien. Donec varius libero-->
+<!--            id ante tincidunt tincidunt. Integer rutrum tempor nulla, iaculis aliquet turpis viverra sit amet.</p>-->
+<!--        </Accordion>-->
+
+<!--        <Accordion question="Why does my subscription have to be approved?" item-classes="pt-4 w-full" body-classes="pt-6" :border-bottom="true">-->
+<!--          <p>Sed euismod vel purus vitae ultrices. Nullam in ultrices ante. Ut quis sapien a elit commodo lacinia. Sed sed nulla in lorem tincidunt tincidunt nec sit amet justo. Proin eu ante mi.-->
+<!--            Ut porta risus vitae ex auctor, vitae auctor diam volutpat. Suspendisse in condimentum ante. Quisque sit amet erat ante. Etiam semper malesuada turpis a semper. Praesent nec vehicula justo.-->
+<!--            Curabitur at massa orci. Vivamus posuere cursus purus, nec consequat libero tristique eget. Cras nec felis ac urna rhoncus rutrum ut id augue. Curabitur finibus felis quis mauris bibendum-->
+<!--            tincidunt volutpat et orci. Duis lobortis neque ac aliquam commodo.</p>-->
+<!--        </Accordion>-->
+<!--      </div>-->
+<!--      <Accordion question="How do I pay?" item-classes="pt-4 min-[840px]:w-2/4 w-full" body-classes="pt-6" :border-bottom="true">-->
+<!--        <p>Phasellus ut mattis nibh. Maecenas vel massa neque. Proin varius augue et mattis mollis. Morbi mi ex, aliquet et risus ac, finibus rutrum metus. Praesent elementum quam sed leo sodales,-->
+<!--          id ultrices augue sodales. Sed a nibh ut nibh volutpat fringilla. Ut commodo turpis sed augue tempus, eu egestas purus molestie. Ut malesuada magna a malesuada congue. Nunc sit amet pulvinar risus.-->
+<!--        </p>-->
+<!--      </Accordion>-->
+<!--    </div>-->
   </section>
 
 </template>
 
 <style scoped lang="scss">
-
+.section {
+  font-size: 1.5rem;
+  font-weight: 800
+}
+.sub {
+  font-weight: 600;
+  font-size: 1.15rem;
+  padding-left: 0.25rem
+}
+.article {
+  padding-left: 0.5rem
+}
+.padding-left {
+  padding-left: 1rem
+}
+  @media all and (min-width:840px) {
+    .double-accordion {
+      gap: 1rem;
+    }
+  }
 </style>

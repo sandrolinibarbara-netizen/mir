@@ -5,6 +5,10 @@
 @tailwind components;
 @tailwind utilities;
 
+body {
+    background-color: #EFEFEF;
+}
+
 input[type="range"] {
     /* removing default appearance */
     -webkit-appearance: none;
@@ -66,4 +70,43 @@ input[type="range"]::-moz-range-thumb {
     border: #61524C solid 1px;
     /*  slider progress trick  */
     box-shadow: -407px 0 0 400px #D4712F;
+}
+
+.v-stepper-header {
+    width: 50%;
+    margin: 0 auto;
+}
+
+div.large .v-stepper-header {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.v-stepper-item i {
+    margin: 4px;
+}
+
+.active {
+    border: #D4712F solid 3px;
+    background-color: #D4712F;
+}
+
+input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap; /* 1 */
+    clip-path: inset(50%);
+    border: 0;
+}
+
+.label:focus-within {
+    outline: 2px solid #0ea5e9;
+}
+
+.opacity-nope {
+    opacity: 0;
 }

@@ -2,7 +2,7 @@ import Parse from "~/parseServer";
 
 export default defineEventHandler(async (event) => {
     const pipeline = [
-        { $group: { _id: null, max: { $max: '$yearOfConstruction' }, min: { $min: '$yearOfConstruction' }} }
+        { $group: { _id: null, max: { $max: '$year' }, min: { $min: '$year' }} }
     ];
     const date = new Parse.Query("Instrument");
     try {

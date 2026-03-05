@@ -2,18 +2,27 @@
 type Instrument = {
   instrument: unknown
 }
-  const props = defineProps<Instrument>()
+  const props = defineProps<Instrument>();
 </script>
 
 <template>
-  <div class="bg-white rounded flex px-4 py-2 align-center justify-between font-regular">
-    <div class="flex align-center gap-12">
-      <img class="h-20" src="@/assets/images/2a62f135df95431cd1d9bd9198447e1a.png" alt="instrument-pic"/>
-      <p class="w-32">{{props.instrument.name}}</p>
-      <p>{{props.instrument.yearOfConstruction}}</p>
+  <NuxtLink :to="`/instrument/${props.instrument.objectId}`" class="bg-white rounded flex px-4 py-2 align-center justify-between font-regular">
+    <div class="flex align-center justify-between w-full">
+      <div class="flex align-center gap-4">
+        <div v-if="props.instrument.pics.length > 0" class="gap-2 w-80 hidden min-[720px]:flex">
+          <img v-for="pic in props.instrument.pics.slice(0, 3)" :key="pic.name" class="h-44 w-24 object-cover rounded" :src="pic.file.url" alt="instrument-pic"/>
+        </div>
+        <div v-else>
+          <img :key="props.instrument.previewImage.name" class="h-32 w-24 object-cover rounded" :src="props.instrument.previewImage.url" alt="instrument-pic"/>
+        </div>
+        <div class="min-[720px]:hidden">
+          <img :key="props.instrument.previewImage.name" class="h-32 w-24 object-cover rounded" :src="props.instrument.previewImage.url" alt="instrument-pic"/>
+        </div>
+        <p class="text-center text-medium text-lg">{{props.instrument.name}} ({{props.instrument.year ?? props.instrument.yearOfConstruction}})</p>
+      </div>
+      <div class="pr-4 text-center text-lg ml-4">SEE MORE &rarr;</div>
     </div>
-    <NuxtLink :to="`/instrument/${props.instrument.objectId}`"><button class="rounded px-4 py-2">SEE MORE &rarr;</button></NuxtLink>
-  </div>
+</NuxtLink>
 </template>
 
 <style scoped lang="scss">

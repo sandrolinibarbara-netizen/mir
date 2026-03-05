@@ -250,25 +250,22 @@ export const useUserStore = defineStore('userStore', {
             }
         },
         async logout() {
+            this.errorMessage = '';
+            this.isLoggingOut = true;
             try {
-                await navigateTo('/logout');
-                this.isLoggingOut = true;
-                await Parse.User.logOut();
-                await Parse.User._clearCache();
-                this.$reset();
-                localStorage.clear();
-
                 Parse.enableEncryptedUser();
                 Parse.secret = 'QUASO';
-                const user = Parse.User.current();
-                if(user) {
-                    await Parse.User.logOut();
-                }
 
-                this.isLoggingOut = false;
+                await Parse.User.logOut();
+                await Parse.User._clearCache();
+
+                this.$reset();
+                localStorage.clear();
             } catch(error) {
                 this.errorMessage = error.message;
+            } finally {
                 this.isLoggingOut = false;
+                await navigateTo('/logout');
             }
         },
         clearError() {

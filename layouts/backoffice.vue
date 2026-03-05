@@ -24,11 +24,14 @@
     });
   });
 
-  function logout() {
+  async function logout() {
     isLoggingOut.value = true;
-    userStore.logout();
-    isLoggingOut.value = false;
-    showModal.value = false;
+    try {
+      await userStore.logout();
+    } finally {
+      isLoggingOut.value = false;
+      showModal.value = false;
+    }
   }
 
 </script>

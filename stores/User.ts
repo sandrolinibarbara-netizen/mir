@@ -283,10 +283,24 @@ export const useUserStore = defineStore('userStore', {
                     method: 'POST',
                     body: {sessionToken: this.currentUser.token}
                 });
+
+                if(!user) {
+                    this.userData = {};
+                    this.errorMessage = 'No subscription data found for this user.';
+                    this.isLoading = false;
+
+                    return;
+                }
+
+                const profileStripeId
+                    = user.user?.stripeID
+                    ?? user.user?.attributes?.stripeID
+                    ?? this.currentUser.stripeID;
                 const {subscriptions} = await $fetch('/api/subscription/getAllSubs', {
                     method: 'POST',
-                    body: {customerId: this.currentUser.stripeID}
+                    body: {customerId: profileStripeId}
                 });
+
                 user.instruments = [];
                 for(let j = 0; j < instruments.length; j++) {
                     user.instruments.push(instruments[j]);
@@ -362,9 +376,21 @@ export const useUserStore = defineStore('userStore', {
                         sessionToken: this.currentUser.token
                     }
                 });
+
+                if(!Array.isArray(this.currentUser.sub) || this.currentUser.sub.length === 0) {
+                    this.isLoading = false;
+
+                    return;
+                }
+
                 if(getPlans) {
                     const activePlans = await $fetch('/api/getAllPlans');
                     const plans = activePlans.data.filter(el => el.active);
+                    const subscriptionStripeId
+                        = this.currentUser.sub[0].user?.stripeID
+                        ?? this.currentUser.sub[0].user?.attributes?.stripeID
+                        ?? this.currentUser.stripeID;
+
                     console.log(plans)
                     this.currentUser.sub[0].type === 'Constructor' ? this.currentUser.sub[0].type = 'Instrument Maker' : null;
 
@@ -376,7 +402,7 @@ export const useUserStore = defineStore('userStore', {
                         case 'Collector':
                             this.currentUser.sub[0].chosenPlan = plans.filter(el => {
                                 if(el.product.metadata.customer) {
-                                    return el.product.metadata.customer.includes(this.currentUser.stripeID)
+                                    return el.product.metadata.customer.includes(subscriptionStripeId)
                                 } else {
                                     return
                                 }

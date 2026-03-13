@@ -6,6 +6,8 @@ import {loadStripe, type Stripe, type StripeElements} from "@stripe/stripe-js";
     subId: string,
     subType: string,
     interval: string,
+    customerId: string,
+    promoCode?: string,
     id: string
   }
 
@@ -16,10 +18,6 @@ import {loadStripe, type Stripe, type StripeElements} from "@stripe/stripe-js";
   const loadingStripe = ref(false);
   let elements: StripeElements;
   const errorMessage = ref('')
-
-  const userStore = useUserStore();
-  const {currentUser} = storeToRefs(userStore)
-
   onMounted(async() => {
     loadingStripe.value = true;
     stripe = await loadStripe(config.public.stripePublic);
@@ -37,51 +35,44 @@ async function handleSubmit() {
     if(loadingStripe.value === true) return;
     if(!stripe || !elements) return;
     loadingStripe.value = true;
-
-    console.log(props.subId, props.subType)
+    errorMessage.value = '';
 
     try {
-      const stripeId = currentUser.value.stripeID;
-
-      const {subscriptionId, clientSecret} = await $fetch('/api/subscription/checkout', {
+      const {clientSecret} = await $fetch<{ clientSecret?: string }>('/api/subscription/checkout', {
         method: 'POST',
         body: {
           productID: props.subId,
-          customerID: stripeId,
+          customerID: props.customerId,
           subType: props.subType,
-          interval: props.interval
+          interval: props.interval,
+          promoCode: props.promoCode,
         }
       })
 
       const {error: submitError} = await elements.submit();
       if(submitError) {
+        errorMessage.value = submitError.message as string;
+        loadingStripe.value = false;
         return;
-      } else {
-        if(props.subType === 'Visitor') {
-          await navigateTo('/subscription/success');
-        }
       }
 
-      if(props.subType !== 'Visitor') {
+      if(!clientSecret) {
+        await navigateTo('/subscription/success');
+      } else {
+        const returnUrl = `${window.location.origin}/subscription/success`;
         const {error} = await stripe.confirmPayment({
           elements,
           clientSecret,
           confirmParams: {
-            // return_url: "https://mirweb.it/subscription/success"
-            return_url: "http://localhost:3000/subscription/success"
-            // return_url: "https://mir-test.netlify.app/subscription/success"
+            return_url: returnUrl,
           }
         })
-        if(error.type === 'card_error' || error.type === 'validation_error') {
+        if(error && (error.type === 'card_error' || error.type === 'validation_error')) {
           errorMessage.value = error.message as string;
-        } else {
-          console.log('yeeee')
         }
-
       }
-
-    } catch(error) {
-      await navigateTo('/error');
+    } catch(error: any) {
+      errorMessage.value = error.data?.statusMessage ?? error.message;
       console.log(error.message);
     }
   loadingStripe.value = false;
